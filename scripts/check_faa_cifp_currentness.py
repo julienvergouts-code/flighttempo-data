@@ -89,9 +89,13 @@ def parse_cycles(html: str) -> list[dict]:
 
 
 def packaged_cycle(manifest: dict) -> dict:
+    # Only datasets actually exposed by the manifest define the packaged cycle.
+    # An unavailable stale dataset (for example, an approach set withheld pending
+    # validation) must not make current, available SID/STAR data look inconsistent.
     procedure_sets = [
         item for item in manifest.get("datasets", [])
         if item.get("id") in {"sids", "stars", "approaches"}
+        and item.get("available", True)
     ]
     if not procedure_sets:
         raise ValueError("No packaged FAA procedure datasets found")
