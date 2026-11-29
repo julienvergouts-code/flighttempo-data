@@ -1,9 +1,24 @@
 {
-  "checkedAtUtc": "2026-11-28T12:56:25.670994+00:00",
+  "checkedAtUtc": "2026-11-29T05:09:56.629860+00:00",
   "source": "FAA AeroNav CIFP",
   "sourcePageUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/download/",
-  "status": "check_failed",
-  "error": "Expected one consistent packaged CIFP cycle, found ['261029', '261126']",
+  "updateFrequency": "28 days",
+  "status": "packaged_cycle_current",
+  "packagedCycle": {
+    "cycleToken": "261126",
+    "effectiveDate": "2026-11-26",
+    "expiryDate": "2026-12-23"
+  },
+  "packagedCycleListedByFaa": true,
+  "latestPublishedCycle": {
+    "cycleToken": "261126",
+    "effectiveDate": "2026-11-26",
+    "expiryDate": "2026-12-24",
+    "downloadUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip"
+  },
+  "nextFutureCycle": null,
+  "latestPublishedDownloadUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip",
   "automaticImport": false,
+  "automaticImportReason": "The repository has a validated staging-only archive audit and partial procedure-header extractor. Full ARINC 424 leg semantics, CSV conversion, and end-to-end equivalence checks are not implemented. No packaged procedure dataset may be replaced.",
   "operationalUse": false
 }
