@@ -41,13 +41,23 @@ jobs:
           python -m unittest discover -s tests -p 'test_faa_cifp*.py' -v
           python -m unittest discover -s tests -p 'test_easa_airspace_coverage.py' -v
       - name: Download and integrity-check new published CIFP archive
-        run: python scripts/stage_faa_cifp_archive.py
+        id: stage
+        run: |
+          python scripts/stage_faa_cifp_archive.py
+          archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit)"
+          if [ -n "$archive" ]; then
+            echo "archive_staged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "archive_staged=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Audit staged CIFP archive structure (report only)
+        if: steps.stage.outputs.archive_staged == 'true'
         run: |
           archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit)"
           test -n "$archive"
           python scripts/audit_faa_cifp_archive.py "$archive" --output /tmp/faa-cifp-update/cifp-structure-audit.json
       - name: Extract official FAACIFP18 text member to staging
+        if: steps.stage.outputs.archive_staged == 'true'
         run: |
           archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit)"
           python - "$archive" <<'PY'
@@ -64,10 +74,12 @@ jobs:
           print(f"Extracted FAACIFP18 staging file: {len(data)} bytes")
           PY
       - name: Parse procedure headers into non-publishable staging records
+        if: steps.stage.outputs.archive_staged == 'true'
         run: |
           archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit)"
           python scripts/parse_faa_cifp_procedures.py /tmp/faa-cifp-update/FAACIFP18 --source-archive "$(basename "$archive")" --manifest navigation_manifest.json --output-dir /tmp/faa-cifp-update/parsed-staging
       - name: Upload staged archive and metadata
+        if: steps.stage.outputs.archive_staged == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: faa-cifp-staged-${{ github.run_id }}
