@@ -44,7 +44,7 @@ jobs:
         id: stage
         run: |
           python scripts/stage_faa_cifp_archive.py
-          archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit)"
+          archive="$(find /tmp/faa-cifp-update -maxdepth 1 -name 'CIFP_*.zip' -print -quit 2>/dev/null || true)"
           if [ -n "$archive" ]; then
             echo "archive_staged=true" >> "$GITHUB_OUTPUT"
           else
