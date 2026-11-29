@@ -49,5 +49,17 @@ class FaaCifpCurrentnessTests(unittest.TestCase):
         self.assertEqual(result["status"], "stale_update_required")
 
 
+    def test_ignores_unavailable_stale_approach_set_when_sids_and_stars_are_current(self):
+        manifest = {"datasets": [
+            {"id": "sids", "available": True, "sourceUrl": "CIFP_261126.zip", "effectiveDate": "2026-11-26", "expiryDate": "2026-12-24"},
+            {"id": "stars", "available": True, "sourceUrl": "CIFP_261126.zip", "effectiveDate": "2026-11-26", "expiryDate": "2026-12-24"},
+            {"id": "approaches", "available": False, "sourceUrl": "CIFP_261029.zip", "effectiveDate": "2026-10-29", "expiryDate": "2026-11-25"},
+        ]}
+        result = build_status(manifest, parse_cycles(HTML), today=date(2026, 11, 29))
+        self.assertEqual(result["status"], "packaged_cycle_current")
+        self.assertEqual(result["packagedCycle"]["cycleToken"], "261126")
+        self.assertEqual(result["latestPublishedCycle"]["cycleToken"], "261126")
+
+
 if __name__ == "__main__":
     unittest.main()
