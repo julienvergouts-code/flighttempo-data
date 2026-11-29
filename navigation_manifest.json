@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-11-29T05:09:57.807868+00:00",
+  "generatedAtUtc": "2026-11-29T05:11:27.856753+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -47,7 +47,7 @@
       "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-11-29T05:09:01.982827+00:00",
+      "downloadedAt": "2026-11-29T05:10:50.581540+00:00",
       "sizeBytes": 12765913,
       "sha256": "5bdf57b6b57221cdd4f527aab5d052a08553af7d2a808425b98765e9e144bc52",
       "recordCount": 86402
@@ -57,7 +57,7 @@
       "url": "https://davidmegginson.github.io/ourairports-data/runways.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-11-29T05:09:01.982827+00:00",
+      "downloadedAt": "2026-11-29T05:10:50.581540+00:00",
       "sizeBytes": 4091009,
       "sha256": "060162b8da8b55cb9b90713f945eeb25b117c7a90e8a44153f2eda6876197bce",
       "recordCount": 48593
@@ -67,7 +67,7 @@
       "url": "https://davidmegginson.github.io/ourairports-data/navaids.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-11-29T05:09:01.982827+00:00",
+      "downloadedAt": "2026-11-29T05:10:50.581540+00:00",
       "sizeBytes": 1524931,
       "sha256": "d7292380662c33a95214945023ec0a5b13189599305fd18be739e167a97a9bd1",
       "recordCount": 11008
@@ -904,7 +904,7 @@
       "available": false,
       "recordCount": 16,
       "sizeBytes": 59342,
-      "sha256": "d0f180cd49b76cd1fde865d33f7e2c407d4fcad15e6fea7bdb3453aec1b18155",
+      "sha256": "47b8bbc57abc61a6b17b93b36c57778428a48af4661db472aa1714594f1eb4f4",
       "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
       "license": "FAA public reference; currentness unverified",
       "operationallyAvailable": false,
@@ -1502,7 +1502,7 @@
     "airportSource": "https://davidmegginson.github.io/ourairports-data/airports.csv",
     "runwaySource": "https://davidmegginson.github.io/ourairports-data/runways.csv",
     "license": "Public Domain / CC0 as stated by OurAirports",
-    "downloadedAtUtc": "2026-11-29T05:09:56.084848+00:00",
+    "downloadedAtUtc": "2026-11-29T05:11:26.627725+00:00",
     "matchedElevationRecords": 28488,
     "matchedAirportMetadataRecords": 29747,
     "matchedAirportsWithRunways": 24592,
