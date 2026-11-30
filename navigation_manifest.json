@@ -19,11 +19,11 @@
     "ourairportsAirports": 86400,
     "airlineProfiles": 2,
     "routeRules": 109,
-    "airportReferenceRecords": 29747,
-    "airportReferenceOurAirportsElevationMatches": 28488,
-    "airportReferenceRunwayMatches": 24593,
-    "airportReferenceMultipleRunwayAirports": 4078,
-    "airportReferenceOurAirportsMetadataMatches": 29747,
+    "airportReferenceRecords": 33732,
+    "airportReferenceOurAirportsElevationMatches": 32226,
+    "airportReferenceRunwayMatches": 27103,
+    "airportReferenceMultipleRunwayAirports": 4313,
+    "airportReferenceOurAirportsMetadataMatches": 33732,
     "globalAirlineDirectory": 3848,
     "faaVfrReportingPoints": 681,
     "ofmaOfmxVfrReferencePoints": 4738,
@@ -167,7 +167,10 @@
     "siaFranceAirwaySegments": true,
     "siaFranceAirspace": true,
     "openaipNavaids": true,
-    "openaipReportingPoints": true
+    "openaipReportingPoints": true,
+    "airportTimeZones": true,
+    "sigmetsUs": true,
+    "sigmetsInternational": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -536,23 +539,34 @@
     {
       "id": "airport_reference",
       "path": "airports/airports.csv",
-      "available": false,
-      "recordCount": 29747,
-      "sizeBytes": 7127277,
-      "sha256": "2498ea6f547ef7b161ef630d23cdc00dc8729a36c40da286b5d1bcd2c0e2137d",
-      "sourceProvider": "FlightTempo airport reference with OurAirports enrichment",
+      "available": true,
+      "recordCount": 33732,
+      "sizeBytes": 8519690,
+      "sha256": "03fe040b34af234756c302d80ed3ae00ffbf7c938a422edeba83eea8fd56bacb",
+      "sourceProvider": "OurAirports (airports, runways) with airportsdata time zones",
       "sourceUrl": "https://ourairports.com/data/",
-      "coverage": "Global airport reference; airport metadata, elevation and runway details enriched where source identifiers match",
+      "coverage": "Airports worldwide selected by a published rule; names, positions, elevations and runways from OurAirports, IANA time zones from airportsdata",
       "sourceTag": "",
-      "license": "OurAirports enrichment is Public Domain/CC0; original IATA/time-zone reference provenance remains under review",
-      "licenseStatus": "mixed_source_review_required",
+      "license": "OurAirports data: Public Domain; airportsdata time zones: MIT",
+      "licenseStatus": "verified_open_license_commercial_reuse",
       "dataCycle": "daily_source_snapshot",
       "effectiveDate": "",
       "expiryDate": "",
-      "provenanceVerification": "partial",
+      "provenanceVerification": "rebuilt_from_verified_sources",
       "operationallyAvailable": false,
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airports/airports.csv",
+      "commercialUseAllowed": true,
+      "attribution": "Airport data: OurAirports (Public Domain). Time zones: airportsdata, Copyright (c) 2020- Mike Borsetti; includes data from mwgg/Airports, Copyright (c) 2014 mwgg. MIT License, notice in LICENSES/airportsdata-MIT.txt.",
+      "licenseNoticePath": "LICENSES/airportsdata-MIT.txt",
+      "selectionRule": "OurAirports large and medium airports, small airports that have an ICAO, GPS or IATA code, and seaplane bases with an IATA code; closed airports and heliports excluded",
+      "timeZoneSources": {
+        "airportsdata": 24990,
+        "airportsdata_iata": 140,
+        "country_single_zone": 4,
+        "nearest_airport_same_country": 282,
+        "nearest_airport_same_region": 8316
+      },
+      "timeZoneSourceNote": "Column timeZoneSource: airportsdata = same ICAO code; airportsdata_iata = same IATA code within 25 km; nearest_airport_same_region = zone of the nearest code-matched airport in the same state/region within 400 km; nearest_airport_same_country = zone of the nearest listed airport in the same country within 400 km; country_single_zone = the country has one zone. Airports with no zone found are left out (10 this run)."
     },
     {
       "id": "ourairports_airports",
@@ -1440,6 +1454,108 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "airport_timezones",
+      "path": "navigation/airports/airport_timezones.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/airports/airport_timezones.csv",
+      "available": true,
+      "recordCount": 28417,
+      "sizeBytes": 2636907,
+      "sha256": "6dac18c26dfdee4b8ce6f82f307c2814a7f120aaefe1fb0a76098921e48745d6",
+      "sourceProvider": "airportsdata (Mike Borsetti), fork of mwgg/Airports",
+      "sourceUrl": "https://github.com/mborsetti/airportsdata",
+      "sourceVersion": "20261126",
+      "coverage": "About 28,000 airports worldwide with their IANA time zone (tz database name)",
+      "fields": [
+        "icao",
+        "iata",
+        "lid",
+        "name",
+        "city",
+        "subdivision",
+        "country",
+        "latitude",
+        "longitude",
+        "elevationFt",
+        "timeZone"
+      ],
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mborsetti/airportsdata/blob/main/LICENSE",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Airport time zones: airportsdata, Copyright (c) 2020- Mike Borsetti; includes data from mwgg/Airports, Copyright (c) 2014 mwgg. MIT License, notice in LICENSES/airportsdata-MIT.txt.",
+      "licenseNoticePath": "LICENSES/airportsdata-MIT.txt",
+      "licenseNoticeUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/LICENSES/airportsdata-MIT.txt",
+      "dataCycle": "weekly_snapshot",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "package_license_file",
+      "operationallyAvailable": false,
+      "usageNote": "Look the zone up by ICAO code and convert with the platform time-zone library (java.time ZoneId), which applies daylight saving. Never store fixed UTC offsets."
+    },
+    {
+      "id": "sigmets_us",
+      "path": "weather/sigmets/sigmets_us.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/sigmets/sigmets_us.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/weather-hazards-latest/sigmets_us.geojson",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 2516,
+      "sha256": "4ff6f79c1383a3bd998b83a5e5da36b92a4f3014ba7f2a6e9d0a2c010c84baf4",
+      "format": "descriptor JSON pointing at a live GeoJSON file",
+      "sourceProvider": "NOAA/NWS Aviation Weather Center",
+      "sourceUrl": "https://aviationweather.gov/data/api/",
+      "coverage": "Contiguous US convective and non-convective SIGMETs, Alaska and Hawaii, and the US-run oceanic FIRs (New York, Miami, Houston, Oakland, Anchorage Oceanic).",
+      "license": "Public domain (NOAA/NWS information)",
+      "licenseUrl": "https://www.weather.gov/disclaimer",
+      "licenseStatus": "public_domain",
+      "commercialUseAllowed": true,
+      "attribution": "Source: NOAA/NWS Aviation Weather Center (aviationweather.gov).",
+      "usageConditions": [
+        "Do not imply NOAA/NWS endorsement or use the NWS name or logo as branding.",
+        "Do not present modified SIGMETs as official government information.",
+        "Show each SIGMET's validity time."
+      ],
+      "dataCycle": "live_30_minutes",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_public_domain_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
+    },
+    {
+      "id": "sigmets_international",
+      "path": "weather/sigmets/sigmets_international.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/sigmets/sigmets_international.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/weather-hazards-latest/sigmets_international.geojson",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 2679,
+      "sha256": "50dc0d2d6ebfdbbd4742cf8c93fb3f6729ffaaec0db8bc184e2740f0c946aa4c",
+      "format": "descriptor JSON pointing at a live GeoJSON file",
+      "sourceProvider": "NOAA/NWS Aviation Weather Center",
+      "sourceUrl": "https://aviationweather.gov/data/api/",
+      "coverage": "Worldwide SIGMETs (thunderstorms, turbulence, icing, volcanic ash, tropical cyclones ...) outside the US-issued set, as relayed by the NOAA/NWS Aviation Weather Center.",
+      "license": "Issued by national meteorological watch offices under ICAO Annex 3 and relayed openly by NOAA/NWS AWC; the issuing states do not state reuse terms for commercial products",
+      "licenseUrl": "https://www.weather.gov/disclaimer",
+      "licenseStatus": "opmet_foreign_issuers_personal_use_only",
+      "commercialUseAllowed": false,
+      "attribution": "Source: national meteorological watch offices, via NOAA/NWS Aviation Weather Center.",
+      "usageConditions": [
+        "Personal-use tier: hide in any paid or public release until commercial reuse is confirmed.",
+        "Show each SIGMET's validity time and issuing office."
+      ],
+      "dataCycle": "live_30_minutes",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "openly_published_terms_not_stated",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only",
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Test-phase layer. Switch off (usage scope) before any paid or public release.",
+      "status": "personal_use_only"
     }
   ],
   "downloadContract": {
@@ -1524,11 +1640,11 @@
     "airportSource": "https://davidmegginson.github.io/ourairports-data/airports.csv",
     "runwaySource": "https://davidmegginson.github.io/ourairports-data/runways.csv",
     "license": "Public Domain / CC0 as stated by OurAirports",
-    "downloadedAtUtc": "2026-11-30T15:17:59.537519+00:00",
-    "matchedElevationRecords": 28488,
-    "matchedAirportMetadataRecords": 29747,
-    "matchedAirportsWithRunways": 24593,
-    "matchedAirportsWithMultipleRunways": 4078,
+    "downloadedAtUtc": "2026-11-30T22:09:35.359983+00:00",
+    "matchedElevationRecords": 32226,
+    "matchedAirportMetadataRecords": 33732,
+    "matchedAirportsWithRunways": 27103,
+    "matchedAirportsWithMultipleRunways": 4313,
     "airportMetadataFields": [
       "ourairportsId",
       "airportType",
@@ -1587,17 +1703,19 @@
       "group": "reference",
       "datasets": [
         "ourairports_airports",
-        "runways"
+        "runways",
+        "airport_timezones"
       ],
       "availableDatasets": [
         "ourairports_airports",
-        "runways"
+        "runways",
+        "airport_timezones"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 134994,
+      "recordCount": 163411,
       "fallbackFor": [],
       "note": ""
     },
@@ -1948,24 +2066,57 @@
     },
     {
       "id": "airport_reference_enriched",
-      "label": "Airport reference (mixed sources)",
+      "label": "Airport reference (OurAirports + airport time zones)",
       "group": "reference",
       "datasets": [
         "airport_reference"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "airport_reference",
-          "reason": "Commercial redistribution permission is not explicitly verified for this source."
-        }
+      "availableDatasets": [
+        "airport_reference"
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 33732,
+      "fallbackFor": [],
+      "note": ""
+    },
+    {
+      "id": "sigmets_us",
+      "label": "SIGMETs issued by the US (live)",
+      "group": "weather",
+      "datasets": [
+        "sigmets_us"
+      ],
+      "availableDatasets": [
+        "sigmets_us"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "commercial_or_public",
       "recordCount": 0,
       "fallbackFor": [],
-      "note": ""
+      "note": "Refreshed every 30 min. Hide SIGMETs past validTo and treat the file as stale after 90 min."
+    },
+    {
+      "id": "sigmets_world",
+      "label": "SIGMETs, rest of world (live, test phase)",
+      "group": "weather",
+      "datasets": [
+        "sigmets_international"
+      ],
+      "availableDatasets": [
+        "sigmets_international"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "personal_use_only",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "Issued by other states' weather offices; commercial reuse terms not stated. Switch off before any paid release."
     }
   ],
   "layerPriority": {
@@ -1999,7 +2150,8 @@
         "airspace_openaip",
         "navaids_openaip",
         "vfr_points_openaip",
-        "terrain"
+        "terrain",
+        "sigmets_world"
       ],
       "note": "Data that may only be used personally (non-commercial, legacy or unverified licences). A public or paid build must hide these layers and keep the switch off."
     }

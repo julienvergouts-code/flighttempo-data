@@ -1,0 +1,33 @@
+name: Update SIGMETs (live, every 30 min)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sigmets-live
+  cancel-in-progress: true
+
+jobs:
+  sigmets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and normalise SIGMETs from aviationweather.gov
+        run: python pipeline/import_sigmets.py --out "$RUNNER_TEMP/sigmets"
+      - name: Publish to the rolling release (no git history growth)
+        run: |
+          gh release view weather-hazards-latest >/dev/null 2>&1 || \
+            gh release create weather-hazards-latest --title "Weather hazards (live)" \
+              --notes "Live SIGMET files for FlightTempo, replaced every 30 minutes. US-issued SIGMETs: NOAA/NWS public domain. International SIGMETs: issued by national weather offices, personal-use tier. See weather/sigmets/*.json in the repo for the format and rules."
+          gh release upload weather-hazards-latest "$RUNNER_TEMP"/sigmets/* --clobber
