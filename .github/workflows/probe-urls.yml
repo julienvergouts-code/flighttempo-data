@@ -1,0 +1,41 @@
+name: Probe source URLs
+
+# Manual helper: prints status, size and the start of each response, to check what a
+# candidate source really returns from a GitHub runner (the sandbox cannot reach most hosts).
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Space-separated URLs to fetch
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          for u in $URLS; do
+            echo "=================== $u"
+            code=$(curl -sS -L -A "flighttempo-data probe (github.com/julienvergouts-code/flighttempo-data)" \
+                   -o /tmp/body -w '%{http_code} %{content_type} %{size_download}' --max-time 60 "$u" || echo "curl failed")
+            echo "status: $code"
+            if file /tmp/body | grep -q gzip; then zcat /tmp/body | head -c 1500; else head -c 1500 /tmp/body; fi
+            echo
+            python3 - <<'PY' || true
+          import json
+          try:
+              d = json.load(open('/tmp/body'))
+              items = d if isinstance(d, list) else d.get('features', d.get('data', d))
+              print('json records:', len(items) if hasattr(items, '__len__') else 'n/a')
+          except Exception as e:
+              print('not json:', str(e)[:80])
+          PY
+            sleep 2
+          done
