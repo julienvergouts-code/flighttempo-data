@@ -1,0 +1,36 @@
+name: Build globe detail tiles
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  detail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install numpy pillow
+      - name: Download the terrain blocks the legs cross
+        run: |
+          mkdir -p "$RUNNER_TEMP/blocks"
+          for z in $(python pipeline/build_globe_detail.py --list-zips); do
+            gh release download terrain-world-v1 --pattern "$z" --dir "$RUNNER_TEMP/blocks" --clobber || echo "missing $z"
+          done
+          ls "$RUNNER_TEMP/blocks" | wc -l
+      - name: Build 5 degree detail blocks (terrain + NASA imagery)
+        run: python pipeline/build_globe_detail.py --src "$RUNNER_TEMP/blocks" --out "$RUNNER_TEMP/detail"
+      - name: Publish to release globe-detail-v1
+        run: |
+          gh release view globe-detail-v1 >/dev/null 2>&1 || \
+            gh release create globe-detail-v1 --title "Globe detail tiles v1" \
+              --notes "5 x 5 degree detail blocks along the FlightTempo test legs: Copernicus GLO-30 heights (about 1.4 km) and NASA Blue Marble imagery (about 540 m) via NASA GIBS."
+          gh release upload globe-detail-v1 "$RUNNER_TEMP"/detail/* --clobber
