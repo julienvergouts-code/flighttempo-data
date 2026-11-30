@@ -105,6 +105,9 @@ def imagery(layers, time, out, name):
         for w, h in ((4096, 2048), (2048, 1024)):
             try:
                 im = gibs(layer, w, h, time)
+                arr = np.asarray(im.reduce(8))
+                if (arr.max(axis=2) > 20).mean() < 0.2:
+                    raise RuntimeError("image is mostly empty")
                 im.save(out / name, quality=85, optimize=True)
                 print(f"{name}: {layer} {w}x{h} {time or ''}")
                 return {"layer": layer, "width": w, "height": h, "date": time}
@@ -159,9 +162,13 @@ def main():
         else:
             meta["errors"].append("bluemarble: all requests failed")
 
-    day = (now - dt.timedelta(days=1)).strftime("%Y-%m-%d")
-    sat = imagery(["VIIRS_SNPP_CorrectedReflectance_TrueColor", "VIIRS_NOAA20_CorrectedReflectance_TrueColor",
-                   "MODIS_Terra_CorrectedReflectance_TrueColor"], day, out, "satellite.jpg")
+    sat = None
+    for back in (1, 2, 3):
+        day = (now - dt.timedelta(days=back)).strftime("%Y-%m-%d")
+        sat = imagery(["VIIRS_SNPP_CorrectedReflectance_TrueColor", "VIIRS_NOAA20_CorrectedReflectance_TrueColor",
+                       "MODIS_Terra_CorrectedReflectance_TrueColor"], day, out, "satellite.jpg")
+        if sat:
+            break
     if sat:
         meta["layers"]["satellite"] = {**sat, "source": "NASA EOSDIS GIBS / Worldview", "licence": "NASA open data, attribution requested"}
     else:
