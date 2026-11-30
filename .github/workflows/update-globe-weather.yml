@@ -1,0 +1,35 @@
+name: Update globe weather layers
+
+on:
+  schedule:
+    - cron: '25 4,10,16,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: globe-weather
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install pygrib numpy pillow
+      - name: Fetch GFS clouds, 250 hPa wind and NASA imagery
+        run: python pipeline/build_globe_weather.py --out /tmp/globe
+      - name: Publish to the rolling release (no git history growth)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view globe-weather-latest >/dev/null 2>&1 || \
+            gh release create globe-weather-latest --title "Globe weather (rolling)" \
+              --notes "Rolling weather and imagery layers for the 3D globe viewer. Replaced every 6 hours. NOAA GFS (public domain) and NASA EOSDIS GIBS imagery."
+          gh release upload globe-weather-latest /tmp/globe/* --clobber
