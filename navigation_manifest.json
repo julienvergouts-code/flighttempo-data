@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-11-30T05:37:59.166901+00:00",
+  "generatedAtUtc": "2026-11-30T08:53:20.509049+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -138,7 +138,7 @@
     "legacyGlobalAirways": true,
     "legacyGlobalIlsFacilities": true,
     "worldCorridorGraph": true,
-    "faaPrnReferences": true,
+    "faaPrnReferences": false,
     "faaLiveNotamCurrentnessVerified": false,
     "conflictZoneAdvisories": false,
     "firBoundaries": false,
@@ -607,14 +607,14 @@
     {
       "id": "airspace_filter",
       "path": "airspace/airspace_filter.json",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/airspace_filter.json",
-      "available": true,
+      "available": false,
       "recordCount": 16,
       "sizeBytes": 23737,
       "sha256": "d8725e5d664aae486c6e9ea22c597c9bd704f8673041de08090b316f1bccd3b8",
       "license": "EASA acknowledgement + OpenAIP CC BY-NC 4.0 + FAA reference",
-      "status": "advisory_and_conditional_reference_only",
-      "operationallyAvailable": false
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
     },
     {
       "id": "approaches",
@@ -745,14 +745,14 @@
     {
       "id": "faa_prn_notams",
       "path": "airspace/faa_prn_notams.json",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/faa_prn_notams.json",
-      "available": true,
+      "available": false,
       "recordCount": 16,
       "sizeBytes": 59342,
       "sha256": "fd9dc43d248f5351d1b0784305df4271499f7bf95df838cbc9c86804a201b2bd",
       "license": "FAA government source; public information",
-      "status": "reference_only_currentness_unverified",
-      "operationallyAvailable": false
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
     },
     {
       "id": "faa_vfr_reporting_points",
@@ -1766,7 +1766,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 5417,
+      "recordCount": 5419,
       "fallbackFor": [],
       "note": ""
     },
@@ -1890,7 +1890,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 3959,
+      "recordCount": 3960,
       "fallbackFor": [],
       "note": ""
     },
