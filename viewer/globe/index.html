@@ -105,7 +105,7 @@ input[type="range"] { accent-color: var(--route); }
       <label>Cruise <select id="fl" aria-label="Cruise level"><option>310</option><option>330</option><option selected>350</option><option>370</option><option>390</option><option>410</option></select></label>
       <label>Speed <select id="ts" aria-label="Playback speed"><option value="120">×120</option><option value="600" selected>×600</option><option value="2400">×2400</option></select></label>
       <label>Cloud detail <select id="cq" aria-label="Cloud rendering quality"><option value="28">Fast</option><option value="44">Normal</option><option value="64">High</option></select></label>
-      <label>Height ×<input id="ex" type="range" min="1" max="60" step="1" value="20" aria-label="Vertical exaggeration"><span id="exv">20</span></label>
+      <label>Height ×<input id="ex" type="range" min="1" max="40" step="1" value="10" aria-label="Vertical exaggeration"><span id="exv">10</span></label>
     </div>
   </div>
   <div id="foot"></div>
@@ -120,7 +120,7 @@ input[type="range"] { accent-color: var(--route); }
   const D2R = Math.PI / 180, KM = 1 / 6371, FT_KM = 0.0003048, NM_KM = 1.852;
   const H_LOW = 1.5, H_MID = 4.5, H_HIGH = 9.0, H_JET = 10.4;   // nominal layer heights, km
   const GS_KT = 450;                                              // nominal ground speed for the timeline
-  let EX = 20;
+  let EX = 10;
 
   // ---------- loading ----------
   const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
@@ -128,17 +128,18 @@ input[type="range"] { accent-color: var(--route); }
   const pixels = img => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
     const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data }; };
 
-  const [G, meta, terrImg, cloudImg, windImg, bmImg, satImg, vol3Img] = await Promise.all([
+  const [G, meta, terrImg, cloudImg, windImg, bmImg, satImg, vol3Img, DI] = await Promise.all([
     loadJSON("globe_data.json"), loadJSON("weather_meta.json"), loadImg("world_terrain.png"),
-    loadImg("clouds.png"), loadImg("wind250.png"), loadImg("bluemarble.jpg"), loadImg("satellite.jpg"), loadImg("clouds3d.png")]);
+    loadImg("clouds.png"), loadImg("wind250.png"), loadImg("bluemarble.jpg"), loadImg("satellite.jpg"), loadImg("clouds3d.png"), loadJSON("detail/index.json")]);
   if (!G || !terrImg) { $("load").textContent = "globe_data.json or world_terrain.png is missing."; return; }
 
   // ---------- terrain heights (metres) ----------
   const T = pixels(terrImg), TT = G.terrain, TMAX = Math.sqrt(TT.maxM) / 255;
-  function elevM(lat, lon) {
-    const r = Math.floor((TT.latTop - lat) * TT.cellsPerDegree), c = Math.floor((((lon + 180) % 360 + 360) % 360) * TT.cellsPerDegree);
-    if (r < 0 || r >= T.h || c < 0 || c >= T.w) return 0;
-    const p = T.d[(r * T.w + c) * 4]; return (p * TMAX) ** 2;
+  const cellM = (r, c) => { if (r < 0 || r >= T.h) return 0; c = ((c % T.w) + T.w) % T.w; return (T.d[(r * T.w + c) * 4] * TMAX) ** 2; };
+  function elevM(lat, lon) {   // bilinear between overview cells (no stair steps)
+    const y = (TT.latTop - lat) * TT.cellsPerDegree - 0.5, x = (((lon + 180) % 360 + 360) % 360) * TT.cellsPerDegree - 0.5;
+    const r = Math.floor(y), c = Math.floor(x), fy = y - r, fx = x - c;
+    return (cellM(r, c) * (1 - fx) + cellM(r, c + 1) * fx) * (1 - fy) + (cellM(r + 1, c) * (1 - fx) + cellM(r + 1, c + 1) * fx) * fy;
   }
   const DW = 2048, DH = 1024;
   function globalCanvas(fn) {
@@ -200,7 +201,59 @@ input[type="range"] { accent-color: var(--route); }
   const dispTex = tex(dispCanvas);
   const imagery = { bluemarble: bmImg ? tex(bmImg) : null, satellite: satImg ? tex(satImg) : null, terrain: null };
   const earthMat = new THREE.MeshPhongMaterial({ displacementMap: dispTex, displacementScale: TT.maxM / 1000 * KM * EX, shininess: 6, specular: 0x111111 });
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), earthMat); scene.add(earth);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 720, 360), earthMat); scene.add(earth);
+  // detail blocks: sharper terrain + imagery loaded near the view; the coarse globe is cut out underneath them
+  const MAXD = 12, holes = Array.from({ length: 16 }, () => new THREE.Vector4()), holeN = { value: 0 };
+  earthMat.onBeforeCompile = sh => {
+    sh.uniforms.holes = { value: holes }; sh.uniforms.holeN = holeN;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj = position;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj; uniform vec4 holes[16]; uniform int holeN;")
+      .replace("void main() {", "void main() {\n vec3 nO = normalize(vObj); float la = asin(clamp(nO.y, -1., 1.)) * 57.2957795; float lo = atan(-nO.z, nO.x) * 57.2957795;\n for (int i = 0; i < 16; i++) { if (i >= holeN) break; vec4 b = holes[i]; if (la > b.x && la < b.z && lo > b.y && lo < b.w) discard; }");
+  };
+  const detail = new Map(), detailGroup = new THREE.Group(); scene.add(detailGroup); let loadingD = 0;
+  const DN = 161;   // vertices per side (about 3.5 km spacing on a 5 degree block)
+  function buildPatch(d) {
+    const n = DN + 2, pos = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), idx = [], v = new THREE.Vector3(), H = d.H, HN = d.HN;
+    const hAt = (fy, fx) => { const y = fy * (HN - 1), x = fx * (HN - 1), r = Math.floor(y), c = Math.floor(x), ty = y - r, tx = x - c, r1 = Math.min(HN - 1, r + 1), c1 = Math.min(HN - 1, c + 1);
+      return (H[r * HN + c] * (1 - tx) + H[r * HN + c1] * tx) * (1 - ty) + (H[r1 * HN + c] * (1 - tx) + H[r1 * HN + c1] * tx) * ty; };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const ii = Math.min(DN - 1, Math.max(0, i - 1)), jj = Math.min(DN - 1, Math.max(0, j - 1)), skirt = i === 0 || j === 0 || i === n - 1 || j === n - 1;
+      const fy = ii / (DN - 1), fx = jj / (DN - 1), lat = d.b.lat0 + d.b.deg * (1 - fy), lon = d.b.lon0 + d.b.deg * fx;
+      xyz(lat, lon, Math.max(0, hAt(fy, fx)) / 1000 - (skirt ? 3 : 0), v); pos.set([v.x, v.y, v.z], (i * n + j) * 3); uv.set([fx, 1 - fy], (i * n + j) * 2);
+      if (i && j) { const a = (i - 1) * n + j - 1, b = a + 1, c = i * n + j - 1, e = c + 1; idx.push(a, c, b, b, c, e); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    if (d.mesh) { d.mesh.geometry.dispose(); d.mesh.geometry = g; } else { d.mesh = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ map: d.tex, shininess: 4, specular: 0x0a0a0a })); detailGroup.add(d.mesh); }
+  }
+  async function loadDetail(b) {
+    const d = { b, state: "loading" }; detail.set(b.id, d); loadingD++;
+    const [hi, im] = await Promise.all([loadImg(`detail/h_${b.id}.png`), loadImg(`detail/i_${b.id}.jpg`)]); loadingD--;
+    if (!hi || !im) { d.state = "failed"; return; }
+    const P2 = pixels(hi); d.HN = P2.w; d.H = new Float32Array(P2.w * P2.h);
+    for (let i = 0; i < d.H.length; i++) d.H[i] = P2.d[i * 4] * 256 + P2.d[i * 4 + 1] - DI.heightOffset;
+    d.tex = tex(im); d.tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); buildPatch(d); d.state = "ready"; d.used = performance.now();
+  }
+  const dTmp = new THREE.Vector3();
+  function updateDetail() {
+    if (!DI) return;
+    const alt = cam.position.length() - 1, focus = camMode === "free" ? dTmp.copy(cam.position).normalize() : dTmp.copy(P).normalize(), want = [];
+    if (alt < 0.3) {
+      const lim = Math.max(0.1, alt * 1.4);
+      for (const b of DI.blocks) { const la = (b.lat0 + b.deg / 2) * D2R, lo = (b.lon0 + b.deg / 2) * D2R;
+        const ang = Math.acos(Math.max(-1, Math.min(1, focus.x * Math.cos(la) * Math.cos(lo) + focus.y * Math.sin(la) - focus.z * Math.cos(la) * Math.sin(lo))));
+        if (ang < lim) want.push([ang, b]); }
+      want.sort((a, c) => a[0] - c[0]); want.length = Math.min(want.length, MAXD);
+    }
+    const ids = new Set(want.map(w => w[1].id));
+    for (const [, b] of want) if (!detail.has(b.id) && loadingD < 3) loadDetail(b);
+    let k = 0;
+    for (const [id, d] of detail) { const on = ids.has(id) && d.state === "ready";
+      if (d.mesh) d.mesh.visible = on;
+      if (on && k < 16) { holes[k++].set(d.b.lat0, d.b.lon0, d.b.lat0 + d.b.deg, d.b.lon0 + d.b.deg); d.used = performance.now(); } }
+    holeN.value = k;
+    if (detail.size > 24) { const old = [...detail.entries()].filter(([id, d]) => !ids.has(id) && d.state !== "loading").sort((a, c) => (a[1].used || 0) - (c[1].used || 0));
+      for (const [id, d] of old.slice(0, detail.size - 24)) { if (d.mesh) { detailGroup.remove(d.mesh); d.mesh.geometry.dispose(); d.mesh.material.dispose(); d.tex.dispose(); } detail.delete(id); } }
+  }
   function setImagery(k) {
     if (k !== "terrain" && !imagery[k]) k = imagery.bluemarble ? "bluemarble" : "terrain";
     if (k === "terrain" && !imagery.terrain) imagery.terrain = tex(terrainColours());
@@ -531,7 +584,7 @@ input[type="range"] { accent-color: var(--route); }
   function onTop(o) { o.traverse(c => { if (c.material) { c.renderOrder = 3; c.material.transparent = true; } }); }
   let exTimer = 0;
   $("ex").oninput = e => { EX = +e.target.value; $("exv").textContent = EX; earthMat.displacementScale = TT.maxM / 1000 * KM * EX; scaleShells(); volUniforms();
-    clearTimeout(exTimer); exTimer = setTimeout(() => { buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); }, 150); };
+    clearTimeout(exTimer); exTimer = setTimeout(() => { buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); for (const d of detail.values()) if (d.state === "ready") buildPatch(d); }, 150); };
 
   const g = meta && meta.layers && meta.layers.gfs;
   const fmtT = s => s ? s.replace("T", " ").replace(/:00\+00:00$|\+00:00$/, "") + "Z" : "";
@@ -541,7 +594,7 @@ input[type="range"] { accent-color: var(--route); }
     "Planning aid only, not for navigation",
     `Height ×${EX} exaggerated; profile assumes nominal climb, FL cruise, 3:1 descent, ${GS_KT} kt`,
     VOL ? "Clouds: GFS cloud water and ice by height, 0.5° grid, 500 m layers" : "Cloud layer heights are nominal (GFS gives cover, not bases or tops)",
-    "Weather: NOAA GFS", "Imagery: NASA Blue Marble / GIBS" + (sat ? ` (satellite ${sat.date})` : ""),
+    "Weather: NOAA GFS", "Imagery: NASA Blue Marble / GIBS" + (sat ? ` (satellite ${sat.date})` : "") + (DI ? "; detail blocks along the legs (~540 m imagery, ~1.4 km terrain)" : ""),
     "Terrain: " + G.notices[0].split(";")[0], "Airspace: OFMA, SIA France, openAIP (CC BY-NC, test)"].join(" · ");
   $("foot").title = $("foot").textContent;
 
@@ -553,9 +606,9 @@ input[type="range"] { accent-color: var(--route); }
   addEventListener("resize", size); size();
   $("load").remove();
   window.__ready = true;
-  window.__debug = { setProgress: v => { progress = v; }, setCam, setDist: v => { chaseDist = v; }, setPitch: v => { pitch = v; }, setImagery, get cam() { return cam; } };
+  window.__debug = { setProgress: v => { progress = v; }, setCam, setDist: v => { chaseDist = v; }, setPitch: v => { pitch = v; }, setImagery, get cam() { return cam; }, get detail() { return detail; }, flyTo: (lat, lon, alt) => { setCam("free"); xyz(lat, lon, 0, cam.position).multiplyScalar(1 + alt); } };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = performance.now(), hudT = 0;
+  let last = performance.now(), hudT = 0, dT = 1;
   (function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
     if (playing) { const l = legs[sel]; progress += dt * timeScale * GS_KT / 3600 / l.total;
@@ -568,6 +621,7 @@ input[type="range"] { accent-color: var(--route); }
       cloudVol.material.uniforms.tilt.value.setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(0.45); }
     if (WD && layerOn.jet && !reduce) stepJet(dt);
     hudT += dt; if (hudT > 0.12) { hudT = 0; hud(); }
+    dT += dt; if (dT > 0.4) { dT = 0; updateDetail(); }
     renderer.render(scene, cam); requestAnimationFrame(loop);
   })(performance.now());
 })();
