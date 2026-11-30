@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlightTempo 3D Airport</title>
+<style>
+:root{--bg:#0e1418;--panel:#151d23;--line:#27343d;--ink:#e6edf1;--mute:#8a9ba6;--acc:#4fc3f7}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#e9eef1;--panel:#fff;--line:#cfd8dd;--ink:#17232b;--mute:#5d6f7a;--acc:#0277bd}}
+:root[data-theme="light"]{--bg:#e9eef1;--panel:#fff;--line:#cfd8dd;--ink:#17232b;--mute:#5d6f7a;--acc:#0277bd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+#app{position:relative;height:100%}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#bar{position:absolute;left:0;right:0;top:0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:linear-gradient(var(--bg),transparent)}
+h1{font-size:15px;margin:0 10px 0 0;font-weight:600}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 10px;border-radius:6px;font:inherit;font-size:12px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.chip i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+#ctl{position:absolute;left:16px;bottom:34px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--mute);display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 32px)}
+#ctl label{display:flex;gap:6px;align-items:center}
+#tip{position:absolute;right:16px;top:56px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;max-width:260px;display:none}
+#note{position:absolute;left:16px;right:16px;bottom:8px;font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#err{position:absolute;inset:60px 16px auto;color:#ef9a9a}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="3D view of the airport terrain and airspace"></canvas>
+  <div id="bar"><h1 id="title">Brussels (EBBR) 3D</h1><span id="chips"></span></div>
+  <div id="tip"></div>
+  <div id="ctl">
+    <label>Height ×<input id="vx" type="range" min="1" max="8" step="0.5" value="3"><b id="vxv">3</b></label>
+    <label>Airspace top limit <input id="cap" type="range" min="3000" max="20000" step="1000" value="8000"><b id="capv">8000 ft</b></label>
+    <button class="chip" id="top">Top view</button><button class="chip" id="spin" aria-pressed="false">Orbit</button>
+  </div>
+  <div id="note"></div>
+  <div id="err"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  let D;
+  try { D = await (await fetch("airport3d_BRU.json")).json(); }
+  catch (e) { $("err").textContent = "airport3d_BRU.json could not be loaded."; return; }
+  const FT = 0.3048, KM_LAT = 111.19, KM_LON = KM_LAT * Math.cos(D.lat * Math.PI / 180);
+  const X = lon => (lon - D.lon) * KM_LON, Z = lat => -(lat - D.lat) * KM_LAT;   // km, north = -z
+  const M2U = 1 / 1000;                                                          // metres -> km units
+
+  // terrain from the 16-bit height window
+  const img = new Image(); img.src = D.tile.png; await img.decode();
+  const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+  const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, cv.width, cv.height).data, N = cv.width;
+  const hm = (r, c) => { const i = (Math.min(N - 1, r) * N + Math.min(N - 1, c)) * 4; return Math.max(0, px[i] * 256 + px[i + 1] - D.tile.offsetM); };
+  const elevM = hm(Math.round(N / 2), Math.round(N / 2));
+  const fieldM = (() => { let s = 0, n = 0; for (let r = N/2-3; r <= N/2+3; r++) for (let c = N/2-3; c <= N/2+3; c++) { s += hm(r|0, c|0); n++; } return s / n; })();
+
+  const scene = new THREE.Scene();
+  const renderer = new THREE.WebGLRenderer({ canvas: $("c"), antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const cam = new THREE.PerspectiveCamera(50, 1, 0.05, 600);
+  cam.position.set(-14, 9, 24);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.target.set(0, 0, 0); ctl.maxPolarAngle = Math.PI * 0.495; ctl.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(-20, 30, 10); scene.add(sun);
+
+  const worldGroup = new THREE.Group(); scene.add(worldGroup);   // everything vertically exaggerated
+  let vx = 3;
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+  const ramp = [[0, [70, 92, 64]], [40, [110, 128, 80]], [100, [160, 150, 100]], [200, [190, 170, 130]], [350, [235, 235, 235]]];
+  const col = h => { for (let i = 1; i < ramp.length; i++) if (h <= ramp[i][0]) { const [h0, a] = ramp[i-1], [h1, b] = ramp[i], t = (h-h0)/(h1-h0); return a.map((v, k) => (v + (b[k]-v)*t) / 255); } return ramp[ramp.length-1][1].map(v => v/255); };
+
+  // terrain mesh (200 x 200)
+  const S = 200, half = D.half, geo = new THREE.PlaneGeometry(2 * half * KM_LON, 2 * half * KM_LAT, S - 1, S - 1);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, colors = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const r = Math.floor(i / S), c = i % S, hr = Math.round(r * (N - 1) / (S - 1)), hc = Math.round(c * (N - 1) / (S - 1));
+    const h = hm(hr, hc); pos.setY(i, h * M2U); const k = col(h); colors.set(k, i * 3);
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3)); geo.computeVertexNormals();
+  worldGroup.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  const hOf = (lat, lon) => {   // metres at a lat/lon
+    const c = Math.round((lon - (D.lon - half)) / (2 * half) * (N - 1)), r = Math.round(((D.lat + half) - lat) / (2 * half) * (N - 1));
+    return r < 0 || c < 0 || r >= N || c >= N ? 0 : hm(r, c);
+  };
+
+  // airspace volumes
+  const GROUPS = {
+    CTR: { label: "CTR / ATZ", color: 0xe53935, types: ["CTR", "ATZ"] },
+    TMA: { label: "TMA / CTA", color: 0x1e88e5, types: ["TMA", "CTA", "SECTOR", "HTA"] },
+    RES: { label: "Restricted / Danger", color: 0xffb300, types: ["R", "D", "P", "TSA", "TRA", "TMZ"] },
+    OTH: { label: "Gliding / other", color: 0x8e24aa, types: ["GLDR", "HPGLDR"] },
+  };
+  const grpOf = t => Object.keys(GROUPS).find(k => GROUPS[k].types.includes(t));
+  const vol = []; const shown = { CTR: true, TMA: false, RES: false, OTH: false };
+  const capEl = $("cap");
+  function altM(v, ground) { return v.ref === "AGL" ? ground + v.ft * FT : v.ft * FT; }
+  function buildAir() {
+    vol.forEach(v => { worldGroup.remove(v.mesh); v.mesh.geometry.dispose(); }); vol.length = 0;
+    const cap = +capEl.value * FT;
+    for (const f of D.airspace) {
+      const k = grpOf(f.type); if (!k) continue;
+      const ground = f.lo.ref === "AGL" || f.hi.ref === "AGL" ? fieldM : 0;
+      const lo = f.lo.ft === 0 ? 0 : altM(f.lo, ground), hi = Math.min(altM(f.hi, ground), cap);
+      if (hi <= lo + 1 || lo >= cap) continue;
+      for (const ring of f.rings) {
+        const sh = new THREE.Shape(ring.map(p => new THREE.Vector2(X(p[1]), -Z(p[0]))));
+        const eg = new THREE.ExtrudeGeometry(sh, { depth: (hi - lo) * M2U, bevelEnabled: false });
+        eg.rotateX(-Math.PI / 2);                    // extrude along +y
+        // shape y was -z => after rotateX(-90deg) z = -(-z)... keep north-up check below
+        eg.translate(0, lo * M2U, 0);
+        const m = new THREE.Mesh(eg, new THREE.MeshBasicMaterial({ color: GROUPS[k].color, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
+        const edge = new THREE.LineSegments(new THREE.EdgesGeometry(eg, 30), new THREE.LineBasicMaterial({ color: GROUPS[k].color, transparent: true, opacity: 0.55 }));
+        m.add(edge); m.visible = shown[k]; m.userData = { k, f, lo, hi };
+        worldGroup.add(m); vol.push({ mesh: m, k });
+      }
+    }
+  }
+  buildAir();
+
+  // runways, navaids, track
+  const flat = new THREE.Group(); worldGroup.add(flat);
+  for (const r of D.runways) {
+    const pts = [r.a, r.b].map(p => new THREE.Vector3(X(p[1]), (hOf(p[0], p[1]) + 4) * M2U, Z(p[0])));
+    flat.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x111111 })));
+    const bar = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(pts[0], pts[1]), 1, r.w * FT / 2 * M2U, 4, false), new THREE.MeshBasicMaterial({ color: 0x222222 }));
+    flat.add(bar);
+  }
+  const navGroup = new THREE.Group(); worldGroup.add(navGroup);
+  for (const n of D.navaids) {
+    const h = hOf(n.lat, n.lon);
+    const m = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.7, 12), new THREE.MeshBasicMaterial({ color: 0x00e676 }));
+    m.position.set(X(n.lon), h * M2U + 0.35, Z(n.lat)); m.userData = { nav: n }; navGroup.add(m);
+  }
+  // illustrative 3-degree approach to the longest runway end (not a procedure)
+  const approach = new THREE.Group(); worldGroup.add(approach);
+  (function () {
+    const r = D.runways.slice().sort((a, b) => Math.hypot(b.a[0]-b.b[0], b.a[1]-b.b[1]) - Math.hypot(a.a[0]-a.b[0], a.a[1]-a.b[1]))[0]; if (!r) return;
+    const th = r.b, tail = r.a, dx = X(tail[1]) - X(th[1]), dz = Z(tail[0]) - Z(th[0]), L = Math.hypot(dx, dz);
+    const ux = -dx / L, uz = -dz / L, pts = [];
+    for (let d = 0; d <= 30; d += 1) pts.push(new THREE.Vector3(X(th[1]) + ux * d, (fieldM + 15 + Math.tan(3 * Math.PI/180) * d * 1000) * M2U, Z(th[0]) + uz * d));
+    approach.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff })));
+  })();
+
+  function applyVx() { worldGroup.scale.y = vx; $("vxv").textContent = vx; }
+  applyVx();
+
+  // UI
+  const chips = $("chips");
+  function chip(label, color, on, fn) {
+    const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", on);
+    b.innerHTML = (color ? `<i style="background:#${color.toString(16).padStart(6, "0")}"></i>` : "") + label;
+    b.onclick = () => { const v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); fn(v); }; chips.appendChild(b);
+  }
+  for (const k in GROUPS) chip(GROUPS[k].label, GROUPS[k].color, shown[k], v => { shown[k] = v; vol.forEach(o => { if (o.k === k) o.mesh.visible = v; }); });
+  chip("Navaids", 0x00e676, true, v => navGroup.visible = v);
+  chip("3° approach (illustrative)", 0xffffff, true, v => approach.visible = v);
+  $("vx").oninput = e => { vx = +e.target.value; applyVx(); };
+  capEl.oninput = () => { $("capv").textContent = capEl.value + " ft"; };
+  capEl.onchange = buildAir;
+  $("top").onclick = () => { cam.position.set(0, 70, 0.01); ctl.target.set(0, 0, 0); };
+  $("spin").onclick = e => { const v = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", v); ctl.autoRotate = v; ctl.autoRotateSpeed = 0.8; };
+
+  // pick a volume
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  renderer.domElement.addEventListener("click", e => {
+    const rc = renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+    ray.setFromCamera(ptr, cam);
+    const hit = ray.intersectObjects([...vol.filter(o => o.mesh.visible).map(o => o.mesh), ...navGroup.children], false)[0], tip = $("tip");
+    if (!hit) { tip.style.display = "none"; return; }
+    const u = hit.object.userData; tip.style.display = "block";
+    if (u.nav) tip.innerHTML = `<b>${u.nav.id}</b> ${u.nav.type || "navaid"}`;
+    else { const f = u.f, fmt = v => v.ft === 0 ? "GND" : v.ref === "FL" ? "FL" + Math.round(v.ft / 100) : v.ft + " ft " + v.ref; tip.innerHTML = `<b>${f.name}</b><br>${f.type}${f.cls ? " class " + f.cls : ""} · ${f.src}<br>${fmt(f.lo)} to ${fmt(f.hi)}`; }
+  });
+
+  function size() { const r = $("app").getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  function theme() { scene.background = new THREE.Color(dark() ? 0x0e1418 : 0xdde6ea); }
+  addEventListener("resize", size); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", theme);
+  size(); theme();
+  $("note").textContent = D.notices[0].split(";")[0] + " · Airspace: OFMA and SIA France reference data. Planning aid only, not for navigation. Vertical scale exaggerated.";
+  window.__ready = true;
+  (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
