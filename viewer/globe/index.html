@@ -89,6 +89,7 @@ input[type="range"] { accent-color: var(--route); }
       <button class="chip" data-layer="ctr" aria-pressed="true"><i style="background:var(--ctr)"></i>CTR</button>
       <button class="chip" data-layer="tma" aria-pressed="false"><i style="background:var(--tma)"></i>TMA / CTA</button>
       <button class="chip" data-layer="res" aria-pressed="false"><i style="background:var(--res)"></i>Restricted</button>
+      <button class="chip" data-layer="sigmet" aria-pressed="true"><i style="background:linear-gradient(90deg,#ff4d6d,#ffa94d,#66d9ff,#b197fc)"></i>SIGMET</button>
       <button class="chip" data-layer="curtain" aria-pressed="true"><i style="background:var(--route)"></i>Profile wall</button>
     </div>
   </div>
@@ -99,6 +100,7 @@ input[type="range"] { accent-color: var(--route); }
       <div><b>Altitude</b><span id="hAlt">–</span></div>
       <div><b>Wind 250 hPa</b><span id="hWind">–</span></div>
       <div><b>Cloud layers here</b><span id="hCloud">–</span></div>
+      <div><b>SIGMET here</b><span id="hSig">–</span></div>
     </div>
     <div class="ctl">
       <input id="prog" type="range" min="0" max="1000" value="0" aria-label="Position along the leg">
@@ -128,9 +130,10 @@ input[type="range"] { accent-color: var(--route); }
   const pixels = img => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
     const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data }; };
 
-  const [G, meta, terrImg, cloudImg, windImg, bmImg, satImg, vol3Img, DI] = await Promise.all([
+  const [G, meta, terrImg, cloudImg, windImg, bmImg, satImg, vol3Img, DI, SIGUS, SIGINT] = await Promise.all([
     loadJSON("globe_data.json"), loadJSON("weather_meta.json"), loadImg("world_terrain.png"),
-    loadImg("clouds.png"), loadImg("wind250.png"), loadImg("bluemarble.jpg"), loadImg("satellite.jpg"), loadImg("clouds3d.png"), loadJSON("detail/index.json")]);
+    loadImg("clouds.png"), loadImg("wind250.png"), loadImg("bluemarble.jpg"), loadImg("satellite.jpg"), loadImg("clouds3d.png"), loadJSON("detail/index.json"),
+    loadJSON("sigmets_us.geojson"), loadJSON("sigmets_international.geojson")]);
   if (!G || !terrImg) { $("load").textContent = "globe_data.json or world_terrain.png is missing."; return; }
 
   // ---------- terrain heights (metres) ----------
@@ -467,6 +470,49 @@ input[type="range"] { accent-color: var(--route); }
       const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: AIRCOL[k], transparent: true, opacity: 0.55 })); ls.userData.g = k; airGroup.add(ls); }
   }
 
+  // SIGMETs (NOAA/NWS Aviation Weather Center): hazard volumes from base to top, dropped once expired
+  const SIGCOL = { TS: 0xff4d6d, TURB: 0xffa94d, ICE: 0x66d9ff, VA: 0xb197fc, TC: 0xf06595, MTW: 0xffd43b, DS: 0xd9a066, SS: 0xd9a066 };
+  const sigGroup = new THREE.Group(); scene.add(sigGroup);
+  const SIG = [];
+  for (const fc of [SIGUS, SIGINT]) if (fc && Array.isArray(fc.features)) for (const f of fc.features) {
+    if (!f.geometry || !/Polygon/.test(f.geometry.type)) continue;
+    const pr = f.properties || {}; if (pr.validTo && Date.parse(pr.validTo) < Date.now()) continue;
+    const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    SIG.push({ p: pr, rings: polys.map(poly => poly[0]).filter(r => r && r.length >= 4) });
+  }
+  const sigLo = s => (s.p.baseFt || 0) * FT_KM, sigHi = s => (s.p.topFt || 45000) * FT_KM;
+  function buildSigmets() {
+    disposeGroup(sigGroup);
+    for (const s of SIG) {
+      const col = SIGCOL[s.p.hazard] || 0xced4da, lo = sigLo(s), hi = sigHi(s); if (hi <= lo) continue;
+      const pos = [], idx = [], line = [];
+      for (const ring of s.rings) {
+        const base = pos.length / 3;
+        ring.forEach(([lon, lat], i) => { const a = xyz(lat, lon, lo), b = xyz(lat, lon, hi); pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+          if (i) { const k = base + 2 * i; idx.push(k - 2, k - 1, k, k - 1, k + 1, k);
+            const q = ring[i - 1], c = xyz(q[1], q[0], hi), d0 = xyz(q[1], q[0], lo), e = xyz(lat, lon, lo);
+            line.push(c.x, c.y, c.z, b.x, b.y, b.z, d0.x, d0.y, d0.z, e.x, e.y, e.z); } });
+        const flat = ring.slice(0, -1).map(([lon, lat]) => new THREE.Vector2(lon, lat)), top = pos.length / 3;
+        THREE.ShapeUtils.triangulateShape(flat, []).forEach(t => idx.push(top + t[0], top + t[1], top + t[2]));
+        flat.forEach(v => { const t = xyz(v.y, v.x, hi); pos.push(t.x, t.y, t.z); });
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }));
+      const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(line, 3));
+      m.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.85 })));
+      sigGroup.add(m);
+    }
+  }
+  function inRing(ring, lon, lat) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  const sigmetsAt = (lat, lon) => SIG.filter(s => s.rings.some(r => [lon, lon + 360, lon - 360].some(x => inRing(r, x, lat))));
+
   // airports
   const apGroup = new THREE.Group(); scene.add(apGroup);
   function label(text) {
@@ -489,7 +535,7 @@ input[type="range"] { accent-color: var(--route); }
   scene.add(plane);
 
   // ---------- state ----------
-  const layerOn = { clouds: !!(cloudVol || cloudTex), jet: !!WD, ctr: true, tma: false, res: false, curtain: true };
+  const layerOn = { clouds: !!(cloudVol || cloudTex), jet: !!WD, sigmet: SIG.length > 0, ctr: true, tma: false, res: false, curtain: true };
   let progress = 0, playing = false, camMode = "free", timeScale = 600;
   function at(d) {   // interpolated sample at distance d (NM)
     const s = legs[sel].s, i = Math.min(s.length - 2, Math.max(0, Math.floor(d / 4))), a = s[i], b = s[i + 1], t = Math.max(0, Math.min(1, (d - a.d) / Math.max(1e-6, b.d - a.d)));
@@ -513,6 +559,11 @@ input[type="range"] { accent-color: var(--route); }
     if (lay) $("hCloud").textContent = lay.length ? lay.slice(0, 3).map(([b, t]) => `${fa(b)}–${fa(t)}${t < 18000 * FT_KM ? " ft" : ""}`).join(" · ") + (lay.length > 3 ? " …" : "") : "clear";
     else { const c = cloudAt(p.lat, p.lon); $("hCloud").textContent = c ? `L ${c[0]}% · M ${c[1]}% · H ${c[2]}%` : "not loaded"; }
     if (inCloud) $("hAlt").textContent += " · IN CLOUD";
+    const ffl = ft => ft == null ? "SFC" : ft >= 18000 ? "FL" + String(Math.round(ft / 100)).padStart(3, "0") : Math.round(ft / 100) * 100 + " ft";
+    const here = sigmetsAt(p.lat, p.lon);
+    $("hSig").textContent = !SIG.length ? "not loaded" : here.length ? here.slice(0, 2).map(s =>
+      `${s.p.hazard}${s.p.qualifier && s.p.qualifier.length < 6 ? " " + s.p.qualifier : ""} ${ffl(s.p.baseFt)}–${s.p.topFt == null ? "?" : ffl(s.p.topFt)}${p.h >= sigLo(s) && p.h <= sigHi(s) ? " · IN" : ""}`
+    ).join(" · ") + (here.length > 2 ? " …" : "") : "none";
     $("prog").value = Math.round(progress * 1000);
   }
 
@@ -564,14 +615,15 @@ input[type="range"] { accent-color: var(--route); }
   document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => setCam(b.dataset.cam));
   document.querySelectorAll("[data-img]").forEach(b => { if (b.dataset.img !== "terrain" && !imagery[b.dataset.img]) { b.disabled = true; b.title = "Not loaded yet"; } b.onclick = () => setImagery(b.dataset.img); });
   document.querySelectorAll("[data-layer]").forEach(b => {
-    const k = b.dataset.layer, avail = !(k === "clouds" && !cloudVol && !cloudTex) && !(k === "jet" && !WD);
+    const k = b.dataset.layer, avail = !(k === "clouds" && !cloudVol && !cloudTex) && !(k === "jet" && !WD) && !(k === "sigmet" && !SIG.length);
     if (!avail) { b.disabled = true; b.title = "Weather not loaded"; }
     b.setAttribute("aria-pressed", layerOn[k]);
     b.onclick = () => { layerOn[k] = !layerOn[k]; b.setAttribute("aria-pressed", layerOn[k]); applyLayers(); };
   });
   function applyLayers() {
     for (const k in shells) shells[k].visible = layerOn.clouds; if (cloudVol) cloudVol.visible = layerOn.clouds;
-    onTop(routeGroup); onTop(selGroup); onTop(airGroup); onTop(apGroup); onTop(plane); onTop(jetLines);
+    onTop(routeGroup); onTop(selGroup); onTop(airGroup); onTop(apGroup); onTop(plane); onTop(jetLines); onTop(sigGroup);
+    sigGroup.visible = layerOn.sigmet;
     jetLines.visible = layerOn.jet; airGroup.children.forEach(o => o.visible = layerOn[o.userData.g]);
     const w = selGroup.getObjectByName("curtain"); if (w) w.visible = layerOn.curtain;
   }
@@ -584,23 +636,25 @@ input[type="range"] { accent-color: var(--route); }
   function onTop(o) { o.traverse(c => { if (c.material) { c.renderOrder = 3; c.material.transparent = true; } }); }
   let exTimer = 0;
   $("ex").oninput = e => { EX = +e.target.value; $("exv").textContent = EX; earthMat.displacementScale = TT.maxM / 1000 * KM * EX; scaleShells(); volUniforms();
-    clearTimeout(exTimer); exTimer = setTimeout(() => { buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); for (const d of detail.values()) if (d.state === "ready") buildPatch(d); }, 150); };
+    clearTimeout(exTimer); exTimer = setTimeout(() => { buildRoutes(); buildAirspace(); buildSigmets(); buildAirports(); applyLayers(); for (const d of detail.values()) if (d.state === "ready") buildPatch(d); }, 150); };
 
   const g = meta && meta.layers && meta.layers.gfs;
   const fmtT = s => s ? s.replace("T", " ").replace(/:00\+00:00$|\+00:00$/, "") + "Z" : "";
-  $("wxline").textContent = g ? `Weather: GFS ${fmtT(g.cycle)} run, valid ${fmtT(g.validTime)}` : "Weather layers not loaded";
+  $("wxline").textContent = (g ? `Weather: GFS ${fmtT(g.cycle)} run, valid ${fmtT(g.validTime)}` : "Weather layers not loaded")
+    + (SIGUS && SIGUS.generatedAtUtc ? ` · SIGMETs ${SIGUS.generatedAtUtc.slice(11, 16)}Z (${SIG.length} valid)` : "");
   const sat = meta && meta.layers && meta.layers.satellite;
   $("foot").textContent = [
     "Planning aid only, not for navigation",
     `Height ×${EX} exaggerated; profile assumes nominal climb, FL cruise, 3:1 descent, ${GS_KT} kt`,
     VOL ? "Clouds: GFS cloud water and ice by height, 0.5° grid, 500 m layers" : "Cloud layer heights are nominal (GFS gives cover, not bases or tops)",
     "Weather: NOAA GFS", "Imagery: NASA Blue Marble / GIBS" + (sat ? ` (satellite ${sat.date})` : "") + (DI ? "; detail blocks along the legs (~540 m imagery, ~1.4 km terrain)" : ""),
-    "Terrain: " + G.notices[0].split(";")[0], "Airspace: OFMA, SIA France, openAIP (CC BY-NC, test)"].join(" · ");
+    "Terrain: " + G.notices[0].split(";")[0], "Airspace: OFMA, SIA France, openAIP (CC BY-NC, test)",
+    "SIGMETs: NOAA/NWS Aviation Weather Center (US-issued: public domain; others: issuing states, personal use)"].join(" · ");
   $("foot").title = $("foot").textContent;
 
   // ---------- go ----------
   setImagery(imagery.bluemarble ? "bluemarble" : "terrain");
-  buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); placePlane(); frameLeg(); hud();
+  buildRoutes(); buildAirspace(); buildSigmets(); buildAirports(); applyLayers(); placePlane(); frameLeg(); hud();
   if (WD) stepJet(0.016);
   function size() { const r = $("app").getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
   addEventListener("resize", size); size();

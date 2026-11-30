@@ -6,3 +6,6 @@ weather_meta.json
 world_terrain.png
 clouds3d.png
 detail/
+sigmets_us.geojson
+sigmets_international.geojson
+sigmets_meta.json
