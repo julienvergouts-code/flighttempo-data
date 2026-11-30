@@ -7,7 +7,7 @@
     "license": "CC0-1.0"
   },
   "description": "Worldwide airline reference directory; not a timetable or proof of current operations.",
-  "recordCount": 3847,
+  "recordCount": 3848,
   "records": [
     {
       "wikidataId": "Q209104",
@@ -37,7 +37,9 @@
         "CSB"
       ],
       "callsigns": [],
-      "countries": [],
+      "countries": [
+        "United States"
+      ],
       "inception": "2014-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
@@ -8464,6 +8466,20 @@
       "dissolution": "2014-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q16207796"
+    },
+    {
+      "wikidataId": "Q122212274",
+      "name": "Air Tetiaroa",
+      "iataCodes": [],
+      "icaoCodes": [
+        "TOA"
+      ],
+      "callsigns": [],
+      "countries": [],
+      "inception": null,
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q122212274"
     },
     {
       "wikidataId": "Q667400",
@@ -41728,7 +41744,9 @@
     {
       "wikidataId": "Q19296980",
       "name": "Naske Air",
-      "iataCodes": [],
+      "iataCodes": [
+        "HC"
+      ],
       "icaoCodes": [
         "HCN"
       ],
@@ -43147,8 +43165,8 @@
         "Norway"
       ],
       "inception": "2021-03-01T00:00:00Z",
-      "dissolution": null,
-      "operatingStatus": "not_verified",
+      "dissolution": "2026-11-01T00:00:00Z",
+      "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q107300119"
     },
     {
@@ -59978,7 +59996,7 @@
       "countries": [
         "United States"
       ],
-      "inception": "1944-01-01T00:00:00Z",
+      "inception": "1968-01-01T00:00:00Z",
       "dissolution": "1982-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q539218"
