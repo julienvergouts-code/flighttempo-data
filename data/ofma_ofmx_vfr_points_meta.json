@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedUtc": "2026-11-30T05:37:59Z",
+  "generatedUtc": "2026-11-30T12:34:10Z",
   "airac": "2612",
   "count": 4738,
   "regions": [
@@ -475,7 +475,7 @@
     "implementation": "scripts/exact_point_matching.py",
     "currentGlobalIFRSourceStatus": "No current commercially reusable worldwide IFR fix layer is active in this repository; the stale 2012.08 global baseline remains excluded from app downloads."
   },
-  "sha256": "7d9dcd2c1b5284f623ced3ec15b767b46295ea2d1b4f3fe39435a9f1cb10791b",
+  "sha256": "e13b34526ef2e1dee68e5aaa78cc2a24c56eea8e003ec1b56afcd28881baf38e",
   "sizeBytes": 453373,
   "operationalUse": false,
   "stablePointIds": true
