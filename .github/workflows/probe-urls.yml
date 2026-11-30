@@ -8,6 +8,10 @@ on:
       urls:
         description: Space-separated URLs to fetch
         required: true
+      pattern:
+        description: Optional extended regex; prints the unique matches in each body instead of its first bytes
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -20,13 +24,16 @@ jobs:
       - name: Fetch
         env:
           URLS: ${{ inputs.urls }}
+          PATTERN: ${{ inputs.pattern }}
         run: |
           for u in $URLS; do
             echo "=================== $u"
             code=$(curl -sS -L -A "flighttempo-data probe (github.com/julienvergouts-code/flighttempo-data)" \
                    -o /tmp/body -w '%{http_code} %{content_type} %{size_download}' --max-time 60 "$u" || echo "curl failed")
             echo "status: $code"
-            if file /tmp/body | grep -q gzip; then zcat /tmp/body | head -c 1500; else head -c 1500 /tmp/body; fi
+            if [ -n "$PATTERN" ]; then
+              (if file /tmp/body | grep -q gzip; then zcat /tmp/body; else cat /tmp/body; fi) | grep -oE "$PATTERN" | sort -u | head -200
+            elif file /tmp/body | grep -q gzip; then zcat /tmp/body | head -c 1500; else head -c 1500 /tmp/body; fi
             echo
             python3 - <<'PY' || true
           import json
