@@ -1,0 +1,49 @@
+{
+ "id": "sigmets_us",
+ "label": "SIGMETs issued by US meteorological watch offices",
+ "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/weather-hazards-latest/sigmets_us.geojson",
+ "metaUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/weather-hazards-latest/sigmets_meta.json",
+ "format": "GeoJSON FeatureCollection (RFC 7946 geometry; Polygon, MultiPolygon, LineString, Point or null)",
+ "refreshMinutes": 30,
+ "maxAgeMinutes": 90,
+ "rules": [
+  "Download liveUrl when online; keep the last good copy for offline use.",
+  "Hide any feature whose validTo is in the past.",
+  "Treat the whole file as stale when generatedAtUtc is older than maxAgeMinutes.",
+  "Features with null geometry apply to the whole FIR named in firId/firName."
+ ],
+ "properties": {
+  "id": "issuer-series-validFrom",
+  "source": "awc_airsigmet | awc_isigmet",
+  "kind": "SIGMET | CONVECTIVE_SIGMET | AIRMET",
+  "issuer": "ICAO code of the issuing watch office",
+  "series": "SIGMET series/number",
+  "firId": "FIR ICAO code (international only)",
+  "firName": "FIR name",
+  "hazard": "TS | TURB | ICE | VA | TC | MTW | DS | SS | RDOACT | IFR | MTN_OBSC | other raw code",
+  "hazardRaw": "hazard as published",
+  "qualifier": "e.g. SEV, EMBD, OBSC, FRQ (international)",
+  "severity": "US numeric severity when given",
+  "baseFt": "lower limit, feet MSL (null = surface or not given)",
+  "topFt": "upper limit, feet MSL (null = not given)",
+  "validFrom": "ISO 8601 UTC",
+  "validTo": "ISO 8601 UTC",
+  "movementDirDeg": "US: degrees",
+  "movementDir": "international: compass text",
+  "movementKt": "knots",
+  "change": "NC | WKN | INTSF (international)",
+  "raw": "full SIGMET text",
+  "lonUnwrapped": "true when longitudes run past +/-180 (date-line crossing kept continuous)"
+ },
+ "source": "NOAA/NWS Aviation Weather Center data API",
+ "sourceUrl": "https://aviationweather.gov/data/api/",
+ "coverage": "Contiguous US convective and non-convective SIGMETs, Alaska and Hawaii, and the US-run oceanic FIRs (New York, Miami, Houston, Oakland, Anchorage Oceanic).",
+ "license": "Public domain (NOAA/NWS information)",
+ "licenseUrl": "https://www.weather.gov/disclaimer",
+ "attribution": "Source: NOAA/NWS Aviation Weather Center (aviationweather.gov).",
+ "usageConditions": [
+  "Do not imply NOAA/NWS endorsement or use the NWS name or logo as branding.",
+  "Do not present modified SIGMETs as official government information.",
+  "Show each SIGMET's validity time."
+ ]
+}

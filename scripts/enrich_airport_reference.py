@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Enrich FlightTempo's airport reference with the complete useful OurAirports fields.
+"""Build FlightTempo's airport reference from verified sources only.
 
-The existing first nine columns are preserved for the current Android parser.
-New airport metadata and runway-detail columns are appended for future app use.
-The normalized source CSVs remain the authoritative full per-record exports.
+The first nine columns keep the layout the current Android parser reads
+(iata, icao, timeZone, name, latitude, longitude, elevationFt, runwayPair, runwayHeadingDeg).
+Since December 2026 every value comes from two sources cleared for commercial reuse:
+  * OurAirports (Public Domain): airport list, names, positions, elevations, runways, metadata;
+  * airportsdata (MIT): IANA time zones (navigation/airports/airport_timezones.csv).
+The airport list is selected by a published rule (see SELECTION_RULE), not inherited from the old
+reference file of unknown provenance. New metadata, runway-detail and timeZoneSource columns are
+appended after the original nine. Without the time-zone table the script falls back to the old
+behaviour and the manifest entry stays marked as mixed provenance (blocked by the rights gate).
 """
 import csv
 import hashlib
@@ -17,6 +23,17 @@ REFERENCE = ROOT / "airports/airports.csv"
 SOURCE_AIRPORTS = ROOT / "navigation/sources/airports.csv"
 SOURCE_RUNWAYS = ROOT / "navigation/sources/runways.csv"
 MANIFEST = ROOT / "navigation_manifest.json"
+TIMEZONES = ROOT / "navigation/airports/airport_timezones.csv"
+
+INCLUDED_TYPES = ("large_airport", "medium_airport", "small_airport")
+TYPE_RANK = {"large_airport": 0, "medium_airport": 1, "small_airport": 2, "seaplane_base": 3}
+SELECTION_RULE = ("OurAirports large and medium airports, small airports that have an ICAO, GPS or IATA code, "
+                  "and seaplane bases with an IATA code; closed airports and heliports excluded")
+ICAO_MATCH_MAX_KM = 50.0
+IATA_MATCH_MAX_KM = 25.0
+NEAREST_MAX_KM = 400.0
+AIRPORTSDATA_ATTRIBUTION = ("Time zones: airportsdata, Copyright (c) 2020- Mike Borsetti; includes data from "
+                            "mwgg/Airports, Copyright (c) 2014 mwgg. MIT License, notice in LICENSES/airportsdata-MIT.txt.")
 
 AIRPORT_FIELDS = [
     ("ourairportsId", "id"),
@@ -137,16 +154,141 @@ def pipe_values(items, key):
     # intentionally retained as empty tokens between pipe separators.
     return "|".join(item.get(key, "") for item in items)
 
-def main():
-    for required in (REFERENCE, SOURCE_AIRPORTS, SOURCE_RUNWAYS, MANIFEST):
-        if not required.is_file():
-            raise RuntimeError(f"Required input is missing: {required}")
 
-    source_airports = read_rows(SOURCE_AIRPORTS)
-    source_runways = read_rows(SOURCE_RUNWAYS)
-    elevations, airport_metadata = build_airport_lookups(source_airports)
-    runways = build_runway_lookup(source_runways)
+def haversine_km(lat1, lon1, lat2, lon2):
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
 
+
+class ZoneFinder:
+    """IANA zone for an airport from the airportsdata table (MIT).
+
+    Order: same ICAO code within 50 km; same IATA code within 25 km; nearest airport with a matched
+    zone in the same state/region (OurAirports iso_region) within 400 km; nearest listed airport in
+    the same country within 400 km; the country's only zone. Each answer carries its source tag.
+    """
+
+    def __init__(self, rows):
+        self.by_icao, self.by_iata, self.grid, self.zones, self.region_grid = {}, {}, {}, {}, {}
+        for r in rows:
+            lat, lon = number(r.get("latitude")), number(r.get("longitude"))
+            tz, country = clean(r.get("timeZone")), clean(r.get("country")).upper()
+            if lat is None or lon is None or not tz:
+                continue
+            item = (lat, lon, tz, clean(r.get("iata")).upper())
+            self.by_icao.setdefault(clean(r.get("icao")).upper(), item)
+            if clean(r.get("iata")):
+                self.by_iata.setdefault(clean(r.get("iata")).upper(), []).append(item)
+            if country:
+                self.grid.setdefault((country, math.floor(lat), math.floor(lon)), []).append(item)
+                self.zones.setdefault(country, set()).add(tz)
+
+    def add_region_anchor(self, region, lat, lon, tz):
+        """An airport whose zone came from an exact code match, indexed by its state/region."""
+        if region:
+            self.region_grid.setdefault((region, math.floor(lat), math.floor(lon)), []).append((lat, lon, tz, ""))
+
+    def exact(self, keys, iata, lat, lon):
+        for key in keys:
+            hit = self.by_icao.get(key)
+            if hit and haversine_km(lat, lon, hit[0], hit[1]) <= ICAO_MATCH_MAX_KM:
+                return hit[2], "airportsdata"
+        for hit in self.by_iata.get(iata, []) if iata else []:
+            if haversine_km(lat, lon, hit[0], hit[1]) <= IATA_MATCH_MAX_KM:
+                return hit[2], "airportsdata_iata"
+        return None, None
+
+    @staticmethod
+    def nearest(grid, group, lat, lon):
+        best, best_km = None, NEAREST_MAX_KM
+        dlat = int(math.ceil(NEAREST_MAX_KM / 111.0))
+        dlon = min(60, int(math.ceil(dlat / max(0.05, math.cos(math.radians(lat))))))
+        for i in range(math.floor(lat) - dlat, math.floor(lat) + dlat + 1):
+            for j in range(math.floor(lon) - dlon, math.floor(lon) + dlon + 1):
+                jj = (j + 180) % 360 - 180
+                for item in grid.get((group, i, jj), ()):
+                    km = haversine_km(lat, lon, item[0], item[1])
+                    if km <= best_km:
+                        best, best_km = item, km
+        return best
+
+    def fallback(self, region, country, lat, lon):
+        hit = self.nearest(self.region_grid, region, lat, lon) if region else None
+        if hit:
+            return hit[2], "nearest_airport_same_region"
+        hit = self.nearest(self.grid, country, lat, lon)
+        if hit:
+            return hit[2], "nearest_airport_same_country"
+        zones = self.zones.get(country, set())
+        if len(zones) == 1:
+            return next(iter(zones)), "country_single_zone"
+        return None, None
+
+    def iata_for(self, keys, lat, lon):
+        for key in keys:
+            hit = self.by_icao.get(key)
+            if hit and hit[3] and haversine_km(lat, lon, hit[0], hit[1]) <= ICAO_MATCH_MAX_KM:
+                return hit[3]
+        return ""
+
+
+def load_timezones(path):
+    return read_rows(path)
+
+
+def clean_base_rows(source_airports, finder):
+    """Airport list and first nine columns from OurAirports (Public Domain) + airportsdata time zones."""
+    chosen = {}
+    for r in source_airports:
+        kind = clean(r.get("type"))
+        icao, gps, iata, ident = (clean(r.get(k)).upper() for k in ("icao_code", "gps_code", "iata_code", "ident"))
+        if not (kind in ("large_airport", "medium_airport")
+                or (kind == "small_airport" and (icao or gps or iata))
+                or (kind == "seaplane_base" and iata)):
+            continue
+        lat, lon = number(r.get("latitude_deg")), number(r.get("longitude_deg"))
+        if lat is None or lon is None:
+            continue
+        code = icao or gps or ident
+        old = chosen.get(code)
+        if old is None or TYPE_RANK.get(kind, 9) < TYPE_RANK.get(clean(old.get("type")), 9):
+            chosen[code] = r
+    resolved = {}
+    for code in sorted(chosen):   # pass 1: exact code matches, which also anchor their state/region
+        r = chosen[code]
+        lat, lon = number(r.get("latitude_deg")), number(r.get("longitude_deg"))
+        keys = [k for k in (clean(r.get("icao_code")).upper(), clean(r.get("gps_code")).upper(),
+                            clean(r.get("ident")).upper()) if k]
+        tz, source = finder.exact(keys, clean(r.get("iata_code")).upper(), lat, lon)
+        if tz:
+            resolved[code] = (tz, source)
+            finder.add_region_anchor(clean(r.get("iso_region")).upper(), lat, lon, tz)
+    records, idents, tz_sources, counts, dropped = [], [], [], {}, 0
+    for code in sorted(chosen):   # pass 2: everything else from the nearest anchored airport
+        r = chosen[code]
+        lat, lon = number(r.get("latitude_deg")), number(r.get("longitude_deg"))
+        iata = clean(r.get("iata_code")).upper()
+        keys = [k for k in (clean(r.get("icao_code")).upper(), clean(r.get("gps_code")).upper(),
+                            clean(r.get("ident")).upper()) if k]
+        tz, source = resolved.get(code) or finder.fallback(
+            clean(r.get("iso_region")).upper(), clean(r.get("iso_country")).upper(), lat, lon)
+        if not tz:
+            dropped += 1
+            continue
+        if not iata:
+            iata = finder.iata_for(keys, lat, lon)
+        elev = number(r.get("elevation_ft"))
+        records.append([iata, code, tz, clean(r.get("name")), f"{lat:.4f}", f"{lon:.4f}",
+                        "" if elev is None else str(int(round(elev))), "", "-1"])
+        idents.append(clean(r.get("ident")).upper())
+        tz_sources.append(source)
+        counts[source] = counts.get(source, 0) + 1
+    return records, idents, tz_sources, counts, dropped
+
+def legacy_base_rows():
+    """Old behaviour: keep the first nine columns of the existing reference (mixed provenance)."""
     with REFERENCE.open("r", encoding="utf-8-sig", newline="") as handle:
         existing_rows = list(csv.reader(handle))
 
@@ -163,6 +305,31 @@ def main():
         row = list(row) + [""] * max(0, 9 - len(row))
         records.append(row[:9])
 
+    return records
+
+
+def main():
+    for required in (SOURCE_AIRPORTS, SOURCE_RUNWAYS, MANIFEST):
+        if not required.is_file():
+            raise RuntimeError(f"Required input is missing: {required}")
+
+    source_airports = read_rows(SOURCE_AIRPORTS)
+    source_runways = read_rows(SOURCE_RUNWAYS)
+    elevations, airport_metadata = build_airport_lookups(source_airports)
+    runways = build_runway_lookup(source_runways)
+
+    verified = TIMEZONES.is_file()
+    tz_counts, tz_dropped = {}, 0
+    if verified:
+        finder = ZoneFinder(load_timezones(TIMEZONES))
+        records, idents, tz_sources, tz_counts, tz_dropped = clean_base_rows(source_airports, finder)
+    else:
+        if not REFERENCE.is_file():
+            raise RuntimeError(f"Required input is missing: {REFERENCE}")
+        records = legacy_base_rows()
+        idents = [clean(r[1]).upper() for r in records]
+        tz_sources = ["legacy_reference"] * len(records)
+
     if len(records) < 1000:
         raise RuntimeError(f"Airport reference has too few records: {len(records)}")
 
@@ -172,9 +339,9 @@ def main():
     multiple_runway_matches = 0
     airport_metadata_matches = 0
 
-    for row in records:
+    for row, ident, tz_source in zip(records, idents, tz_sources):
         iata, icao, timezone_id, name, lat, lon, old_elev, old_pair, old_heading = row
-        code = clean(icao).upper()
+        code = ident or clean(icao).upper()
 
         elevation = elevations.get(code)
         runway_items = runways.get(code, [])
@@ -213,7 +380,7 @@ def main():
             iata, icao, timezone_id, name, lat, lon, old_elev,
             old_pair, old_heading, all_pairs, all_headings,
             all_lengths, str(len(runway_items))
-        ] + airport_values + runway_values)
+        ] + airport_values + runway_values + [tz_source])
 
     timestamp = datetime.now(timezone.utc).isoformat()
     version = datetime.now(timezone.utc).strftime("%Y%m%d")
@@ -224,7 +391,7 @@ def main():
         "longitude", "elevationFt", "runwayPair", "runwayHeadingDeg",
         "allRunwayPairs", "allRunwayHeadingsDeg", "allRunwayLengthsFt",
         "runwayCount"
-    ] + [output for output, _ in AIRPORT_FIELDS] + [output for output, _ in RUNWAY_FIELDS]
+    ] + [output for output, _ in AIRPORT_FIELDS] + [output for output, _ in RUNWAY_FIELDS] + ["timeZoneSource"]
 
     with temp.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
@@ -263,6 +430,29 @@ def main():
         "expiryDate": "",
         "provenanceVerification": "partial"
     })
+    for key in ("commercialUseAllowed", "attribution", "licenseNoticePath", "selectionRule", "timeZoneSources",
+                "timeZoneSourceNote"):
+        dataset.pop(key, None)
+    if verified:
+        dataset.pop("status", None)
+        dataset.pop("downloadBlockReason", None)
+        dataset.update({
+            "sourceProvider": "OurAirports (airports, runways) with airportsdata time zones",
+            "coverage": "Airports worldwide selected by a published rule; names, positions, elevations and runways from OurAirports, IANA time zones from airportsdata",
+            "license": "OurAirports data: Public Domain; airportsdata time zones: MIT",
+            "licenseStatus": "verified_open_license_commercial_reuse",
+            "commercialUseAllowed": True,
+            "attribution": "Airport data: OurAirports (Public Domain). " + AIRPORTSDATA_ATTRIBUTION,
+            "licenseNoticePath": "LICENSES/airportsdata-MIT.txt",
+            "provenanceVerification": "rebuilt_from_verified_sources",
+            "selectionRule": SELECTION_RULE,
+            "timeZoneSources": dict(sorted(tz_counts.items())),
+            "timeZoneSourceNote": ("Column timeZoneSource: airportsdata = same ICAO code; airportsdata_iata = same IATA code "
+                                   "within 25 km; nearest_airport_same_region = zone of the nearest code-matched airport in the same "
+                                   "state/region within 400 km; nearest_airport_same_country = zone of the nearest listed airport "
+                                   "in the same country within 400 km; country_single_zone = the country has one zone. Airports with no "
+                                   f"zone found are left out ({tz_dropped} this run)."),
+        })
 
     manifest.setdefault("statistics", {}).update({
         "airportReferenceRecords": len(updated),

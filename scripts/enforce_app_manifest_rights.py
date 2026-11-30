@@ -23,7 +23,6 @@ BLOCKED_IDS = {
     "aerosors_ge_airports",
     "openaip_fir_boundaries",
     "airspace_filter",
-    "airport_reference",
 }
 STALE_DATASET_IDS = {
     "flightgear_fixes",
@@ -72,6 +71,9 @@ CAPABILITY_FLAGS = {
     "sia_france_navaids": ("siaFranceNavaids",),
     "sia_france_airway_segments": ("siaFranceAirwaySegments",),
     "sia_france_airspace": ("siaFranceAirspace",),
+    "airport_timezones": ("airportTimeZones",),
+    "sigmets_us": ("sigmetsUs",),
+    "sigmets_international": ("sigmetsInternational",),
 }
 
 

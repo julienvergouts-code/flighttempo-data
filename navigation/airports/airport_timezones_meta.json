@@ -1,0 +1,14 @@
+{
+  "source": "airportsdata",
+  "sourceUrl": "https://github.com/mborsetti/airportsdata",
+  "sourceVersion": "20261126",
+  "license": "MIT",
+  "licenseNoticePath": "LICENSES/airportsdata-MIT.txt",
+  "recordCount": 28417,
+  "droppedWithoutValidTimeZone": 0,
+  "countries": 234,
+  "timeZones": 395,
+  "generatedAtUtc": "2026-11-30T22:07:42+00:00",
+  "sha256": "6dac18c26dfdee4b8ce6f82f307c2814a7f120aaefe1fb0a76098921e48745d6",
+  "sizeBytes": 2636907
+}

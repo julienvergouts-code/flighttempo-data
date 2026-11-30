@@ -358,6 +358,10 @@ jobs:
       - name: Register ADS-B observed routes in navigation manifest
         run: |
           if [ -f routes/observed/index.json ]; then python3 scripts/register_adsb_observed_manifest.py; fi
+      - name: Register airport time zones in navigation manifest
+        run: python3 scripts/register_airport_timezones_manifest.py
+      - name: Register live SIGMET layers in navigation manifest
+        run: python3 scripts/register_sigmets_manifest.py
       - name: Re-apply cycle and rights gate after registration steps
         run: python3 scripts/enforce_app_manifest_rights.py
       - name: Validate OFMA VFR artifact integrity and coverage
@@ -483,6 +487,7 @@ jobs:
             procedures/ \
             airspace/ \
             airports/airports.csv \
+            weather/ \
             airlines/airlines.csv \
             airlines/route_rules.csv \
             navigation_manifest.json \
