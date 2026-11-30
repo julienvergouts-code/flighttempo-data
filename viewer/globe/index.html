@@ -1,0 +1,478 @@
+<meta charset="utf-8">
+<title>FlightTempo Globe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the globe fills the screen; a control strip floats on top, the flight panel docks at the bottom. Single dark look (night sky). */
+:root {
+  color-scheme: dark;
+  --sky: #04070b;
+  --panel: rgba(12, 19, 26, 0.86);
+  --line: #243440;
+  --ink: #e7eef2;
+  --mute: #8ea2ae;
+  --route: #5cd2ff;
+  --low: #cfd6dc; --mid: #f2f5f7; --high: #bfe3ff;
+  --ctr: #ff6b6b; --tma: #4da3ff; --res: #ffb74d;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+html, body { height: 100%; }
+body { background: var(--sky); color: var(--ink); font: 13px/1.4 var(--sans); overflow: hidden; }
+#app { position: relative; height: 100%; }
+#c { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+.strip { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 6px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row > * { pointer-events: auto; }
+h1 { margin: 0 6px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 1px 3px #000; }
+.chip, select { font: 500 12px/1 var(--sans); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 10px; cursor: pointer; backdrop-filter: blur(6px); }
+select { padding-right: 6px; }
+.chip[aria-pressed="true"] { border-color: var(--route); color: var(--route); }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.chip:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--route); outline-offset: 1px; }
+.chip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.seg { display: inline-flex; }
+.seg .chip { border-radius: 0; margin-left: -1px; }
+.seg .chip:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg .chip:last-child { border-radius: 0 6px 6px 0; }
+#hud { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px)); max-width: 720px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 12px; backdrop-filter: blur(8px); display: grid; gap: 8px; }
+#hud .line1 { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+#legname { font-weight: 600; font-size: 14px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 14px; }
+.kv div { min-width: 0; }
+.kv b { display: block; font: 500 10px/1.3 var(--sans); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
+.kv span { font: 13px/1.35 var(--mono); font-variant-numeric: tabular-nums; }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--mute); font-size: 12px; }
+.ctl label { display: flex; gap: 6px; align-items: center; }
+#prog { flex: 1 1 200px; min-width: 120px; }
+input[type="range"] { accent-color: var(--route); }
+#foot { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px)); font-size: 10px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute); font: 13px var(--mono); pointer-events: none; }
+.tip { color: var(--mute); }
+@media (max-width: 560px) {
+  h1 { font-size: 13px; width: 100%; }
+  .chip, select { padding: 6px 8px; font-size: 11px; }
+  .kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #hud { padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+</style>
+
+<div id="app">
+  <canvas id="c" tabindex="0" aria-label="3D globe with the flight path, cloud layers and jet stream"></canvas>
+  <div id="load">Loading globe…</div>
+  <div class="strip">
+    <div class="row">
+      <h1>FlightTempo Globe</h1>
+      <select id="leg" aria-label="Flight leg"></select>
+      <button class="chip" id="play" aria-pressed="false">▶ Fly</button>
+      <span class="seg" role="group" aria-label="Camera">
+        <button class="chip" data-cam="free" aria-pressed="true">Free</button>
+        <button class="chip" data-cam="chase" aria-pressed="false">Chase</button>
+        <button class="chip" data-cam="side" aria-pressed="false">Side</button>
+      </span>
+    </div>
+    <div class="row" id="layers">
+      <span class="seg" role="group" aria-label="Ground imagery">
+        <button class="chip" data-img="bluemarble" aria-pressed="true">Blue Marble</button>
+        <button class="chip" data-img="satellite" aria-pressed="false">Satellite</button>
+        <button class="chip" data-img="terrain" aria-pressed="false">Terrain</button>
+      </span>
+      <button class="chip" data-layer="low" aria-pressed="true"><i style="background:var(--low)"></i>Low cloud</button>
+      <button class="chip" data-layer="mid" aria-pressed="true"><i style="background:var(--mid)"></i>Mid cloud</button>
+      <button class="chip" data-layer="high" aria-pressed="true"><i style="background:var(--high)"></i>High cloud</button>
+      <button class="chip" data-layer="jet" aria-pressed="true"><i style="background:linear-gradient(90deg,#4dd0e1,#ffd54f,#ff5252)"></i>Jet stream</button>
+      <button class="chip" data-layer="ctr" aria-pressed="true"><i style="background:var(--ctr)"></i>CTR</button>
+      <button class="chip" data-layer="tma" aria-pressed="false"><i style="background:var(--tma)"></i>TMA / CTA</button>
+      <button class="chip" data-layer="res" aria-pressed="false"><i style="background:var(--res)"></i>Restricted</button>
+      <button class="chip" data-layer="curtain" aria-pressed="true"><i style="background:var(--route)"></i>Profile wall</button>
+    </div>
+  </div>
+  <div id="hud">
+    <div class="line1"><span id="legname">–</span><span class="tip" id="wxline"></span></div>
+    <div class="kv">
+      <div><b>Position</b><span id="hPos">–</span></div>
+      <div><b>Altitude</b><span id="hAlt">–</span></div>
+      <div><b>Wind 250 hPa</b><span id="hWind">–</span></div>
+      <div><b>Cloud below</b><span id="hCloud">–</span></div>
+    </div>
+    <div class="ctl">
+      <input id="prog" type="range" min="0" max="1000" value="0" aria-label="Position along the leg">
+      <label>Cruise <select id="fl" aria-label="Cruise level"><option>310</option><option>330</option><option selected>350</option><option>370</option><option>390</option><option>410</option></select></label>
+      <label>Speed <select id="ts" aria-label="Playback speed"><option value="120">×120</option><option value="600" selected>×600</option><option value="2400">×2400</option></select></label>
+      <label>Height ×<input id="ex" type="range" min="1" max="60" step="1" value="20" aria-label="Vertical exaggeration"><span id="exv">20</span></label>
+    </div>
+  </div>
+  <div id="foot"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const D2R = Math.PI / 180, KM = 1 / 6371, FT_KM = 0.0003048, NM_KM = 1.852;
+  const H_LOW = 1.5, H_MID = 4.5, H_HIGH = 9.0, H_JET = 10.4;   // nominal layer heights, km
+  const GS_KT = 450;                                              // nominal ground speed for the timeline
+  let EX = 20;
+
+  // ---------- loading ----------
+  const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  const loadJSON = async src => { try { const r = await fetch(src); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const pixels = img => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data }; };
+
+  const [G, meta, terrImg, cloudImg, windImg, bmImg, satImg] = await Promise.all([
+    loadJSON("globe_data.json"), loadJSON("weather_meta.json"), loadImg("world_terrain.png"),
+    loadImg("clouds.png"), loadImg("wind250.png"), loadImg("bluemarble.jpg"), loadImg("satellite.jpg")]);
+  if (!G || !terrImg) { $("load").textContent = "globe_data.json or world_terrain.png is missing."; return; }
+
+  // ---------- terrain heights (metres) ----------
+  const T = pixels(terrImg), TT = G.terrain, TMAX = Math.sqrt(TT.maxM) / 255;
+  function elevM(lat, lon) {
+    const r = Math.floor((TT.latTop - lat) * TT.cellsPerDegree), c = Math.floor((((lon + 180) % 360 + 360) % 360) * TT.cellsPerDegree);
+    if (r < 0 || r >= T.h || c < 0 || c >= T.w) return 0;
+    const p = T.d[(r * T.w + c) * 4]; return (p * TMAX) ** 2;
+  }
+  const DW = 2048, DH = 1024;
+  function globalCanvas(fn) {
+    const c = document.createElement("canvas"); c.width = DW; c.height = DH;
+    const g = c.getContext("2d"), im = g.createImageData(DW, DH);
+    for (let y = 0; y < DH; y++) { const lat = 90 - (y + 0.5) * 180 / DH;
+      for (let x = 0; x < DW; x++) fn(lat, -180 + (x + 0.5) * 360 / DW, im.data, (y * DW + x) * 4); }
+    g.putImageData(im, 0, 0); return c;
+  }
+  const dispCanvas = globalCanvas((la, lo, d, i) => { const v = Math.min(255, elevM(la, lo) / TT.maxM * 255); d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; });
+  let terrCanvas = null;
+  function terrainColours() {
+    if (terrCanvas) return terrCanvas;
+    const stops = [[0, [52, 86, 62]], [300, [96, 120, 74]], [1000, [150, 140, 96]], [2200, [140, 110, 84]], [3800, [170, 160, 150]], [6000, [245, 245, 248]]];
+    const ramp = h => { for (let k = 1; k < stops.length; k++) if (h <= stops[k][0]) { const [h0, a] = stops[k - 1], [h1, b] = stops[k], t = (h - h0) / (h1 - h0); return a.map((v, j) => v + (b[j] - v) * t); } return stops[stops.length - 1][1]; };
+    terrCanvas = globalCanvas((la, lo, d, i) => {
+      const h = elevM(la, lo);
+      if (h <= 0) { d[i] = 14; d[i + 1] = 34; d[i + 2] = 58; d[i + 3] = 255; return; }
+      const e = elevM(la, lo + 0.18), n = elevM(la + 0.18, lo), shade = Math.max(0.55, Math.min(1.25, 1 + (h - e) / 900 * 0.5 - (n - h) / 900 * 0.5));
+      const c = ramp(h); d[i] = c[0] * shade; d[i + 1] = c[1] * shade; d[i + 2] = c[2] * shade; d[i + 3] = 255;
+    });
+    return terrCanvas;
+  }
+
+  // ---------- weather grids ----------
+  const CL = cloudImg ? pixels(cloudImg) : null, WD = windImg ? pixels(windImg) : null;
+  function gridSample(P, lat, lon, ch) {   // bilinear on an equirectangular grid lon -180..180, lat 90..-90
+    const x = (((lon + 180) % 360 + 360) % 360) / 360 * P.w, y = (90 - lat) / 180 * (P.h - 1);
+    const x0 = Math.floor(x), y0 = Math.max(0, Math.min(P.h - 2, Math.floor(y))), fx = x - x0, fy = y - y0, x1 = (x0 + 1) % P.w, xa = x0 % P.w;
+    const v = (xx, yy) => P.d[(yy * P.w + xx) * 4 + ch];
+    return (v(xa, y0) * (1 - fx) + v(x1, y0) * fx) * (1 - fy) + (v(xa, y0 + 1) * (1 - fx) + v(x1, y0 + 1) * fx) * fy;
+  }
+  const windAt = (lat, lon) => WD ? [gridSample(WD, lat, lon, 0) - 128, gridSample(WD, lat, lon, 1) - 128] : null;
+  const cloudAt = (lat, lon) => CL ? [0, 1, 2].map(k => Math.round(gridSample(CL, lat, lon, k) / 2.55)) : null;
+
+  // ---------- scene ----------
+  const renderer = new THREE.WebGLRenderer({ canvas: $("c"), antialias: true, logarithmicDepthBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x04070b);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.0005, 200);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.minDistance = 1.004; ctl.maxDistance = 8; ctl.enablePan = false;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+  const headLight = new THREE.DirectionalLight(0xffffff, 0.45); cam.add(headLight); headLight.position.set(0.3, 0.6, 1); scene.add(cam);
+
+  const xyz = (lat, lon, hKm, out = new THREE.Vector3()) => {
+    const p = lat * D2R, l = lon * D2R, r = 1 + hKm * KM * EX;
+    return out.set(r * Math.cos(p) * Math.cos(l), r * Math.sin(p), -r * Math.cos(p) * Math.sin(l));
+  };
+
+  // stars
+  { const n = 2500, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = new THREE.Vector3().randomDirection ? new THREE.Vector3().randomDirection() : new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(); v.multiplyScalar(60 + Math.random() * 30); a.set([v.x, v.y, v.z], i * 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9fb4c8, size: 1.2, sizeAttenuation: false }))); }
+
+  // earth
+  const tex = src => { const t = src instanceof HTMLCanvasElement ? new THREE.CanvasTexture(src) : new THREE.Texture(src); t.needsUpdate = true; t.anisotropy = 4; return t; };
+  const dispTex = tex(dispCanvas);
+  const imagery = { bluemarble: bmImg ? tex(bmImg) : null, satellite: satImg ? tex(satImg) : null, terrain: null };
+  const earthMat = new THREE.MeshPhongMaterial({ displacementMap: dispTex, displacementScale: TT.maxM / 1000 * KM * EX, shininess: 6, specular: 0x111111 });
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 512, 256), earthMat); scene.add(earth);
+  function setImagery(k) {
+    if (k !== "terrain" && !imagery[k]) k = imagery.bluemarble ? "bluemarble" : "terrain";
+    if (k === "terrain" && !imagery.terrain) imagery.terrain = tex(terrainColours());
+    earthMat.map = imagery[k]; earthMat.needsUpdate = true;
+    document.querySelectorAll("[data-img]").forEach(b => b.setAttribute("aria-pressed", b.dataset.img === k));
+  }
+
+  // atmosphere rim
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.025, 96, 48), new THREE.ShaderMaterial({
+    side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+    vertexShader: "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 n; void main(){ n = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.);\n#include <logdepthbuf_vertex>\n}",
+    fragmentShader: "#include <logdepthbuf_pars_fragment>\nvarying vec3 n; void main(){\n#include <logdepthbuf_fragment>\n float i = pow(0.72 - dot(n, vec3(0.,0.,1.)), 3.0); gl_FragColor = vec4(0.35,0.62,1.0,1.0)*i; }" })));
+
+  // cloud shells: GFS coverage, broken up with procedural noise so partial cover reads as cloud fields
+  const cloudTex = cloudImg ? tex(cloudImg) : null, shells = {};
+  const NOISE = `float hh(vec3 p){p=fract(p*0.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+      return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),
+                 mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+    float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}`;
+  function shell(ch, hKm, col, freq, alpha) {
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+      uniforms: { cov: { value: cloudTex }, ch: { value: ch }, col: { value: new THREE.Color(col) }, fq: { value: freq }, al: { value: alpha } },
+      vertexShader: "#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying vec3 vP; varying vec3 vN; void main(){ vUv=uv; vP=normalize(position); vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);\n#include <logdepthbuf_vertex>\n}",
+      fragmentShader: `#include <logdepthbuf_pars_fragment>
+      uniform sampler2D cov; uniform float ch; uniform vec3 col; uniform float fq; uniform float al; varying vec2 vUv; varying vec3 vP; varying vec3 vN; ${NOISE}
+        void main(){
+#include <logdepthbuf_fragment>
+          vec4 t=texture2D(cov,vUv); float c = ch<.5 ? t.r : (ch<1.5 ? t.g : t.b);
+          float f = clamp((fbm(vP*fq)-0.18)/0.62, 0., 1.);
+          float a = smoothstep(1.-c-.22, 1.-c+.22, f) * smoothstep(.03,.2,c);
+          float lit = .78 + .22*clamp(vN.z,0.,1.);
+          gl_FragColor = vec4(col*lit, a*al); }` });
+    const s = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), m); s.userData.h = hKm; scene.add(s); return s;
+  }
+  if (cloudTex) { shells.low = shell(0, H_LOW, 0xd9dee2, 70, 0.92); shells.mid = shell(1, H_MID, 0xf4f6f8, 45, 0.85); shells.high = shell(2, H_HIGH, 0xd6ecff, 26, 0.55); }
+  const scaleShells = () => Object.values(shells).forEach(s => s.scale.setScalar(1 + s.userData.h * KM * EX));
+  scaleShells();
+
+  // jet stream particles at 250 hPa
+  const NP = 7000, jet = { lat: new Float32Array(NP), lon: new Float32Array(NP), age: new Float32Array(NP), life: new Float32Array(NP) };
+  const jetPos = new Float32Array(NP * 6), jetCol = new Float32Array(NP * 6);
+  const jetGeo = new THREE.BufferGeometry(); jetGeo.setAttribute("position", new THREE.BufferAttribute(jetPos, 3)); jetGeo.setAttribute("color", new THREE.BufferAttribute(jetCol, 3));
+  const jetLines = new THREE.LineSegments(jetGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  jetLines.frustumCulled = false; if (WD) scene.add(jetLines);
+  function spawn(i) {
+    for (let k = 0; k < 12; k++) {
+      const la = Math.asin(2 * Math.random() - 1) / D2R, lo = Math.random() * 360 - 180, w = windAt(la, lo), s = Math.hypot(w[0], w[1]);
+      if (Math.random() < Math.max(0.04, Math.min(1, (s - 15) / 45)) || k === 11) { jet.lat[i] = la; jet.lon[i] = lo; break; }
+    }
+    jet.age[i] = 0; jet.life[i] = 2 + Math.random() * 4;
+  }
+  for (let i = 0; i < NP; i++) { spawn(i); jet.age[i] = Math.random() * jet.life[i]; }
+  const ktCol = kt => kt < 50 ? [0.12, 0.25, 0.45] : kt < 90 ? [0.3, 0.82, 0.88] : kt < 130 ? [1.0, 0.84, 0.3] : [1.0, 0.32, 0.32];
+  const va = new THREE.Vector3(), vb = new THREE.Vector3();
+  function stepJet(dt) {
+    const sim = dt * 5400;  // seconds of wind per real second
+    for (let i = 0; i < NP; i++) {
+      jet.age[i] += dt; if (jet.age[i] > jet.life[i] || Math.abs(jet.lat[i]) > 85) spawn(i);
+      const la = jet.lat[i], lo = jet.lon[i], w = windAt(la, lo), cl = Math.max(0.1, Math.cos(la * D2R));
+      jet.lat[i] = la + w[1] * sim / 111320; jet.lon[i] = ((lo + w[0] * sim / (111320 * cl) + 540) % 360) - 180;
+      const kt = Math.hypot(w[0], w[1]) * 1.944, c = ktCol(kt), fade = Math.min(1, jet.age[i] * 2, (jet.life[i] - jet.age[i]) * 2);
+      xyz(jet.lat[i], jet.lon[i], H_JET, va);
+      xyz(jet.lat[i] - w[1] * 0.02, jet.lon[i] - w[0] * 0.02 / cl, H_JET, vb);
+      jetPos.set([va.x, va.y, va.z, vb.x, vb.y, vb.z], i * 6);
+      jetCol.set([c[0] * fade, c[1] * fade, c[2] * fade, 0, 0, 0], i * 6);
+    }
+    jetGeo.attributes.position.needsUpdate = true; jetGeo.attributes.color.needsUpdate = true;
+  }
+
+  // ---------- routes ----------
+  const nm = (a, b) => { const p1 = a[0] * D2R, p2 = b[0] * D2R, dp = p2 - p1, dl = (b[1] - a[1]) * D2R;
+    const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * 3440.065 * Math.asin(Math.min(1, Math.sqrt(h))); };
+  const brg = (a, b) => { const p1 = a[0] * D2R, p2 = b[0] * D2R, dl = (b[1] - a[1]) * D2R;
+    return (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / D2R + 360) % 360; };
+  function resample(pts, step) {
+    const out = [{ lat: pts[0][0], lon: pts[0][1], d: 0 }]; let d = 0, next = step;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], s = nm(a, b); let dl = b[1] - a[1]; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+      while (next <= d + s && s > 0) { const t = (next - d) / s; out.push({ lat: a[0] + (b[0] - a[0]) * t, lon: ((a[1] + dl * t + 540) % 360) - 180, d: next }); next += step; }
+      d += s;
+    }
+    const L = pts[pts.length - 1]; out.push({ lat: L[0], lon: L[1], d }); return out;
+  }
+  const legs = G.legs.map(l => ({ ...l, s: resample(l.p, 4) }));
+  let FL = 350;
+  function profile(leg) {   // nominal climb, cruise, 3:1 descent
+    const total = leg.s[leg.s.length - 1].d, cr = FL * 100 * FT_KM, desc = FL / 10 * 3 + 10;
+    leg.s.forEach(p => { p.h = Math.max(0.05, Math.min(cr, cr * Math.pow(Math.min(1, p.d / 140), 0.65), cr * Math.min(1, (total - p.d) / desc))); p.g = elevM(p.lat, p.lon) / 1000; });
+    for (let i = 0; i < leg.s.length; i++) { const a = leg.s[Math.max(0, i - 1)], b = leg.s[Math.min(leg.s.length - 1, i + 1)]; leg.s[i].trk = brg([a.lat, a.lon], [b.lat, b.lon]); }
+    leg.total = total;
+  }
+  legs.forEach(profile);
+
+  const routeGroup = new THREE.Group(), selGroup = new THREE.Group(), airGroup = new THREE.Group(); scene.add(routeGroup, selGroup, airGroup);
+  let sel = Math.max(0, legs.findIndex(l => l.to === "BRU"));
+  function disposeGroup(g) { while (g.children.length) { const o = g.children.pop(); o.geometry && o.geometry.dispose(); o.material && o.material.dispose && o.material.dispose(); } }
+  function buildRoutes() {
+    disposeGroup(routeGroup); disposeGroup(selGroup);
+    legs.forEach((l, i) => { if (i === sel) return;
+      const g = new THREE.BufferGeometry().setFromPoints(l.s.map(p => xyz(p.lat, p.lon, p.h)));
+      routeGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x5cd2ff, transparent: true, opacity: 0.35 }))); });
+    const l = legs[sel], pts = l.s.map(p => xyz(p.lat, p.lon, p.h));
+    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.min(1600, pts.length * 2), 0.00028, 6, false);
+    const tm = new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ color: 0x5cd2ff })); tm.name = "tube"; selGroup.add(tm);
+    const thin = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x5cd2ff })); thin.name = "thin"; selGroup.add(thin);
+    // profile wall from the ground up to the flight path
+    const n = l.s.length, pos = new Float32Array(n * 6), col = new Float32Array(n * 6), idx = [];
+    l.s.forEach((p, i) => { const top = pts[i], bot = xyz(p.lat, p.lon, p.g);
+      pos.set([bot.x, bot.y, bot.z, top.x, top.y, top.z], i * 6); col.set([0, 0.01, 0.02, 0.08, 0.22, 0.30], i * 6);
+      if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i); });
+    const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); wg.setAttribute("color", new THREE.BufferAttribute(col, 3)); wg.setIndex(idx);
+    const wall = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    wall.name = "curtain"; wall.visible = layerOn.curtain; selGroup.add(wall);
+  }
+
+  // airspace volumes near the airports (walls + top outline)
+  const AIRCOL = { ctr: 0xff6b6b, tma: 0x4da3ff, res: 0xffb74d };
+  function buildAirspace() {
+    disposeGroup(airGroup);
+    const acc = {}; for (const k in AIRCOL) acc[k] = { pos: [], idx: [], line: [] };
+    const ft = (v, gKm) => v[0] === 0 ? 0 : v[1] === "AGL" ? gKm + v[0] * FT_KM : v[0] * FT_KM;
+    for (const f of G.airspace) {
+      const A = acc[f.g]; const gKm = elevM(f.r[0][0][0], f.r[0][0][1]) / 1000;
+      const lo = ft(f.lo, gKm), hi = Math.min(ft(f.hi, gKm), 25000 * FT_KM); if (hi <= lo) continue;
+      for (const ring of f.r) { const base = A.pos.length / 3;
+        ring.forEach((p, i) => { const a = xyz(p[0], p[1], lo), b = xyz(p[0], p[1], hi); A.pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
+          if (i) { const k = base + 2 * i; A.idx.push(k - 2, k - 1, k, k - 1, k + 1, k);
+            const q = ring[i - 1], c = xyz(q[0], q[1], hi); A.line.push(c.x, c.y, c.z, b.x, b.y, b.z); } }); }
+    }
+    for (const k in acc) { const A = acc[k]; if (!A.pos.length) continue;
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(A.pos, 3)); g.setIndex(A.idx);
+      const wm = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: AIRCOL[k], transparent: true, opacity: 0.09, depthWrite: false, side: THREE.DoubleSide })); wm.userData.g = k; airGroup.add(wm);
+      const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(A.line, 3));
+      const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: AIRCOL[k], transparent: true, opacity: 0.55 })); ls.userData.g = k; airGroup.add(ls); }
+  }
+
+  // airports
+  const apGroup = new THREE.Group(); scene.add(apGroup);
+  function label(text) {
+    const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 128; c.height = 48;
+    g.font = "600 26px 'IBM Plex Mono', monospace"; g.fillStyle = "rgba(4,7,11,0.7)"; g.fillRect(28, 8, 92, 32);
+    g.fillStyle = "#e7eef2"; g.fillText(text, 34, 33); g.fillStyle = "#5cd2ff"; g.beginPath(); g.arc(14, 24, 7, 0, 7); g.fill();
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), sizeAttenuation: false, depthTest: false }));
+    s.center.set(14 / 128, 0.5); s.scale.set(0.085, 0.032, 1); return s;
+  }
+  function buildAirports() { disposeGroup(apGroup); for (const a of G.airports) { const s = label(a.c); xyz(a.lat, a.lon, elevM(a.lat, a.lon) / 1000 + 0.3, s.position); apGroup.add(s); } }
+
+  // aircraft
+  const plane = new THREE.Group();
+  { const m = new THREE.MeshPhongMaterial({ color: 0xf4f7fa, emissive: 0x223344 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1, 10), m); body.rotation.x = Math.PI / 2; plane.add(body);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 10), m); nose.rotation.x = Math.PI / 2; nose.position.z = 0.59; plane.add(nose);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.02, 0.2), m); wing.position.z = 0.02; plane.add(wing);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.02, 0.12), m); tail.position.z = -0.44; plane.add(tail);
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.2, 0.14), m); fin.position.set(0, 0.1, -0.44); plane.add(fin); }
+  scene.add(plane);
+
+  // ---------- state ----------
+  const layerOn = { low: !!cloudTex, mid: !!cloudTex, high: !!cloudTex, jet: !!WD, ctr: true, tma: false, res: false, curtain: true };
+  let progress = 0, playing = false, camMode = "free", timeScale = 600;
+  function at(d) {   // interpolated sample at distance d (NM)
+    const s = legs[sel].s, i = Math.min(s.length - 2, Math.max(0, Math.floor(d / 4))), a = s[i], b = s[i + 1], t = Math.max(0, Math.min(1, (d - a.d) / Math.max(1e-6, b.d - a.d)));
+    let dl = b.lon - a.lon; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+    return { lat: a.lat + (b.lat - a.lat) * t, lon: ((a.lon + dl * t + 540) % 360) - 180, h: a.h + (b.h - a.h) * t, g: a.g + (b.g - a.g) * t, trk: b.trk };
+  }
+  const fmtLat = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
+  const pad = n => String(n).padStart(2, "0");
+  function hud() {
+    const l = legs[sel], d = progress * l.total, p = at(d), ftAlt = p.h / FT_KM;
+    $("legname").textContent = `${l.from} → ${l.to} · ${Math.round(d)} / ${Math.round(l.total)} NM`;
+    const mins = d / GS_KT * 60;
+    $("hPos").textContent = `${fmtLat(p.lat, "N", "S")} ${fmtLat(p.lon, "E", "W")} · ${pad(Math.floor(mins / 60))}:${pad(Math.floor(mins % 60))}`;
+    $("hAlt").textContent = `${ftAlt >= 18000 ? "FL" + String(Math.round(ftAlt / 100)).padStart(3, "0") : Math.round(ftAlt / 100) * 100 + " ft"} · terrain ${Math.round(p.g / FT_KM / 100) * 100} ft`;
+    const w = windAt(p.lat, p.lon);
+    if (w) { const sp = Math.hypot(w[0], w[1]) * 1.944, from = (Math.atan2(-w[0], -w[1]) / D2R + 360) % 360, comp = (w[0] * Math.sin(p.trk * D2R) + w[1] * Math.cos(p.trk * D2R)) * 1.944;
+      $("hWind").textContent = `${pad(Math.round(from / 10) * 10 % 360).padStart(3, "0")}°/${Math.round(sp)} kt · ${comp >= 0 ? "tail" : "head"} ${Math.abs(Math.round(comp))}`; }
+    else $("hWind").textContent = "not loaded";
+    const c = cloudAt(p.lat, p.lon);
+    $("hCloud").textContent = c ? `L ${c[0]}% · M ${c[1]}% · H ${c[2]}%` : "not loaded";
+    $("prog").value = Math.round(progress * 1000);
+  }
+
+  // ---------- camera ----------
+  const P = new THREE.Vector3(), F = new THREE.Vector3(), U = new THREE.Vector3(), S = new THREE.Vector3(), tmp = new THREE.Vector3();
+  function placePlane() {
+    const l = legs[sel], d = progress * l.total, p = at(d), q = at(Math.min(l.total, d + 6));
+    xyz(p.lat, p.lon, p.h, P); xyz(q.lat, q.lon, q.h, tmp);
+    U.copy(P).normalize(); F.copy(tmp).sub(P); if (F.lengthSq() < 1e-14) F.set(0, 0, 1).cross(U); F.normalize(); S.crossVectors(F, U).normalize();
+    plane.position.copy(P); plane.up.copy(U); plane.lookAt(tmp.copy(P).add(F));
+    const dist = cam.position.distanceTo(P); plane.scale.setScalar(Math.max(0.0008, dist * 0.08));
+  }
+  function setCam(mode) {
+    camMode = mode; document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cam === mode));
+    ctl.enabled = mode === "free";
+    if (mode === "free") { cam.up.set(0, 1, 0); ctl.target.set(0, 0, 0); const d = Math.max(1.6, cam.position.length()); cam.position.copy(P).normalize().multiplyScalar(d); }
+  }
+  let chaseDist = 0.035;
+  renderer.domElement.addEventListener("wheel", e => { if (camMode !== "free") { e.preventDefault(); chaseDist = Math.max(0.006, Math.min(0.4, chaseDist * (e.deltaY > 0 ? 1.12 : 0.89))); } }, { passive: false });
+  let pinch = 0;
+  renderer.domElement.addEventListener("touchmove", e => { if (camMode === "free" || e.touches.length !== 2) return;
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    if (pinch) chaseDist = Math.max(0.006, Math.min(0.4, chaseDist * pinch / d)); pinch = d; }, { passive: true });
+  renderer.domElement.addEventListener("touchend", () => pinch = 0);
+  function followCam() {
+    if (camMode === "chase") { cam.position.copy(P).addScaledVector(F, -chaseDist).addScaledVector(U, chaseDist * 0.38); cam.up.copy(U); cam.lookAt(tmp.copy(P).addScaledVector(F, chaseDist * 0.5)); }
+    else if (camMode === "side") { cam.position.copy(P).addScaledVector(S, chaseDist * 2.2).addScaledVector(U, chaseDist * 0.25); cam.up.copy(U); cam.lookAt(tmp.copy(P).addScaledVector(F, chaseDist * 0.3)); }
+  }
+  function frameLeg() {
+    const l = legs[sel], m = at(l.total / 2); xyz(m.lat, m.lon, 0, tmp).normalize();
+    cam.position.copy(tmp).multiplyScalar(1 + Math.min(2.2, Math.max(0.35, l.total / 2600))); cam.up.set(0, 1, 0); ctl.target.set(0, 0, 0);
+  }
+
+  // ---------- UI ----------
+  legs.forEach((l, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${l.from} → ${l.to} · ${l.nm} NM`; $("leg").appendChild(o); });
+  $("leg").value = sel;
+  $("leg").onchange = e => { sel = +e.target.value; progress = 0; buildRoutes(); placePlane(); if (camMode === "free") frameLeg(); hud(); };
+  $("play").onclick = () => { playing = !playing; if (playing && progress >= 1) progress = 0; $("play").setAttribute("aria-pressed", playing); $("play").textContent = playing ? "❚❚ Pause" : "▶ Fly"; if (playing && camMode === "free") setCam("chase"); };
+  document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => setCam(b.dataset.cam));
+  document.querySelectorAll("[data-img]").forEach(b => { if (b.dataset.img !== "terrain" && !imagery[b.dataset.img]) { b.disabled = true; b.title = "Not loaded yet"; } b.onclick = () => setImagery(b.dataset.img); });
+  document.querySelectorAll("[data-layer]").forEach(b => {
+    const k = b.dataset.layer, avail = !((k === "low" || k === "mid" || k === "high") && !cloudTex) && !(k === "jet" && !WD);
+    if (!avail) { b.disabled = true; b.title = "Weather not loaded"; }
+    b.setAttribute("aria-pressed", layerOn[k]);
+    b.onclick = () => { layerOn[k] = !layerOn[k]; b.setAttribute("aria-pressed", layerOn[k]); applyLayers(); };
+  });
+  function applyLayers() {
+    for (const k of ["low", "mid", "high"]) if (shells[k]) shells[k].visible = layerOn[k];
+    jetLines.visible = layerOn.jet; airGroup.children.forEach(o => o.visible = layerOn[o.userData.g]);
+    const w = selGroup.getObjectByName("curtain"); if (w) w.visible = layerOn.curtain;
+  }
+  $("prog").oninput = e => { progress = +e.target.value / 1000; };
+  $("fl").onchange = e => { FL = +e.target.value; legs.forEach(profile); buildRoutes(); hud(); };
+  $("ts").onchange = e => { timeScale = +e.target.value; };
+  let exTimer = 0;
+  $("ex").oninput = e => { EX = +e.target.value; $("exv").textContent = EX; earthMat.displacementScale = TT.maxM / 1000 * KM * EX; scaleShells();
+    clearTimeout(exTimer); exTimer = setTimeout(() => { buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); }, 150); };
+
+  const g = meta && meta.layers && meta.layers.gfs;
+  const fmtT = s => s ? s.replace("T", " ").replace(/:00\+00:00$|\+00:00$/, "") + "Z" : "";
+  $("wxline").textContent = g ? `Weather: GFS ${fmtT(g.cycle)} run, valid ${fmtT(g.validTime)}` : "Weather layers not loaded";
+  const sat = meta && meta.layers && meta.layers.satellite;
+  $("foot").textContent = [
+    "Planning aid only, not for navigation",
+    `Height ×${EX} exaggerated; profile assumes nominal climb, FL cruise, 3:1 descent, ${GS_KT} kt`,
+    "Cloud layer heights are nominal (GFS gives cover, not bases or tops)",
+    "Weather: NOAA GFS", "Imagery: NASA Blue Marble / GIBS" + (sat ? ` (satellite ${sat.date})` : ""),
+    "Terrain: " + G.notices[0].split(";")[0], "Airspace: OFMA, SIA France, openAIP (CC BY-NC, test)"].join(" · ");
+  $("foot").title = $("foot").textContent;
+
+  // ---------- go ----------
+  setImagery(imagery.bluemarble ? "bluemarble" : "terrain");
+  buildRoutes(); buildAirspace(); buildAirports(); applyLayers(); placePlane(); frameLeg(); hud();
+  if (WD) stepJet(0.016);
+  function size() { const r = $("app").getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  addEventListener("resize", size); size();
+  $("load").remove();
+  window.__ready = true;
+  window.__debug = { setProgress: v => { progress = v; }, setCam, setImagery, get cam() { return cam; } };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last = performance.now(), hudT = 0;
+  (function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (playing) { const l = legs[sel]; progress += dt * timeScale * GS_KT / 3600 / l.total;
+      if (progress >= 1) { progress = 1; playing = false; $("play").setAttribute("aria-pressed", false); $("play").textContent = "▶ Fly"; } }
+    placePlane(); followCam();
+    { const t = selGroup.getObjectByName("tube"), n = selGroup.getObjectByName("thin"); if (t) { t.visible = camMode === "free"; n.visible = camMode !== "free"; } }
+    apGroup.children.forEach(s => { s.visible = s.position.dot(tmp.copy(cam.position).sub(s.position)) > 0; });
+    if (camMode === "free") { const d = cam.position.length() - 1; ctl.rotateSpeed = Math.max(0.03, Math.min(1, d * 0.9)); ctl.zoomSpeed = 0.8; ctl.update(); }
+    if (WD && layerOn.jet && !reduce) stepJet(dt);
+    hudT += dt; if (hudT > 0.12) { hudT = 0; hud(); }
+    renderer.render(scene, cam); requestAnimationFrame(loop);
+  })(performance.now());
+})();
+</script>
