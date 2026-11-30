@@ -1,4 +1,4 @@
-#version,20261129
+#version,20261130
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT
 AAA,NTGA,Pacific/Tahiti,Anaa Airport,-17.3526,-145.5100,10,14/32,150,14/32,150,4921,1,4983,medium_airport,OC,PF,PF-U-A,Anaa,yes,NTGA,,,https://en.wikipedia.org/wiki/Anaa_Airport,,235800,60,ASP,0,-17.34670066833496,-145.51400756835938,7,,149.7,-17.35849952697754,-145.50599670410156,7,,329.7
 AAB,YARY,Australia/Brisbane,Arrabury Airport,-26.6964,141.0487,334,16/34,-1,16/34,,3379,1,27342,small_airport,OC,AU,AU-QLD,Tanbar,no,YARY,,,https://en.wikipedia.org/wiki/Arrabury_Airport,,258235,,X,0,,,,,,,,,,
@@ -9158,7 +9158,7 @@ ZZV,KZZV,America/New_York,Zanesville Municipal Airport,39.9444,-81.8921,900,04/2
 ,03ID,America/Boise,Flying Y Ranch Airport,44.7940,-116.5315,3180,11/29,-1,11/29,,1800,1,6707,small_airport,NA,US,US-ID,Council,no,03ID,03ID,,,,254224,100,TURF,0,,,,,,,,,,
 ,03II,America/Chicago,Davis Field Ultralightport,37.9620,-87.7789,465,N/S,-1,N/S,,1000,1,6708,small_airport,NA,US,US-IN,Mount Vernon,no,03II,03II,,,,254122,200,TURF,0,,,,,,,,,,
 ,03IL,America/Chicago,Wix Airport,41.4023,-87.8167,750,18/36,-1,18/36,,2600,1,6709,small_airport,NA,US,US-IL,Monee,no,03IL,03IL,,,,254941,105,TURF,0,,,,,,,,,,
-,03IN,America/Indiana/Indianapolis,Heinzman Airport,40.1800,-86.0125,850,,-1,,-1,,0,6710,small_airport,NA,US,US-IN,Arcadia,no,03IN,03IN,,,,,,,,,,,,,,,,,
+,03IN,America/Indiana/Indianapolis,Heinzman Airport,40.1800,-86.0125,850,,-1,,-1,,0,6710,closed,NA,US,US-IN,Arcadia,no,,,,,03IN,,,,,,,,,,,,,,
 ,03KY,America/Chicago,Flying H Farms Airport,37.7961,-87.5386,385,03/21,-1,03/21,,2300,1,6713,small_airport,NA,US,US-KY,Henderson,no,03KY,03KY,,,,250552,80,TURF,0,,,,,,,,,,
 ,03MA,America/New_York,Hadley Airport,42.3934,-72.5516,150,12/30,-1,12/30,,1600,1,6717,small_airport,NA,US,US-MA,Hadley,no,03MA,03MA,,,,256543,60,TURF,0,,,,,,,,,,
 ,03ME,America/New_York,Maple Ridge Airport,44.0843,-70.6269,556,18/36,-1,18/36,,2400,1,6719,small_airport,NA,US,US-ME,Harrison,no,03ME,03ME,,,,251983,90,TURF,0,,,,,,,,,,
@@ -9831,7 +9831,7 @@ ZZV,KZZV,America/New_York,Zanesville Municipal Airport,39.9444,-81.8921,900,04/2
 ,17OI,America/New_York,Haas Airport,39.2264,-83.3176,750,13/31,-1,13/31,,1920,1,8061,small_airport,NA,US,US-OH,Bainbridge,no,17OI,17OI,,,,247403,90,TURF-G,1,,,,,,,,,,
 ,17OR,America/Los_Angeles,Glide Aero Airport,43.2642,-123.1100,980,13/31,-1,13/31,,2300,1,8063,small_airport,NA,US,US-OR,Glide,no,17OR,17OR,,,,251900,100,TURF,0,,,,,,,,,,
 ,17PS,America/New_York,Mountain Crest Airport,41.5792,-79.4417,1641,01/19,-1,01/19,,2170,1,8066,small_airport,NA,US,US-PA,Tidioute,no,17PS,17PS,,,,249530,100,TURF,0,,,,,,,,,,
-,17SC,America/New_York,Carolina Cow Country Airport,34.5326,-81.8862,680,,-1,,-1,,0,8068,small_airport,NA,US,US-SC,Clinton,no,17SC,17SC,,,,,,,,,,,,,,,,,
+,17SC,America/New_York,Carolina Cow Country Airport,34.5326,-81.8862,680,,-1,,-1,,0,8068,closed,NA,US,US-SC,Clinton,no,,,,,17SC,,,,,,,,,,,,,,
 ,17SD,America/Chicago,Stone's Conservation Airport,44.8186,-96.5640,1687,,-1,,-1,,0,328106,small_airport,NA,US,US-SD,Gary,no,17SD,17SD,,,,,,,,,,,,,,,,,
 ,17TA,America/Chicago,Heli-Dyne Systems Inc Heliport,32.8009,-97.1797,500,H1,-1,H1,,100,1,8069,closed,NA,US,US-TX,Hurst,no,,,,,17TA,269665,100,ASPH-CONC,0,,,,,,,,,,
 ,17TE,America/Chicago,Comfort Airpark,29.9291,-98.9403,1470,14/32,-1,14/32,,1950,1,8070,small_airport,NA,US,US-TX,Comfort,no,17TE,17TE,,,,249138,30,TURF,0,,,,,,,,,,
@@ -11343,7 +11343,7 @@ ZZV,KZZV,America/New_York,Zanesville Municipal Airport,39.9444,-81.8921,900,04/2
 ,43NV,America/Los_Angeles,Topaz Ranch Airport,38.7287,-119.4661,5066,18/36,-1,18/36|3/21,|,4325|2300,2,329488,small_airport,NA,US,US-NV,Wellington,no,43NV,43NV,,,,329491|329492,50|50,GVL|GVL,0|0,38.734283|38.729108,-119.466017|-119.468358,5062|5037,|,|,38.722417|38.733486,-119.466033|-119.462553,5011|5066,|,|
 ,43OA,America/New_York,Anderson Airfield,39.5814,-84.0928,940,09/27,-1,09/27,,1400,1,45712,small_airport,NA,US,US-OH,Waynesville,no,43OA,43OA,,,Bellbrook,264532,100,TURF,0,,,,400,,,,,400,
 ,43OI,America/New_York,Windswept Airport,41.1987,-83.7008,710,09/27,-1,09/27,,2300,1,11048,small_airport,NA,US,US-OH,North Baltimore,no,43OI,43OI,,,,250444,80,TURF,0,,,,,,,,,,
-,43OR,America/Los_Angeles,Inspiration Airport,44.6227,-122.7537,3400,,-1,,-1,,0,11050,small_airport,NA,US,US-OR,Bend,no,43OR,43OR,,,,,,,,,,,,,,,,,
+,43OR,America/Los_Angeles,Inspiration Airport,44.6227,-122.7537,3400,7/25,-1,7/25,,1900,1,11050,closed,NA,US,US-OR,Bend,no,,,,,43OR,613287,60,Turf,0,,,,,,,,,,
 ,43PA,America/New_York,Kolb Airport,40.1601,-75.5463,290,09/27,-1,09/27,,2683,1,11051,small_airport,NA,US,US-PA,Spring City,no,43PA,43PA,,,,251365,100,TURF,0,40.160739,-75.550372,,,,40.159256,-75.540969,,,
 ,43SC,America/New_York,Flying Changes Farm Ultralight Flightpark,35.0195,-82.5465,910,6/24,-1,6/24,,1500,1,530011,small_airport,NA,US,US-SC,Marietta,no,43SC,43SC,,,,530012,50,Turf,0,35.018235,-82.54837,,,,35.020879,-82.544527,,,
 ,43TN,America/Chicago,Roseanne Airport,35.6220,-86.0159,1050,10/28,-1,10/28,,1350,1,45793,small_airport,NA,US,US-TN,Morrison,no,43TN,43TN,,,,264553,20,GRVL,0,,,,,,,,,,
@@ -22256,7 +22256,7 @@ ZZV,KZZV,America/New_York,Zanesville Municipal Airport,39.9444,-81.8921,900,04/2
 ,OR70,America/Los_Angeles,Pine Valley Airport,44.8596,-117.0880,2577,08/26,-1,08/26,,2000,1,23920,small_airport,NA,US,US-OR,Halfway,no,OR70,OR70,,,,248919,30,GRVL-DIRT-G,0,,,,,,,,,,
 ,OR71,America/Los_Angeles,Columbia Aviation Heliport,45.2506,-122.7660,195,H1,-1,H1,,25,1,23921,heliport,NA,US,US-OR,Aurora,no,OR68,OR68,,,,268587,25,CONC,0,,,,,,,,,,
 ,OR72,America/Los_Angeles,Fly JLA Airport,45.4419,-122.3236,620,16/34,-1,16/34,,1300,1,23922,small_airport,NA,US,US-OR,Boring,no,OR72,OR72,,,Krueger,247990,150,TURF,0,,,,,,,,,,
-,OR73,America/Los_Angeles,Calvert Peak Airport,42.7788,-123.7346,3808,NE/SW,-1,NE/SW,,1627,1,23923,small_airport,NA,US,US-OR,Glendale,no,OR73,OR73,,,,250438,120,ASPH,0,,,,,,,,,,
+,OR73,America/Los_Angeles,Calvert Peak Airport,42.7788,-123.7346,3808,NE/SW,-1,NE/SW,,1627,1,23923,closed,NA,US,US-OR,Glendale,no,,,,,OR73,250438,120,ASPH,0,,,,,,,,,,
 ,OR74,America/Los_Angeles,Winkle Bar Airport,42.7017,-123.8064,450,NE/SW,-1,NE/SW,,900,1,23924,small_airport,NA,US,US-OR,Agness,no,OR74,OR74,,,,258109,30,TURF,0,,,,,,,,,,
 ,OR77,America/Los_Angeles,Faust Field Airport,44.8026,-123.1557,175,17/35,-1,17/35,,2200,1,23927,closed,NA,US,US-OR,Independence,no,,,,,OR77,252809,50,TURF,0,,,,,,,,,,
 ,OR78,America/Los_Angeles,Daniels Field,44.2705,-123.0621,320,16/34,-1,16/34,,3000,1,23928,small_airport,NA,US,US-OR,Harrisburg,no,OR78,OR78,,,,253766,40,TURF-GRVL,0,,,,,,,,,,

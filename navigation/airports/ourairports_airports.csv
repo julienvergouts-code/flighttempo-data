@@ -189,7 +189,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 03ID,US,44.79397,-116.53154,3180,Flying Y Ranch Airport,6707,03ID,small_airport,Flying Y Ranch Airport,44.793965,-116.531543,3180,NA,US,US-ID,Council,no,,,03ID,03ID,,,
 03II,US,37.962,-87.7789,465,Davis Field Ultralightport,6708,03II,small_airport,Davis Field Ultralightport,37.9620018005,-87.7789001465,465,NA,US,US-IN,Mount Vernon,no,,,03II,03II,,,
 03IL,US,41.4023,-87.8167,750,Wix Airport,6709,03IL,small_airport,Wix Airport,41.40230178833008,-87.81670379638672,750,NA,US,US-IL,Monee,no,,,03IL,03IL,,,
-03IN,US,40.18,-86.0125,850,Heinzman Airport,6710,03IN,small_airport,Heinzman Airport,40.18000030517578,-86.01249694824219,850,NA,US,US-IN,Arcadia,no,,,03IN,03IN,,,
+03IN,US,40.18,-86.0125,850,Heinzman Airport,6710,03IN,closed,Heinzman Airport,40.18,-86.012497,850,NA,US,US-IN,Arcadia,no,,,,,,,03IN
 03IS,US,38.905,-90.1734,580,OSF St Anthony's Health Center Heliport,6711,03IS,heliport,OSF St Anthony's Health Center Heliport,38.904999,-90.173401,580,NA,US,US-IL,Alton,no,,,03IS,03IS,,,St Anthony's Hospital
 03KS,US,39.8647,-95.2641,1160,Valley Grain Heliport,6712,03KS,heliport,Valley Grain Heliport,39.86470031738281,-95.26409912109375,1160,NA,US,US-KS,Highland,no,,,03KS,03KS,,,
 03KY,US,37.79608,-87.53859,385,Flying H Farms Airport,6713,03KY,small_airport,Flying H Farms Airport,37.796085,-87.53859,385,NA,US,US-KY,Henderson,no,,,03KY,03KY,,,
@@ -801,7 +801,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 0MD4,US,39.2668,-76.1872,47,Pond View Private Airport,7314,0MD4,small_airport,Pond View Private Airport,39.26679992675781,-76.18720245361328,47,NA,US,US-MD,Chestertown,no,,,0MD4,0MD4,,,
 0MD6,US,39.3812,-77.1058,750,Walters Airport,7316,0MD6,small_airport,Walters Airport,39.38119888305664,-77.10579681396484,750,NA,US,US-MD,Mount Airy,no,,,0MD6,0MD6,,,
 0MD7,US,38.9093,-76.1197,20,The Aspen Institute Heliport,7317,0MD7,heliport,The Aspen Institute Heliport,38.9093017578125,-76.11969757080078,20,NA,US,US-MD,Queenstown,no,,,0MD7,0MD7,,,
-0MD8,US,39.2459,-76.6761,30,Security Ford Heliport,7318,0MD8,heliport,Security Ford Heliport,39.24589920043945,-76.67610168457031,30,NA,US,US-MD,Arbutus,no,,,0MD8,0MD8,,,
+0MD8,US,39.2459,-76.6761,30,Security Ford Heliport,7318,0MD8,closed,Security Ford Heliport,39.245899,-76.676102,30,NA,US,US-MD,Arbutus,no,,,,,,,0MD8
 0MD9,US,38.56085,-76.59598,143,Calvert Memorial Hospital Heliport,7319,0MD9,heliport,Calvert Memorial Hospital Heliport,38.560846,-76.595979,143,NA,US,US-MD,Prince Frederick,no,,,0MD9,0MD9,,,
 0ME4,US,44.74247,-68.4744,271,Peasley Field,45455,0ME4,small_airport,Peasley Field,44.742469,-68.474403,271,NA,US,US-ME,Otis,no,,,0ME4,0ME4,,,
 0ME7,US,43.83972,-70.46202,266,Sebago Lake Basin Seaplane Base,345496,0ME7,seaplane_base,Sebago Lake Basin Seaplane Base,43.839716,-70.462016,266,NA,US,US-ME,North Windham,no,,,0ME7,0ME7,,,
@@ -1493,7 +1493,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 17PN,US,41.19834,-75.43656,1990,Tobyhanna Army Depot Heliport,8065,17PN,heliport,Tobyhanna Army Depot Heliport,41.19834,-75.43656,1990,NA,US,US-PA,Tobyhanna,no,,,17PN,17PN,,,
 17PS,US,41.5792,-79.4417,1641,Mountain Crest Airport,8066,17PS,small_airport,Mountain Crest Airport,41.579200744628906,-79.44170379638672,1641,NA,US,US-PA,Tidioute,no,,,17PS,17PS,,,
 17S,US,45.3237,-123.054,190,Chehalem Airpark,8067,17S,small_airport,Chehalem Airpark,45.323699951171875,-123.05400085449219,190,NA,US,US-OR,Newberg,no,,,17S,17S,,https://en.wikipedia.org/wiki/Chehalem_Airpark,
-17SC,US,34.5326,-81.8862,680,Carolina Cow Country Airport,8068,17SC,small_airport,Carolina Cow Country Airport,34.53260040283203,-81.88619995117188,680,NA,US,US-SC,Clinton,no,,,17SC,17SC,,,
+17SC,US,34.5326,-81.8862,680,Carolina Cow Country Airport,8068,17SC,closed,Carolina Cow Country Airport,34.5326,-81.8862,680,NA,US,US-SC,Clinton,no,,,,,,,17SC
 17SD,US,44.81864,-96.56402,1687,Stone's Conservation Airport,328106,17SD,small_airport,Stone's Conservation Airport,44.818642,-96.564016,1687,NA,US,US-SD,Gary,no,,,17SD,17SD,,,
 17TA,US,32.80094,-97.17974,500,Heli-Dyne Systems Inc Heliport,8069,17TA,closed,Heli-Dyne Systems Inc Heliport,32.800942,-97.179743,500,NA,US,US-TX,Hurst,no,,,,,,,17TA
 17TE,US,29.9291,-98.9403,1470,Comfort Airpark,8070,17TE,small_airport,Comfort Airpark,29.929100036621094,-98.94029998779297,1470,NA,US,US-TX,Comfort,no,,,17TE,17TE,,,
@@ -4489,7 +4489,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 43OA,US,39.58142,-84.09278,940,Anderson Airfield,45712,43OA,small_airport,Anderson Airfield,39.581422,-84.092783,940,NA,US,US-OH,Waynesville,no,,,43OA,43OA,,,Bellbrook
 43OI,US,41.1987,-83.7008,710,Windswept Airport,11048,43OI,small_airport,Windswept Airport,41.198699951171875,-83.70079803466797,710,NA,US,US-OH,North Baltimore,no,,,43OI,43OI,,,
 43OK,US,35.66033,-97.00239,1000,Biggs Skypatch Airport,11049,43OK,small_airport,Biggs Skypatch Airport,35.660331,-97.002388,1000,NA,US,US-OK,Wellston,no,,,K3OK,3OK,,,43OK
-43OR,US,44.62266,-122.75374,3400,Inspiration Airport,11050,43OR,small_airport,Inspiration Airport,44.622655,-122.753742,3400,NA,US,US-OR,Bend,no,,,43OR,43OR,,,
+43OR,US,44.62266,-122.75374,3400,Inspiration Airport,11050,43OR,closed,Inspiration Airport,44.622655,-122.753742,3400,NA,US,US-OR,Bend,no,,,,,,,43OR
 43PA,US,40.1601,-75.5463,290,Kolb Airport,11051,43PA,small_airport,Kolb Airport,40.160099029541016,-75.54630279541016,290,NA,US,US-PA,Spring City,no,,,43PA,43PA,,,
 43SC,US,35.01954,-82.54648,910,Flying Changes Farm Ultralight Flightpark,530011,43SC,small_airport,Flying Changes Farm Ultralight Flightpark,35.019537,-82.546479,910,NA,US,US-SC,Marietta,no,,,43SC,43SC,,,
 43TE,US,29.76547,-95.37154,85,Police Headquarters Heliport,11054,43TE,heliport,Police Headquarters Heliport,29.765467,-95.371537,85,NA,US,US-TX,Houston,no,,,43TE,43TE,,,
@@ -29645,7 +29645,7 @@ GB-0898,GB,52.95193,-2.92244,233,Trench Farm Airstrip,336070,GB-0898,small_airpo
 GB-0899,GB,54.52297,-1.11655,,Spite Hall Farm Airstrip,336128,GB-0899,small_airport,Spite Hall Farm Airstrip,54.52297,-1.11655,,EU,GB,GB-ENG,Pinchinthorpe,no,,,,,,,
 GB-0900,GB,54.28967,-1.44715,110,Wathstones Farm Airstrip,336129,GB-0900,small_airport,Wathstones Farm Airstrip,54.289667,-1.447148,110,EU,GB,GB-ENG,"Northallerton, North Yorkshire",no,,,,,,,Newby Wiske
 GB-0901,GB,51.62191,-2.98625,,Park Farm Airstrip,336151,GB-0901,small_airport,Park Farm Airstrip,51.62191,-2.98625,,EU,GB,GB-WLS,"Cwmbran, Torfaen",no,,,,,,,Pen-y-Parc
-GB-0902,GB,51.40473,-1.23348,315,Siege Cross Farm Airstrip,336163,GB-0902,small_airport,Siege Cross Farm Airstrip,51.404734,-1.233475,315,EU,GB,GB-ENG,"Thatcham, Berkshire",no,,,,,,,
+GB-0902,GB,51.40473,-1.23348,315,Siege Cross Farm Airstrip,336163,GB-0902,closed,Siege Cross Farm Airstrip,51.404734,-1.233475,315,EU,GB,GB-ENG,"Thatcham, Berkshire",no,,,,,,,
 GB-0903,GB,51.40493,-1.22773,400,Colthrop Manor Farm Airstrip,336164,GB-0903,small_airport,Colthrop Manor Farm Airstrip,51.404931,-1.227732,400,EU,GB,GB-ENG,"Thatcham, Berkshire",no,,,,,,,
 GB-0904,GB,55.36101,-4.64306,172,New Grimmet Farm Airstrip,336166,GB-0904,small_airport,New Grimmet Farm Airstrip,55.361009,-4.643065,172,EU,GB,GB-SCT,"Maybole, South Ayrshire",no,,,,,,,
 GB-0905,GB,50.86442,-2.91118,,Tracy Island Airstrip,336168,GB-0905,small_airport,Tracy Island Airstrip,50.86442,-2.91118,,EU,GB,GB-ENG,,no,,,,,,,
@@ -29894,7 +29894,7 @@ GB-1147,GB,53.933,-2.98,17,Pilling Sands Microlight,553799,GB-1147,small_airport
 GB-1148,GB,51.20833,0.00717,206,Homefield Farm / Edenbridge Airstrip,553800,GB-1148,small_airport,Homefield Farm / Edenbridge Airstrip,51.208332,0.007167,206,EU,GB,GB-ENG,,no,,,,,,,
 GB-1149,GB,54.1514,-1.42114,128,Dishforth Village Airfield,553801,GB-1149,small_airport,Dishforth Village Airfield,54.151402,-1.421142,128,EU,GB,GB-ENG,"Thirsk, North Yorkshire",no,,,,,,,
 GB-1150,GB,54.0,-2.9,17,Middleton Sands Microlight,553802,GB-1150,small_airport,Middleton Sands Microlight,54,-2.9,17,EU,GB,GB-ENG,,no,,,,,,,
-GB-1151,GB,51.394,-1.30116,255,Newbury Racecourse Airstrip,553805,GB-1151,closed,Newbury Racecourse Airstrip,51.394,-1.30116,255,EU,GB,GB-ENG,"Newbury, Berkshire",no,,,,,,,
+GB-1151,GB,51.394,-1.30116,255,Newbury Racecourse Airstrip,553805,GB-1151,heliport,Newbury Racecourse Airstrip,51.394,-1.30116,255,EU,GB,GB-ENG,"Newbury, Berkshire",no,,,,,,,
 GB-1152,GB,53.84583,-1.3205,210,Hazlewood Gallop / Tadcaster Airfield,553884,GB-1152,small_airport,Hazlewood Gallop / Tadcaster Airfield,53.845833,-1.3205,210,EU,GB,GB-ENG,"Tadcaster, North Yorkshire",no,,,,,,,
 GB-1153,GB,52.242,0.369,,Newmarket Heath / Rowley Mile Airstrip,553886,GB-1153,small_airport,Newmarket Heath / Rowley Mile Airstrip,52.242,0.369,,EU,GB,GB-ENG,"Newmarket, Suffolk",no,,,,,,,
 GB-1154,GB,54.25299,-0.4132,323,Scarborough Farm,553887,GB-1154,closed,Scarborough Farm,54.252988,-0.4132,323,EU,GB,GB-ENG,,no,,,,,,,
@@ -30076,7 +30076,6 @@ GB-1332,GB,53.40828,-0.59046,220,RAF Hemswell,599132,GB-1332,closed,RAF Hemswell
 GB-1333,GB,54.64406,-2.69249,404,Clifton Dykes Heliport,599256,GB-1333,heliport,Clifton Dykes Heliport,54.644062,-2.692487,404,EU,GB,GB-ENG,"Penrith, Cumbria",no,,,,,,,Haversheaf Hall
 GB-1334,GB,54.49067,-6.10384,115,RAF Long Kesh,599308,GB-1334,closed,RAF Long Kesh,54.490669,-6.103835,115,EU,GB,GB-NIR,"Maze, County Down",no,,,,,,https://en.wikipedia.org/wiki/RAF_Long_Kesh,
 GB-1335,GB,54.49328,-6.09774,118,Lisburn Heliport,599309,GB-1335,heliport,Lisburn Heliport,54.49328,-6.097745,118,EU,GB,GB-NIR,"Lisburn, County Down",no,,,,,,,
-GB-1336,GB,53.13889,-0.00056,39,(Duplicate)East Kirkby Airfield,599921,GB-1336,closed,(Duplicate)East Kirkby Airfield,53.13889,-0.00056,39,EU,GB,GB-ENG,East Kirkby,no,,,,,https://lincsaviation.co.uk,https://en.m.wikipedia.org/wiki/Lincolnshire_Aviation_Heritage_Centre?utm_source=chatgpt.com,RAF East Kirkby; Lincolnshire Aviation Heritage Centre; Bomber Command; Avro Lancaster NX611 “Just Jane”; Mosquito HJ711; East Lindsey; WW2 airfield; museum; heritage.
 GB-1337,GB,53.13167,-0.18444,33,RAF Woodhall Spa,599951,GB-1337,closed,RAF Woodhall Spa,53.131667,-0.18444,33,EU,GB,GB-ENG,"East Linsdey, Lincolnshire",no,,,,,https://www.lincstrust.org.uk/get-involved/top-reserves/woodhall-spa-airfield,https://en.wikipedia.org/wiki/RAF_Woodhall_Spa,"Tattershall Thorpe, No. 617 Squadron, Dambusters, Bristol Bloodhound Missile site, Thorpe Camp Visitor Centre, Lincolnshire Wildlife Trust, RAF Coningsby satellite"
 GB-1338,GB,51.74216,-0.78182,,Chequers Helicopter Landing Ground,600636,GB-1338,heliport,Chequers Helicopter Landing Ground,51.742163,-0.781822,,EU,GB,GB-ENG,"Ellesborough, Bucks.",no,,,,,,,
 GB-1339,GB,51.55485,-0.48322,112,Uxbridge Business Park Heliport,602208,GB-1339,heliport,Uxbridge Business Park Heliport,51.554853,-0.483221,112,EU,GB,GB-ENG,"Uxbridge, Greater London",no,,,,,,,
@@ -30089,7 +30088,6 @@ GB-1345,GB,51.08235,-1.36822,350,Lainston House Hotel Heliport,602992,GB-1345,he
 GB-1346,GB,55.75889,-6.28806,0,Bowmore Flying Boat Station,603091,GB-1346,closed,Bowmore Flying Boat Station,55.758889,-6.288056,0,EU,GB,GB-SCT,"Isle of Islay, Argyll and Bute",no,,,,,,https://en.wikipedia.org/wiki/RAF_Bowmore,Bones Aviation ID X6BM
 GB-1347,GB,53.77328,-2.56938,249,Samlesbury Aerodrome,603999,GB-1347,closed,Samlesbury Aerodrome,53.773281,-2.569377,249,EU,GB,GB-ENG,"Balderstone, Lancashire",no,,,,,,https://en.wikipedia.org/wiki/Samlesbury_Aerodrome,BAE Systems
 GB-1348,GB,51.00076,-0.44494,94,Fowler's Field Airstrip,604408,GB-1348,small_airport,Fowler's Field Airstrip,51.000764,-0.444937,94,EU,GB,GB-ENG,"Billingshurst, West Sussex",no,,,,,,,
-GB-1349,GB,51.00076,-0.44494,,[Duplicate] Fowler's Field Airstrip,604409,GB-1349,closed,[Duplicate] Fowler's Field Airstrip,51.000764,-0.444937,,EU,GB,GB-ENG,Billingshurst,no,,,,,,,
 GB-1350,GB,57.39204,-2.38511,,Old Meldrum,604830,GB-1350,small_airport,Old Meldrum,57.39204,-2.385107,,EU,GB,GB-SCT,,no,,,,,,,
 GB-1351,GB,54.91174,-1.47294,121,Sunderland Airport,605698,GB-1351,closed,Sunderland Airport,54.911742,-1.472938,121,EU,GB,GB-ENG,Sunderland,no,,,,,,https://en.wikipedia.org/wiki/RAF_Usworth,"Sunderland, Usworth"
 GB-1352,GB,51.7652,-0.23716,254,de Havilland factory airfield,606862,GB-1352,closed,de Havilland factory airfield,51.765196,-0.237158,254,EU,GB,GB-ENG,Hatfield,no,,,,,,,
@@ -52499,7 +52497,7 @@ OR69,US,44.0471,-123.076,498,Sacred Heart General Hospital Heliport,23919,OR69,h
 OR70,US,44.8596,-117.088,2577,Pine Valley Airport,23920,OR70,small_airport,Pine Valley Airport,44.8596,-117.087997,2577,NA,US,US-OR,Halfway,no,,,OR70,OR70,,,
 OR71,US,45.2506,-122.766,195,Columbia Aviation Heliport,23921,OR71,heliport,Columbia Aviation Heliport,45.250599,-122.765999,195,NA,US,US-OR,Aurora,no,,,OR68,OR68,,,
 OR72,US,45.44189,-122.32362,620,Fly JLA Airport,23922,OR72,small_airport,Fly JLA Airport,45.441893,-122.323619,620,NA,US,US-OR,Boring,no,,,OR72,OR72,,,Krueger
-OR73,US,42.77876,-123.73456,3808,Calvert Peak Airport,23923,OR73,small_airport,Calvert Peak Airport,42.778765,-123.734557,3808,NA,US,US-OR,Glendale,no,,,OR73,OR73,,,
+OR73,US,42.77876,-123.73456,3808,Calvert Peak Airport,23923,OR73,closed,Calvert Peak Airport,42.778765,-123.734557,3808,NA,US,US-OR,Glendale,no,,,,,,,OR73
 OR74,US,42.70168,-123.80641,450,Winkle Bar Airport,23924,OR74,small_airport,Winkle Bar Airport,42.701677,-123.806412,450,NA,US,US-OR,Agness,no,,,OR74,OR74,,,
 OR75,US,44.84662,-116.89869,1860,Brownlee Heliport,23925,OR75,heliport,Brownlee Heliport,44.8466197854,-116.898694038,1860,NA,US,US-OR,Brownlee Village,no,,,OR75,OR75,,https://en.wikipedia.org/wiki/Brownlee_Heliport#Heliport,
 OR77,US,44.80257,-123.15568,175,Faust Field Airport,23927,OR77,closed,Faust Field Airport,44.802565,-123.155677,175,NA,US,US-OR,Independence,no,,,,,,,OR77
@@ -69531,7 +69529,7 @@ US-11027,US,45.9731,-95.5761,1354,Whiskey Lake Seaplane Base,15821,US-11027,clos
 US-11028,US,47.58785,-90.82341,790,Tofte Airport,15822,US-11028,closed,Tofte Airport,47.587851,-90.823407,790,NA,US,US-MN,Tofte,no,,,,,,,"9MN9, Cathedral of the Pines, Gervais"
 US-11029,US,37.84167,-93.16961,1050,Urbana Area Medical Heliport,15830,US-11029,closed,Urbana Area Medical Heliport,37.841669,-93.169615,1050,NA,US,US-MO,Urbana,no,,,,,,,9MO7
 US-1103,US,36.61121,-96.09789,1000,Viskup Family Field,330959,US-1103,small_airport,Viskup Family Field,36.611206,-96.097895,1000,NA,US,US-OK,Bartlesville,no,,,0OK2,0OK2,,,
-US-11030,US,45.7581,-111.083,4550,Monger Airport,15833,US-11030,closed,Monger Airport,45.758099,-111.083,4550,NA,US,US-MT,Bozeman,no,,,,,,,"9MT8, 9MT8, 9MT8"
+US-11030,US,45.7581,-111.083,4550,Monger Airport,15833,US-11030,closed,Monger Airport,45.758099,-111.083,4550,NA,US,US-MT,Bozeman,no,,,,,,,9MT8
 US-11031,US,36.50884,-76.66539,75,Jiles Field,15845,US-11031,closed,Jiles Field,36.508843,-76.665387,75,NA,US,US-NC,Gates,no,,,,,,,"9NC4, 9NC4, 9NC4"
 US-11032,US,34.27881,-78.16122,60,Sandy Run Acres Airport,15847,US-11032,closed,Sandy Run Acres Airport,34.27881,-78.16122,60,NA,US,US-NC,Maco,no,,,,,,,9NC6
 US-11033,US,41.3383,-96.08853,1250,Bates Airpark,15857,US-11033,closed,Bates Airpark,41.338299,-96.088529,1250,NA,US,US-NE,Omaha,no,,,,,,,9NE6
@@ -80086,7 +80084,7 @@ US-9610,US,48.8319,-94.7044,1060,Baudette Flying Service Seaplane Base,8001,US-9
 US-9611,US,42.9398,-76.1149,1380,Station 241 Heliport,8010,US-9611,closed,Station 241 Heliport,42.939804,-76.114899,1380,NA,US,US-NY,Syracuse,no,,,,,,,16NY
 US-9612,US,41.3542,-81.7082,780,Lutheran Hospital Heliport,8011,US-9612,closed,Lutheran Hospital Heliport,41.354198,-81.708199,780,NA,US,US-OH,Cleveland,no,,,,,,,16OH
 US-9613,US,35.46199,-97.19682,1160,Lower Forty Airport,8013,US-9613,closed,Lower Forty Airport,35.461992,-97.196824,1160,NA,US,US-OK,Harrah,no,,,,,,,16OK
-US-9614,US,44.1476,-123.06,388,Papé Bros Inc Heliport,8014,US-9614,closed,Papé Bros Inc Heliport,44.147598,-123.059998,388,NA,US,US-OR,Coburg,no,,,,,,,"16OR, 16OR, 16OR"
+US-9614,US,44.1476,-123.06,388,Papé Bros Inc Heliport,8014,US-9614,closed,Papé Bros Inc Heliport,44.147598,-123.059998,388,NA,US,US-OR,Coburg,no,,,,,,,16OR
 US-9615,US,32.263,-98.11061,1300,Ratliff Airport,8023,US-9615,closed,Ratliff Airport,32.263002,-98.110609,1300,NA,US,US-TX,Stephenville,no,,,,,,,16TX
 US-9616,US,39.1501,-78.2164,800,Smith Heliport,8024,US-9616,closed,Smith Heliport,39.150101,-78.2164,800,NA,US,US-VA,Winchester,no,,,,,,,16VA
 US-9617,US,37.9537,-122.33728,85,Doctors Medical Center Heliport,8034,US-9617,closed,Doctors Medical Center Heliport,37.953698,-122.337275,85,NA,US,US-CA,San Pablo,no,,,,,,,"17CA, Brookside Hospital"
