@@ -260,6 +260,8 @@ jobs:
               root_manifest_path.write_text(json.dumps(root_manifest, indent=2) + "\n")
               nav_path.write_text(json.dumps(nav, indent=2) + "\n")
           PY
+      - name: Enforce app manifest rights gate (fail closed)
+        run: python scripts/enforce_app_manifest_rights.py
       - name: Publish generated worldwide navigation CSVs and metadata
         run: |
           git config user.name "github-actions[bot]"

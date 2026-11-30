@@ -29,6 +29,8 @@ jobs:
       - name: Register manifest
         if: ${{ hashFiles('data/ofma_vfr_points.csv') != '' }}
         run: python scripts/register_ofma_vfr_points_manifest.py
+      - name: Enforce app manifest rights gate (fail closed)
+        run: python scripts/enforce_app_manifest_rights.py
       - name: Commit updates
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
