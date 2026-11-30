@@ -58,9 +58,21 @@ def parse_idx(text):
     return rows
 
 
-def gfs(now, fhour, res):
+def fetch_field(stem, rows, i):
     import pygrib  # noqa: imported here so the imagery part still runs without it
 
+    start = rows[i][0]
+    end = rows[i + 1][0] - 1 if i + 1 < len(rows) else ""
+    raw, _ = http(f"{AWS}/{stem}", headers={"Range": f"bytes={start}-{end}"})
+    msg = pygrib.fromstring(raw)
+    a = np.asarray(msg.values, dtype=np.float32)
+    lats = msg.latlons()[0][:, 0]
+    if lats[0] < lats[-1]:
+        a = a[::-1]
+    return np.roll(a, a.shape[1] // 2, axis=1)  # 0..360 -> -180..180
+
+
+def gfs(now, fhour, res):
     for c in cycles(now):
         stem = f"gfs.{c:%Y%m%d}/{c:%H}/atmos/gfs.t{c:%H}z.pgrb2.{res}.f{fhour:03d}"
         try:
@@ -74,19 +86,69 @@ def gfs(now, fhour, res):
             hit = [i for i, (_, line) in enumerate(rows) if pat in line]
             if not hit:
                 raise RuntimeError(f"{key} not in {stem}.idx")
-            i = hit[0]
-            start = rows[i][0]
-            end = rows[i + 1][0] - 1 if i + 1 < len(rows) else ""
-            raw, _ = http(f"{AWS}/{stem}", headers={"Range": f"bytes={start}-{end}"})
-            msg = pygrib.fromstring(raw)
-            a = np.asarray(msg.values, dtype=np.float32)
-            lats = msg.latlons()[0][:, 0]
-            if lats[0] < lats[-1]:
-                a = a[::-1]
-            grids[key] = np.roll(a, a.shape[1] // 2, axis=1)  # 0..360 -> -180..180
+            a = grids[key] = fetch_field(stem, rows, hit[0])
             print(f"  {key}: {a.shape} min {np.nanmin(a):.1f} max {np.nanmax(a):.1f}")
-        return c, grids
+        return c, grids, stem, rows
     raise RuntimeError("no recent GFS cycle found")
+
+
+VOL_DZ_KM, VOL_NZ, VOL_COLS = 0.5, 28, 4          # 0-14 km in 0.5 km slices, atlas 4 slices wide
+CONDENSATE = {"CLMR": 1.0, "ICMR": 1.0, "SNMR": 0.5}  # cloud water, cloud ice, snow (weighted)
+
+
+def half_res(a):
+    """0.25 deg -> 0.5 deg keeping the larger value (thin cloud is not averaged away)."""
+    rows = np.maximum(a[:-1:2], a[1::2])
+    rows = np.vstack([rows, a[-1:]])
+    return np.maximum(rows[:, 0::2], rows[:, 1::2])
+
+
+def cloud_volume(stem, rows, out):
+    """3D cloud condensate on a regular altitude grid, from GFS isobaric levels and their geopotential height."""
+    from concurrent.futures import ThreadPoolExecutor
+    import re
+
+    levels = {}
+    for i, (_, line) in enumerate(rows):
+        m = re.search(r":(CLMR|ICMR|SNMR|HGT):(\d+) mb:", line)
+        if m and 150 <= int(m.group(2)) <= 1000:
+            levels.setdefault(int(m.group(2)), {})[m.group(1)] = i
+    use = sorted(p for p, v in levels.items() if "HGT" in v and "CLMR" in v and "ICMR" in v)
+    if len(use) < 8:
+        raise RuntimeError(f"only {len(use)} pressure levels with cloud water, ice and height")
+
+    def level(p):
+        v = levels[p]
+        q = sum(w * half_res(np.nan_to_num(fetch_field(stem, rows, v[k]))) for k, w in CONDENSATE.items() if k in v)
+        return p, half_res(fetch_field(stem, rows, v["HGT"])), np.maximum(q, 0)
+
+    with ThreadPoolExecutor(8) as ex:
+        got = sorted(ex.map(level, use), key=lambda r: -r[0])   # surface (1000 mb) first, height increasing
+    hgt = np.stack([g[1] for g in got])            # (L, ny, nx) metres
+    lq = np.log10(np.stack([g[2] for g in got]) + 1e-9)
+    L, ny, nx = hgt.shape
+    vol = np.zeros((VOL_NZ, ny, nx), np.uint8)
+    for k in range(VOL_NZ):
+        z = (k + 0.5) * VOL_DZ_KM * 1000
+        j = np.clip((hgt <= z).sum(0) - 1, 0, L - 2)
+        h0 = np.take_along_axis(hgt, j[None], 0)[0]
+        h1 = np.take_along_axis(hgt, j[None] + 1, 0)[0]
+        t = np.clip((z - h0) / np.maximum(h1 - h0, 1), 0, 1)
+        v = np.take_along_axis(lq, j[None], 0)[0] * (1 - t) + np.take_along_axis(lq, j[None] + 1, 0)[0] * t
+        vol[k] = np.clip((v + 6) / 3 * 255, 0, 255).round().astype(np.uint8)   # 0 = 1e-6 kg/kg or less, 255 = 1e-3
+    rows_n = -(-VOL_NZ // VOL_COLS)
+    atlas = np.zeros((rows_n * ny, VOL_COLS * nx), np.uint8)
+    for k in range(VOL_NZ):
+        r, c = divmod(k, VOL_COLS)
+        atlas[r * ny:(r + 1) * ny, c * nx:(c + 1) * nx] = vol[k]
+    Image.fromarray(atlas, "L").save(out / "clouds3d.png", optimize=True)
+    filled = (vol > 50).mean()
+    print(f"clouds3d.png: {L} levels {use[0]}-{use[-1]} mb -> {VOL_NZ} x {ny} x {nx}, {filled:.1%} cloudy voxels")
+    return {"file": "clouds3d.png", "nx": nx, "ny": ny, "nz": VOL_NZ, "cols": VOL_COLS, "dzKm": VOL_DZ_KM,
+            "topKm": VOL_NZ * VOL_DZ_KM, "pressureLevelsMb": use,
+            "encoding": "value/255*3 - 6 = log10(condensate kg/kg); condensate = cloud water + cloud ice + 0.5 x snow; "
+                        "slices bottom-up, atlas row-major, 0.5 deg grid lon -180..180, lat 90..-90; "
+                        "heights from GFS geopotential height of each pressure level"}
 
 
 def gibs(layer, w, h, time=None):
@@ -129,11 +191,11 @@ def main():
 
     try:
         try:
-            cyc, g = gfs(now, a.fhour, "0p25")
+            cyc, g, stem, rows = gfs(now, a.fhour, "0p25")
             res = 0.25
         except Exception as e:
             print(f"0p25 failed ({e}); trying 1p00")
-            cyc, g = gfs(now, a.fhour, "1p00")
+            cyc, g, stem, rows = gfs(now, a.fhour, "1p00")
             res = 1.0
         rgb = np.stack([g["low"], g["mid"], g["high"]], -1)
         Image.fromarray(np.clip(np.nan_to_num(rgb) * 2.55, 0, 255).round().astype(np.uint8)).save(out / "clouds.png", optimize=True)
@@ -151,6 +213,13 @@ def main():
             "encoding": {"clouds.png": "R low, G mid, B high cloud cover, value/2.55 = %",
                          "wind250.png": "R = u+128, G = v+128 (m/s, 250 hPa), B = speed m/s"},
         }
+        try:
+            if res == 0.25:
+                meta["layers"]["gfs"]["volume"] = cloud_volume(stem, rows, out)
+                meta["layers"]["gfs"]["files"].append("clouds3d.png")
+        except Exception as e:
+            print(f"3D cloud volume failed: {e}")
+            meta["errors"].append(f"clouds3d: {e}")
     except Exception as e:
         print(f"GFS failed: {e}")
         meta["errors"].append(f"gfs: {e}")
