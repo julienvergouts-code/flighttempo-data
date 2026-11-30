@@ -449,8 +449,8 @@
    "region": "EE",
    "file": "EE.json.gz",
    "featureCount": 115,
-   "sizeBytes": 19439,
-   "sha256": "d823f94d8a069ccbb8eddeaa106e3d954df7ea6d2b4c1df89ded47457ce0ee3e",
+   "sizeBytes": 19445,
+   "sha256": "add69e6ec3290b445a446d32d606e026bc56978860ecdcc0ced33d8af02d2643",
    "types": {
     "SPORT": 6,
     "R": 57,
@@ -466,11 +466,11 @@
   {
    "region": "ES",
    "file": "ES.json.gz",
-   "featureCount": 574,
-   "sizeBytes": 104752,
-   "sha256": "d60cb02df6e3ba55d735bd861d73581eb601ae9b5faa317219f2709251b91fc4",
+   "featureCount": 573,
+   "sizeBytes": 104858,
+   "sha256": "a2f89e14c979cd6a3b9f329fa10335dc556d0a94f95c56cccc0ace62b17fd8d9",
    "types": {
-    "TMA": 199,
+    "TMA": 197,
     "TSA": 8,
     "D": 103,
     "R": 50,
@@ -483,7 +483,7 @@
     "ATZ": 49,
     "OTHER": 5,
     "P": 12,
-    "VFR_SECTOR": 2,
+    "VFR_SECTOR": 3,
     "TRA": 9
    }
   },
@@ -524,9 +524,9 @@
   {
    "region": "GB",
    "file": "GB.json.gz",
-   "featureCount": 1189,
-   "sizeBytes": 296564,
-   "sha256": "3b8ed649f926dff29914edb8abd1c36c38ee962c50abd3aaf24d7cd72c982fa9",
+   "featureCount": 1184,
+   "sizeBytes": 295569,
+   "sha256": "d8fb94f83f04df661a0bac5859986b1417b818bedb4b30ee54985da4c0136ce4",
    "types": {
     "TMZ": 36,
     "TMA": 31,
@@ -534,13 +534,13 @@
     "D": 205,
     "CTA": 297,
     "MATZ": 50,
-    "ATZ": 108,
+    "ATZ": 110,
     "WARNING": 111,
     "GLIDING": 37,
     "R": 36,
-    "CTR": 32,
+    "CTR": 30,
     "RMZ": 4,
-    "OTHER": 7,
+    "OTHER": 2,
     "P": 2
    }
   },
@@ -558,6 +558,16 @@
     "P": 1,
     "ATZ": 2,
     "CTR": 4
+   }
+  },
+  {
+   "region": "GG",
+   "file": "GG.json.gz",
+   "featureCount": 1,
+   "sizeBytes": 941,
+   "sha256": "9de2d4e1030f12c7f71767e3b2947f10aaaeec74b2da6f7c7eb413e18ae0651e",
+   "types": {
+    "ATZ": 1
    }
   },
   {
@@ -705,11 +715,11 @@
   {
    "region": "IS",
    "file": "IS.json.gz",
-   "featureCount": 55,
-   "sizeBytes": 11681,
-   "sha256": "9ce2efb034191f21c7652ff03ede0b622c8ad0dc5540488e952e92c5a18d3097",
+   "featureCount": 54,
+   "sizeBytes": 11617,
+   "sha256": "2cbfee3d82c71889a88d78ddf4d57e99ee8d104ccd1915fd5021590927b2ab6d",
    "types": {
-    "D": 37,
+    "D": 36,
     "TMA": 4,
     "CTR": 3,
     "GLIDING": 4,
@@ -717,6 +727,16 @@
     "ATZ": 3,
     "P": 1,
     "R": 1
+   }
+  },
+  {
+   "region": "JE",
+   "file": "JE.json.gz",
+   "featureCount": 2,
+   "sizeBytes": 547,
+   "sha256": "c876350a7f92a512dc3af891c94732f6e61d16c30d39bace76bb73a7bb4cbcc7",
+   "types": {
+    "CTR": 2
    }
   },
   {
@@ -1107,14 +1127,14 @@
   {
    "region": "NO",
    "file": "NO.json.gz",
-   "featureCount": 599,
-   "sizeBytes": 69396,
-   "sha256": "96811737fab535e69ea5cb2a96f737fd7261e559b366e9c30a6568655cb60b83",
+   "featureCount": 597,
+   "sizeBytes": 69233,
+   "sha256": "4e8f7e9980f7e43df13e5ecd524861dec67bf7d4e714597e519be038d12ee488",
    "types": {
     "CTA": 40,
     "R": 50,
     "MTA": 146,
-    "D": 115,
+    "D": 113,
     "TIZ": 35,
     "TIA": 19,
     "TMA": 93,
@@ -1522,17 +1542,17 @@
    "region": "US",
    "file": "US.json.gz",
    "featureCount": 7672,
-   "sizeBytes": 5887063,
-   "sha256": "20aa92e65f47fa646d9fcaa252929b5283a1dad6dc8b08d2a7d66c1bd5b62583",
+   "sizeBytes": 5882815,
+   "sha256": "f95a59a3f0a772dd1568de4549224ea02091690d830afbd3f1160612ea208281",
    "types": {
-    "R": 487,
-    "CTR": 1287,
     "CTA": 4336,
-    "SPORT": 682,
+    "CTR": 1287,
     "MTA": 597,
-    "PROTECTED": 13,
-    "ALERT": 48,
+    "SPORT": 682,
+    "R": 487,
     "WARNING": 215,
+    "ALERT": 48,
+    "PROTECTED": 13,
     "P": 7
    }
   },
