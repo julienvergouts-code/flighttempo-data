@@ -442,6 +442,12 @@ jobs:
                   obj = json.loads(path.read_text(encoding="utf-8"))
                   count = len(obj.get("features", []))
                   assert count == dataset["recordCount"], f"GeoJSON feature count mismatch: {path}"
+              elif dataset.get("liveData"):
+                  # Live layers (SIGMETs): the manifest path is a descriptor; the data itself is
+                  # replaced on a release every 30 min, so there is no fixed record count to check.
+                  obj = json.loads(path.read_text(encoding="utf-8"))
+                  assert obj.get("liveUrl") and obj.get("maxAgeMinutes"), f"Live descriptor incomplete: {path}"
+                  count = "live"
               elif path.suffix == ".json":
                   obj = json.loads(path.read_text(encoding="utf-8"))
                   if dataset.get("id") == "ofma_airspace":
