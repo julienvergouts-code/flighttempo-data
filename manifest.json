@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "julienvergouts-code/flighttempo-data",
-  "generatedAtUtc": "2026-11-30T15:44:28.131457+00:00",
+  "generatedAtUtc": "2026-11-30T19:23:20.272906+00:00",
   "purpose": "FlightTempo development and distribution of aviation datasets whose source-specific commercial reuse rights are verified; not an operational navigation database.",
   "rules": {
     "datasetMetaRequired": true,
@@ -190,18 +190,6 @@
       "recordCount": 70291
     },
     {
-      "id": "faa-prn-notams",
-      "path": "airspace/faa_prn_notams.json",
-      "source": "FAA PRN KICZ NOTAM index",
-      "airacCycle": null,
-      "effectiveDate": null,
-      "expiryDate": null,
-      "sha256": "d6740815129124324e24443cea19ffd9c4038b6b4e8b6cf36820eae0e1e7639d",
-      "licenceStatus": "FAA_public_information_reference_currentness_unverified",
-      "coverage": "FAA-published international prohibition/restriction notice references",
-      "recordCount": 16
-    },
-    {
       "id": "easa-safety-directives",
       "path": "airspace/advisories/easa_safety_directives.json",
       "source": "EASA Safety Directives SD-2021-02 and SD-2021-03",
@@ -212,6 +200,18 @@
       "licenceStatus": "EASA_source_acknowledgement",
       "coverage": "Operator-scope-specific safety directives for FIR Minsk (UMMV)",
       "recordCount": 2
+    },
+    {
+      "id": "faa-prn-notams",
+      "path": "airspace/faa_prn_notams.json",
+      "source": "FAA PRN KICZ NOTAM index",
+      "airacCycle": null,
+      "effectiveDate": null,
+      "expiryDate": null,
+      "sha256": "0f41b0ae5286e7330fd8e58fbd50bba5749e4579e8380f895e68bb0411253dd1",
+      "licenceStatus": "FAA_public_information_reference_currentness_unverified",
+      "coverage": "FAA-published international prohibition/restriction notice references",
+      "recordCount": 16
     }
   ]
 }
