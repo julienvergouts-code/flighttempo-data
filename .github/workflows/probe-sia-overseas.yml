@@ -1,0 +1,19 @@
+name: Probe SIA overseas eAIPs (dry run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parse RUN, PAC-P, PAC-N and CAR-SAM-NAM ENR pages with the France parser (publishes nothing)
+        run: python scripts/probe_sia_overseas_enr.py
