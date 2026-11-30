@@ -55,6 +55,8 @@ jobs:
           assert data["records"], "FAA PRN page returned no KICZ records"
           print("KICZ records:", len(data["records"]))
           PY
+      - name: Enforce app manifest rights gate (fail closed)
+        run: python scripts/enforce_app_manifest_rights.py
       - name: Commit FAA airspace reference data
         run: |
           git config user.name "github-actions[bot]"

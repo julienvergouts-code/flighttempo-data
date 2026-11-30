@@ -63,6 +63,8 @@ jobs:
           assert manifest["statistics"].get("globalAirlineDirectory") == len(data["records"])
           print(f"Validated {len(ids)} airline records ({len(raw)} bytes)")
           PY
+      - name: Enforce app manifest rights gate (fail closed)
+        run: python scripts/enforce_app_manifest_rights.py
       - name: Commit refreshed airline directory
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
