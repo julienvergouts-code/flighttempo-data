@@ -8,21 +8,21 @@
   "headerStruct": "<4sHHIIII",
   "nodeStruct": "<iiIHH",
   "edgeStruct": "<IIIHBBII",
-  "nodeCount": 59073,
+  "nodeCount": 62299,
   "airwayNodeCount": 30130,
-  "airportNodeCount": 28947,
+  "airportNodeCount": 32173,
   "airwayEdgeCount": 70291,
-  "airportConnectorEdgeCount": 86410,
-  "edgeCount": 156701,
+  "airportConnectorEdgeCount": 96078,
+  "edgeCount": 166369,
   "lowAirwayEdgeCount": 37195,
   "highAirwayEdgeCount": 33096,
   "source": "ptsmonteiro/x-plane-navdata legacy AWY640, with FlightTempo OurAirports airport connectors",
   "sourceCycleToken": "2012.08",
   "airacCycle": null,
   "licenceStatus": "GPL-3.0_derived_data; source attribution and full GPL notice retained",
-  "sha256": "bf2ce08daae0df7818d9afea17765a92f7ddf3369ffc2842bfa2ebfda3f56b39",
-  "sizeBytes": 7665684,
-  "generatedAtUtc": "2026-11-30T15:17:45.305992+00:00",
+  "sha256": "ba659a8398e40b7f8d2e094da4e1a483eda7d39114136522fc7843063ee2f782",
+  "sizeBytes": 8231507,
+  "generatedAtUtc": "2026-11-30T22:17:32.308346+00:00",
   "routeSmokeTests": [
     {
       "from": "EBBR",
@@ -44,7 +44,7 @@
         "R211",
         "V15"
       ],
-      "expandedNodes": 1998
+      "expandedNodes": 2057
     },
     {
       "from": "EBBR",
@@ -60,7 +60,7 @@
         "UL603",
         "UL605"
       ],
-      "expandedNodes": 154
+      "expandedNodes": 159
     },
     {
       "from": "LFPG",
@@ -79,7 +79,7 @@
         "UL856",
         "T103"
       ],
-      "expandedNodes": 322
+      "expandedNodes": 331
     },
     {
       "from": "EBLG",
@@ -114,7 +114,7 @@
         "UL612",
         "UL995"
       ],
-      "expandedNodes": 368
+      "expandedNodes": 374
     }
   ],
   "connectorPolicy": {
