@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "julienvergouts-code/flighttempo-data",
-  "generatedAtUtc": "2026-12-01T03:20:47.606280+00:00",
+  "generatedAtUtc": "2026-12-01T22:33:32.674952+00:00",
   "purpose": "FlightTempo development and distribution of aviation datasets whose source-specific commercial reuse rights are verified; not an operational navigation database.",
   "rules": {
     "datasetMetaRequired": true,
@@ -208,7 +208,7 @@
       "airacCycle": null,
       "effectiveDate": null,
       "expiryDate": null,
-      "sha256": "f5b9ec9a19d19cd52a1e4e157a738c577b03a7bea41d3cd133e298c3fa2dac7d",
+      "sha256": "812c7c48b66a5d2dd50dad81511a4f8d78cce1a9c85644acf36047b6e9112d19",
       "licenceStatus": "FAA_public_information_reference_currentness_unverified",
       "coverage": "FAA-published international prohibition/restriction notice references",
       "recordCount": 16
