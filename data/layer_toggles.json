@@ -3,15 +3,16 @@
   "note": "App-facing layers. Each layer groups manifest datasets under one on/off toggle. The app may switch a layer off or on only when userToggle is true; a layer whose datasets are blocked here (rights gate, owner decision, test phase) cannot be switched on from the app.",
   "layers": [
     {"id": "airports", "label": "Airports and runways", "group": "reference", "datasets": ["ourairports_airports", "runways", "airport_timezones"], "defaultOn": true},
-    {"id": "navaids_current", "label": "VOR / NDB / DME (current: FAA, France)", "group": "navigation", "datasets": ["faa_nasr_navaids", "sia_france_navaids", "ourairports_navaids"], "defaultOn": true},
-    {"id": "fixes_current", "label": "Waypoints (current: FAA, France)", "group": "navigation", "datasets": ["faa_nasr_fixes", "sia_france_fixes"], "defaultOn": true},
-    {"id": "airways_current", "label": "Airways (current: FAA, France)", "group": "navigation", "datasets": ["faa_nasr_airway_segments", "sia_france_airway_segments"], "defaultOn": true},
+    {"id": "navaids_current", "label": "VOR / NDB / DME (current: FAA, France incl. overseas, OFMA Europe)", "group": "navigation", "datasets": ["faa_nasr_navaids", "sia_france_navaids", "sia_overseas_navaids", "ofma_navaids", "ourairports_navaids"], "defaultOn": true},
+    {"id": "fixes_current", "label": "Waypoints (current: FAA, France incl. overseas)", "group": "navigation", "datasets": ["faa_nasr_fixes", "sia_france_fixes", "sia_overseas_fixes"], "defaultOn": true},
+    {"id": "airways_current", "label": "Airways (current: FAA, France incl. overseas)", "group": "navigation", "datasets": ["faa_nasr_airway_segments", "sia_france_airway_segments", "sia_overseas_airway_segments"], "defaultOn": true},
+    {"id": "fra_points_eurocontrol", "label": "Free Route points, Europe (EUROCONTROL, test phase)", "group": "navigation", "datasets": ["eurocontrol_fra_points"], "defaultOn": true, "fallbackFor": ["fixes_current"], "note": "Personal use only. The app downloads the workbook from eurocontrol.int; nothing is copied into this repository. Switch off before any paid release."},
     {"id": "navigation_legacy_2012", "label": "World navaids, fixes and airways (2012 fallback)", "group": "navigation", "datasets": ["flightgear_navaids", "flightgear_fixes", "flightgear_airway_segments"], "defaultOn": true, "fallbackFor": ["navaids_current", "fixes_current", "airways_current"], "note": "Cycle 2012.08. Use only where no current layer covers the area."},
     {"id": "corridor_graph_2012", "label": "Route corridor graph (2012)", "group": "routing", "datasets": ["world_corridor_graph"], "defaultOn": true},
     {"id": "procedures", "label": "SIDs and STARs (FAA, France)", "group": "procedures", "datasets": ["sids", "stars", "france_sia_sid_star_legs"], "defaultOn": true},
     {"id": "approaches", "label": "Approaches", "group": "procedures", "datasets": ["approaches"], "defaultOn": false},
     {"id": "vfr_points", "label": "VFR reporting points (FAA, OFMA)", "group": "vfr", "datasets": ["faa_vfr_reporting_points", "ofma_ofmx_vfr_reference_points"], "defaultOn": true},
-    {"id": "airspace_verified", "label": "Airspace: CTR, TMA, restricted (OFMA, France)", "group": "airspace", "datasets": ["ofma_airspace", "sia_france_airspace"], "defaultOn": true},
+    {"id": "airspace_verified", "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas)", "group": "airspace", "datasets": ["ofma_airspace", "sia_france_airspace", "sia_overseas_airspace"], "defaultOn": true},
     {"id": "airspace_openaip", "label": "Airspace: rest of world (openAIP, test phase)", "group": "airspace", "datasets": ["openaip_airspace"], "defaultOn": true, "fallbackFor": ["airspace_verified"], "note": "Non-commercial licence. Switch off before any paid release."},
     {"id": "navaids_openaip", "label": "VOR / NDB / DME, rest of world (openAIP, test phase)", "group": "navigation", "datasets": ["openaip_navaids"], "defaultOn": true, "fallbackFor": ["navaids_current"], "note": "Non-commercial licence. Switch off before any paid release."},
     {"id": "vfr_points_openaip", "label": "VFR reporting points, rest of world (openAIP, test phase)", "group": "vfr", "datasets": ["openaip_reporting_points"], "defaultOn": true, "fallbackFor": ["vfr_points"], "note": "Non-commercial licence. Includes the compulsory flag."},
@@ -24,9 +25,9 @@
     {"id": "sigmets_world", "label": "SIGMETs, rest of world (live, test phase)", "group": "weather", "datasets": ["sigmets_international"], "defaultOn": true, "note": "Issued by other states' weather offices; commercial reuse terms not stated. Switch off before any paid release."}
   ],
   "priority": {
-    "airspace": ["sia_france_airspace", "ofma_airspace", "openaip_airspace"],
-    "navaids": ["faa_nasr_navaids", "sia_france_navaids", "ourairports_navaids", "flightgear_navaids"],
-    "fixes": ["faa_nasr_fixes", "sia_france_fixes", "flightgear_fixes"],
-    "airways": ["faa_nasr_airway_segments", "sia_france_airway_segments", "flightgear_airway_segments"]
+    "airspace": ["sia_france_airspace", "sia_overseas_airspace", "ofma_airspace", "openaip_airspace"],
+    "navaids": ["faa_nasr_navaids", "sia_france_navaids", "sia_overseas_navaids", "ofma_navaids", "ourairports_navaids", "flightgear_navaids"],
+    "fixes": ["faa_nasr_fixes", "sia_france_fixes", "sia_overseas_fixes", "eurocontrol_fra_points", "flightgear_fixes"],
+    "airways": ["faa_nasr_airway_segments", "sia_france_airway_segments", "sia_overseas_airway_segments", "flightgear_airway_segments"]
   }
 }

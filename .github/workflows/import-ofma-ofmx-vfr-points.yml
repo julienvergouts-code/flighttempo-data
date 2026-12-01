@@ -9,6 +9,9 @@ on:
       - "pipeline/import_ofma_ofmx_vfr_points.py"
       - "tests/test_import_ofma_ofmx_vfr_points.py"
       - "scripts/register_ofma_ofmx_vfr_points_manifest.py"
+      - "pipeline/import_ofma_ofmx_navaids.py"
+      - "scripts/register_ofma_navaids_manifest.py"
+      - "tests/test_import_ofma_ofmx_navaids.py"
       - "navigation_manifest.json"
       - "docs/ofma_ofmx_vfr_import.md"
       - ".github/workflows/import-ofma-ofmx-vfr-points.yml"
@@ -30,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests
-        run: python -m unittest discover -s tests -p 'test_import_ofma_ofmx_vfr_points.py' -v
+        run: python -m unittest discover -s tests -p 'test_import_ofma_ofmx_*.py' -v
       - name: Import every current OFMA catalogue region
         run: python pipeline/import_ofma_ofmx_vfr_points.py
       - name: Upload data and source packages for review
@@ -44,25 +47,41 @@ jobs:
             data/ofma_source_archives/*.zip
           if-no-files-found: error
           retention-days: 14
+      - name: Navaids (VOR, DME, NDB, TACAN) from the same OFMX packages (OFMA GUL, commercial tier)
+        id: navaids
+        # A failure here must not hold back the VFR points update; it is reported at the end of the job.
+        continue-on-error: true
+        run: python pipeline/import_ofma_ofmx_navaids.py
       - name: Register layer in shared navigation manifest
         run: python scripts/register_ofma_ofmx_vfr_points_manifest.py
+      - name: Register OFMA navaids in shared navigation manifest
+        run: python scripts/register_ofma_navaids_manifest.py
       - name: Validate generated VFR data and manifest
         run: python scripts/validate_vfr_data_artifacts.py
       - name: Enforce app manifest rights gate (fail closed)
         run: python scripts/enforce_app_manifest_rights.py
+      - name: Validate every downloadable CSV
+        run: python scripts/validate_navigation_csvs.py --manifest navigation_manifest.json
       - name: Publish generated database layer
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
-          if git diff --quiet -- data/ofma_ofmx_vfr_points.csv data/ofma_ofmx_vfr_points_meta.json navigation_manifest.json; then
+          for path in data/ofma_ofmx_vfr_points.csv data/ofma_ofmx_vfr_points_meta.json navigation/ofma navigation_manifest.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
             echo "No data changes."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/ofma_ofmx_vfr_points.csv data/ofma_ofmx_vfr_points_meta.json navigation_manifest.json
-            git commit -m "Update OFMA VFR reference points"
+            git commit -m "Update OFMA VFR reference points and navaids"
             if [ -n "${{ github.head_ref }}" ]; then
               git push origin "HEAD:${{ github.head_ref }}"
             else
               git push
             fi
           fi
+      - name: Report a navaids import failure
+        if: steps.navaids.outcome == 'failure'
+        run: |
+          echo "::error::The OFMA navaids import failed; the previous navaids stay published until their window ends."
+          exit 1

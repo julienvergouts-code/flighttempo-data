@@ -46,7 +46,8 @@ def build_layers(manifest: dict, config: dict) -> dict:
             "userToggle": toggle,
             "defaultOn": bool(spec.get("defaultOn")) and toggle,
             "tier": tier,
-            "recordCount": sum(int(d.get("recordCount") or 0) for d in live),
+            # Source-hosted layers (descriptorOnly) carry the row count of the file the app downloads.
+            "recordCount": sum(int(d.get("recordCount") or d.get("sourceRowCount") or 0) for d in live),
             "fallbackFor": spec.get("fallbackFor", []),
             "note": spec.get("note", ""),
         })

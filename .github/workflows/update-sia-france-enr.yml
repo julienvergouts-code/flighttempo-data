@@ -1,4 +1,4 @@
-name: Update France SIA fixes, navaids, airways and airspace
+name: Update France SIA fixes, navaids, airways and airspace (incl. overseas)
 
 on:
   workflow_dispatch:
@@ -9,6 +9,9 @@ on:
       - "scripts/sia_enr_parse.py"
       - "scripts/import_sia_france_enr.py"
       - "scripts/register_sia_france_manifest.py"
+      - "scripts/import_sia_overseas_enr.py"
+      - "scripts/register_sia_overseas_manifest.py"
+      - "tests/test_sia_overseas_enr.py"
       - "scripts/enforce_app_manifest_rights.py"
       - "tests/test_sia_enr_parse.py"
       - ".github/workflows/update-sia-france-enr.yml"
@@ -33,11 +36,18 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test the SIA parsers
-        run: python -m unittest discover -s tests -p 'test_sia_enr_parse.py' -v
+        run: python -m unittest discover -s tests -p 'test_sia_*enr*.py' -v
       - name: Import current SIA ENR data (skips cleanly when SIA is unreachable)
         run: python scripts/import_sia_france_enr.py
+      - name: Import the overseas eAIPs (Antilles/Guyane/SPM, New Caledonia/Wallis, Polynesia, Reunion/Mayotte)
+        id: overseas
+        # A failure here must not hold back the metropolitan update; it is reported at the end of the job.
+        continue-on-error: true
+        run: python scripts/import_sia_overseas_enr.py
       - name: Register SIA France datasets
         run: python scripts/register_sia_france_manifest.py
+      - name: Register SIA overseas datasets
+        run: python scripts/register_sia_overseas_manifest.py
       - name: Enforce commercial redistribution rights and cycle window
         run: python scripts/enforce_app_manifest_rights.py
       - name: Validate every downloadable CSV
@@ -48,7 +58,9 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add navigation/sia_france airspace/sia navigation_manifest.json
+          for path in navigation/sia_france airspace/sia navigation/sia_overseas airspace/sia_overseas navigation_manifest.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
           if git diff --cached --quiet; then
             echo "No SIA France ENR changes."
             exit 0
@@ -56,3 +68,8 @@ jobs:
           git commit -m "chore(navdata): update SIA France ENR fixes, navaids, airways and airspace [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Report an overseas import failure
+        if: steps.overseas.outcome == 'failure'
+        run: |
+          echo "::error::The SIA overseas import failed; the previous overseas data stays published until its window ends."
+          exit 1
