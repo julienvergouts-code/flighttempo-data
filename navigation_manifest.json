@@ -181,7 +181,7 @@
     "siaOverseasNavaids": true,
     "siaOverseasAirwaySegments": true,
     "siaOverseasAirspace": true,
-    "eurocontrolFraPoints": false
+    "eurocontrolFraPoints": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -1740,6 +1740,39 @@
       "status": "present_reference_dataset",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/sia_overseas/index.json",
       "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name."
+    },
+    {
+      "id": "eurocontrol_fra_points",
+      "path": "navigation/eurocontrol/fra_points_source.json",
+      "available": true,
+      "descriptorOnly": true,
+      "accessMode": "app_downloads_workbook_from_source",
+      "sizeBytes": 4473,
+      "sha256": "b9ac26b3a990113b8e6bb1e83ece166db741aa8b3a9a762a24a6512c6e581159",
+      "sourceRowCount": 10104,
+      "sourceRowCountsByArea": {
+        "ECAC": 10104,
+        "MUAC": 260
+      },
+      "sourceAirac": "2612",
+      "sourceProvider": "EUROCONTROL",
+      "sourceUrl": "https://www.eurocontrol.int/publication/free-route-airspace-fra-points-list-ecac-area",
+      "coverage": "Free Route Airspace significant points (entry, exit, intermediate, arrival/departure connecting) for the ECAC area and Maastricht UAC",
+      "license": "EUROCONTROL publication. eurocontrol.int publishes no reuse licence for it; FlightTempo does not copy it. The app downloads the workbook from eurocontrol.int for the user's own personal use.",
+      "licenseStatus": "eurocontrol_publication_personal_use_only",
+      "commercialUseAllowed": false,
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Test-phase layer. The app downloads the workbook itself; switch off before any paid or public release.",
+      "attribution": "Source: EUROCONTROL, Free Route Airspace (FRA) points list.",
+      "dataCycle": "2612",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "provenanceVerification": "source_checksum_recorded_daily",
+      "downloadPurpose": "planning_reference_only",
+      "operationallyAvailable": false,
+      "status": "personal_use_only",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
     }
   ],
   "downloadContract": {
@@ -1980,17 +2013,14 @@
       "datasets": [
         "eurocontrol_fra_points"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "eurocontrol_fra_points",
-          "reason": "not_in_manifest"
-        }
+      "availableDatasets": [
+        "eurocontrol_fra_points"
       ],
-      "userToggle": false,
-      "defaultOn": false,
-      "tier": "commercial_or_public",
-      "recordCount": 0,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "personal_use_only",
+      "recordCount": 10104,
       "fallbackFor": [
         "fixes_current"
       ],
@@ -2368,6 +2398,7 @@
   "masterSwitches": {
     "personalUseData": {
       "layers": [
+        "fra_points_eurocontrol",
         "navigation_legacy_2012",
         "corridor_graph_2012",
         "airspace_openaip",
