@@ -86,6 +86,17 @@ class ParseAndMergeTests(unittest.TestCase):
         b = {**a, "kind": "DME", "lat": 48.0, "frequency": "Ch 57X"}
         self.assertEqual(sorted(r["type"] for r in nav.merge([a, b], "2026-11-26", "2612")), ["DME", "VOR"])
 
+    def test_duplicates_across_a_rounding_boundary_and_runway_dmes(self):
+        base = {"kind": "VOR", "ident": "BLM", "name": "BALE-MULHOUSE", "lat": 47.632806, "lon": 7.4995,
+                "frequency": "117.45 MHz", "elevation_ft": "886", "feature_region": "LFEE", "package_region": "LS"}
+        home_copy = {**base, "name": "BALE", "lat": 47.632792, "lon": 7.499492, "package_region": "LF"}
+        dme = {**base, "kind": "DME", "lat": 47.6328, "lon": 7.4996, "frequency": "Ch 121Y", "package_region": "LF"}
+        runway_dme = {**dme, "name": "BALE-MULHOUSE 33", "lat": 47.596389, "lon": 7.522222, "frequency": ""}
+        far_dme = {**dme, "lat": 47.62, "lon": 7.49, "frequency": "Ch 99X"}  # 1.5 km away: a different station
+        rows = nav.merge([base, home_copy, runway_dme, far_dme, dme], "2026-11-26", "2612")
+        self.assertEqual(sorted((r["type"], r["name"], r["frequency"]) for r in rows),
+                         [("DME", "BALE-MULHOUSE", "Ch 99X"), ("VOR-DME", "BALE", "117.45 MHz Ch 121Y")])
+
     def test_airac_window(self):
         self.assertEqual(nav.airac_window("2612"), ("2026-11-26", "2026-12-30"))
         self.assertEqual(nav.airac_window("2701"), ("2027-01-21", "2027-02-24"))

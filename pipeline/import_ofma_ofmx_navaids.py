@@ -23,6 +23,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -49,6 +50,8 @@ ICAO_PREFIX_COUNTRY = {
     "LC": "CY", "LT": "TR", "FA": "ZA", "FY": "NA", "FB": "BW", "FV": "ZW", "FQ": "MZ", "FD": "SZ", "FX": "LS",
 }
 KINDS = {"vor": "VOR", "dme": "DME", "ndb": "NDB", "tcn": "TACAN"}
+DUPLICATE_KM = 0.5  # the same station published twice (two packages, or two records with slightly different coordinates)
+RUNWAY_DME = re.compile(r"\s(0[1-9]|[12]\d|3[0-6])[LRC]?$")  # "LYON SAINT EXUPERY 35L": an ILS DME, not en-route
 MERGES = {frozenset({"VOR", "DME"}): "VOR-DME", frozenset({"VOR", "TACAN"}): "VORTAC",
           frozenset({"VOR", "DME", "TACAN"}): "VORTAC", frozenset({"NDB", "DME"}): "NDB-DME"}
 
@@ -127,14 +130,35 @@ def km(a: dict, b: dict) -> float:
     return 12742.0 * math.asin(min(1.0, math.sqrt(h)))
 
 
+def _home(e: dict) -> bool:
+    """Published by the package of its own region (preferred over a neighbour's copy)."""
+    return bool(e["feature_region"]) and e["feature_region"][:2] == e["package_region"]
+
+
+def dedupe(elements: list[dict]) -> list[dict]:
+    """Keep each station once: same kind and ident within DUPLICATE_KM is the same station.
+
+    Runway DMEs (ILS/DME, named after the runway) are dropped: they are approach aids, not en-route navaids.
+    """
+    kept: dict[tuple, list[dict]] = {}
+    for e in elements:
+        if e["kind"] == "DME" and RUNWAY_DME.search(e["name"].strip()):
+            continue
+        same = kept.setdefault((e["kind"], e["ident"]), [])
+        for i, k in enumerate(same):
+            if km(k, e) <= DUPLICATE_KM:
+                if _home(e) and not _home(k):
+                    same[i] = e
+                break
+        else:
+            same.append(e)
+    return [e for group in kept.values() for e in group]
+
+
 def merge(elements: list[dict], cycle_effective: str, airac: str) -> list[dict]:
     """De-duplicate across packages, then merge co-located VOR/DME/TACAN/NDB with the same ident."""
-    unique: dict[tuple, dict] = {}
-    for e in elements:
-        key = (e["kind"], e["ident"], round(e["lat"], 3), round(e["lon"], 3))
-        unique.setdefault(key, e)
     by_ident: dict[str, list[dict]] = {}
-    for e in unique.values():
+    for e in dedupe(elements):
         by_ident.setdefault(e["ident"], []).append(e)
     rows = []
     for ident, items in by_ident.items():
@@ -143,10 +167,12 @@ def merge(elements: list[dict], cycle_effective: str, airac: str) -> list[dict]:
             if i in used:
                 continue
             group = [a]
-            for j in range(i + 1, len(items)):
+            # Nearest partner of each other kind within 1 km (a VOR takes its own DME, not a neighbour's).
+            partners = sorted((km(a, items[j]), j) for j in range(i + 1, len(items))
+                              if j not in used and items[j]["kind"] != a["kind"])
+            for distance, j in partners:
                 b = items[j]
-                if j not in used and b["kind"] != a["kind"] and km(a, b) <= 1.0 and \
-                        b["kind"] not in {g["kind"] for g in group}:
+                if distance <= 1.0 and b["kind"] not in {g["kind"] for g in group}:
                     group.append(b)
                     used.add(j)
             kinds = frozenset(g["kind"] for g in group)
@@ -228,6 +254,7 @@ def run(out_dir: Path = OUT_DIR, config: Path = ofmx.CONFIG, vfr_meta: Path = VF
                          "same licence, no sub-licensing, no added restrictions (4.5). Not a primary navigation source."),
         "transformations": ["co-located VOR+DME/TACAN and NDB+DME merged into one row",
                             "duplicates across regional packages removed", "test VORs (VOT) dropped",
+                            "runway (ILS) DMEs dropped",
                             "elevation converted to feet; coordinates to decimal degrees"],
         "files": {"navaids.csv": {"recordCount": len(rows), "sha256": hashlib.sha256(data).hexdigest(),
                                   "sizeBytes": len(data)}},
