@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-11-30T22:40:47.054191+00:00",
+  "generatedAtUtc": "2026-12-01T03:15:17.389178+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -39,7 +39,8 @@
     "siaFranceFixes": 1841,
     "siaFranceNavaids": 93,
     "siaFranceAirwaySegments": 1258,
-    "siaFranceAirspaces": 1727
+    "siaFranceAirspaces": 1727,
+    "ofmaNavaids": 994
   },
   "dataSources": [
     {
@@ -170,7 +171,8 @@
     "openaipReportingPoints": true,
     "airportTimeZones": true,
     "sigmetsUs": true,
-    "sigmetsInternational": true
+    "sigmetsInternational": true,
+    "ofmaNavaids": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -946,34 +948,6 @@
       "status": "present_reference_dataset"
     },
     {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "7d9dcd2c1b5284f623ced3ec15b767b46295ea2d1b4f3fe39435a9f1cb10791b",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
-    },
-    {
       "id": "faa_nasr_fixes",
       "path": "navigation/faa_nasr/fixes.csv",
       "available": true,
@@ -1533,6 +1507,65 @@
       "usage": "personal",
       "usageScopeNote": "Test-phase layer. Switch off (usage scope) before any paid or public release.",
       "status": "personal_use_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "3ed312b3dd234a48f2513c9764728f82f56b2ba558f766bc326ba6312e06baf8",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
+    },
+    {
+      "id": "ofma_navaids",
+      "path": "navigation/ofma/navaids.csv",
+      "available": true,
+      "recordCount": 994,
+      "sizeBytes": 95864,
+      "sha256": "bf7fa2fd0c031c66892287e2c76e1114b74cd12f7e6a6caa9f26ef9f4eb65bed",
+      "sourceProvider": "OpenFlightMaps Association (OFMA)",
+      "sourceUrl": "https://www.openflightmaps.org",
+      "coverage": "VOR, DME, NDB and TACAN in the OFMA regions (much of Europe, plus South Africa and Namibia), incl. neighbouring navaids published in each regional package",
+      "license": "OFMA General Users License",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "commercialUseAllowed": true,
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseNotes": "GUL 3.1 explicitly permits commercial use, extraction, derivative databases and distribution. Conditions: attribution (4.2); alterations communicated to OFMA within 15 days (4.3); if app users can alter OFMA data, give them a direct way to contribute it (4.4); recipients get the same licence, no sub-licensing, no added restrictions (4.5). Not a primary navigation source.",
+      "alterations": [
+        "co-located VOR+DME/TACAN and NDB+DME merged into one row",
+        "duplicates across regional packages removed",
+        "test VORs (VOT) dropped",
+        "elevation converted to feet; coordinates to decimal degrees"
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-30",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/ofma/navaids.csv"
     }
   ],
   "downloadContract": {
@@ -1698,39 +1731,53 @@
     },
     {
       "id": "navaids_current",
-      "label": "VOR / NDB / DME (current: FAA, France)",
+      "label": "VOR / NDB / DME (current: FAA, France incl. overseas, OFMA Europe)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_navaids",
         "sia_france_navaids",
+        "sia_overseas_navaids",
+        "ofma_navaids",
         "ourairports_navaids"
       ],
       "availableDatasets": [
         "faa_nasr_navaids",
         "sia_france_navaids",
+        "ofma_navaids",
         "ourairports_navaids"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_overseas_navaids",
+          "reason": "not_in_manifest"
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 12708,
+      "recordCount": 13702,
       "fallbackFor": [],
       "note": ""
     },
     {
       "id": "fixes_current",
-      "label": "Waypoints (current: FAA, France)",
+      "label": "Waypoints (current: FAA, France incl. overseas)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_fixes",
-        "sia_france_fixes"
+        "sia_france_fixes",
+        "sia_overseas_fixes"
       ],
       "availableDatasets": [
         "faa_nasr_fixes",
         "sia_france_fixes"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_overseas_fixes",
+          "reason": "not_in_manifest"
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
@@ -1740,23 +1787,52 @@
     },
     {
       "id": "airways_current",
-      "label": "Airways (current: FAA, France)",
+      "label": "Airways (current: FAA, France incl. overseas)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_airway_segments",
-        "sia_france_airway_segments"
+        "sia_france_airway_segments",
+        "sia_overseas_airway_segments"
       ],
       "availableDatasets": [
         "faa_nasr_airway_segments",
         "sia_france_airway_segments"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_overseas_airway_segments",
+          "reason": "not_in_manifest"
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
       "recordCount": 18436,
       "fallbackFor": [],
       "note": ""
+    },
+    {
+      "id": "fra_points_eurocontrol",
+      "label": "Free Route points, Europe (EUROCONTROL, test phase)",
+      "group": "navigation",
+      "datasets": [
+        "eurocontrol_fra_points"
+      ],
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "eurocontrol_fra_points",
+          "reason": "not_in_manifest"
+        }
+      ],
+      "userToggle": false,
+      "defaultOn": false,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [
+        "fixes_current"
+      ],
+      "note": "Personal use only. The app downloads the workbook from eurocontrol.int; nothing is copied into this repository. Switch off before any paid release."
     },
     {
       "id": "navigation_legacy_2012",
@@ -1867,17 +1943,23 @@
     },
     {
       "id": "airspace_verified",
-      "label": "Airspace: CTR, TMA, restricted (OFMA, France)",
+      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas)",
       "group": "airspace",
       "datasets": [
         "ofma_airspace",
-        "sia_france_airspace"
+        "sia_france_airspace",
+        "sia_overseas_airspace"
       ],
       "availableDatasets": [
         "ofma_airspace",
         "sia_france_airspace"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_overseas_airspace",
+          "reason": "not_in_manifest"
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
@@ -2099,23 +2181,29 @@
   "layerPriority": {
     "airspace": [
       "sia_france_airspace",
+      "sia_overseas_airspace",
       "ofma_airspace",
       "openaip_airspace"
     ],
     "navaids": [
       "faa_nasr_navaids",
       "sia_france_navaids",
+      "sia_overseas_navaids",
+      "ofma_navaids",
       "ourairports_navaids",
       "flightgear_navaids"
     ],
     "fixes": [
       "faa_nasr_fixes",
       "sia_france_fixes",
+      "sia_overseas_fixes",
+      "eurocontrol_fra_points",
       "flightgear_fixes"
     ],
     "airways": [
       "faa_nasr_airway_segments",
       "sia_france_airway_segments",
+      "sia_overseas_airway_segments",
       "flightgear_airway_segments"
     ]
   },

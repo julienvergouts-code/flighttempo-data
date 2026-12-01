@@ -1,0 +1,210 @@
+{
+ "generatedAtUtc": "2026-12-01T03:15:17+00:00",
+ "airac": "2612",
+ "effectiveDate": "2026-11-26",
+ "expiryDate": "2026-12-30",
+ "graceDays": 7,
+ "license": "OFMA General Users License",
+ "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+ "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+ "commercialUseAllowed": true,
+ "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+ "licenseNotes": "GUL 3.1 explicitly permits commercial use, extraction, derivative databases and distribution. Conditions: attribution (4.2); alterations communicated to OFMA within 15 days (4.3); if app users can alter OFMA data, give them a direct way to contribute it (4.4); recipients get the same licence, no sub-licensing, no added restrictions (4.5). Not a primary navigation source.",
+ "transformations": [
+  "co-located VOR+DME/TACAN and NDB+DME merged into one row",
+  "duplicates across regional packages removed",
+  "test VORs (VOT) dropped",
+  "elevation converted to feet; coordinates to decimal degrees"
+ ],
+ "files": {
+  "navaids.csv": {
+   "recordCount": 994,
+   "sha256": "bf7fa2fd0c031c66892287e2c76e1114b74cd12f7e6a6caa9f26ef9f4eb65bed",
+   "sizeBytes": 95864
+  }
+ },
+ "countsByType": {
+  "DME": 176,
+  "NDB": 338,
+  "NDB-DME": 5,
+  "TACAN": 56,
+  "VOR": 51,
+  "VOR-DME": 356,
+  "VORTAC": 12
+ },
+ "countsByCountry": {
+  "AT": 23,
+  "BE": 20,
+  "BG": 18,
+  "CH": 13,
+  "CZ": 26,
+  "DE": 100,
+  "DK": 20,
+  "FI": 33,
+  "FR": 189,
+  "GR": 72,
+  "HR": 31,
+  "HU": 34,
+  "IT": 76,
+  "MD": 1,
+  "MT": 2,
+  "NA": 6,
+  "NL": 17,
+  "PL": 84,
+  "RO": 39,
+  "SE": 108,
+  "SI": 10,
+  "SK": 24,
+  "ZA": 48
+ },
+ "sources": [
+  {
+   "region": "EB",
+   "regionName": "Belgium",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ebbu/latest/ofmx_eb.zip",
+   "packageSha256": "44d1e13614db59dfbc114c0d6f9139b4e5985af9cec718c891335b4838caf7b6",
+   "elements": 131
+  },
+  {
+   "region": "ED",
+   "regionName": "Germany",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ed/latest/ofmx_ed.zip",
+   "packageSha256": "cc91bc4e004c2b305c7fed61b233c61112946f61d2c31503ae293df2098a61da",
+   "elements": 317
+  },
+  {
+   "region": "EF",
+   "regionName": "Finland",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/efin/latest/ofmx_ef.zip",
+   "packageSha256": "853f3d698131df48820937139ef54afc4814a82ebe61fc8a50d641433b7d7b37",
+   "elements": 58
+  },
+  {
+   "region": "EH",
+   "regionName": "Netherlands",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ehaa/latest/ofmx_eh.zip",
+   "packageSha256": "a6254a02c6464b1d765717db5fe025f98536ac5fb0d7521231da982828bd915a",
+   "elements": 394
+  },
+  {
+   "region": "EK",
+   "regionName": "Denmark",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ekdk/latest/ofmx_ek.zip",
+   "packageSha256": "2bcf4ed1f1c409df39673a47b50372833a828a7af1332559a5d94db91f6f3621",
+   "elements": 49
+  },
+  {
+   "region": "EP",
+   "regionName": "Poland",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/epww/latest/ofmx_ep.zip",
+   "packageSha256": "e9760b416bd7be12506fe6f02ee7b807e06b3aae5bd9abbb88dd5eb3dfc1598c",
+   "elements": 225
+  },
+  {
+   "region": "ES",
+   "regionName": "Sweden",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/esaa/latest/ofmx_es.zip",
+   "packageSha256": "3bfbd40f73b0fb5a2ed829e0c8232739b2d47fe275c20a9ab04375f803c73e77",
+   "elements": 338
+  },
+  {
+   "region": "FA",
+   "regionName": "South Africa",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/fa/latest/ofmx_fa.zip",
+   "packageSha256": "0e9aef496bd595bed302a3e809b5b3b9f2fbe333e33a25b4d0e9eb5a07c120e4",
+   "elements": 91
+  },
+  {
+   "region": "FY",
+   "regionName": "Namibia",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/fywh/latest/ofmx_fy.zip",
+   "packageSha256": "f8a00fdd46f5eeeb2d5fa099a6761c024cbc6e9516c613c22362c83001c65862",
+   "elements": 12
+  },
+  {
+   "region": "LD",
+   "regionName": "Croatia",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ldzo/latest/ofmx_ld.zip",
+   "packageSha256": "93a6b9861049cbd7c710a703ac506c859c3daab878f7388d09b25cbef1d10cd5",
+   "elements": 181
+  },
+  {
+   "region": "LF",
+   "regionName": "France",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lf/latest/ofmx_lf.zip",
+   "packageSha256": "f17d663e0eb6ce5490626309e7c2d50f7f7683c3c4021524e731b9cd12bde62d",
+   "elements": 285
+  },
+  {
+   "region": "LG",
+   "regionName": "Greece",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lggg/latest/ofmx_lg.zip",
+   "packageSha256": "6f9358c890aaabd81ee0f2d73bf4f45d2bac60315cfab90b37484ca18b9bac68",
+   "elements": 128
+  },
+  {
+   "region": "LH",
+   "regionName": "Hungary",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lhcc/latest/ofmx_lh.zip",
+   "packageSha256": "ce702b65f27dce01b42c75e1e35ac61ade64c1dec8ca08aaf9fe6a03ac1bbf6e",
+   "elements": 126
+  },
+  {
+   "region": "LI",
+   "regionName": "Italy",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/li/latest/ofmx_li.zip",
+   "packageSha256": "80d4c7b03ac22577cc26cedfca28a85cb37b609f664f77ad1fe457e31d0f0e78",
+   "elements": 254
+  },
+  {
+   "region": "LJ",
+   "regionName": "Slovenia",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ljla/latest/ofmx_lj.zip",
+   "packageSha256": "f7b84e90216c02ee0962b00c739aad55d7d0b4817c164a5580074c4c52bb9248",
+   "elements": 133
+  },
+  {
+   "region": "LK",
+   "regionName": "Czech Republic",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lkaa/latest/ofmx_lk.zip",
+   "packageSha256": "947d8b054d1b9914eda1409665e009879f0256fd49e20b20b7d31b580901950c",
+   "elements": 151
+  },
+  {
+   "region": "LM",
+   "regionName": "Malta",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lmmm/latest/ofmx_lm.zip",
+   "packageSha256": "97fb4047f39a5c1afc8694b3bbf2c9fe702ebc397c0fe8e04a6cd8721a435c51",
+   "elements": 21
+  },
+  {
+   "region": "LO",
+   "regionName": "Austria",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lovv/latest/ofmx_lo.zip",
+   "packageSha256": "2a8440ba8816e3434724e741833cebef1ab76ecdf726b9a4cd11dce6e54de400",
+   "elements": 341
+  },
+  {
+   "region": "LR",
+   "regionName": "Romania",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lrbb/latest/ofmx_lr.zip",
+   "packageSha256": "a6dfcba6b6972e5e6a9a771b71488357a2e5acab3d0efeb0cd90d4e7adbbd306",
+   "elements": 113
+  },
+  {
+   "region": "LS",
+   "regionName": "Switzerland",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lsas/latest/ofmx_ls.zip",
+   "packageSha256": "74537a5bd88da50ccf14f792db0211ae8759e6dbbbd53c3e2885f223d474365d",
+   "elements": 237
+  },
+  {
+   "region": "LZ",
+   "regionName": "Slovakia",
+   "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lzbb/latest/ofmx_lz.zip",
+   "packageSha256": "01f76024223eccff6959e9c062b32e5c32898927e28e192c4f0adffe9c331a40",
+   "elements": 131
+  }
+ ],
+ "errors": []
+}
