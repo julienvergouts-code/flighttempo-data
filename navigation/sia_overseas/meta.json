@@ -1,0 +1,162 @@
+{
+ "source": "SIA eAIP overseas ENR (CAR-SAM-NAM, PAC-N, PAC-P, RUN)",
+ "provider": "SIA / DGAC",
+ "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/",
+ "license": "SIA Licence Ouverte (commercial reuse with attribution)",
+ "licenseStatus": "verified_commercial_open_licence",
+ "licenseVerification": {
+  "product": "eAIP AIRAC 12/26",
+  "productPrice": "EUR 0",
+  "license": "SIA Licence Ouverte",
+  "commercialUseAllowed": true,
+  "verification": "live_SIA_catalogue_and_licence_terms"
+ },
+ "attribution": "Source : SIA / DGAC, eAIP CAR-SAM-NAM, PAC-N, PAC-P, RUN, Licence Ouverte. Donnees retraitees par FlightTempo (points sans nom renommes par leurs coordonnees, geometrie simplifiee). Edition SIA 12/26.",
+ "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
+ "cycle": "12/26",
+ "effectiveDate": "2026-11-26",
+ "expiryDate": "2026-12-23",
+ "validityNote": "Overseas AIPs change only when amended; each SIA issue republishes them. The window is the current SIA issue's, so the data fails closed if this import stops running.",
+ "generatedAtUtc": "2026-12-01T03:22:06+00:00",
+ "regions": [
+  {
+   "region": "CAR-SAM-NAM",
+   "state": "CAR SAM NAM",
+   "folderDate": "2026-10-01",
+   "amendment": 10,
+   "name": "Antilles, Guyane, Saint-Pierre-et-Miquelon",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/",
+   "counts": {
+    "fixes": 160,
+    "navaids": 7,
+    "airway_segments": 80,
+    "airspace": 47
+   },
+   "airspaceParseStats": {
+    "considered": 62,
+    "parsed": 48,
+    "no_geometry": 11,
+    "no_limits": 3,
+    "approx": 4,
+    "arcs": 23,
+    "border_segments": 8,
+    "skipped_fir": 0
+   }
+  },
+  {
+   "region": "PAC-N",
+   "state": "PAC N",
+   "folderDate": "2026-10-29",
+   "amendment": 11,
+   "name": "Nouvelle-Caledonie, Wallis-et-Futuna",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/PAC-N/AIRAC-2026-10-29/html/eAIP/",
+   "counts": {
+    "fixes": 61,
+    "navaids": 16,
+    "airway_segments": 28,
+    "airspace": 10
+   },
+   "airspaceParseStats": {
+    "considered": 22,
+    "parsed": 11,
+    "no_geometry": 11,
+    "no_limits": 0,
+    "approx": 0,
+    "arcs": 3,
+    "border_segments": 0,
+    "skipped_fir": 0
+   }
+  },
+  {
+   "region": "PAC-P",
+   "state": "PAC P",
+   "folderDate": "2026-10-29",
+   "amendment": 11,
+   "name": "Polynesie francaise",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/",
+   "counts": {
+    "fixes": 248,
+    "navaids": 19,
+    "airway_segments": 102,
+    "airspace": 9
+   },
+   "airspaceParseStats": {
+    "considered": 15,
+    "parsed": 9,
+    "no_geometry": 3,
+    "no_limits": 3,
+    "approx": 0,
+    "arcs": 8,
+    "border_segments": 0,
+    "skipped_fir": 0
+   }
+  },
+  {
+   "region": "RUN",
+   "state": "RUN",
+   "folderDate": "2026-11-26",
+   "amendment": 12,
+   "name": "Reunion, Mayotte, Iles Eparses",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/RUN/AIRAC-2026-11-26/html/eAIP/",
+   "counts": {
+    "fixes": 56,
+    "navaids": 6,
+    "airway_segments": 21,
+    "airspace": 18
+   },
+   "airspaceParseStats": {
+    "considered": 21,
+    "parsed": 18,
+    "no_geometry": 3,
+    "no_limits": 0,
+    "approx": 0,
+    "arcs": 4,
+    "border_segments": 0,
+    "skipped_fir": 0
+   }
+  }
+ ],
+ "regionCounts": {
+  "CAR-SAM-NAM": {
+   "fixes": 160,
+   "navaids": 7,
+   "airway_segments": 80,
+   "airspace": 47
+  },
+  "PAC-N": {
+   "fixes": 61,
+   "navaids": 16,
+   "airway_segments": 28,
+   "airspace": 10
+  },
+  "PAC-P": {
+   "fixes": 248,
+   "navaids": 19,
+   "airway_segments": 102,
+   "airspace": 9
+  },
+  "RUN": {
+   "fixes": 56,
+   "navaids": 6,
+   "airway_segments": 21,
+   "airspace": 18
+  }
+ },
+ "files": {
+  "fixes.csv": {
+   "recordCount": 525,
+   "sha256": "1b0cc484ad9dda024c6a23ae8db6a2e6fc1bac2f72eda6c81e80974d4a302622",
+   "sizeBytes": 38914
+  },
+  "navaids.csv": {
+   "recordCount": 48,
+   "sha256": "621c5f5de5d9f622c1477e24704ab4934730427f9c7ecf6960b26cdaa9228db5",
+   "sizeBytes": 5531
+  },
+  "airway_segments.csv": {
+   "recordCount": 231,
+   "sha256": "2a21f3c7bd5a6ab2a412c4789fd9e4c1cd530dfac5f1e8b5fe55f1e78b83f5db",
+   "sizeBytes": 29453
+  }
+ }
+}

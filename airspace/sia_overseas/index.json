@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "format": "FlightTempo SIA overseas airspace packs",
+ "provider": "SIA / DGAC",
+ "license": "SIA Licence Ouverte",
+ "licenseUrl": "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html",
+ "attribution": "Source : SIA / DGAC, eAIP CAR-SAM-NAM, PAC-N, PAC-P, RUN, Licence Ouverte. Donnees retraitees par FlightTempo (points sans nom renommes par leurs coordonnees, geometrie simplifiee). Edition SIA 12/26.",
+ "commercialUseAllowed": true,
+ "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
+ "effectiveDate": "2026-11-26",
+ "expiryDate": "2026-12-23",
+ "operationalUse": false,
+ "regions": [
+  {
+   "region": "CAR-SAM-NAM",
+   "file": "CAR-SAM-NAM.json.gz",
+   "featureCount": 47,
+   "sizeBytes": 7040,
+   "sha256": "5dbda5e3a5282c253937582f5374c08216774d8f5ea11d656c95619f4f992d7f",
+   "types": {
+    "OTHER": 38,
+    "TMA": 9
+   }
+  },
+  {
+   "region": "PAC-N",
+   "file": "PAC-N.json.gz",
+   "featureCount": 10,
+   "sizeBytes": 1541,
+   "sha256": "2d028ba111c655ff127b38c6733dde8f5b754ca65617318828ec41b0569505cb",
+   "types": {
+    "TMA": 5,
+    "OTHER": 5
+   }
+  },
+  {
+   "region": "PAC-P",
+   "file": "PAC-P.json.gz",
+   "featureCount": 9,
+   "sizeBytes": 2137,
+   "sha256": "3d1ef1f389ebe165401842a69b102a65a67caf9d41b56f836274d06e6ae8ab4f",
+   "types": {
+    "OTHER": 8,
+    "TMA": 1
+   }
+  },
+  {
+   "region": "RUN",
+   "file": "RUN.json.gz",
+   "featureCount": 18,
+   "sizeBytes": 2371,
+   "sha256": "7e3176f1490c516d8e13006d05be562ecda88dc72c89646e05108ba616897fd4",
+   "types": {
+    "OTHER": 14,
+    "TMA": 4
+   }
+  }
+ ]
+}
