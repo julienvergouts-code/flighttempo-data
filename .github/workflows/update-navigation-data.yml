@@ -362,6 +362,12 @@ jobs:
         run: python3 scripts/register_airport_timezones_manifest.py
       - name: Register live SIGMET layers in navigation manifest
         run: python3 scripts/register_sigmets_manifest.py
+      - name: Register OFMA navaids in navigation manifest
+        run: python3 scripts/register_ofma_navaids_manifest.py
+      - name: Register SIA overseas datasets in navigation manifest
+        run: python3 scripts/register_sia_overseas_manifest.py
+      - name: Register EUROCONTROL FRA points descriptor in navigation manifest
+        run: python3 scripts/register_eurocontrol_fra_manifest.py
       - name: Re-apply cycle and rights gate after registration steps
         run: python3 scripts/enforce_app_manifest_rights.py
       - name: Validate OFMA VFR artifact integrity and coverage
@@ -448,13 +454,20 @@ jobs:
                   obj = json.loads(path.read_text(encoding="utf-8"))
                   assert obj.get("liveUrl") and obj.get("maxAgeMinutes"), f"Live descriptor incomplete: {path}"
                   count = "live"
+              elif dataset.get("descriptorOnly"):
+                  # Source-hosted layers (EUROCONTROL FRA): the app downloads the source file itself;
+                  # the repository only holds where it is, its checksum and its column layout.
+                  obj = json.loads(path.read_text(encoding="utf-8"))
+                  assert obj.get("sources") and all(s.get("current", {}).get("sha256") for s in obj["sources"]), \
+                      f"Source descriptor incomplete: {path}"
+                  count = "descriptor"
               elif path.suffix == ".json":
                   obj = json.loads(path.read_text(encoding="utf-8"))
                   if dataset.get("id") == "ofma_airspace":
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_tiles":
                       count = sum(region["tileCount"] for region in obj["regions"])
-                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace"}:
+                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace"}:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_world":
                       count = sum(block["tileCount"] for block in obj["blocks"])

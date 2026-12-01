@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedUtc": "2026-11-30T05:37:59Z",
+  "generatedUtc": "2026-12-01T03:18:22Z",
   "airac": "2612",
   "count": 4738,
   "regions": [
@@ -109,7 +109,7 @@
       "sourcePage": "https://openflightmaps.org/downloads/ed/",
       "sourcePageSha256": "b97afc93fb395bb5bcab1f12636228d85aab2c228b9882a01093b5aed0b29534",
       "publicationServiceUrl": "https://snapshots.openflightmaps.org/publicationServices/ED_2612.xml",
-      "publicationServiceSha256": "9351375268daa924344fabd162b6cc345077da3a4552d2b8893af7f5247ac766",
+      "publicationServiceSha256": "ea0a3f084190fc63fa5bef897f67b67f48421ce6db9a090ef96990254efa1c51",
       "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/ed/latest/ofmx_ed.zip",
       "cycle": "2612",
       "effectiveDate": null,
@@ -397,7 +397,7 @@
       "sourcePage": "https://openflightmaps.org/downloads/lo/",
       "sourcePageSha256": "f4243edd296b886dbbf1be357c92b5c21f8742cb567d2cf36afd257cf8eab350",
       "publicationServiceUrl": "https://snapshots.openflightmaps.org/publicationServices/LOVV_2612.xml",
-      "publicationServiceSha256": "3d2646425cdae89e22092cbcf4496a731d6b5b29eebf2ced04ff14b0e0ba1b05",
+      "publicationServiceSha256": "fab8dec5eb215e19d840bd2ed390caf0b9854298da6f5f64c25cb4155bf2969b",
       "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lovv/latest/ofmx_lo.zip",
       "cycle": "2612",
       "effectiveDate": null,
@@ -433,7 +433,7 @@
       "sourcePage": "https://openflightmaps.org/downloads/ls/",
       "sourcePageSha256": "abb1a6ec97b24753565e2e60e186f8a17090511e5cda70d062c6f2a0be83b4e5",
       "publicationServiceUrl": "https://snapshots.openflightmaps.org/publicationServices/LSAS_2612.xml",
-      "publicationServiceSha256": "ed1de8783898cdea2495190e9f2f4ad4bf8972418579b7e887390cac7985a6d0",
+      "publicationServiceSha256": "7f1492fcdf00094f928740710549c34af4c827123061cd3e4f257755fa5816fc",
       "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lsas/latest/ofmx_ls.zip",
       "cycle": "2612",
       "effectiveDate": null,
@@ -475,7 +475,7 @@
     "implementation": "scripts/exact_point_matching.py",
     "currentGlobalIFRSourceStatus": "No current commercially reusable worldwide IFR fix layer is active in this repository; the stale 2012.08 global baseline remains excluded from app downloads."
   },
-  "sha256": "7d9dcd2c1b5284f623ced3ec15b767b46295ea2d1b4f3fe39435a9f1cb10791b",
+  "sha256": "cfd4af25591295c536236f834d55e18312d95469835eca14d047a879fa473457",
   "sizeBytes": 453373,
   "operationalUse": false,
   "stablePointIds": true

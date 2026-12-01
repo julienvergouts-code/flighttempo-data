@@ -1,0 +1,64 @@
+name: Update EUROCONTROL FRA points descriptor (personal tier)
+
+# EUROCONTROL publishes no reuse licence for the Free Route Airspace points lists and this repository is
+# public, so no workbook or point is ever committed. Each day this records where the current (and next)
+# workbook is, its AIRAC, checksum and column layout; the app downloads the workbook itself from
+# eurocontrol.int, only while data/usage_scope.json is "personal".
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 0 * * *"
+  pull_request:
+    paths:
+      - "scripts/build_eurocontrol_fra_descriptor.py"
+      - "scripts/register_eurocontrol_fra_manifest.py"
+      - "scripts/monitor_eurocontrol_fra_sources.py"
+      - "tests/test_eurocontrol_fra_descriptor.py"
+      - ".github/workflows/update-eurocontrol-fra-descriptor.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('flighttempo-pr-{0}', github.workflow) || 'flighttempo-shared-manifest-updates' }}
+  cancel-in-progress: false
+
+jobs:
+  descriptor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workbook reader
+        run: python -m pip install -r requirements-aerosors.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_eurocontrol_fra_descriptor.py' -v
+      - name: Describe the current and next FRA workbooks (nothing is copied)
+        run: python scripts/build_eurocontrol_fra_descriptor.py
+      - name: Register the descriptor
+        run: python scripts/register_eurocontrol_fra_manifest.py
+      - name: Enforce commercial redistribution rights and cycle window
+        run: python scripts/enforce_app_manifest_rights.py
+      - name: Validate every downloadable CSV
+        run: python scripts/validate_navigation_csvs.py --manifest navigation_manifest.json
+      - name: Publish the descriptor
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add navigation/eurocontrol navigation_manifest.json
+          if git diff --cached --quiet; then
+            echo "No FRA descriptor changes."
+            exit 0
+          fi
+          git commit -m "chore(navdata): update EUROCONTROL FRA points descriptor [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
