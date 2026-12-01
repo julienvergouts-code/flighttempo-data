@@ -1,4 +1,4 @@
-#version,20261130
+#version,20261201
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT,timeZoneSource
 ,00AA,America/Chicago,Aero B Ranch Airport,38.7040,-101.4739,3435,,-1,,-1,,0,323361,small_airport,NA,US,US-KS,Leoti,no,00AA,00AA,,,,,,,,,,,,,,,,,,airportsdata
 ,00AK,America/Anchorage,Lowell Field,59.9477,-151.6925,450,N/S,-1,N/S,,2500,1,6524,small_airport,NA,US,US-AK,Anchor Point,no,00AK,00AK,,,,255155,40,GRVL,0,,,,,,,,,,,airportsdata
@@ -5064,7 +5064,7 @@ WMK,84K,America/Sitka,Meyers Chuck Seaplane Base,55.7396,-132.2550,,NW/SE,-1,NW/
 ,85LL,America/Chicago,Wormley Airport,41.6839,-88.2623,680,N/S,-1,N/S,,2300,1,14684,small_airport,NA,US,US-IL,Oswego,no,85LL,85LL,,,,250487,100,TURF,0,,,,,,,,,,,nearest_airport_same_region
 ,85MI,America/Detroit,Dewind Field,42.9323,-86.0138,640,11/29,-1,11/29,,2700,1,14685,small_airport,NA,US,US-MI,Zeeland,no,85MI,85MI,,,,253352,60,ASPH,0,,,,500,,,,,1314,305.4,airportsdata
 ,85MN,America/Chicago,Sparkys Airport,44.9652,-95.8294,1005,09/27,-1,09/27,,1781,1,609409,small_airport,NA,US,US-MN,Montevideo,no,85MN,85MN,,,,612080,100,,0,44.965264,-95.832581,,,,44.965294,-95.8257,,,,airportsdata
-,85MT,America/Denver,Shaukes Airport,45.8754,-108.3751,3060,,-1,,-1,,0,611264,small_airport,NA,US,US-MT,Billings,no,85MT,85MT,,,,,,,,,,,,,,,,,,nearest_airport_same_region
+,85MT,America/Denver,Shaules Airport,45.8754,-108.3751,3060,6/24,-1,6/24,,1865,1,611264,small_airport,NA,US,US-MT,Billings,no,85MT,85MT,,,,613308,40,GRS,0,,,,,,,,,,,nearest_airport_same_region
 ,85N,America/New_York,Hollands International Field,43.2547,-78.7657,360,NE/SW,-1,NE/SW,,2875,1,14688,small_airport,NA,US,US-NY,Newfane,no,85N,85N,,,,258086,75,TURF-G,0,,,,,,,,,,,nearest_airport_same_region
 ,85NC,America/New_York,Reagans Roost Ultralightport,35.4292,-83.1668,2080,01/19,-1,01/19,,800,1,14689,small_airport,NA,US,US-NC,Whittier,no,85NC,85NC,,,,253400,70,TURF,0,,,,,,,,,,,nearest_airport_same_region
 ,85NE,America/Chicago,Meyers Freedom Flight Hardy Airport,40.0208,-97.9420,1624,17/35,-1,17/35,,2400,1,14690,small_airport,NA,US,US-NE,Hardy,no,85NE,85NE,,,,250089,70,TURF,1,,,,,,,,,310,320,airportsdata
@@ -18374,6 +18374,7 @@ ORO,MHYR,America/Tegucigalpa,Yoro Airport,15.1275,-87.1350,2215,,-1,,-1,,0,31520
 ,MI15,America/Detroit,Wards Long Acres Airport,42.7292,-82.6652,618,09/27,-1,09/27,,1700,1,22028,small_airport,NA,US,US-MI,Fair Haven,no,MI15,MI15,,,,250970,164,TURF,0,,,,,,,,,,,airportsdata
 ,MI17,America/Detroit,Joyce Binns Memorial Airport,41.7817,-83.8643,705,10/28,-1,10/28,,1000,1,597698,small_airport,NA,US,US-MI,Blissfield,no,MI17,MI17,,,,597699,40,Turf,0,,,,,,,,,,,airportsdata
 ,MI18,America/Detroit,Cedarville Airport,43.0995,-83.8373,725,N/S,-1,N/S,,2500,1,22031,small_airport,NA,US,US-MI,Flushing,no,MI18,MI18,,,,256894,60,TURF,0,,,,,,,,,,,airportsdata
+,MI21,America/Detroit,Carmer Acres Airport,43.1236,-83.6204,776,18/36,-1,18/36,,1900,1,613309,small_airport,NA,US,US-MI,Genesee Township,no,MI21,MI21,,,,613310,75,Turf,0,,,,,,,,,,,nearest_airport_same_region
 ,MI22,America/Detroit,Crump Airport,41.8737,-86.2028,745,E/W,-1,E/W,,900,1,22035,small_airport,NA,US,US-MI,Niles,no,MI22,MI22,,,,247302,20,TURF,0,,,,,,,,,,,nearest_airport_same_region
 ,MI23,America/Detroit,McKimmy Field,43.3364,-83.8667,600,01/19,-1,01/19,,2500,1,22036,small_airport,NA,US,US-MI,Bridgeport,no,MI23,MI23,,,,256104,75,TURF,0,43.333009,-83.866639,,,,43.339868,-83.866611,,400,,airportsdata
 ,MI24,America/Detroit,Deer Lake Airpark,45.1417,-85.0067,730,05/23,-1,05/23,,1800,1,22037,small_airport,NA,US,US-MI,East Jordan,no,MI24,MI24,,,Wilson Township Airport,249518,40,CONC-F,0,,,,,,,,,,,nearest_airport_same_region
@@ -18589,6 +18590,7 @@ ZLO,MMZO,America/Mexico_City,Playa de Oro International Airport,19.1448,-104.559
 ,MN49,America/Chicago,Tuma Private Airport,44.4239,-93.4844,1100,18/36,-1,18/36,,2200,1,22154,small_airport,NA,US,US-MN,Montgomery,no,MN49,MN49,,,,256108,66,TURF,0,,,,,,,,,,,airportsdata
 ,MN50,America/Chicago,Arthur Field,48.3702,-95.8069,1150,09/27,-1,09/27,,2640,1,22155,small_airport,NA,US,US-MN,Gatzke,no,MN50,MN50,,,,250261,100,TURF,0,,,,,,,,,,,airportsdata
 ,MN52,America/Chicago,Gospel Ranch Airport,47.2285,-93.0920,1360,9/27,-1,9/27,,2800,1,22157,small_airport,NA,US,US-MN,Hibbing,no,MN52,MN52,,,,247419,50,TURF,0,,,,,,,,,,,airportsdata
+,MN55,America/Chicago,Rantens Norse Field,47.6316,-96.8725,859,18/36,-1,18/36,,1665,1,613311,small_airport,NA,US,US-MN,Climax,no,MN55,MN55,,,,613312,150,Turf,0,,,,,,,,,,,nearest_airport_same_region
 ,MN57,America/Chicago,Bush Field,46.0361,-92.9880,1050,18/36,-1,18/36,,2590,1,45490,small_airport,NA,US,US-MN,Hinckley,no,MN57,MN57,,,,264216,80,Grass,0,,,,,,,,,,,airportsdata
 ,MN58,America/Chicago,Sky Meadow Airport,44.6981,-92.8651,820,18/36,-1,18/36,,2300,1,22162,small_airport,NA,US,US-MN,Hastings,no,MN58,MN58,,,,255336,125,TURF,0,,,,,,,,,,,airportsdata
 ,MN62,America/Chicago,Quast Airport,44.8500,-94.3503,1050,E/W,-1,E/W,,2300,1,22166,small_airport,NA,US,US-MN,Hutchinson,no,MN62,MN62,,,,248638,100,TURF,0,,,,,,,,,,,airportsdata
@@ -25876,7 +25878,7 @@ ORG,SMZO,America/Paramaribo,Zorg en Hoop Airport,5.8112,-55.1923,10,11/29,110,11
 ,SN0A,America/Bahia,Fazenda Santa Helena Airport,-12.1207,-46.3144,2884,09/27,-1,09/27,,3411,1,604207,small_airport,SA,BR,BR-BA,Luís Eduardo Magalhães,no,SN0A,BA0505,,,,604210,59,ASP,0,,,,,,,,,,,nearest_airport_same_region
 ,SN10,America/Cuiaba,Fazenda Sol Nascente,-12.2383,-54.7317,1142,02/20,-1,02/20,,3932,1,604208,small_airport,SA,BR,BR-U-A,Feliz Natal,no,SN10,MT1076,,,,604209,59,GVL,0,,,,,,,,,,,nearest_airport_same_country
 ,SN12,America/Araguaina,Fazenda Café da Roça Airport,-10.3493,-49.8567,585,12/30,-1,12/30,,3609,1,609767,small_airport,SA,BR,BR-TO,Pium,no,SN12,TO0177,,,,609768,66,GVL,0,,,,,,,,,,,nearest_airport_same_region
-,SN15,America/Sao_Paulo,Fazenda Itauna Airport,-14.6142,-43.4630,1595,17/35,-1,17/35,,3938,1,611707,small_airport,SA,BR,BR-RO,Alta Floresta d'Oeste,no,SN15,BA0541,,,,611708,66,Earth,0,,,,,,,,,,,nearest_airport_same_country
+,SN15,America/Bahia,Fazenda Itauna Airport,-14.6142,-43.4630,1595,17/35,-1,17/35,,3938,1,611707,small_airport,SA,BR,BR-BA,Alta Floresta d'Oeste,no,SN15,BA0541,,,,611708,66,Earth,0,,,,,,,,,,,nearest_airport_same_region
 ,SN16,America/Porto_Velho,Fazenda Furna Rica Airstrip,-12.1827,-62.4085,703,06/24,-1,06/24,,2625,1,604212,small_airport,SA,BR,BR-RO,Alta Floresta d'Oeste,no,SN16,RO0104,,,,604213,75,GVL,0,,,,,,,,,,,nearest_airport_same_region
 ,SN18,America/Cuiaba,Fazenda Piquiri 5B Airport,-11.1359,-57.2712,890,12/30,-1,12/30,,3282,1,611612,small_airport,SA,BR,BR-U-A,Juara,no,SN18,MT1208,,,,611618,75,GVL,0,,,,,,,,,,,nearest_airport_same_country
 ,SN1B,America/Fortaleza,Fazenda Brejo Seco Airport,-8.5960,-45.2059,1615,,-1,,-1,,0,606088,small_airport,SA,BR,BR-PI,Baixa Grande do Ribeiro,no,SN1B,PI0123,,,,,,,,,,,,,,,,,,nearest_airport_same_region
@@ -27978,6 +27980,9 @@ VDP,SVVP,America/Caracas,Valle de La Pascua Airport,9.2220,-65.9936,410,08/26,72
 ,SVYP,America/Caracas,Yopita Airport,7.2000,-69.3167,360,,-1,,-1,,0,40348,small_airport,SA,VE,VE-C,,no,SVYP,,,,,,,,,,,,,,,,,,,airportsdata
 ,SVYU,America/Caracas,Yutaje Airport,5.6098,-66.1104,722,,-1,,-1,,0,40349,small_airport,SA,VE,VE-Z,,no,SVYU,,,,,,,,,,,,,,,,,,,airportsdata
 ,SVZA,America/Caracas,Santa Bárbara del Amazonas Airport,3.9536,-67.0978,328,,-1,,-1,,0,40230,small_airport,SA,VE,VE-Z,,no,SVZA,,,,,,,,,,,,,,,,,,,airportsdata
+,SW1A,America/Araguaina,Fazenda Água Limpa Airport,-10.7880,-47.4951,1284,14/32,-1,14/32,,3905,1,613291,small_airport,SA,BR,BR-TO,Ponte Alta do Tocantins,no,SW1A,TO0184,,,,613294,66,GVL,0,,,,,,,,,,,nearest_airport_same_region
+,SW1C,America/Cuiaba,Fazenda Rio Grande Airport,-14.3108,-60.2730,699,01/19,-1,01/19,,3281,1,613292,small_airport,SA,BR,BR-MT,Vila Bela da Santíssima Trindade,no,SW1C,MT1195,,,,613293,59,GVL,0,,,,,,,,,,,nearest_airport_same_region
+,SW1E,America/Cuiaba,Santa Cruz Airport,-14.9165,-51.7449,873,07/25,-1,07/25,,3248,1,613295,small_airport,SA,BR,BR-MT,Araguaiana,no,SW1E,MT1214,,,,613296,66,Earth,0,,,,,,,,,,,nearest_airport_same_region
 ,SW1H,America/Cuiaba,Fazenda Belo Horizonte Airstrip,-15.3960,-53.1566,1473,,-1,,-1,,0,607514,small_airport,SA,BR,BR-MT,Barra do Garças,no,SW1H,MT1177,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,SW1L,America/Campo_Grande,Fazenda São Lourenço Airstrip,-22.9098,-54.7716,1119,05/23,-1,05/23,,2297,1,608987,small_airport,SA,BR,BR-MS,Amambai,no,SW1L,MS0809,,,,612503,59,,0,-22.912578,-54.773158,,,,-22.907,-54.769947,,,,nearest_airport_same_region
 ,SW1P,America/Sao_Paulo,Cristalina Airport,-16.7910,-47.6452,3937,06/24,-1,06/24,,3284,1,213,small_airport,SA,BR,BR-GO,Cristalina,no,SW1P,GO0027,,,SDXB,233862,75,ASP,0,,,,,,,,,,,nearest_airport_same_region
@@ -28618,6 +28623,7 @@ SKM,SYSK,America/Guyana,Skeldon Airport,5.8597,-57.1490,13,,-1,,-1,,0,309467,sma
 ,TA90,America/Chicago,Doublewide Ranch Airport,32.3794,-97.8155,1041,8/26,-1,8/26,,2053,1,537586,small_airport,NA,US,US-TX,Granbury,no,TA90,TA90,,,,537588,75,Turf,0,32.379254,-97.818811,,,,32.379458,-97.812164,,,,airportsdata
 ,TA93,America/Chicago,LM Ranch Airport,33.6312,-96.7338,770,17/35,-1,17/35,,3000,1,24800,small_airport,NA,US,US-TX,Sherman,no,TA93,TA93,,,,251967,50,TURF,0,,,,,,,,,,,airportsdata
 ,TA95,America/Chicago,Central Custom Ag Aviation Airport,35.9154,-102.4071,3930,18/36,-1,18/36,,3500,1,546802,small_airport,NA,US,US-TX,Hartley,no,TA95,TA95,,,,612406,20,ASPH-CONC-F,0,35.920194,-102.407083,,,,35.910583,-102.407122,,,,airportsdata
+,TA96,America/Chicago,Rebel Reds Airport,32.5880,-101.7051,2840,16/34,-1,16/34,,3069,1,613302,small_airport,NA,US,US-TX,,no,TA96,TA96,,,,613303,85,Turf,0,,,,,,,,,,,nearest_airport_same_region
 ,TA97,America/Chicago,White Wing Ranch Airport,29.6375,-95.9688,125,18/36,-1,18/36|09/27,|,1300|900,2,24804,small_airport,NA,US,US-TX,Wallis,no,TA97,TA97,,,,258139|258138,50|50,TURF|TURF,0|0,|,|,|,|,|,|,|,|,|,|,airportsdata
 ANU,TAPA,America/Antigua,V. C. Bird International Airport,17.1367,-61.7927,62,07/25,58,07/25,58,9003,1,6359,large_airport,NA,AG,AG-03,Osbourn,yes,TAPA,,https://vcbia.com,https://en.wikipedia.org/wiki/VC_Bird_International_Airport,St. John's,232759,148,ASP,1,17.130199432373047,-61.8036994934082,58,656,58.4,17.143199920654297,-61.781700134277344,17,,238.4,airportsdata
 BBQ,TAPB,America/Antigua,Burton-Nibbs International Airport,17.6212,-61.7983,28,10/28,-1,10/28,,6100,1,336537,medium_airport,NA,AG,AG-10,Codrington,yes,TAPB,,,https://en.wikipedia.org/wiki/Burton%E2%80%93Nibbs_International_Airport,"Barbuda International Airport, New Barbuda Airport",599622,98,ASP,1,17.620546,-61.806995,20,,,17.621614,-61.789513,20,,,nearest_airport_same_region
