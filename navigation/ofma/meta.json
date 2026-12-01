@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-12-01T03:15:17+00:00",
+ "generatedAtUtc": "2026-12-01T03:18:36+00:00",
  "airac": "2612",
  "effectiveDate": "2026-11-26",
  "expiryDate": "2026-12-30",
@@ -14,21 +14,22 @@
   "co-located VOR+DME/TACAN and NDB+DME merged into one row",
   "duplicates across regional packages removed",
   "test VORs (VOT) dropped",
+  "runway (ILS) DMEs dropped",
   "elevation converted to feet; coordinates to decimal degrees"
  ],
  "files": {
   "navaids.csv": {
-   "recordCount": 994,
-   "sha256": "bf7fa2fd0c031c66892287e2c76e1114b74cd12f7e6a6caa9f26ef9f4eb65bed",
-   "sizeBytes": 95864
+   "recordCount": 972,
+   "sha256": "0a39cde185f5d2be5eeba0a4427ecd4e8064726662988a4e37d0bab49e948f5b",
+   "sizeBytes": 93762
   }
  },
  "countsByType": {
-  "DME": 176,
-  "NDB": 338,
-  "NDB-DME": 5,
-  "TACAN": 56,
-  "VOR": 51,
+  "DME": 156,
+  "NDB": 341,
+  "NDB-DME": 3,
+  "TACAN": 55,
+  "VOR": 49,
   "VOR-DME": 356,
   "VORTAC": 12
  },
@@ -41,7 +42,7 @@
   "DE": 100,
   "DK": 20,
   "FI": 33,
-  "FR": 189,
+  "FR": 167,
   "GR": 72,
   "HR": 31,
   "HU": 34,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-01T03:15:17.389178+00:00",
+  "generatedAtUtc": "2026-12-01T03:18:36.754753+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -40,7 +40,7 @@
     "siaFranceNavaids": 93,
     "siaFranceAirwaySegments": 1258,
     "siaFranceAirspaces": 1727,
-    "ofmaNavaids": 994
+    "ofmaNavaids": 972
   },
   "dataSources": [
     {
@@ -1509,13 +1509,45 @@
       "status": "personal_use_only"
     },
     {
+      "id": "ofma_navaids",
+      "path": "navigation/ofma/navaids.csv",
+      "available": true,
+      "recordCount": 972,
+      "sizeBytes": 93762,
+      "sha256": "0a39cde185f5d2be5eeba0a4427ecd4e8064726662988a4e37d0bab49e948f5b",
+      "sourceProvider": "OpenFlightMaps Association (OFMA)",
+      "sourceUrl": "https://www.openflightmaps.org",
+      "coverage": "VOR, DME, NDB and TACAN in the OFMA regions (much of Europe, plus South Africa and Namibia), incl. neighbouring navaids published in each regional package",
+      "license": "OFMA General Users License",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "commercialUseAllowed": true,
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseNotes": "GUL 3.1 explicitly permits commercial use, extraction, derivative databases and distribution. Conditions: attribution (4.2); alterations communicated to OFMA within 15 days (4.3); if app users can alter OFMA data, give them a direct way to contribute it (4.4); recipients get the same licence, no sub-licensing, no added restrictions (4.5). Not a primary navigation source.",
+      "alterations": [
+        "co-located VOR+DME/TACAN and NDB+DME merged into one row",
+        "duplicates across regional packages removed",
+        "test VORs (VOT) dropped",
+        "runway (ILS) DMEs dropped",
+        "elevation converted to feet; coordinates to decimal degrees"
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-30",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/ofma/navaids.csv"
+    },
+    {
       "id": "ofma_ofmx_vfr_reference_points",
       "path": "data/ofma_ofmx_vfr_points.csv",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
       "available": true,
       "recordCount": 4738,
       "sizeBytes": 453373,
-      "sha256": "3ed312b3dd234a48f2513c9764728f82f56b2ba558f766bc326ba6312e06baf8",
+      "sha256": "cfd4af25591295c536236f834d55e18312d95469835eca14d047a879fa473457",
       "sourceProvider": "OpenFlightMaps Association",
       "sourceUrl": "https://openflightmaps.org/",
       "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
@@ -1535,37 +1567,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "reference_dataset"
-    },
-    {
-      "id": "ofma_navaids",
-      "path": "navigation/ofma/navaids.csv",
-      "available": true,
-      "recordCount": 994,
-      "sizeBytes": 95864,
-      "sha256": "bf7fa2fd0c031c66892287e2c76e1114b74cd12f7e6a6caa9f26ef9f4eb65bed",
-      "sourceProvider": "OpenFlightMaps Association (OFMA)",
-      "sourceUrl": "https://www.openflightmaps.org",
-      "coverage": "VOR, DME, NDB and TACAN in the OFMA regions (much of Europe, plus South Africa and Namibia), incl. neighbouring navaids published in each regional package",
-      "license": "OFMA General Users License",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "commercialUseAllowed": true,
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseNotes": "GUL 3.1 explicitly permits commercial use, extraction, derivative databases and distribution. Conditions: attribution (4.2); alterations communicated to OFMA within 15 days (4.3); if app users can alter OFMA data, give them a direct way to contribute it (4.4); recipients get the same licence, no sub-licensing, no added restrictions (4.5). Not a primary navigation source.",
-      "alterations": [
-        "co-located VOR+DME/TACAN and NDB+DME merged into one row",
-        "duplicates across regional packages removed",
-        "test VORs (VOT) dropped",
-        "elevation converted to feet; coordinates to decimal degrees"
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-30",
-      "provenanceVerification": "source_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/ofma/navaids.csv"
     }
   ],
   "downloadContract": {
@@ -1755,7 +1756,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 13702,
+      "recordCount": 13680,
       "fallbackFor": [],
       "note": ""
     },
