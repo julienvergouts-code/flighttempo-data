@@ -1,4 +1,4 @@
-#version,20261201
+#version,20261202
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT,timeZoneSource
 ,00AA,America/Chicago,Aero B Ranch Airport,38.7040,-101.4739,3435,,-1,,-1,,0,323361,small_airport,NA,US,US-KS,Leoti,no,00AA,00AA,,,,,,,,,,,,,,,,,,airportsdata
 ,00AK,America/Anchorage,Lowell Field,59.9477,-151.6925,450,N/S,-1,N/S,,2500,1,6524,small_airport,NA,US,US-AK,Anchor Point,no,00AK,00AK,,,,255155,40,GRVL,0,,,,,,,,,,,airportsdata
