@@ -1,4 +1,4 @@
-#version,20261203
+#version,20261204
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT,timeZoneSource
 ,00AA,America/Chicago,Aero B Ranch Airport,38.7040,-101.4739,3435,,-1,,-1,,0,323361,small_airport,NA,US,US-KS,Leoti,no,00AA,00AA,,,,,,,,,,,,,,,,,,airportsdata
 ,00AK,America/Anchorage,Lowell Field,59.9477,-151.6925,450,N/S,-1,N/S,,2500,1,6524,small_airport,NA,US,US-AK,Anchor Point,no,00AK,00AK,,,,255155,40,GRVL,0,,,,,,,,,,,airportsdata
@@ -4815,6 +4815,7 @@ DUF,7NC2,America/New_York,Pine Island Airport,36.2527,-75.7853,16,17/35,170,17/3
 ,7NE5,America/Denver,Lierley Farms Airport,41.0667,-101.3680,3220,18/36,-1,18/36,,4000,1,14283,small_airport,NA,US,US-NE,Paxton,no,7NE5,7NE5,,,,247237,40,TURF,0,41.075028,-101.366267,,,,41.06405,-101.366325,,,,airportsdata
 ,7NE6,America/Chicago,Merchant Homestead Airport,41.0111,-97.8114,1700,,-1,,-1,,0,14284,small_airport,NA,US,US-NE,Polk,no,7NE6,7NE6,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,7NE8,America/Chicago,NE Hitchcock Airport,40.3279,-100.7910,2805,14/32,-1,14/32,,2840,1,345006,small_airport,NA,US,US-NE,Culbertson,no,7NE8,7NE8,,,,612071,60,,0,40.330844,-100.794292,,,,40.325003,-100.78755,,,,airportsdata
+,7NH7,America/New_York,Baldwin Hill Ultralight Flightpark,42.8584,-71.7102,844,1/19,-1,1/19,,750,1,613377,small_airport,NA,US,US-NH,Milford,no,7NH7,7NH7,,,,613378,50,GRS,0,,,,,,,,,,,nearest_airport_same_region
 ,7NJ2,America/New_York,Stoe Creek Farm Airport,39.4813,-75.4053,15,05/23,-1,05/23,,1725,1,14287,small_airport,NA,US,US-NJ,Canton,no,7NJ2,7NJ2,,,,256140,60,TURF-G,0,,,,,,,,,,,airportsdata
 ,7NJ7,America/New_York,Coombs Airport,39.5715,-75.2149,120,09/27,-1,09/27,,2000,1,14292,small_airport,NA,US,US-NJ,Elmer,no,7NJ7,7NJ7,,,,251988,70,TURF,0,,,,,,,,,,,nearest_airport_same_region
 ,7NJ9,America/New_York,Dave's Aerodrome,39.3182,-75.2063,8,12/30,-1,12/30,,2000,1,14294,small_airport,NA,US,US-NJ,Cedarville,no,7NJ9,7NJ9,,,,252157,60,TURF-G,0,,,,600,,,,,,,airportsdata
@@ -18984,6 +18985,7 @@ ILS,MSSS,America/El_Salvador,Ilopango International Airport,13.6995,-89.1199,202
 ,MT05,America/Denver,Laird Ranch Airport,45.6681,-104.7030,3462,12/30,-1,12/30,,2600,1,22403,small_airport,NA,US,US-MT,Ekalaka,no,MT05,MT05,,,,255870,60,TURF,0,,,,,,,,,,,airportsdata
 ,MT06,America/Denver,Duncan Airport,46.5705,-112.1753,4260,07/25,-1,07/25,,1467,1,22404,small_airport,NA,US,US-MT,Helena,no,MT06,MT06,,,,249429,50,TURF,0,,,,,,,,,,,airportsdata
 ,MT08,America/Denver,Zortman Airport,47.9167,-108.4830,3900,13/31,144,13/31,144,3800,1,22406,small_airport,NA,US,US-MT,Zortman,no,MT08,MT08,,,,240879,50,ASP,1,47.912200927734375,-108.47899627685547,,,144,47.90380096435547,-108.47000122070312,,,324,airportsdata
+,MT11,America/Denver,Dry Creek Ranch Airport,45.7633,-112.3305,5919,17/35,-1,17/35,,2000,1,613375,small_airport,NA,US,US-MT,Whitehall,no,MT11,MT11,,,,613376,80,Dirt/Turf,0,,,,,,,,,,,nearest_airport_same_region
 ,MT13,America/Denver,Ostlunds Airport,45.6760,-108.5706,3828,11/29,-1,11/29,,1807,1,334220,small_airport,NA,US,US-MT,Billings,no,MT13,MT13,,,,334221,60,Turf,0,45.676989,-108.573889,,,,45.675053,-108.567381,,,,airportsdata
 ,MT14,America/Denver,Jerry Creek Airport,45.8235,-112.8860,5940,,-1,,-1,,0,22412,small_airport,NA,US,US-MT,Wise River,no,MT14,MT14,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,MT15,America/Denver,Fort Harrison Army Airfield,46.6247,-112.1109,4050,05/23,67,05/23|10/28,67|119,2185|1840,2,22413,small_airport,NA,US,US-MT,Helena,no,MT15,MT15,,https://en.wikipedia.org/wiki/Fort_Harrison_Army_Airfield,,240285|240286,100|97,GRS|GRS,0|0,46.623767|46.62779998779297,-112.114958|-112.11499786376953,|,|,67|118.6,46.626206|46.625301361083984,-112.107017|-112.10900115966797,|,|,247|298.6,airportsdata

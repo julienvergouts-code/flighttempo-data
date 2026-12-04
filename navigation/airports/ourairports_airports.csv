@@ -5382,6 +5382,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 52PA,US,40.76253,-76.00487,980,Wildcat Airport,11933,52PA,small_airport,Wildcat Airport,40.76253,-76.00487,980,NA,US,US-PA,Tamaqua,no,,,52PA,52PA,,,
 52PN,US,39.7501,-77.6997,720,Greencastle Usar Center Heliport,11934,52PN,heliport,Greencastle Usar Center Heliport,39.750099182128906,-77.69969940185547,720,NA,US,US-PA,Greencastle,no,,,52PN,52PN,,,
 52S,US,47.32501,-114.08098,3006,St Ignatius Airport,11935,52S,small_airport,St Ignatius Airport,47.325007,-114.08098,3006,NA,US,US-MT,St Ignatius,no,,,K52S,52S,,,
+52SC,US,33.32711,-79.94912,52,North Berkeley Public Safety Campus Heliport,613360,52SC,heliport,North Berkeley Public Safety Campus Heliport,33.327108,-79.949119,52,NA,US,US-SC,Moncks Corner,no,,,52SC,52SC,,,
 52TA,US,33.464,-96.3503,755,Red Wing Airport,11936,52TA,small_airport,Red Wing Airport,33.4640007019043,-96.35030364990234,755,NA,US,US-TX,Trenton,no,,,52TA,52TA,,,
 52TE,US,30.52596,-99.52033,2100,Robinson Ranch Airport,11937,52TE,closed,Robinson Ranch Airport,30.52596,-99.52033,2100,NA,US,US-TX,Junction,no,,,,,,,52TE
 52TS,US,30.4185,-98.1628,915,Fall Creek Air Ranch STOLport,11938,52TS,small_airport,Fall Creek Air Ranch STOLport,30.418500900268555,-98.16280364990234,915,NA,US,US-TX,Spicewood,no,,,52TS,52TS,,,
@@ -7704,6 +7705,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 7NE5,US,41.0667,-101.368,3220,Lierley Farms Airport,14283,7NE5,small_airport,Lierley Farms Airport,41.06669998168945,-101.36799621582031,3220,NA,US,US-NE,Paxton,no,,,7NE5,7NE5,,,
 7NE6,US,41.0111,-97.8114,1700,Merchant Homestead Airport,14284,7NE6,small_airport,Merchant Homestead Airport,41.01110076904297,-97.8114013671875,1700,NA,US,US-NE,Polk,no,,,7NE6,7NE6,,,
 7NE8,US,40.32791,-100.79095,2805,NE Hitchcock Airport,345006,7NE8,small_airport,NE Hitchcock Airport,40.327906,-100.790951,2805,NA,US,US-NE,Culbertson,no,,,7NE8,7NE8,,,
+7NH7,US,42.85845,-71.71024,844,Baldwin Hill Ultralight Flightpark,613377,7NH7,small_airport,Baldwin Hill Ultralight Flightpark,42.858446,-71.710236,844,NA,US,US-NH,Milford,no,,,7NH7,7NH7,,,
 7NJ0,US,39.8015,-74.7596,90,Indian Mills Heliport,14285,7NJ0,heliport,Indian Mills Heliport,39.80149841308594,-74.75959777832031,90,NA,US,US-NJ,Medford,no,,,7NJ0,7NJ0,,,
 7NJ1,US,39.739,-74.9668,130,New Freedom Switching Station Heliport,14286,7NJ1,heliport,New Freedom Switching Station Heliport,39.73899841308594,-74.966796875,130,NA,US,US-NJ,Winslow Township,no,,,7NJ1,7NJ1,,,
 7NJ2,US,39.4813,-75.4053,15,Stoe Creek Farm Airport,14287,7NJ2,small_airport,Stoe Creek Farm Airport,39.481300354003906,-75.4052963256836,15,NA,US,US-NJ,Canton,no,,,7NJ2,7NJ2,,,
@@ -17902,18 +17904,53 @@ CA-1294,CA,55.8017,-128.87883,,Brown Bear Airstrip,610482,CA-1294,closed,Brown B
 CA-1295,CA,54.228,-125.771,2297,Burns Lake Water Aerodrome,610492,CA-1295,closed,Burns Lake Water Aerodrome,54.228,-125.771,2297,NA,CA,CA-BC,Burns Lake,no,,,,,,,AJ6
 CA-1296,CA,48.56,-123.60283,1010,Elie Acres Heliport,610493,CA-1296,heliport,Elie Acres Heliport,48.56,-123.602833,1010,NA,CA,CA-BC,Shawnigan Lake,no,,,CLE3,CLE3,,https://en.wikipedia.org/wiki/List_of_heliports_in_Canada#Shawnigan_Lake_(Elie_Acres),
 CA-1297,CA,44.85789,-75.53254,295,Spencerville STOLport (Private Aerodrome),610606,CA-1297,small_airport,Spencerville STOLport (Private Aerodrome),44.857894,-75.532537,295,NA,CA,CA-ON,Spencerville,no,,,,CSV5,,,PPR
-CA-1298,CA,45.25236,-75.35368,,Russell (Fire Station) Helipad,613336,CA-1298,heliport,Russell (Fire Station) Helipad,45.252357,-75.353685,,NA,CA,CA-ON,Russell,no,,,,,,,
+CA-1298,CA,45.25236,-75.35368,227,Russell (Fire Station) Helipad,613336,CA-1298,heliport,Russell (Fire Station) Helipad,45.252357,-75.353685,227,NA,CA,CA-ON,Russell,no,,,,,,,
 CA-1299,CA,45.30686,-74.64464,,Alexandria (Glengarry Memorial Hospital) Helipad,613337,CA-1299,heliport,Alexandria (Glengarry Memorial Hospital) Helipad,45.306863,-74.644638,,NA,CA,CA-ON,Alexandria,no,,,,,,,
 CA-1300,CA,45.51822,-74.6361,,Vankleek Hill (Helitrades) Heliport,613338,CA-1300,heliport,Vankleek Hill (Helitrades) Heliport,45.518218,-74.636098,,NA,CA,CA-ON,Vankleek Hill,no,,,,,,,
 CA-1301,CA,45.59683,-74.61549,,Hawkesbury (District General Hospital) Heliport,613339,CA-1301,heliport,Hawkesbury (District General Hospital) Heliport,45.596834,-74.615487,,NA,CA,CA-ON,Hawkesbury,no,,,,,,,
 CA-1302,CA,45.64228,-74.95378,,Chateau Montebello Helipad,613340,CA-1302,closed,Chateau Montebello Helipad,45.642278,-74.953778,,NA,CA,CA-QC,Montebello,no,,,,,,,
-CA-1303,CA,44.70651,-75.51673,,Prescott (Coast Guard) Heliport,613341,CA-1303,heliport,Prescott (Coast Guard) Heliport,44.706513,-75.516731,,NA,CA,CA-ON,Prescott,no,,,,,,,
+CA-1303,CA,44.70651,-75.51673,246,Prescott (Coast Guard) Heliport,613341,CA-1303,heliport,Prescott (Coast Guard) Heliport,44.706513,-75.516731,246,NA,CA,CA-ON,Prescott,no,,,,,,,
 CA-1304,CA,45.47223,-76.21896,,Fitzroy Harbour Seaplane Base,613342,CA-1304,seaplane_base,Fitzroy Harbour Seaplane Base,45.472234,-76.21896,,NA,CA,CA-ON,Fitzroy Harbour,no,,,,,,,
-CA-1305,CA,45.47248,-75.73471,,Hull Private Helipad,613343,CA-1305,heliport,Hull Private Helipad,45.472482,-75.734709,,NA,CA,CA-QC,Gatineau,no,,,,,,,
+CA-1305,CA,45.47248,-75.73471,163,Hull Private Helipad,613343,CA-1305,heliport,Hull Private Helipad,45.472482,-75.734709,163,NA,CA,CA-QC,Gatineau,no,,,,,,,
 CA-1306,CA,45.46058,-75.81972,,Chemin de l'Etang Private Heliport,613345,CA-1306,heliport,Chemin de l'Etang Private Heliport,45.460578,-75.819724,,NA,CA,CA-QC,Gatineau,no,,,,,,,
 CA-1307,CA,45.44525,-75.80125,,Autobus Outaouais Heliport,613346,CA-1307,heliport,Autobus Outaouais Heliport,45.445247,-75.801255,,NA,CA,CA-QC,Gatineau,no,,,,,,,
 CA-1308,CA,45.429,-75.70712,,Canadian Museum of History Helipad,613355,CA-1308,closed,Canadian Museum of History Helipad,45.429002,-75.70712,,NA,CA,CA-QC,Hull,no,,,,,,,
 CA-1309,CA,44.76747,-76.69102,,Sharbot Lake (Medical Centre) Heliport,613357,CA-1309,heliport,Sharbot Lake (Medical Centre) Heliport,44.767471,-76.691018,,NA,CA,CA-ON,Sharbot Lake,no,,,,,,,
+CA-1310,CA,45.28745,-75.13031,197,Casselman / Nation River Aerodrome,613368,CA-1310,small_airport,Casselman / Nation River Aerodrome,45.287449,-75.130306,197,NA,CA,CA-ON,Casselman,no,,,,,,,
+CA-1311,CA,45.2595,-75.2078,,St Albert Aerodrome,613369,CA-1311,closed,St Albert Aerodrome,45.2595,-75.2078,,NA,CA,CA-ON,St Albert,no,,,,,,,
+CA-1312,CA,45.09955,-75.19741,,Chesterville Aerodrome,613371,CA-1312,closed,Chesterville Aerodrome,45.099552,-75.19741,,NA,CA,CA-ON,Chesterville,no,,,,,,,
+CA-1313,CA,45.33929,-75.91105,,Kanata Heliport,613373,CA-1313,closed,Kanata Heliport,45.33929,-75.911047,,NA,CA,CA-ON,Kanata,no,,,,,,,
+CA-1314,CA,44.73634,-77.15588,,Northbrook EMS Helipad,613374,CA-1314,heliport,Northbrook EMS Helipad,44.736343,-77.155876,,NA,CA,CA-ON,Northbrook,no,,,,,,,
+CA-1315,CA,45.43304,-76.38407,,Arnprior Farm Strip,613380,CA-1315,closed,Arnprior Farm Strip,45.433037,-76.384068,,NA,CA,CA-ON,Arnprior,no,,,,,,,
+CA-1316,CA,44.9715,-76.53937,,Dalhousie Lake Seaplane Base,613381,CA-1316,seaplane_base,Dalhousie Lake Seaplane Base,44.971496,-76.539371,,NA,CA,CA-ON,Lanark,no,,,,,,,
+CA-1317,CA,44.20804,-76.29695,,Wolfe Island Airport,613382,CA-1317,small_airport,Wolfe Island Airport,44.208041,-76.296953,,NA,CA,CA-ON,Scotch Settlement,no,,,,,,,
+CA-1318,CA,44.1981,-76.42256,,Wolfe Island Emergency Helipad,613383,CA-1318,heliport,Wolfe Island Emergency Helipad,44.198103,-76.422563,,NA,CA,CA-ON,Marysville,no,,,,,,,
+CA-1319,CA,45.67994,-76.7945,,Foresters Falls Airport,613384,CA-1319,closed,Foresters Falls Airport,45.679937,-76.794496,,NA,CA,CA-ON,Foresters Falls,no,,,,,,,
+CA-1320,CA,45.50391,-76.85832,,Douglas Airport,613385,CA-1320,closed,Douglas Airport,45.503905,-76.858325,,NA,CA,CA-ON,Douglas,no,,,,,,,
+CA-1321,CA,45.48829,-76.98011,,Hyndford Airport,613386,CA-1321,small_airport,Hyndford Airport,45.488292,-76.980115,,NA,CA,CA-ON,Hyndford,no,,,,,,,
+CA-1322,CA,44.50438,-77.48383,,Madoc (Fire Station) Heliport,613388,CA-1322,heliport,Madoc (Fire Station) Heliport,44.504385,-77.483834,,NA,CA,CA-ON,Madoc,no,,,,,,,
+CA-1323,CA,44.34846,-76.89245,,Newburgh Airport,613389,CA-1323,closed,Newburgh Airport,44.34846,-76.89245,,NA,CA,CA-ON,Newburgh,no,,,,,,,
+CA-1324,CA,44.29109,-77.11785,,Lonsdale Airport,613390,CA-1324,closed,Lonsdale Airport,44.291092,-77.117851,,NA,CA,CA-ON,Lonsdale,no,,,,,,,
+CA-1325,CA,45.49153,-76.26911,,Pontiac Airport,613391,CA-1325,closed,Pontiac Airport,45.491532,-76.269107,,NA,CA,CA-QC,Pontiac,no,,,,,,,
+CA-1326,CA,45.56839,-77.40881,,Killaloe Airport,613392,CA-1326,closed,Killaloe Airport,45.568391,-77.40881,,NA,CA,CA-ON,Killaloe,no,,,,,,,
+CA-1327,CA,45.54288,-78.02289,,Madawaska Airport,613393,CA-1327,closed,Madawaska Airport,45.542878,-78.022885,,NA,CA,CA-ON,Madawaska,no,,,,,,,
+CA-1328,CA,45.57392,-78.50268,,Lake of Two Rivers Airport,613394,CA-1328,closed,Lake of Two Rivers Airport,45.573918,-78.502679,,NA,CA,CA-ON,Whitney,no,,,,,,,
+CA-1329,CA,45.34874,-77.59475,,Negeek Lake Water Aerodrome,613395,CA-1329,seaplane_base,Negeek Lake Water Aerodrome,45.348741,-77.594746,,NA,CA,CA-ON,Combermere,no,,,,CCN3,,,
+CA-1330,CA,45.27045,-77.42571,,Palmer Rapids Airport,613396,CA-1330,small_airport,Palmer Rapids Airport,45.270447,-77.425708,,NA,CA,CA-ON,Palmer Rapids,no,,,,,,,
+CA-1331,CA,44.14865,-76.85615,,RCAF Detachment Sandhurst,613397,CA-1331,closed,RCAF Detachment Sandhurst,44.148649,-76.856146,,NA,CA,CA-ON,Sandhurst,no,,,,,,,
+CA-1332,CA,44.20605,-77.04682,,Camp Rathbun,613398,CA-1332,closed,Camp Rathbun,44.206051,-77.046819,,NA,CA,CA-ON,Deseronto,no,,,,,,,
+CA-1333,CA,44.33333,-77.33333,,Roslin Field,613399,CA-1333,closed,Roslin Field,44.333333,-77.333333,,NA,CA,CA-ON,Roslin,no,,,,,,,
+CA-1334,CA,44.36891,-77.35449,,Thomasburg Airport,613400,CA-1334,closed,Thomasburg Airport,44.368909,-77.35449,,NA,CA,CA-ON,Thomasburg,no,,,,,,,
+CA-1335,CA,44.25517,-77.56259,,Stirling (Old Private Field),613401,CA-1335,closed,Stirling (Old Private Field),44.255166,-77.562586,,NA,CA,CA-ON,Stirling,no,,,,,,,
+CA-1336,CA,44.28692,-77.80268,,Campbellford (Memorial Hospital) Heliport,613402,CA-1336,heliport,Campbellford (Memorial Hospital) Heliport,44.286918,-77.802676,,NA,CA,CA-ON,Campbellford,no,,,,,,,
+CA-1337,CA,44.48791,-77.27033,,Cosy Cove Airport,613403,CA-1337,closed,Cosy Cove Airport,44.487911,-77.270333,,NA,CA,CA-ON,Tweed,no,,,,,,,
+CA-1338,CA,44.98675,-77.00044,,Armstrongs Lake Airport,613404,CA-1338,closed,Armstrongs Lake Airport,44.986747,-77.000438,,NA,CA,CA-U-A,Plenva,no,,,,,,,
+CA-1339,CA,45.91933,-77.31096,,Petawawa Airport,613405,CA-1339,closed,Petawawa Airport,45.919334,-77.310963,,NA,CA,CA-ON,Petawawa,no,,,,,,,
+CA-1340,CA,46.09068,-77.47612,,Deep River (District Hospital) Heliport,613406,CA-1340,heliport,Deep River (District Hospital) Heliport,46.090677,-77.476123,,NA,CA,CA-ON,Deep River,no,,,,,,,
+CA-1341,CA,44.37625,-77.82193,,McCann Island Airport,613407,CA-1341,closed,McCann Island Airport,44.376248,-77.821934,,NA,CA,CA-ON,Campbellford,no,,,,,,,
+CA-1342,CA,44.60323,-77.89568,,Oak Lake Airport,613408,CA-1342,small_airport,Oak Lake Airport,44.603226,-77.895684,,NA,CA,CA-ON,Oak Lake,no,,,,,,,
+CA-1343,CA,44.7545,-78.09124,,Apsley (North Kawartha Emergency Services) Heliport,613409,CA-1343,heliport,Apsley (North Kawartha Emergency Services) Heliport,44.754501,-78.091239,,NA,CA,CA-ON,Apsley,no,,,,,,,
+CA-1344,CA,45.1925,-78.14047,,Harcourt / G.W. Martin Lumber Airport,613410,CA-1344,small_airport,Harcourt / G.W. Martin Lumber Airport,45.192502,-78.140473,,NA,CA,CA-ON,Harcourt,no,,,,,,,
 CA-CAB5,CA,49.03615,-122.31405,287,Abbotsford (Regional Hospital & Cancer Centre) Heliport,43086,CA-CAB5,heliport,Abbotsford (Regional Hospital & Cancer Centre) Heliport,49.0361500085,-122.314048558,287,NA,CA,CA-BC,Abbotsford,no,,,CAB5,CAB5,,,
 CA00,US,34.4553,-120.647,152,Platform Hermosa Heliport,16531,CA00,heliport,Platform Hermosa Heliport,34.455299377441406,-120.64700317382812,152,NA,US,US-CA,Lompoc,no,,,CA00,CA00,,,
 CA01,US,40.88512,-121.66937,3127,Burney Sheriff's Station Heliport,16532,CA01,heliport,Burney Sheriff's Station Heliport,40.885121,-121.669368,3127,NA,US,US-CA,Burney,no,,,CA01,CA01,,,
@@ -18083,7 +18120,7 @@ CAR9,CA,52.1667,-128.13299,,Bella Bella/Waglisla Seaplane Base,28176,CAR9,seapla
 CAS2,CA,53.0738,-125.40836,3500,Moose Lake Lodge Airport,640,CAS2,small_airport,Moose Lake Lodge Airport,53.073803,-125.408358,3500,NA,CA,CA-BC,Anahim Lake,no,,,CAS2,CAS2,,https://en.wikipedia.org/wiki/Moose_Lake_(Lodge)_Airport,
 CAS4,CA,49.1667,-122.533,10,Fort Langley Seaplane Base,28225,CAS4,seaplane_base,Fort Langley Seaplane Base,49.166698,-122.532997,10,NA,CA,CA-BC,Fort Langley,no,,,CAS4,CAS4,,https://en.wikipedia.org/wiki/Fort_Langley_Water_Aerodrome,AS4
 CAS5,CA,49.3074,-124.4133,282,Aerosmith Heli Service Heliport,320490,CAS5,heliport,Aerosmith Heli Service Heliport,49.3074,-124.413302,282,NA,CA,CA-BC,Qualicum Beach,no,,,CAS5,CAS5,http://www.aerosmithheli.com/contact-us,,
-CAS6,CA,45.28624,-75.12962,197,Casselman / Nation River Seaplane Base,601228,CAS6,seaplane_base,Casselman / Nation River Seaplane Base,45.286239,-75.129619,197,NA,CA,CA-ON,Casselman,no,,,CAS6,CAS6,,,
+CAS6,CA,45.28624,-75.12962,197,Casselman / Nation River Seaplane Base,601228,CAS6,seaplane_base,Casselman / Nation River Seaplane Base,45.286239,-75.129619,197,NA,CA,CA-ON,Casselman,no,,,CAS6,CAS6,,https://en.wikipedia.org/wiki/List_of_airports_in_Ontario#Casselman/Nation_River_Water_Aerodrome,
 CAT1,CA,43.6833,-81.0044,1215,Atwood / Coghlin Airport,642,CAT1,small_airport,Atwood / Coghlin Airport,43.6833000183,-81.00440216060001,1215,NA,CA,CA-ON,Atwood,no,,,CAT1,CAT1,,https://en.wikipedia.org/wiki/Atwood/Coghlin_Airport,AT1
 CAT3,CA,49.20954,-124.00898,390,Nanaimo/Long Lake Seaplane Base,28333,CAT3,seaplane_base,Nanaimo/Long Lake Seaplane Base,49.209538,-124.008982,390,NA,CA,CA-BC,Nanaimo,no,,,CAT3,CAT3,,https://en.wikipedia.org/wiki/Nanaimo/Long_Lake_Water_Airport,AT3
 CAT4,CA,49.33746,-124.39309,191,Qualicum Beach Airport,643,CAT4,medium_airport,Qualicum Beach Airport,49.337456,-124.393086,191,NA,CA,CA-BC,Qualicum Beach,yes,,XQU,CAT4,CAT4,http://www.qualicumbeach.com/cms.asp?wpID=437,https://en.wikipedia.org/wiki/Qualicum_Beach_Airport,AT4
@@ -20031,7 +20068,7 @@ CNN7,CA,44.8,-78.35,1060,Gooderham/Pencil Lake Seaplane Base,28242,CNN7,seaplane
 CNN8,CA,44.4019,-76.2442,395,Gananoque Airport,1327,CNN8,small_airport,Gananoque Airport,44.40190124511719,-76.24420166015625,395,NA,CA,CA-ON,Gananoque,no,,,CNN8,CNN8,,https://en.wikipedia.org/wiki/Gananoque_Airport,NN8
 CNP2,CA,45.15933,-79.53216,742,Lake Rosseau/Windermere Seaplane Base,28297,CNP2,seaplane_base,Lake Rosseau/Windermere Seaplane Base,45.159329,-79.532159,742,NA,CA,CA-ON,Windermere,no,,,CNP2,CNP2,,,
 CNP3,CA,45.4136,-76.3658,358,Arnprior Airport,1328,CNP3,small_airport,Arnprior Airport,45.41360092163086,-76.36579895019531,358,NA,CA,CA-ON,Arnprior,no,,,CNP3,CNP3,http://www.townarnprior.on.ca/airport.htm,https://en.wikipedia.org/wiki/Arnprior/South_Renfrew_Municipal_Airport,"NP3,South Renfrew Municipal"
-CNP5,CA,45.3833,-77.65,928,Kamaniskeg Lake Water Aerodrome,28199,CNP5,seaplane_base,Kamaniskeg Lake Water Aerodrome,45.383301,-77.650002,928,NA,CA,CA-ON,Combermere,no,,,,,,https://en.wikipedia.org/wiki/Combermere/Kamaniskeg_Lake_Water_Aerodrome,"NP5, CNP5"
+CNP5,CA,45.38562,-77.65408,928,Kamaniskeg Lake Water Aerodrome,28199,CNP5,seaplane_base,Kamaniskeg Lake Water Aerodrome,45.385619,-77.654082,928,NA,CA,CA-ON,Combermere,no,,,,,,https://en.wikipedia.org/wiki/Combermere/Kamaniskeg_Lake_Water_Aerodrome,"NP5, CNP5"
 CNP6,CA,55.9149,-117.13616,2050,Nampa / Hockey,46592,CNP6,small_airport,Nampa / Hockey,55.914901,-117.136155,2050,NA,CA,CA-AB,,no,,,CNP6,,,https://en.wikipedia.org/wiki/Nampa/Hockey_Aerodrome,np6
 CNP7,CA,44.84218,-75.31141,246,Iroquois Airport,1329,CNP7,small_airport,Iroquois Airport,44.84217834472656,-75.31140899658203,246,NA,CA,CA-ON,Iroquois,no,,,CNP7,CNP7,,https://en.wikipedia.org/wiki/Iroquois_Airport,NP7
 CNP8,CA,44.1337,-79.01303,975,Greenbank-Uxbridge-Port Perry Airfield,1330,CNP8,small_airport,Greenbank-Uxbridge-Port Perry Airfield,44.133697,-79.013028,975,NA,CA,CA-ON,Uxbridge,no,,,CNP8,CNP8,,https://en.wikipedia.org/wiki/Greenbank_Airport,NP8
@@ -20364,7 +20401,7 @@ CPS1,CA,45.3392,-80.0347,580,Parry Sound Harbour Seaplane Base,28358,CPS1,seapla
 CPS2,CA,44.25209,-78.1067,650,Elmhirst's Resort Airport,1450,CPS2,small_airport,Elmhirst's Resort Airport,44.252085,-78.106699,650,NA,CA,CA-ON,Keene,no,,,CPS2,CPS2,,https://en.wikipedia.org/wiki/Keene/Elmhirst's_Resort_Airport,PS2
 CPS4,CA,43.1633,-81.4125,960,Lucan Airport,1451,CPS4,small_airport,Lucan Airport,43.1633,-81.412498,960,NA,CA,CA-ON,Lucan,no,,,CPS4,CPS4,,https://en.wikipedia.org/wiki/Lucan_Airport,PS4
 CPS5,CA,51.6044,-88.5822,1000,Miminiska Airport,1452,CPS5,small_airport,Miminiska Airport,51.604400634765625,-88.58219909667969,1000,NA,CA,CA-ON,Miminiska,no,,,CPS5,CPS5,,https://en.wikipedia.org/wiki/Miminiska_Airport,PS5
-CPS6,CA,45.03089,-74.71767,230,Cornwall (Community Hospital McConnell Site) Heliport,1453,CPS6,heliport,Cornwall (Community Hospital McConnell Site) Heliport,45.030893,-74.717669,230,NA,CA,CA-ON,Cornwall,no,,,CPS6,CPS6,,,PS6
+CPS6,CA,45.03089,-74.71767,230,Cornwall (Community Hospital McConnell Site) Heliport,1453,CPS6,heliport,Cornwall (Community Hospital McConnell Site) Heliport,45.030893,-74.717669,230,NA,CA,CA-ON,Cornwall,no,,,CPS6,CPS6,,,
 CPS8,CA,45.1794,-80.1067,580,Parry Sound/Huron Island Seaplane Base,28359,CPS8,seaplane_base,Parry Sound/Huron Island Seaplane Base,45.179401,-80.106697,580,NA,CA,CA-ON,,no,,,CPS8,CPS8,,https://en.wikipedia.org/wiki/Parry_Sound/Huron_Island_Water_Aerodrome,
 CPS9,CA,45.1733,-80.1375,580,Parry Sound/Frying Pan Island-Sans Souci Seaplane Base,28357,CPS9,seaplane_base,Parry Sound/Frying Pan Island-Sans Souci Seaplane Base,45.173302,-80.137497,580,NA,CA,CA-ON,Frying Pan Island,no,,YSI,CPS9,CPS9,,https://en.wikipedia.org/wiki/Parry_Sound/Frying_Pan_Island-Sans_Souci_Water_Aerodrome,
 CPT2,CA,45.9775,-81.4947,608,Killarney Airport,1455,CPT2,small_airport,Killarney Airport,45.977500915527344,-81.49469757080078,608,NA,CA,CA-ON,Killarney,no,,,CPT2,CPT2,http://www.killarney.com/Getting_here/Killarney_airport/index.html,https://en.wikipedia.org/wiki/Killarney_Airport,PT2
@@ -32678,6 +32715,7 @@ IN56,US,40.1269,-85.4319,940,Carroll's Airpark,18125,IN56,small_airport,Carroll'
 IN57,US,39.2614,-87.42115,550,Shure Airport,18126,IN57,small_airport,Shure Airport,39.2614,-87.421153,550,NA,US,US-IN,Farmersburg,no,,,IN57,IN57,,,
 IN59,US,37.945,-87.4245,342,Jerry W. Humphrey Seaplane Base,18128,IN59,seaplane_base,Jerry W. Humphrey Seaplane Base,37.94499969482422,-87.42449951171875,342,NA,US,US-IN,Newburgh,no,,,IN59,IN59,,,
 IN60,US,40.0178,-86.1603,908,Wilderness Field,18129,IN60,small_airport,Wilderness Field,40.017799377441406,-86.1603012084961,908,NA,US,US-IN,Westfield,no,,,IN60,IN60,,,
+IN61,US,39.78689,-86.16251,1012,IU Medical Center Helistop [CLOSED],613370,IN61,heliport,IU Medical Center Helistop [CLOSED],39.786894,-86.162508,1012,NA,US,US-IN,Indianapolis,no,,,IN61,IN61,,,
 IN62,US,41.2448,-85.2975,905,Tropria Airport,18131,IN62,small_airport,Tropria Airport,41.244801,-85.297501,905,NA,US,US-IN,Churubusco,no,,,IN62,IN62,,,
 IN64,US,39.56023,-86.20357,800,Beck Airport,18133,IN64,closed,Beck Airport,39.560226,-86.203574,800,NA,US,US-IN,Bargersville,no,,,,,,,IN64
 IN65,US,41.6914,-85.5955,896,Wolfe Field,18134,IN65,small_airport,Wolfe Field,41.69139862060547,-85.59549713134766,896,NA,US,US-IN,Shipshewana,no,,,IN65,IN65,,,
@@ -46811,6 +46849,7 @@ MT05,US,45.6681,-104.703,3462,Laird Ranch Airport,22403,MT05,small_airport,Laird
 MT06,US,46.57046,-112.17527,4260,Duncan Airport,22404,MT06,small_airport,Duncan Airport,46.570461,-112.175274,4260,NA,US,US-MT,Helena,no,,,MT06,MT06,,,
 MT08,US,47.9167,-108.483,3900,Zortman Airport,22406,MT08,small_airport,Zortman Airport,47.91669845581055,-108.48300170898438,3900,NA,US,US-MT,Zortman,no,,,MT08,MT08,,,
 MT10,US,48.21551,-114.29805,2930,Riverside Heliport,22408,MT10,heliport,Riverside Heliport,48.215514,-114.298047,2930,NA,US,US-MT,Kalispell,no,,,MT10,MT10,,,
+MT11,US,45.7633,-112.33048,5919,Dry Creek Ranch Airport,613375,MT11,small_airport,Dry Creek Ranch Airport,45.763302,-112.330478,5919,NA,US,US-MT,Whitehall,no,,,MT11,MT11,,,
 MT14,US,45.8235,-112.886,5940,Jerry Creek Airport,22412,MT14,small_airport,Jerry Creek Airport,45.82350158691406,-112.88600158691406,5940,NA,US,US-MT,Wise River,no,,,MT14,MT14,,,
 MT15,US,46.62465,-112.11093,4050,Fort Harrison Army Airfield,22413,MT15,small_airport,Fort Harrison Army Airfield,46.624651,-112.110927,4050,NA,US,US-MT,Helena,no,,,MT15,MT15,,https://en.wikipedia.org/wiki/Fort_Harrison_Army_Airfield,
 MT18,US,48.28753,-114.1837,3078,Torres Airport,45509,MT18,small_airport,Torres Airport,48.287534,-114.183698,3078,NA,US,US-MT,Columbia Falls,no,,,MT18,MT18,,,Hoerner
