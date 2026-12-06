@@ -20,9 +20,9 @@
   "sourceCycleToken": "2012.08",
   "airacCycle": null,
   "licenceStatus": "GPL-3.0_derived_data; source attribution and full GPL notice retained",
-  "sha256": "7c544bb75f2ab4e72ed3fd4bac417d50318276b3f4f1620f691523b492d6fa8c",
+  "sha256": "020b3ca48503e1d7bb411c1c207add68f806afbe24ea99268e8a69dfa39732eb",
   "sizeBytes": 8233436,
-  "generatedAtUtc": "2026-12-05T13:16:15.125480+00:00",
+  "generatedAtUtc": "2026-12-06T13:22:39.874642+00:00",
   "routeSmokeTests": [
     {
       "from": "EBBR",
