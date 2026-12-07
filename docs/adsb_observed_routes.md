@@ -5,7 +5,7 @@ filed routes, clearances or proof that an airway was used.
 
 ## Method (simple, no navigation graph)
 
-`pipeline/adsb_observed_routes.py`, weekly workflow `update-adsb-observed-routes.yml`.
+`pipeline/adsb_observed_routes.py`, daily workflow `update-adsb-observed-routes.yml` (up to 5,000 flights from one archive day per run, 80-minute budget; the 400-flight pilot took 4 minutes).
 
 1. Read airline-style traces (callsign of three letters plus a digit) from one ADSB.lol archive day, through HTTP range
    reads of the daily release (`pipeline/adsb_archive.py`). Nothing is stored except the result.
