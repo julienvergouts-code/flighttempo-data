@@ -173,14 +173,14 @@
   {
    "region": "BG",
    "file": "BG.json.gz",
-   "featureCount": 189,
-   "sizeBytes": 40428,
-   "sha256": "666ba83e2da78b1eb4b92bfec93344e71482c9e64a31321e5b10aab95033236a",
+   "featureCount": 190,
+   "sizeBytes": 40505,
+   "sha256": "13137e26b356518fe8bf6c7aa565f15605086ef2ab13a0020f3b461f0acd3bc9",
    "types": {
     "TMA": 20,
     "D": 80,
     "P": 1,
-    "ATZ": 17,
+    "ATZ": 18,
     "TRA": 52,
     "R": 8,
     "CTR": 5,
@@ -524,9 +524,9 @@
   {
    "region": "GB",
    "file": "GB.json.gz",
-   "featureCount": 1184,
-   "sizeBytes": 295569,
-   "sha256": "d8fb94f83f04df661a0bac5859986b1417b818bedb4b30ee54985da4c0136ce4",
+   "featureCount": 1195,
+   "sizeBytes": 300480,
+   "sha256": "2b9b4cd09e782c5f578b92ea4d9a4a6fe521defe790a2b805bcb719122bf49b3",
    "types": {
     "TMZ": 36,
     "TMA": 31,
@@ -534,14 +534,15 @@
     "D": 205,
     "CTA": 297,
     "MATZ": 50,
-    "ATZ": 110,
+    "ATZ": 117,
     "WARNING": 111,
     "GLIDING": 37,
-    "R": 36,
-    "CTR": 30,
+    "R": 38,
+    "CTR": 31,
     "RMZ": 4,
     "OTHER": 2,
-    "P": 2
+    "P": 2,
+    "VFR_SECTOR": 1
    }
   },
   {
@@ -1127,14 +1128,14 @@
   {
    "region": "NO",
    "file": "NO.json.gz",
-   "featureCount": 597,
-   "sizeBytes": 69233,
-   "sha256": "4e8f7e9980f7e43df13e5ecd524861dec67bf7d4e714597e519be038d12ee488",
+   "featureCount": 592,
+   "sizeBytes": 68844,
+   "sha256": "cc93548910c3291137ee217b6861c1c68c42e5a7b56e0ce0c77fd76cf9eacc1a",
    "types": {
     "CTA": 40,
     "R": 50,
     "MTA": 146,
-    "D": 113,
+    "D": 108,
     "TIZ": 35,
     "TIA": 19,
     "TMA": 93,
@@ -1542,18 +1543,18 @@
    "region": "US",
    "file": "US.json.gz",
    "featureCount": 7672,
-   "sizeBytes": 5882815,
-   "sha256": "f95a59a3f0a772dd1568de4549224ea02091690d830afbd3f1160612ea208281",
+   "sizeBytes": 5884073,
+   "sha256": "4c7858fd1b983fd89df01b3b01d3f843e08249a7346b4eb6dd82ba47972d6a6a",
    "types": {
-    "CTA": 4336,
     "CTR": 1287,
-    "MTA": 597,
+    "CTA": 4336,
+    "ALERT": 48,
     "SPORT": 682,
+    "MTA": 597,
     "R": 487,
     "WARNING": 215,
-    "ALERT": 48,
-    "PROTECTED": 13,
-    "P": 7
+    "P": 7,
+    "PROTECTED": 13
    }
   },
   {
