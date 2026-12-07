@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-07T15:09:15.571624+00:00",
+  "generatedAtUtc": "2026-12-07T15:42:31.619948+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -957,34 +957,6 @@
       "status": "present_reference_dataset"
     },
     {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "cfd4af25591295c536236f834d55e18312d95469835eca14d047a879fa473457",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
-    },
-    {
       "id": "faa_nasr_fixes",
       "path": "navigation/faa_nasr/fixes.csv",
       "available": true,
@@ -1773,6 +1745,34 @@
       "operationallyAvailable": false,
       "status": "personal_use_only",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "6b8932c71b2a7b2b8a39e4ce0589678d05723399dced484f8b8fc97a313c41d7",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
