@@ -90,6 +90,94 @@ class RouteTests(unittest.TestCase):
         self.assertAlmostEqual(m.dist_nm(path[1], path[2]), 20.0, 0)
 
 
+class CorridorTests(unittest.TestCase):
+    def setUp(self):
+        self.index = m.AirportIndex(AIRPORTS)
+
+    def fly(self, pairs, lateral, callsign="BAW123", cruise=35000):
+        return m.process_document(trace(BRU, LHR, lateral=lateral, callsign=callsign, cruise=cruise),
+                                  self.index, pairs, "2026-12-04", Counter())
+
+    def test_corridor_width_centre_profile_and_operators(self):
+        pairs = {}
+        for lat, cs in ((0.0, "BAW1"), (0.05, "BAW2"), (-0.05, "BEL3"), (0.1, "BAW4"), (-0.02, "BEL5")):
+            self.fly(pairs, lat, cs)
+        [route] = pairs["EBBR-EGLL"]
+        self.assertEqual(route["samples"], 5)
+        self.assertEqual(route["operators"], {"BAW": 3, "BEL": 2})
+        self.assertEqual(route["centreN"], 5)
+        self.assertTrue(2.0 <= route["halfWidthNm"] <= 8.0, route["halfWidthNm"])   # 0.1 deg is 6 NM
+        mid = route["centreline"][16]
+        self.assertAlmostEqual(mid[0], (BRU[0] + LHR[0]) / 2 + 0.016, delta=0.03)   # mean of the laterals
+        self.assertEqual(route["profile"]["cruiseFt"], 35000)
+        self.assertEqual((route["profile"]["tocNm"], route["profile"]["todNm"]), (0, 0))  # synthetic: level at once
+
+    def test_one_flight_has_no_width_yet(self):
+        pairs = {}
+        self.fly(pairs, 0.0)
+        self.assertIsNone(pairs["EBBR-EGLL"][0]["halfWidthNm"])
+        self.assertEqual(len(pairs["EBBR-EGLL"][0]["centreline"]), m.SIGNATURE_POINTS)
+
+    def test_route_learnt_before_corridors_is_upgraded(self):
+        pairs = {"EBBR-EGLL": [{"samples": 4, "polyline": [list(p) for p in m.resample([BRU, LHR], 20)],
+                                "lengthNm": 190, "lastObserved": "2026-11-20"}]}
+        self.fly(pairs, 0.01)
+        route = pairs["EBBR-EGLL"][0]
+        self.assertEqual((route["samples"], route["centreN"]), (5, 2))
+        self.assertIn("centreline", route)
+
+    def test_vertical_profile(self):
+        air = [{"lat": 50.0, "lon": 4.0 + i * 0.1, "alt": a, "ground": False}
+               for i, a in enumerate([2000, 10000, 20000, 34000, 35000, 35000, 35000, 30000, 12000, 3000])]
+        prof = m.vertical_profile(air)
+        self.assertEqual(prof["cruiseFt"], 35000)
+        self.assertEqual(prof["tocNm"], round(3 * m.dist_nm((50, 4.0), (50, 4.1))))
+        self.assertEqual(prof["todNm"], round(3 * m.dist_nm((50, 4.0), (50, 4.1))))
+
+    def test_airline_airport_wins_and_single_ground_vote(self):
+        idx = m.AirportIndex([("EBBR", *BRU, True), ("EBZZ", BRU[0] + 0.02, BRU[1], False)])
+        self.assertEqual(idx.nearest(BRU[0] + 0.02, BRU[1]), "EBBR")
+        one = [{"lat": BRU[0], "lon": BRU[1], "ground": True, "alt": None}]
+        self.assertEqual(m.anchor(one, idx), "EBBR")
+        lonely = m.AirportIndex([("EBZZ", *BRU, False)])
+        self.assertIsNone(m.anchor(one, lonely))
+
+    def test_edge_anchor_from_low_airborne_sample(self):
+        flight = {"before": [{"lat": 10.0, "lon": 10.0, "ground": True, "alt": None}],
+                  "air": [{"lat": BRU[0], "lon": BRU[1], "ground": False, "alt": 1200, "op": None}]}
+        self.assertEqual(m.edge_anchor(flight["air"], self.index), "EBBR")
+        self.assertIsNone(m.edge_anchor([{**flight["air"][0], "alt": 9000}], self.index))
+
+
+class SliceTests(unittest.TestCase):
+    class Reader:
+        def __init__(self, data):
+            self.buf, self.total_size = io.BytesIO(data), len(data)
+
+        def seek(self, pos):
+            self.buf.seek(pos)
+
+        def read(self, n):
+            return self.buf.read(n)
+
+    def test_finds_the_next_member_header_mid_archive(self):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as t:
+            for i in range(6):
+                body = (b"ustar" * 300) + bytes([i])  # payload that contains the magic but no valid header
+                info = tarfile.TarInfo(f"traces/{i:02x}/trace_full_{i:06x}.json")
+                info.size = len(body)
+                t.addfile(info, io.BytesIO(body))
+        data = buf.getvalue()
+        reader = self.Reader(data)
+        pos = m.find_tar_header(reader, len(data) // 2)
+        self.assertIsNotNone(pos)
+        reader.seek(pos)
+        member = tarfile.TarInfo.frombuf(reader.read(512), "utf-8", "surrogateescape")
+        self.assertTrue(member.name.startswith("traces/"))
+        self.assertEqual(m.find_tar_header(reader, 0), 0)
+
+
 class OutputTests(unittest.TestCase):
     def setUp(self):
         self.state = {"processedDates": ["2026-11-20"], "pairs": {}}
@@ -110,7 +198,8 @@ class OutputTests(unittest.TestCase):
         found = set(keys({k: v for k, v in body.items() if k != "pairs"})) | set(keys(list(body["pairs"].values())))
         for banned in ("icao24", "hex", "callsign", "flight", "registration", "timestamp", "t"):
             self.assertNotIn(banned, found)
-        self.assertEqual(set(body["pairs"]["EBBR-EGLL"][0]), {"samples", "polyline", "lengthNm", "lastObserved"})
+        self.assertEqual(set(body["pairs"]["EBBR-EGLL"][0]),
+                         {"samples", "polyline", "lengthNm", "lastObserved", "centreline", "centreN", "halfWidthNm", "stats"})
 
     def test_index_and_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:

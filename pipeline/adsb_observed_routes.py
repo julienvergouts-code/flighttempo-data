@@ -9,8 +9,11 @@ Simple method, no navigation graph and no airway data (none of the legacy 2012 n
      12 NM of each other on average,
   5. count flights per group. One group is one observed route; more flights means more trust.
 
-Published per group: airport pair, flight count, the first path seen, its length and the last day seen.
-Never published: aircraft id, registration, callsign, per-point timestamps or the raw trace.
+Published per group: airport pair, flight count, the first path seen, its length, the last day seen, and the
+corridor built from every flight in the group: mean centreline, half-width covering 90 % of the flights, median
+cruise level, top-of-climb and top-of-descent distances, and how many flights each airline (3-letter ICAO
+operator code) flew in it.
+Never published: aircraft id, registration, full callsign, per-point timestamps or the raw trace.
 Evidence of what aircraft flew, not a filed route, a clearance or proof that an airway was used.
 """
 from __future__ import annotations
@@ -47,6 +50,11 @@ CLUSTER_NM = 12.0
 MAX_CLUSTERS_PER_PAIR = 6
 MAX_GAP_SECONDS = 1200
 MAX_SAMPLES = 100000
+STAT_KEEP = 60            # per-flight values kept per route for the medians/percentiles
+MIN_FLIGHTS_FOR_WIDTH = 3
+MIN_HALF_WIDTH_NM = 2.0
+ARCHIVE_SLICES = 8        # spread each day's reading over the whole archive (it is ordered by aircraft address)
+PRIORITY_TYPES = {"large_airport", "medium_airport"}
 PACK_NAME = "observed_routes.json.gz"
 ATTRIBUTION = "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0."
 LICENSE_URL = "https://opendatacommons.org/licenses/odbl/1-0/"
@@ -72,7 +80,7 @@ def lerp(a, b, f):
     return (a[0] + (b[0] - a[0]) * f, lon)
 
 
-def load_airports(path: Path = AIRPORTS_CSV) -> list[tuple[str, float, float]]:
+def load_airports(path: Path = AIRPORTS_CSV) -> list[tuple]:
     out = []
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -85,7 +93,8 @@ def load_airports(path: Path = AIRPORTS_CSV) -> list[tuple[str, float, float]]:
                 lon = float(row.get("longitude") or row.get("longitude_deg"))
             except (TypeError, ValueError):
                 continue
-            out.append((ident, lat, lon))
+            priority = kind in PRIORITY_TYPES or (row.get("source_scheduled_service") or "").lower() == "yes"
+            out.append((ident, lat, lon, priority))
     return out
 
 
@@ -97,16 +106,23 @@ class AirportIndex:
         for a in airports:
             self.cells[(math.floor(a[1]), math.floor(a[2]))].append(a)
 
-    def nearest(self, lat: float, lon: float, radius_nm: float = ANCHOR_RADIUS_NM):
+    def nearest(self, lat: float, lon: float, radius_nm: float = ANCHOR_RADIUS_NM, priority_only: bool = False):
+        """Nearest airport within the radius; an airline airport (large/medium or scheduled service) wins over a
+        closer small field, since airline flights rarely use those."""
         best = None
         r = int(radius_nm / 60.0) + 1
         for dla in range(-r, r + 1):
             for dlo in range(-r - 1, r + 2):
                 cell = (math.floor(lat) + dla, math.floor(lon) + dlo)
-                for ident, la, lo in self.cells.get(cell, ()):
+                for a in self.cells.get(cell, ()):
+                    ident, la, lo = a[0], a[1], a[2]
+                    prio = a[3] if len(a) > 3 else True
+                    if priority_only and not prio:
+                        continue
                     d = dist_nm((lat, lon), (la, lo))
-                    if d <= radius_nm and (best is None or d < best[0]):
-                        best = (d, ident)
+                    key = (0 if prio else 1, d)
+                    if d <= radius_nm and (best is None or key < best[0]):
+                        best = (key, ident)
         return best[1] if best else None
 
 
@@ -126,7 +142,12 @@ def read_points(doc: dict) -> list[dict]:
         alt = row[3] if len(row) > 3 else None
         on_ground = alt == "ground" or bool(flags & 2)
         alt_ft = float(alt) if isinstance(alt, (int, float)) and not isinstance(alt, bool) else None
-        pts.append({"t": epoch + sec, "lat": lat, "lon": lon, "ground": on_ground, "alt": alt_ft})
+        op = None
+        if len(row) > 8 and isinstance(row[8], dict):
+            cs = str(row[8].get("flight") or "").strip().upper()
+            if len(cs) >= 4 and cs[:3].isalpha() and cs[3].isdigit():
+                op = cs[:3]  # operator only; the flight number is never kept
+        pts.append({"t": epoch + sec, "lat": lat, "lon": lon, "ground": on_ground, "alt": alt_ft, "op": op})
     pts.sort(key=lambda p: p["t"])
     return pts
 
@@ -165,7 +186,20 @@ def anchor(window: list[dict], index: AirportIndex):
     if not votes:
         return None
     ident, n = votes.most_common(1)[0]
-    return ident if n >= 2 else None
+    if n >= 2:
+        return ident
+    # A single ground sample (sparse ground reception) is accepted only at an airline airport.
+    return ident if n == 1 and index.nearest(*next((p["lat"], p["lon"]) for p in window if p["ground"]),
+                                             priority_only=True) == ident else None
+
+
+def edge_anchor(points: list[dict], index: AirportIndex):
+    """Airline airport under the lowest of the first/last airborne samples, if it is below 3,000 ft."""
+    low = [p for p in points if p["alt"] is not None and p["alt"] <= 3000]
+    if not low:
+        return None
+    p = min(low, key=lambda q: q["alt"])
+    return index.nearest(p["lat"], p["lon"], priority_only=True)
 
 
 def path_length(pts) -> float:
@@ -212,7 +246,8 @@ def route_distance(sig_a, sig_b) -> float:
 def flight_to_route(flight: dict, index: AirportIndex):
     """Return ((origin, destination, path), None) for a usable flight, else (None, reason)."""
     air = flight["air"]
-    origin, destination = anchor(flight["before"], index), anchor(flight["after"], index)
+    origin = anchor(flight["before"], index) or edge_anchor(air[:5], index)
+    destination = anchor(flight["after"], index) or edge_anchor(air[-5:], index)
     if not origin or not destination:
         return None, "airports_unresolved"
     if origin == destination:
@@ -225,20 +260,103 @@ def flight_to_route(flight: dict, index: AirportIndex):
         return None, "no_cruise"
     if path_length(latlon) > direct * MAX_DETOUR:
         return None, "detour_or_loop"
-    return (origin, destination, [(round(a, 2), round(b, 2)) for a, b in resample(latlon, RESAMPLE_NM)]), None
+    path = [(round(a, 2), round(b, 2)) for a, b in resample(latlon, RESAMPLE_NM)]
+    return (origin, destination, path, vertical_profile(air), operator(air)), None
 
 
-def add_route(pairs: dict, origin: str, destination: str, path, day: str) -> None:
+def operator(air: list[dict]) -> str | None:
+    ops = Counter(p["op"] for p in air if p.get("op"))
+    return ops.most_common(1)[0][0] if ops else None
+
+
+def vertical_profile(air: list[dict]) -> dict | None:
+    """Cruise level (median of the samples within 10 % of the highest) and distances to top of climb / from top
+    of descent, in NM along the flown path."""
+    alts = [p["alt"] for p in air if p["alt"] is not None]
+    if not alts:
+        return None
+    top = max(alts)
+    cruise = sorted(a for a in alts if a >= 0.9 * top)
+    cruise_ft = cruise[len(cruise) // 2]
+    near = [i for i, p in enumerate(air) if p["alt"] is not None and p["alt"] >= cruise_ft - 1500]
+    along = [0.0]
+    for a, b in zip(air, air[1:]):
+        along.append(along[-1] + dist_nm((a["lat"], a["lon"]), (b["lat"], b["lon"])))
+    return {"cruiseFt": int(round(cruise_ft / 100.0) * 100), "tocNm": round(along[near[0]]),
+            "todNm": round(along[-1] - along[near[-1]])}
+
+
+def _vec(p):
+    la, lo = math.radians(p[0]), math.radians(p[1])
+    return (math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la))
+
+
+def _latlon(v):
+    x, y, z = v
+    return (round(math.degrees(math.atan2(z, math.hypot(x, y))), 2), round(math.degrees(math.atan2(y, x)), 2))
+
+
+def _push(values: list, value) -> None:
+    values.append(value)
+    del values[:-STAT_KEEP]
+
+
+def _median(values):
+    v = sorted(values)
+    return v[len(v) // 2] if v else None
+
+
+def _p90(values):
+    v = sorted(values)
+    return v[min(len(v) - 1, int(math.ceil(0.9 * len(v))) - 1)] if v else None
+
+
+def update_corridor(c: dict, sig, profile: dict | None, op: str | None) -> None:
+    """Fold one flight into the route's corridor: running-mean centreline (unit vectors, safe across the
+    antimeridian), per-flight offset from it, vertical profile and operator count."""
+    stats = c.setdefault("stats", {"offsetsNm": [], "cruiseFt": [], "tocNm": [], "todNm": []})
+    centre = c.get("centreline")
+    n = int(c.get("centreN", 0))
+    if centre and len(centre) == len(sig):
+        offsets = [dist_nm(a, b) for a, b in zip(centre, sig)]
+        _push(stats["offsetsNm"], round(_p90(offsets), 1))
+        mixed = []
+        for a, b in zip(centre, sig):
+            va, vb = _vec(a), _vec(b)
+            mixed.append(_latlon(tuple((x * n + y) / (n + 1) for x, y in zip(va, vb))))
+        c["centreline"], c["centreN"] = mixed, n + 1
+    else:
+        c["centreline"], c["centreN"] = [_latlon(_vec(p)) for p in sig], 1
+    if profile:
+        for k in ("cruiseFt", "tocNm", "todNm"):
+            _push(stats[k], profile[k])
+    if op:
+        ops = c.setdefault("operators", {})
+        ops[op] = ops.get(op, 0) + 1
+    width = _p90(stats["offsetsNm"]) if len(stats["offsetsNm"]) >= MIN_FLIGHTS_FOR_WIDTH - 1 else None
+    c["halfWidthNm"] = None if width is None else round(max(MIN_HALF_WIDTH_NM, width), 1)
+    if stats["cruiseFt"]:
+        c["profile"] = {k: _median(stats[k]) for k in ("cruiseFt", "tocNm", "todNm")}
+
+
+def add_route(pairs: dict, origin: str, destination: str, path, day: str,
+              profile: dict | None = None, op: str | None = None) -> None:
     key = f"{origin}-{destination}"
     sig = signature(path)
     clusters = pairs.setdefault(key, [])
     for c in clusters:
-        if route_distance(sig, signature([tuple(p) for p in c["polyline"]])) <= CLUSTER_NM:
+        ref = c.get("centreline") or signature([tuple(p) for p in c["polyline"]])
+        if route_distance(sig, [tuple(p) for p in ref]) <= CLUSTER_NM:
+            if not c.get("centreline"):  # route learnt before corridors existed: start from its first path
+                c["centreline"], c["centreN"] = [_latlon(_vec(p)) for p in ref], 1
             c["samples"] = min(MAX_SAMPLES, c["samples"] + 1)
             c["lastObserved"] = max(c["lastObserved"], day)
+            update_corridor(c, sig, profile, op)
             return
-    clusters.append({"samples": 1, "polyline": [list(p) for p in path], "lengthNm": round(path_length(path)),
-                     "lastObserved": day})
+    c = {"samples": 1, "polyline": [list(p) for p in path], "lengthNm": round(path_length(path)),
+         "lastObserved": day}
+    update_corridor(c, sig, profile, op)
+    clusters.append(c)
     if len(clusters) > MAX_CLUSTERS_PER_PAIR:
         clusters.sort(key=lambda c: (-c["samples"], c["lastObserved"]))
         del clusters[MAX_CLUSTERS_PER_PAIR:]
@@ -255,7 +373,7 @@ def process_document(doc: dict, index: AirportIndex, pairs: dict, day: str, reje
         if route is None:
             rejected[reason] += 1
             continue
-        add_route(pairs, route[0], route[1], route[2], day)
+        add_route(pairs, route[0], route[1], route[2], day, route[3], route[4])
         added += 1
     return added
 
@@ -269,9 +387,10 @@ def load_existing(out: Path) -> dict:
 
 
 def pack_bytes(state: dict) -> bytes:
-    body = {"schema": 1, "source": "ADSB.lol globe_history", "license": "ODbL 1.0", "licenseUrl": LICENSE_URL,
+    body = {"schema": 2, "source": "ADSB.lol globe_history", "license": "ODbL 1.0", "licenseUrl": LICENSE_URL,
             "attribution": ATTRIBUTION, "processedDates": sorted(set(state["processedDates"])),
-            "privacy": "No aircraft identifiers, callsigns or timestamps are stored.",
+            "privacy": "No aircraft identifiers, callsigns or timestamps are stored; operators are counted by their "
+                       "3-letter ICAO airline code only.",
             "pairs": {k: sorted(v, key=lambda c: (-c["samples"], c["lastObserved"]))
                       for k, v in sorted(state["pairs"].items())}}
     raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -285,7 +404,7 @@ def build_index(state: dict, pack: bytes) -> dict:
     clusters = [c for v in state["pairs"].values() for c in v]
     tiers = Counter(confidence(c["samples"]) for c in clusters)
     return {
-        "schema": 1, "format": "FlightTempo observed routes (ADS-B)", "provider": "ADSB.lol",
+        "schema": 2, "format": "FlightTempo observed routes (ADS-B)", "provider": "ADSB.lol",
         "license": "ODbL 1.0", "licenseUrl": LICENSE_URL, "attribution": ATTRIBUTION, "sourceUrl": SOURCE_URL,
         "file": PACK_NAME, "sizeBytes": len(pack), "sha256": hashlib.sha256(pack).hexdigest(),
         "airportPairs": len(state["pairs"]), "routeCount": len(clusters),
@@ -293,6 +412,12 @@ def build_index(state: dict, pack: bytes) -> dict:
         "confidence": dict(tiers), "processedDates": sorted(set(state["processedDates"])),
         "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
         "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
+        "corridor": {"centreline": "mean of every flight in the route, 32 points at equal fractions of the path",
+                     "halfWidthNm": "90th percentile of each flight's offset from the centreline (from 3 flights; min 2 NM)",
+                     "profile": "median cruiseFt, tocNm (from origin) and todNm (to destination) along the flown path",
+                     "operators": "flights per 3-letter ICAO airline code",
+                     "stats": "last 60 per-flight values behind the medians (internal)"},
+        "corridorReady": sum(1 for c in clusters if c.get("halfWidthNm") is not None),
         "notice": "Observed ADS-B paths are evidence of flown tracks, not filed routes, clearances or proof of airway use. Reference data only.",
         "operationalUse": False, "legacyGraphUsed": False,
         "derivedDatabaseNote": "ODbL share-alike applies to a published derived database: keep this layer separate and offer it under ODbL.",
@@ -319,7 +444,26 @@ def write_outputs(state: dict, out: Path) -> dict:
     return index
 
 
-def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, max_members: int, budget_s: float) -> dict:
+def find_tar_header(raw, offset: int, scan_bytes: int = 8 * 1024 * 1024) -> int | None:
+    """First valid ustar header at or after ``offset`` (512-byte aligned), within ``scan_bytes``."""
+    pos = (offset + 511) // 512 * 512
+    end = min(raw.total_size, pos + scan_bytes)
+    while pos + 512 <= end:
+        raw.seek(pos)
+        block = raw.read(512)
+        if len(block) == 512 and block[257:262] == b"ustar":
+            try:
+                stored = int(block[148:156].split(b"\0")[0].strip() or b"-1", 8)
+            except ValueError:
+                stored = -1
+            if stored == sum(block[:148]) + 8 * 32 + sum(block[156:]):
+                return pos
+        pos += 512
+    return None
+
+
+def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, max_members: int, budget_s: float,
+                 slices: int = ARCHIVE_SLICES) -> dict:
     import requests
     import adsb_archive as arch
     session = requests.Session()
@@ -329,20 +473,35 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
     except RuntimeError as exc:
         return {"status": "no_archive", "detail": str(exc)}
     started, members, flights, rejected = time.monotonic(), 0, 0, Counter()
-    with arch.HTTPRangeConcatReader(assets, session) as raw, tarfile.open(fileobj=raw, mode="r:") as tar:
-        while members < max_members and flights < max_flights and time.monotonic() - started < budget_s:
-            member = tar.next()
-            if member is None:
-                break
-            name = member.name.replace("\\", "/").rsplit("/", 1)[-1].lower()
-            if not member.isfile() or not name.startswith("trace_full_") or not 0 < member.size <= arch.MAX_TRACE_MEMBER_BYTES:
+    with arch.HTTPRangeConcatReader(assets, session) as raw:
+        for k in range(slices):
+            # The archive is ordered by aircraft address, which follows the state of registration: reading only
+            # its start would learn mostly one region. Each slice starts at an even fraction of the archive.
+            left = slices - k
+            flight_goal = flights + (max_flights - flights) // left
+            member_goal = members + (max_members - members) // left
+            deadline = time.monotonic() + (budget_s - (time.monotonic() - started)) / left
+            start = find_tar_header(raw, raw.total_size * k // slices)
+            if start is None:
                 continue
-            members += 1
-            doc, reason = arch.load_trace_member(tar, member)
-            if reason:
-                rejected[reason] += 1
-                continue
-            flights += process_document(doc, index, state["pairs"], date, rejected)
+            raw.seek(start)
+            with tarfile.open(fileobj=raw, mode="r:") as tar:
+                while members < member_goal and flights < flight_goal and time.monotonic() < deadline:
+                    try:
+                        member = tar.next()
+                    except tarfile.TarError:
+                        break
+                    if member is None:
+                        break
+                    name = member.name.replace("\\", "/").rsplit("/", 1)[-1].lower()
+                    if not member.isfile() or not name.startswith("trace_full_") or not 0 < member.size <= arch.MAX_TRACE_MEMBER_BYTES:
+                        continue
+                    members += 1
+                    doc, reason = arch.load_trace_member(tar, member)
+                    if reason:
+                        rejected[reason] += 1
+                        continue
+                    flights += process_document(doc, index, state["pairs"], date, rejected)
         requests_made = raw.range_requests
     state["processedDates"].append(date)
     return {"status": "ok", "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
@@ -356,6 +515,7 @@ def main() -> int:
     ap.add_argument("--max-flights", type=int, default=400)
     ap.add_argument("--max-members", type=int, default=30000)
     ap.add_argument("--budget-minutes", type=float, default=70)
+    ap.add_argument("--slices", type=int, default=ARCHIVE_SLICES, help="spread the reading over this many archive slices")
     ap.add_argument("--force", action="store_true", help="count the day again even if already processed")
     a = ap.parse_args()
     day = a.date or (datetime.now(timezone.utc) - timedelta(days=3)).date().isoformat()
@@ -364,7 +524,7 @@ def main() -> int:
         print(f"{day} already processed; nothing to do")
         return 0
     index = AirportIndex(load_airports())
-    result = scan_archive(day, index, state, a.max_flights, a.max_members, a.budget_minutes * 60)
+    result = scan_archive(day, index, state, a.max_flights, a.max_members, a.budget_minutes * 60, a.slices)
     print(json.dumps(result, indent=1))
     if result["status"] != "ok":
         print("archive not available for that day: skipped cleanly, nothing published")

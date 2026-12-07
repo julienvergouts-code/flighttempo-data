@@ -5,7 +5,7 @@ filed routes, clearances or proof that an airway was used.
 
 ## Method (simple, no navigation graph)
 
-`pipeline/adsb_observed_routes.py`, daily workflow `update-adsb-observed-routes.yml` (up to 5,000 flights from one archive day per run, 80-minute budget; the 400-flight pilot took 4 minutes).
+`pipeline/adsb_observed_routes.py`, daily workflow `update-adsb-observed-routes.yml` (up to 20,000 flights from one archive day per run, 80-minute budget, read in 8 slices spread over the archive because it is ordered by aircraft address, i.e. by state of registration).
 
 1. Read airline-style traces (callsign of three letters plus a digit) from one ADSB.lol archive day, through HTTP range
    reads of the daily release (`pipeline/adsb_archive.py`). Nothing is stored except the result.
@@ -21,6 +21,25 @@ Output: `routes/observed/observed_routes.json.gz` and `routes/observed/index.jso
 
 Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is read, so this layer is separable from it.
 `tests/test_adsb_observed_routes.py` fails if the code starts mentioning those sources.
+
+## Corridors (schema 2)
+
+Every flight that joins a route also updates the route's corridor:
+
+| Field | Meaning |
+|---|---|
+| `centreline` | running mean of every flight in the route, 32 points at equal fractions of the path (unit-vector mean, safe across the antimeridian) |
+| `halfWidthNm` | 90th percentile of the flights' offsets from the centreline, from the 3rd flight on (minimum 2 NM); `null` before |
+| `profile` | median `cruiseFt`, `tocNm` (distance flown from the origin to top of climb) and `todNm` (from top of descent to the destination) |
+| `operators` | flights per 3-letter ICAO airline code (no flight number, no aircraft) |
+| `stats` | the last 60 per-flight values behind those medians (internal) |
+
+Routes of a pair are sorted by flights, so the first route of `ORIG-DEST` is the one airlines fly most. Pairs are
+directional (A-B and B-A are learnt separately). Routes learnt before schema 2 start their corridor from their first path.
+
+Airport matching: an airline airport (large/medium or with scheduled service) wins over a closer small field; a single
+ground sample is accepted at an airline airport, and a flight whose ground samples are missing is anchored by its lowest
+airborne sample under 3,000 ft.
 
 ## Licence check (ADSB.lol)
 

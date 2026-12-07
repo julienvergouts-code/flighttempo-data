@@ -12,7 +12,7 @@ on:
       max_flights:
         description: 'Stop after this many flights'
         required: false
-        default: '5000'
+        default: '20000'
       force:
         description: 'Count the day again even if it was already processed (true/false)'
         required: false
@@ -41,7 +41,7 @@ jobs:
         id: learn
         continue-on-error: true
         run: |
-          ARGS="--max-flights ${{ inputs.max_flights || '5000' }} --max-members 60000 --budget-minutes 80"
+          ARGS="--max-flights ${{ inputs.max_flights || '20000' }} --max-members 100000 --budget-minutes 80"
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           python pipeline/adsb_observed_routes.py $ARGS
