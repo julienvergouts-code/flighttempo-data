@@ -668,23 +668,6 @@
       "usageNote": "Look the zone up by ICAO code and convert with the platform time-zone library (java.time ZoneId), which applies daylight saving. Never store fixed UTC offsets."
     },
     {
-      "id": "airspace_filter",
-      "path": "airspace/airspace_filter.json",
-      "available": false,
-      "recordCount": 16,
-      "sizeBytes": 23737,
-      "sha256": "90dfdd9d68ef2f7b8d40db8f9f0c4b391c6e0dee315384af9aba712a934e4ede",
-      "sourceProvider": "European Union Aviation Safety Agency (EASA)",
-      "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
-      "license": "EASA website copyright notice: reproduction authorised provided source is acknowledged",
-      "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
-      "dataCycle": "not_applicable",
-      "downloadPurpose": "route_preview_advisory_filter_only",
-      "operationallyAvailable": false,
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
-    },
-    {
       "id": "approaches",
       "path": "procedures/approaches/approaches.csv",
       "available": false,
@@ -842,18 +825,6 @@
       "operationallyAvailable": false,
       "status": "present_reference_dataset",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/faa_nasr/navaids.csv"
-    },
-    {
-      "id": "faa_prn_notams",
-      "path": "airspace/faa_prn_notams.json",
-      "available": false,
-      "recordCount": 16,
-      "sizeBytes": 59342,
-      "sha256": "3b31583a065f6c848744088272b2b8607ee7eda94eb3ae406af34f9aafffbf6e",
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "license": "FAA public reference; currentness unverified",
-      "operationallyAvailable": false,
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
     },
     {
       "id": "faa_vfr_reporting_points",
@@ -1243,18 +1214,6 @@
       "effectiveDate": "",
       "expiryDate": "",
       "provenanceVerification": "not_declared"
-    },
-    {
-      "id": "route_policy",
-      "path": "airspace/route_policy.json",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/route_policy.json",
-      "available": true,
-      "recordCount": 1,
-      "sizeBytes": 2075,
-      "sha256": "773b000d643bf8e4d82bbc6734ae439765d184d3154c32f1c8ac018db70ff88a",
-      "status": "route_preview_policy",
-      "license": "FlightTempo original configuration",
-      "operationallyAvailable": false
     },
     {
       "id": "route_rules",
@@ -1800,6 +1759,42 @@
         "ofma"
       ],
       "downloadPurpose": "reference_only"
+    },
+    {
+      "id": "faa_prn_notams",
+      "path": "airspace/faa_prn_notams.json",
+      "available": false,
+      "recordCount": 16,
+      "sizeBytes": 59342,
+      "sha256": "15b5492cc1f8b206f6007102eed5e13cb686b8666a7bb3ebc0cf8855917ca1b3",
+      "license": "FAA government source; public information",
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "airspace_filter",
+      "path": "airspace/airspace_filter.json",
+      "available": false,
+      "recordCount": 16,
+      "sizeBytes": 23737,
+      "sha256": "90dfdd9d68ef2f7b8d40db8f9f0c4b391c6e0dee315384af9aba712a934e4ede",
+      "license": "EASA acknowledgement + OpenAIP CC BY-NC 4.0 + FAA reference",
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "route_policy",
+      "path": "airspace/route_policy.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/route_policy.json",
+      "available": true,
+      "recordCount": 1,
+      "sizeBytes": 2075,
+      "sha256": "773b000d643bf8e4d82bbc6734ae439765d184d3154c32f1c8ac018db70ff88a",
+      "license": "FlightTempo original configuration",
+      "status": "route_preview_policy",
+      "operationallyAvailable": false
     }
   ],
   "downloadContract": {
