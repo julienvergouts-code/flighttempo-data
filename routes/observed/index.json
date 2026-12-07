@@ -7,20 +7,21 @@
  "attribution": "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0.",
  "sourceUrl": "https://github.com/adsblol",
  "file": "observed_routes.json.gz",
- "sizeBytes": 142782,
- "sha256": "af9e5e0902372f64db4576221cf6ce95903d962590a4408323565a727159ad22",
- "airportPairs": 719,
- "routeCount": 758,
- "flightsCounted": 862,
+ "sizeBytes": 696537,
+ "sha256": "8eeb297cae858e10f07be7ec4b3f74bd5dc38a0343d9da044d03b9ba7bd3f96a",
+ "airportPairs": 3074,
+ "routeCount": 3778,
+ "flightsCounted": 5860,
  "confidence": {
-  "LOW": 741,
-  "MEDIUM": 13,
-  "HIGH": 4
+  "LOW": 3324,
+  "MEDIUM": 329,
+  "HIGH": 125
  },
  "processedDates": [
   "2026-11-20",
   "2026-11-21",
-  "2026-11-28"
+  "2026-11-28",
+  "2026-12-04"
  ],
  "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
  "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
