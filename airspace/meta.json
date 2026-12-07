@@ -20,7 +20,7 @@
     },
     {
       "path": "faa_prn_notams.json",
-      "sha256": "03e3f460b1e771184b2d73aee1e7e3d07eef05e10c5a0ec965d2b7a00e4496e6",
+      "sha256": "5b8ee83017b427bea1fcd2319c39b4361280280f379adfa33877f747c6ea490f",
       "sizeBytes": 59342,
       "recordCount": 16
     }
