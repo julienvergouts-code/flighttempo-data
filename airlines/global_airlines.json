@@ -7,7 +7,7 @@
     "license": "CC0-1.0"
   },
   "description": "Worldwide airline reference directory; not a timetable or proof of current operations.",
-  "recordCount": 3848,
+  "recordCount": 3849,
   "records": [
     {
       "wikidataId": "Q209104",
@@ -23545,22 +23545,22 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q3712742"
     },
     {
-      "wikidataId": "Q546493",
+      "wikidataId": "Q137374894",
       "name": "Domestic Airlines",
       "iataCodes": [
-        "SF"
+        "BH"
       ],
       "icaoCodes": [
-        "DTH"
+        "DBH"
       ],
       "callsigns": [],
       "countries": [
         "Algeria"
       ],
-      "inception": "1998-01-01T00:00:00Z",
+      "inception": "2025-07-04T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q546493"
+      "wikidataUrl": "http://www.wikidata.org/entity/Q137374894"
     },
     {
       "wikidataId": "Q1238612",
@@ -42470,6 +42470,22 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q1970591"
     },
     {
+      "wikidataId": "Q118799011",
+      "name": "Nexus Airlines (Australia)",
+      "iataCodes": [
+        "GD"
+      ],
+      "icaoCodes": [],
+      "callsigns": [],
+      "countries": [
+        "Australia"
+      ],
+      "inception": "2023-05-17T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q118799011"
+    },
+    {
       "wikidataId": "Q4210887",
       "name": "Nicaraguense de Aviación",
       "iataCodes": [
@@ -48353,24 +48369,6 @@
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q1369300"
-    },
-    {
-      "wikidataId": "Q137374894",
-      "name": "Q137374894",
-      "iataCodes": [
-        "BH"
-      ],
-      "icaoCodes": [
-        "DBH"
-      ],
-      "callsigns": [],
-      "countries": [
-        "Algeria"
-      ],
-      "inception": null,
-      "dissolution": null,
-      "operatingStatus": "not_verified",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q137374894"
     },
     {
       "wikidataId": "Q137380394",
@@ -59604,6 +59602,24 @@
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q11277663"
+    },
+    {
+      "wikidataId": "Q546493",
+      "name": "Tassili Airlines",
+      "iataCodes": [
+        "SF"
+      ],
+      "icaoCodes": [
+        "DTH"
+      ],
+      "callsigns": [],
+      "countries": [
+        "Algeria"
+      ],
+      "inception": "1998-01-01T00:00:00Z",
+      "dissolution": "2025-07-04T00:00:00Z",
+      "operatingStatus": "dissolved",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q546493"
     },
     {
       "wikidataId": "Q138303488",

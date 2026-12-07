@@ -3,9 +3,9 @@
   "sourceUrl": "https://www.wikidata.org/",
   "license": "CC0-1.0",
   "licenceStatus": "CC0_structured_data",
-  "recordCount": 3848,
-  "sizeBytes": 1582451,
-  "sha256": "fd8c49d5a61fee9435df76ce6ca3486766cb74e55c8fa9ae2fa59c2aeda8ac32",
-  "generatedAtUtc": "2026-11-30T06:43:12.301398+00:00",
+  "recordCount": 3849,
+  "sizeBytes": 1582896,
+  "sha256": "4cd10a03c18f6179476e398dd33b9b551f12df3e3406484ae6bb0d22b8378445",
+  "generatedAtUtc": "2026-12-07T17:20:55.572669+00:00",
   "notes": "Operating status is marked not_verified unless a dissolution date is explicitly present. No schedules or route frequencies are inferred."
 }
