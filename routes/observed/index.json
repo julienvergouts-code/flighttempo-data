@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "format": "FlightTempo observed routes (ADS-B)",
  "provider": "ADSB.lol",
  "license": "ODbL 1.0",
@@ -7,24 +7,33 @@
  "attribution": "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0.",
  "sourceUrl": "https://github.com/adsblol",
  "file": "observed_routes.json.gz",
- "sizeBytes": 696537,
- "sha256": "8eeb297cae858e10f07be7ec4b3f74bd5dc38a0343d9da044d03b9ba7bd3f96a",
- "airportPairs": 3074,
- "routeCount": 3778,
- "flightsCounted": 5860,
+ "sizeBytes": 3292429,
+ "sha256": "a513bd76fc196bf31c35d3480ddf8f18993a4f4f7318f98cc19ebc110a16c3c7",
+ "airportPairs": 7181,
+ "routeCount": 10040,
+ "flightsCounted": 21076,
  "confidence": {
-  "LOW": 3324,
-  "MEDIUM": 329,
-  "HIGH": 125
+  "MEDIUM": 1157,
+  "LOW": 7965,
+  "HIGH": 918
  },
  "processedDates": [
   "2026-11-20",
   "2026-11-21",
   "2026-11-28",
-  "2026-12-04"
+  "2026-12-04",
+  "2026-12-05"
  ],
  "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
  "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
+ "corridor": {
+  "centreline": "mean of every flight in the route, 32 points at equal fractions of the path",
+  "halfWidthNm": "90th percentile of each flight's offset from the centreline (from 3 flights; min 2 NM)",
+  "profile": "median cruiseFt, tocNm (from origin) and todNm (to destination) along the flown path",
+  "operators": "flights per 3-letter ICAO airline code",
+  "stats": "last 60 per-flight values behind the medians (internal)"
+ },
+ "corridorReady": 1863,
  "notice": "Observed ADS-B paths are evidence of flown tracks, not filed routes, clearances or proof of airway use. Reference data only.",
  "operationalUse": false,
  "legacyGraphUsed": false,
