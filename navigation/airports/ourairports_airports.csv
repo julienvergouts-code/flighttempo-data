@@ -57514,7 +57514,7 @@ SBCY,BR,-15.6529,-56.1167,617,Várzea Grande–Marechal Rondon International Air
 SBCZ,BR,-7.59991,-72.7695,637,Cruzeiro do Sul Airport,5895,SBCZ,medium_airport,Cruzeiro do Sul Airport,-7.59991,-72.769501,637,SA,BR,BR-AC,Cruzeiro Do Sul,yes,SBCZ,CZS,SBCZ,AC0002,http://www.infraero.gov.br/index.php/aeroportos/acre/aeroporto-cruzeiro-do-sul.html,https://en.wikipedia.org/wiki/Cruzeiro_do_Sul_International_Airport,
 SBDB,BR,-21.2473,-56.4524,1180,Bonito Airport,44450,SBDB,small_airport,Bonito Airport,-21.2473,-56.452399,1180,SA,BR,BR-MS,Bonito,yes,SBDB,BYO,SBDB,MS0004,,https://en.wikipedia.org/wiki/Bonito_Airport,SJDB
 SBDN,BR,-22.1751,-51.4246,1477,Presidente Prudente Airport,5896,SBDN,medium_airport,Presidente Prudente Airport,-22.1751,-51.424599,1477,SA,BR,BR-SP,Presidente Prudente,yes,SBDN,PPB,SBDN,SP0005,http://www.daesp.sp.gov.br/aeroporto-detalhe/?id=879,https://en.wikipedia.org/wiki/Presidente_Prudente_Airport,
-SBDO,BR,-22.2019,-54.9266,1503,Dourados Airport,447,SBDO,small_airport,Dourados Airport,-22.2019,-54.926601,1503,SA,BR,BR-MS,Dourados,no,,DOU,SBDO,MS0008,,https://en.wikipedia.org/wiki/Dourados_Airport,SSDO
+SBDO,BR,-22.20335,-54.92805,1503,Dourados Airport,447,SBDO,small_airport,Dourados Airport,-22.203355,-54.928049,1503,SA,BR,BR-MS,Dourados,yes,SBDO,DOU,SBDO,MS0008,https://aeroportodourados.com.br/,https://en.wikipedia.org/wiki/Dourados_Airport,"SSDO, Francisco de Matos Pereira"
 SBEA,BR,-22.86789,-43.37093,61,DIRAD Heliport,342811,SBEA,heliport,DIRAD Heliport,-22.867886,-43.370934,61,SA,BR,BR-RJ,Rio de Janeiro,no,,,SBEA,RJ9011,,,
 SBEG,BR,-3.03861,-60.0497,264,Eduardo Gomes International Airport,5897,SBEG,large_airport,Eduardo Gomes International Airport,-3.03861,-60.049702,264,SA,BR,BR-AM,Manaus,yes,SBEG,MAO,SBEG,AM0001,https://airport-manaus.com.br/,https://en.wikipedia.org/wiki/Eduardo_Gomes_International_Airport,
 SBEI,BR,-22.17151,-40.12204,128,Plataforma Petrobrás PRA-1 Helipad,510249,SBEI,heliport,Plataforma Petrobrás PRA-1 Helipad,-22.171507,-40.122036,128,SA,BR,BR-RJ,Macaé,no,,,SBEI,,,,
@@ -57525,7 +57525,7 @@ SBFI,BR,-25.59417,-54.48944,786,Cataratas International Airport,5900,SBFI,large_
 SBFL,BR,-27.67028,-48.5525,16,Hercílio Luz International Airport,5901,SBFL,large_airport,Hercílio Luz International Airport,-27.670279,-48.552502,16,SA,BR,BR-SC,Florianópolis,yes,SBFL,FLN,SBFL,SC0001,http://www.infraero.gov.br/usa/aero_prev_home.php?ai=228,https://en.wikipedia.org/wiki/Herc%C3%ADlio_Luz_International_Airport,http://www.infraero.gov.br/usa/aero_prev_home.php?ai=228
 SBFN,BR,-3.85453,-32.42302,193,Fernando de Noronha Airport,5902,SBFN,medium_airport,Fernando de Noronha Airport,-3.854534,-32.423017,193,SA,BR,BR-PE,Fernando de Noronha,yes,SBFN,FEN,SBFN,PE0003,http://www.ilhadenoronha.com.br/ailha/aviacao_em_noronha.php,https://en.wikipedia.org/wiki/Fernando_de_Noronha_Airport,
 SBFS,BR,-22.03059,-41.06862,10,Farol de São Tomé Heliport,35416,SBFS,heliport,Farol de São Tomé Heliport,-22.030589,-41.068623,10,SA,BR,BR-RJ,Campos dos Goytacazes,no,,,SBFS,RJ0028,,,
-SBFZ,BR,-3.77583,-38.53222,83,Pinto Martins International Airport,5905,SBFZ,large_airport,Pinto Martins International Airport,-3.775833,-38.532222,83,SA,BR,BR-CE,Fortaleza,yes,SBFZ,FOR,SBFZ,CE0001,https://fortaleza-airport.com.br/en,https://en.wikipedia.org/wiki/Pinto_Martins_International_Airport,
+SBFZ,BR,-3.77618,-38.5332,83,Pinto Martins International Airport,5905,SBFZ,large_airport,Pinto Martins International Airport,-3.776177,-38.533197,83,SA,BR,BR-CE,Fortaleza,yes,SBFZ,FOR,SBFZ,CE0001,https://fortaleza-airport.com.br/en,https://en.wikipedia.org/wiki/Pinto_Martins_International_Airport,
 SBGL,BR,-22.81,-43.25056,28,Rio de Janeiro Galeão – Tom Jobim International Airport,5906,SBGL,large_airport,Rio de Janeiro Galeão – Tom Jobim International Airport,-22.809999,-43.250557,28,SA,BR,BR-RJ,Rio De Janeiro,yes,SBGL,GIG,SBGL,RJ0001,https://www.riogaleao.com/passageiros,https://en.wikipedia.org/wiki/Rio_de_Janeiro-Gale%C3%A3o_International_Airport,Galeão - Antônio Carlos Jobim International Airport
 SBGM,BR,-10.78641,-65.28486,478,Guajará-Mirim Airport,5907,SBGM,medium_airport,Guajará-Mirim Airport,-10.78641,-65.28486,478,SA,BR,BR-RO,Guajará-Mirim,no,SBGM,GJM,SBGM,RO0006,,https://pt.wikipedia.org/wiki/Aeroporto_de_Guajar%C3%A1-Mirim,
 SBGO,BR,-16.632,-49.2207,2450,Santa Genoveva International Airport,5908,SBGO,large_airport,Santa Genoveva International Airport,-16.632,-49.220699,2450,SA,BR,BR-GO,Goiânia,yes,SBGO,GYN,SBGO,GO0001,https://www4.infraero.gov.br/aeroportos/aeroporto-de-goiania-santa-genoveva/,https://en.wikipedia.org/wiki/Santa_Genoveva_Airport,
@@ -60721,6 +60721,7 @@ SJ31,BR,-23.42185,-46.01128,2036,ML3 Empreendimentos Heliport,611102,SJ31,helipo
 SJ32,BR,-30.50299,-54.27966,673,Fazenda Santa Marta Airstrip,430383,SJ32,small_airport,Fazenda Santa Marta Airstrip,-30.502993,-54.279663,673,SA,BR,BR-RS,São Gabriel,no,,,SJ32,RS0187,,,
 SJ33,BR,-9.42111,-65.55611,587,Fazenda Pica Pau Airstrip,506386,SJ33,small_airport,Fazenda Pica Pau Airstrip,-9.421111,-65.556111,587,SA,BR,BR-AM,Lábrea,no,,,SJ33,AM0106,,,
 SJ34,BR,-14.96278,-59.70917,741,Fazenda Alta Vista Airport,506387,SJ34,small_airport,Fazenda Alta Vista Airport,-14.962778,-59.709167,741,SA,BR,BR-MT,Vila Bela da Santíssima Trindade,no,,,SJ34,MT0799,,,
+SJ35,BR,-3.69088,-43.16418,335,Fazenda Europa Airport,613463,SJ35,small_airport,Fazenda Europa Airport,-3.690883,-43.164183,335,SA,BR,BR-MA,Mata Roma,no,,,SJ35,MA0222,,,Europa Farm Aerodrome
 SJ36,BR,-12.62278,-51.76583,1234,Mekdessi Airport,353892,SJ36,small_airport,Mekdessi Airport,-12.622778,-51.765833,1234,SA,BR,BR-MT,Ribeirão Cascalheira,no,,,SJ36,MT0804,,,
 SJ37,BR,-6.25583,-44.16028,1496,Fazenda Colina Verde Airstrip,429893,SJ37,small_airport,Fazenda Colina Verde Airstrip,-6.255833,-44.160278,1496,SA,BR,BR-MA,Colinas,no,,,SJ37,MA0139,,,
 SJ39,BR,-14.11444,-52.19167,1473,Aero Jerusalém Airport,430386,SJ39,small_airport,Aero Jerusalém Airport,-14.114444,-52.191667,1473,SA,BR,BR-MT,Água Boa,no,,,SJ39,MT0865,,,
@@ -60771,7 +60772,7 @@ SJ4L,BR,-9.69444,-35.83167,279,Governo Divaldo Suruagy Airport,506474,SJ4L,small
 SJ4M,BR,-28.87286,-53.91438,1362,Fazenda São Jorge,355710,SJ4M,small_airport,Fazenda São Jorge,-28.872859,-53.914382,1362,SA,BR,BR-RS,Tupanciretã,no,,,SJ4M,RS0186,,,
 SJ4N,BR,0.62,-54.42722,978,Aldeia Ananapiare Airport,354587,SJ4N,small_airport,Aldeia Ananapiare Airport,0.62,-54.427222,978,SA,BR,BR-PA,Almeirim,no,,,SJ4N,PA0279,,,
 SJ4O,BR,-20.15285,-44.75941,2648,Cofer Atacadista Heliport,534212,SJ4O,heliport,Cofer Atacadista Heliport,-20.152848,-44.759408,2648,SA,BR,BR-MG,Carmo do Cajuru,no,,,SJ4O,MG0606,,,
-SJ4P,BR,-10.90186,-56.61308,1096,Fazenda Agroprudente Airport,429699,SJ4P,small_airport,Fazenda Agroprudente Airport,-10.901857,-56.613084,1096,SA,BR,BR-MT,Tabaporã,no,,,SJ4P,MT0841,,,
+SJ4P,BR,-10.90612,-56.60633,1129,Fazenda Agroprudente Airport,429699,SJ4P,small_airport,Fazenda Agroprudente Airport,-10.906123,-56.606334,1129,SA,BR,BR-MT,Tabaporã,no,,,SJ4P,MT0841,,,Agroprudente Farm Aerodrome
 SJ4R,BR,-20.30937,-56.16692,663,Fazenda Santa Catarina Airport,355709,SJ4R,small_airport,Fazenda Santa Catarina Airport,-20.309371,-56.166923,663,SA,BR,BR-MS,Aquidauana,no,,,SJ4R,MS0574,,,
 SJ4S,BR,-25.67806,-52.25889,2372,Fazenda Candoara Airstrip,429698,SJ4S,small_airport,Fazenda Candoara Airstrip,-25.678056,-52.258889,2372,SA,BR,BR-PR,Candói,no,,,SJ4S,PR0191,,,
 SJ4T,BR,-15.68806,-51.48694,1040,Anabela Airport,354855,SJ4T,small_airport,Anabela Airport,-15.688056,-51.486944,1040,SA,BR,BR-GO,Jussara,no,,,SJ4T,GO0336,,,
@@ -60781,6 +60782,8 @@ SJ4W,BR,-15.34729,-42.8839,1755,Mato Verde Municipal Airport,355187,SJ4W,small_a
 SJ4X,BR,-18.46861,-45.29194,1985,Fazenda Caiçara Airstrip,354590,SJ4X,small_airport,Fazenda Caiçara Airstrip,-18.468611,-45.291944,1985,SA,BR,BR-MG,Três Marias,no,,,SJ4X,MG0541,,,
 SJ4Z,BR,-7.73756,-42.30388,935,Paes Landim - Vale do Fidalgo Airport,354697,SJ4Z,small_airport,Paes Landim - Vale do Fidalgo Airport,-7.737562,-42.303877,935,SA,BR,BR-PI,Paes Landim,no,,,SJ4Z,PI0072,,,
 SJ51,BR,-16.69238,-49.26606,3062,Marista Helistop,610384,SJ51,heliport,Marista Helistop,-16.692377,-49.266064,3062,SA,BR,BR-GO,Goiânia,no,,,SJ51,GO0251,,,
+SJ52,BR,-4.86937,-43.35183,371,CTA Centro Tático Aéreo Caxias Heliport,613464,SJ52,heliport,CTA Centro Tático Aéreo Caxias Heliport,-4.869367,-43.351833,371,SA,BR,BR-MA,Caxias,no,,,SJ52,MA0223,,,
+SJ53,BR,-4.72306,-48.58226,1142,Fazenda Vale do Imperador Airport,613466,SJ53,small_airport,Fazenda Vale do Imperador Airport,-4.723058,-48.582256,1142,SA,BR,BR-PA,Rondon do Pará,no,,,SJ53,PA0462,,,Vale do Imperador Farm Aerodrome
 SJ54,BR,-9.24895,-50.00582,549,Fazenda Aconchego Airport,610844,SJ54,small_airport,Fazenda Aconchego Airport,-9.248953,-50.005819,549,SA,BR,BR-PA,Santana do Araguaia,no,,,SJ54,PA0454,,,
 SJ56,BR,-3.81059,-38.61225,85,Helifor Heliport,609218,SJ56,heliport,Helifor Heliport,-3.810593,-38.612253,85,SA,BR,BR-CE,Fortaleza,no,,,SJ56,CE0156,,,
 SJ57,BR,-7.20457,-48.21654,722,Grupo NSA Helipad,610385,SJ57,heliport,Grupo NSA Helipad,-7.204571,-48.216539,722,SA,BR,BR-TO,Fortaleza,no,,,SJ57,TO0157,,,
@@ -64828,10 +64831,13 @@ SVYG,VE,7.46667,-68.45,262,El Yagual Airport,40346,SVYG,small_airport,El Yagual 
 SVYI,VE,5.45833,-65.89833,557,El Yavi Airport,40347,SVYI,small_airport,El Yavi Airport,5.4583330154418945,-65.89833068847656,557,SA,VE,VE-Z,,no,,,SVYI,,,,
 SVYP,VE,7.2,-69.31667,360,Yopita Airport,40348,SVYP,small_airport,Yopita Airport,7.199999809265137,-69.31666564941406,360,SA,VE,VE-C,,no,,,SVYP,,,,
 SVYT,VE,5.60978,-66.1104,722,Yutaje Airport,40349,SVYT,small_airport,Yutaje Airport,5.60978,-66.110397,722,SA,VE,VE-Z,,no,,,SVYU,,,,
+SW19,BR,-14.98667,-59.2275,919,Fazenda Nossa Senhora Auxiliadora Airport,613468,SW19,small_airport,Fazenda Nossa Senhora Auxiliadora Airport,-14.986667,-59.2275,919,SA,BR,BR-MT,Pontes e Lacerda,no,,,SW19,MT1193,,,Nossa Senhora Auxiliadora Farm Aerodrome.
 SW1A,BR,-10.78801,-47.49515,1284,Fazenda Água Limpa Airport,613291,SW1A,small_airport,Fazenda Água Limpa Airport,-10.788006,-47.495149,1284,SA,BR,BR-TO,Ponte Alta do Tocantins,no,,,SW1A,TO0184,,,
 SW1B,BR,-22.67071,-45.88121,5282,Sítio Bela Vista Heliport,602481,SW1B,heliport,Sítio Bela Vista Heliport,-22.670706,-45.881206,5282,SA,BR,BR-U-A,Paraisópolis,no,,,SW1B,MG0660,,,
 SW1C,BR,-14.31081,-60.27303,699,Fazenda Rio Grande Airport,613292,SW1C,small_airport,Fazenda Rio Grande Airport,-14.310812,-60.273029,699,SA,BR,BR-MT,Vila Bela da Santíssima Trindade,no,,,SW1C,MT1195,,,
+SW1D,BR,-12.00162,-61.97563,1224,Fazenda Paraíso Airport,613469,SW1D,small_airport,Fazenda Paraíso Airport,-12.00162,-61.975635,1224,SA,BR,BR-RO,Alta Floresta d'Oeste,no,,,SW1D,RO0126,,,Paraíso Ranch Aerodrome
 SW1E,BR,-14.91653,-51.74488,873,Santa Cruz Airport,613295,SW1E,small_airport,Santa Cruz Airport,-14.916533,-51.744884,873,SA,BR,BR-MT,Araguaiana,no,,,SW1E,MT1214,,,
+SW1F,BR,-12.28772,-61.71126,1464,Fazenda Alvorada Airport,613471,SW1F,small_airport,Fazenda Alvorada Airport,-12.287724,-61.711256,1464,SA,BR,BR-RO,Santa Luzia d'Oeste,no,,,SW1F,RO0125,,,Alvorada Ranch Aerodrome
 SW1G,BR,-20.36559,-43.65947,3576,Vila Galé Heliport,604794,SW1G,heliport,Vila Galé Heliport,-20.365594,-43.659472,3576,SA,BR,BR-MG,Ouro Preto,no,,,SW1G,MG0666,,,
 SW1H,BR,-15.396,-53.1566,1473,Fazenda Belo Horizonte Airstrip,607514,SW1H,small_airport,Fazenda Belo Horizonte Airstrip,-15.396,-53.1566,1473,SA,BR,BR-MT,Barra do Garças,no,,,SW1H,MT1177,,,
 SW1L,BR,-22.90979,-54.77156,1119,Fazenda São Lourenço Airstrip,608987,SW1L,small_airport,Fazenda São Lourenço Airstrip,-22.90979,-54.771556,1119,SA,BR,BR-MS,Amambai,no,,,SW1L,MS0809,,,
@@ -71866,6 +71872,7 @@ US-13087,US,41.29393,-90.42396,749,Larson Restricted Landing Area,613319,US-1308
 US-13088,US,30.38903,-98.57296,1701,Serenity Field,613333,US-13088,small_airport,Serenity Field,30.389029,-98.57296,1701,NA,US,US-TX,Johnson City,no,,,39TS,39TS,,,
 US-13089,US,40.8815,-80.57929,1240,Flying D & D Airport,613349,US-13089,small_airport,Flying D & D Airport,40.8815,-80.579292,1240,NA,US,US-OH,East Palestine,no,,,56OH,56OH,,,
 US-1309,US,33.58057,-113.58721,,Salome Emergency Airfield,334445,US-1309,small_airport,Salome Emergency Airfield,33.58057,-113.58721,,NA,US,US-AZ,Salome,no,,,,,,,
+US-13090,US,30.31524,-102.8243,,Red Mill Ranch Airport,613473,US-13090,medium_airport,Red Mill Ranch Airport,30.315235,-102.824295,,NA,US,US-TX,,yes,,,,,,,9MTC
 US-1310,US,33.63726,-113.34238,,75E Airport,334446,US-1310,small_airport,75E Airport,33.63726,-113.34238,,NA,US,US-AZ,Salome,no,,,,,,,
 US-1311,US,31.88181,-112.812,,Gringo Pass Airfield,334450,US-1311,closed,Gringo Pass Airfield,31.88181,-112.812,,NA,US,US-AZ,Lukeville,no,,,,,,,"lukeville, gringo pass"
 US-1312,US,32.27764,-112.73965,,US Border Patrol Ajo Station Helipad,334453,US-1312,heliport,US Border Patrol Ajo Station Helipad,32.27764,-112.73965,,NA,US,US-AZ,Why,no,,,,,,,
