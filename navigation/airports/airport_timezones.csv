@@ -19252,12 +19252,12 @@ RJAK,,,Kasumigaura Airport,,Ibaraki,JP,36.0347,140.19299,92,Asia/Tokyo
 RJAM,MUS,,Minami Torishima Airport,Minami Torishima,Tokyo,JP,24.2897,153.979,22,Asia/Tokyo
 RJAN,IHA,,Niijima Airport,,Tokyo,JP,34.3694,139.269,92,Asia/Tokyo
 RJAW,IWO,,Iwo Jima Airport,Iwo To,Tokyo,JP,24.784,141.323,384,Asia/Tokyo
-RJAZ,,,Kozushima Airport,Kozushima,Tokyo,JP,34.19,139.134,452,Asia/Tokyo
+RJAZ,,,Kōzushima Airport,Kōzushima,Tokyo,JP,34.19,139.134,452,Asia/Tokyo
 RJBB,KIX,,Kansai International Airport,Osaka,Osaka,JP,34.4273,135.244,26,Asia/Tokyo
 RJBD,SHM,,Nanki Shirahama Airport,Shirahama,Wakayama,JP,33.6622,135.364,298,Asia/Tokyo
 RJBE,UKB,,Kobe Airport,Kobe,Hyogo,JP,34.6328,135.224,22,Asia/Tokyo
 RJBH,,,Hiroshimanishi Airport,Hiroshima,Hiroshima,JP,34.3669,132.414,15,Asia/Tokyo
-RJBK,,,Kohnan Airport,,Okayama,JP,34.5908,133.933,3,Asia/Tokyo
+RJBK,,,Kōnan Airport,,Okayama,JP,34.5908,133.933,3,Asia/Tokyo
 RJBT,TJH,,Tajima Airport,Tajima,Hyogo,JP,35.5128,134.787,584,Asia/Tokyo
 RJCA,,,Asahikawa Airport,,Hokkaido,JP,43.7952,142.36301,377,Asia/Tokyo
 RJCB,OBO,,Tokachi-Obihiro Airport,Obihiro,Hokkaido,JP,42.7333,143.217,505,Asia/Tokyo
@@ -19265,39 +19265,40 @@ RJCC,CTS,,New Chitose Airport,Chitose / Tomakomai,Hokkaido,JP,42.7752,141.692,82
 RJCH,HKD,,Hakodate Airport,Hakodate,Hokkaido,JP,41.77,140.82201,151,Asia/Tokyo
 RJCJ,,,Chitose Air Base,,Hokkaido,JP,42.7945,141.666,87,Asia/Tokyo
 RJCK,KUH,,Kushiro Airport,Kushiro,Hokkaido,JP,43.041,144.19299,327,Asia/Tokyo
-RJCM,MMB,,Memanbetsu Airport,Ozora,Hokkaido,JP,43.8806,144.164,135,Asia/Tokyo
+RJCM,MMB,,Memanbetsu Airport,Ōzora,Hokkaido,JP,43.8806,144.164,135,Asia/Tokyo
 RJCN,SHB,,Nakashibetsu Airport,Nakashibetsu,Hokkaido,JP,43.5775,144.96001,234,Asia/Tokyo
 RJCO,OKD,,Okadama Airport,Sapporo,Hokkaido,JP,43.1161,141.38,25,Asia/Tokyo
-RJCR,,,Rebun Airport Airport,Rebun,Hokkaido,JP,45.455,141.039,92,Asia/Tokyo
+RJCR,,,Rebun Airport,Rebun,Hokkaido,JP,45.455,141.039,92,Asia/Tokyo
 RJCT,,,Tokachi Airport,,Hokkaido,JP,42.8905,143.158,281,Asia/Tokyo
 RJCW,WKJ,,Wakkanai Airport,Wakkanai,Hokkaido,JP,45.4042,141.80099,30,Asia/Tokyo
 RJDA,AXJ,,Amakusa Airport,Amakusa,Kumamoto,JP,32.4825,130.159,340,Asia/Tokyo
 RJDB,IKI,,Iki Airport,Iki,Nagasaki,JP,33.749,129.785,41,Asia/Tokyo
 RJDC,UBJ,,Yamaguchi Ube Airport,Ube,Yamaguchi,JP,33.93,131.27901,23,Asia/Tokyo
-RJDK,,,Kamigoto Airport,Kamigoto,Nagasaki,JP,33.0131,129.192,263,Asia/Tokyo
+RJDK,,,Kamigotō Airport,Kamigotō,Nagasaki,JP,33.0131,129.192,263,Asia/Tokyo
 RJDM,,,Metabaru Air Base,,Saga,JP,33.3253,130.414,49,Asia/Tokyo
 RJDO,,,Ojika Airport,,Nagasaki,JP,33.1908,129.09,30,Asia/Tokyo
 RJDT,TSJ,,Tsushima Airport,Tsushima,Nagasaki,JP,34.2849,129.33099,213,Asia/Tokyo
+RJDU,OMJ,,Ōmura Air Base,Ōmura,Nagasaki,JP,32.928056,129.934167,19,Asia/Tokyo
 RJEB,MBE,,Monbetsu Airport,Monbetsu,Hokkaido,JP,44.3039,143.40401,80,Asia/Tokyo
 RJEC,AKJ,,Asahikawa Airport,Asahikawa,Hokkaido,JP,43.6708,142.44701,721,Asia/Tokyo
 RJEO,OIR,,Okushiri Airport,Okushiri,Hokkaido,JP,42.0717,139.433,161,Asia/Tokyo
 RJER,RIS,,Rishiri Airport,Rishiri,Hokkaido,JP,45.242,141.186,112,Asia/Tokyo
 RJFA,,,Ashiya Airport,,Fukuoka,JP,33.8831,130.653,98,Asia/Tokyo
 RJFC,KUM,,Yakushima Airport,Yakushima,Kagoshima,JP,30.3856,130.659,124,Asia/Tokyo
-RJFE,FUJ,,Fukue Airport,Goto,Nagasaki,JP,32.6663,128.83299,273,Asia/Tokyo
+RJFE,FUJ,,Fukue Airport,Gotō,Nagasaki,JP,32.6663,128.83299,273,Asia/Tokyo
 RJFF,FUK,,Fukuoka Airport,Fukuoka,Fukuoka,JP,33.5859,130.451,32,Asia/Tokyo
 RJFG,TNE,,New Tanegashima Airport,Nakatane,Kagoshima,JP,30.6051,130.991,768,Asia/Tokyo
 RJFK,KOJ,,Kagoshima Airport,Kagoshima,Kagoshima,JP,31.8034,130.71899,906,Asia/Tokyo
 RJFM,KMI,,Miyazaki Airport,Miyazaki,Miyazaki,JP,31.8772,131.44901,20,Asia/Tokyo
-RJFN,,,Nyutabaru Airport,,Miyazaki,JP,32.0836,131.451,259,Asia/Tokyo
-RJFO,OIT,,Oita Airport,Oita,Oita,JP,33.4794,131.737,19,Asia/Tokyo
-RJFR,KKJ,,Kitakyushu Airport,Kitakyushu,Fukuoka,JP,33.8459,131.035,21,Asia/Tokyo
+RJFN,,,Nyūtabaru Airport,,Miyazaki,JP,32.0836,131.451,259,Asia/Tokyo
+RJFO,OIT,,Ōita Airport,Ōita,Oita,JP,33.4794,131.737,19,Asia/Tokyo
+RJFR,KKJ,,Kitakyūshū Airport,Kitakyūshū,Fukuoka,JP,33.8459,131.035,21,Asia/Tokyo
 RJFS,HSG,,Saga Airport,Saga,Saga,JP,33.1497,130.302,6,Asia/Tokyo
 RJFT,KMJ,,Kumamoto Airport,Kumamoto,Kumamoto,JP,32.8373,130.855,642,Asia/Tokyo
 RJFU,NGS,,Nagasaki Airport,Nagasaki,Nagasaki,JP,32.9169,129.914,15,Asia/Tokyo
 RJFY,,,Kanoya Airport,,Kagoshima,JP,31.3676,130.845,214,Asia/Tokyo
 RJFZ,,,Tsuiki Airport,,Fukuoka,JP,33.685,131.03999,55,Asia/Tokyo
-RJGG,NGO,,Chubu Centrair International Airport,Tokoname,Aichi,JP,34.8584,136.80499,15,Asia/Tokyo
+RJGG,NGO,,Chūbu Centrair International Airport,Tokoname,Aichi,JP,34.8584,136.80499,15,Asia/Tokyo
 RJKA,ASJ,,Amami Airport,Amami,Kagoshima,JP,28.4306,129.713,27,Asia/Tokyo
 RJKB,OKE,,Okierabu Airport,Wadomari,Kagoshima,JP,27.4255,128.701,101,Asia/Tokyo
 RJKI,KKX,,Kikai Airport,Kikai,Kagoshima,JP,28.3213,129.92799,21,Asia/Tokyo
@@ -19316,10 +19317,10 @@ RJOA,HIJ,,Hiroshima Airport,Hiroshima,Hiroshima,JP,34.4361,132.91901,1088,Asia/T
 RJOB,OKJ,,Okayama Airport,Okayama City,Okayama,JP,34.7569,133.855,806,Asia/Tokyo
 RJOC,IZO,,Izumo Airport,Izumo,Shimane,JP,35.4136,132.89,15,Asia/Tokyo
 RJOE,,,Akeno Airport,,Mie,JP,34.5333,136.672,20,Asia/Tokyo
-RJOF,,,Hofu Airport,,Yamaguchi,JP,34.0347,131.549,7,Asia/Tokyo
+RJOF,,,Hōfu Airport,,Yamaguchi,JP,34.0347,131.549,7,Asia/Tokyo
 RJOH,YGJ,,Miho Yonago Airport,Yonago,Tottori,JP,35.4922,133.23599,20,Asia/Tokyo
 RJOI,IWK,,Iwakuni Marine Corps Air Station,Iwakuni,Yamaguchi,JP,34.1439,132.23599,7,Asia/Tokyo
-RJOK,KCZ,,Kochi Ryoma Airport,Nankoku,Kochi,JP,33.5461,133.66901,42,Asia/Tokyo
+RJOK,KCZ,,Kōchi Ryōma Airport,Nankoku,Kochi,JP,33.5461,133.66901,42,Asia/Tokyo
 RJOM,MYJ,,Matsuyama Airport,Matsuyama,Ehime,JP,33.8272,132.7,25,Asia/Tokyo
 RJOO,ITM,,Osaka International Airport,Osaka,Hyogo,JP,34.7855,135.438,50,Asia/Tokyo
 RJOR,TTJ,,Tottori Airport,Tottori,Tottori,JP,35.5301,134.16701,65,Asia/Tokyo
@@ -19337,21 +19338,21 @@ RJSI,HNA,,Hanamaki Airport,Hanamaki,Iwate,JP,39.4286,141.13499,297,Asia/Tokyo
 RJSK,AXT,,Akita Airport,Akita,Akita,JP,39.6156,140.21899,313,Asia/Tokyo
 RJSM,MSJ,,Misawa Air Base,Misawa,Aomori,JP,40.7032,141.368,119,Asia/Tokyo
 RJSN,KIJ,,Niigata Airport,Niigata,Niigata,JP,37.9559,139.121,29,Asia/Tokyo
-RJSO,,,JASDF Airport,Ominato,Aomori,JP,41.233,141.133,24,Asia/Tokyo
-RJSR,ONJ,,Odate Noshiro Airport,Odate,Akita,JP,40.1919,140.371,292,Asia/Tokyo
+RJSO,,,JASDF Airport,Ōminato,Aomori,JP,41.233,141.133,24,Asia/Tokyo
+RJSR,ONJ,,Ōdate Noshiro Airport,Ōdate,Akita,JP,40.1919,140.371,292,Asia/Tokyo
 RJSS,SDJ,,Sendai Airport,Sendai,Miyagi,JP,38.1397,140.91701,15,Asia/Tokyo
 RJST,,,Matsushima Air Base,Ishinomaki,Miyagi,JP,38.4049,141.22,7,Asia/Tokyo
-RJSU,,,Sendai Kasuminom Airport,,Miyagi,JP,38.2356,140.923,20,Asia/Tokyo
-RJSY,SYO,,Shonai Airport,Shonai,Yamagata,JP,38.8122,139.787,86,Asia/Tokyo
+RJSU,,,Sendai Kasuminome Airport,,Miyagi,JP,38.2356,140.923,20,Asia/Tokyo
+RJSY,SYO,,Shōnai Airport,Shōnai,Yamagata,JP,38.8122,139.787,86,Asia/Tokyo
 RJTA,NJA,,Atsugi Naval Air Facility,Yamato,Kanagawa,JP,35.4546,139.45,205,Asia/Tokyo
 RJTC,,,Tachikawa Airfield,Tokyo,Tokyo,JP,35.7108,139.403,312,Asia/Tokyo
 RJTE,,,Tateyama Airport,,Chiba,JP,34.9871,139.82899,10,Asia/Tokyo
-RJTF,,,Chofu Airport,Tokyo,Tokyo,JP,35.6717,139.528,141,Asia/Tokyo
-RJTH,HAC,,Hachijojima Airport,Hachijojima,Tokyo,JP,33.115,139.786,303,Asia/Tokyo
+RJTF,,,Chōfu Airport,Tokyo,Tokyo,JP,35.6717,139.528,141,Asia/Tokyo
+RJTH,HAC,,Hachijōjima Airport,Hachijōjima,Tokyo,JP,33.115,139.786,303,Asia/Tokyo
 RJTJ,,,Iruma Air Base,Tokyo,Saitama,JP,35.8419,139.411,295,Asia/Tokyo
 RJTK,,,Kisarazu Airport,,Chiba,JP,35.3983,139.91,10,Asia/Tokyo
 RJTL,,,Shimofusa Airport,,Chiba,JP,35.7989,140.011,98,Asia/Tokyo
-RJTO,OIM,,Oshima Airport,Izu Oshima,Tokyo,JP,34.782,139.36,130,Asia/Tokyo
+RJTO,OIM,,Ōshima Airport,Izu Ōshima,Tokyo,JP,34.782,139.36,130,Asia/Tokyo
 RJTQ,MYE,,Miyakejima Airport,Miyakejima,Tokyo,JP,34.0736,139.56,67,Asia/Tokyo
 RJTR,,,Kastner Army Air Field,,Kanagawa,JP,35.5138,139.394,360,Asia/Tokyo
 RJTT,HND,,Tokyo International Airport,Tokyo,Tokyo,JP,35.5523,139.78,35,Asia/Tokyo
@@ -19441,12 +19442,12 @@ RODN,DNA,,Kadena Air Base,Okinawa,Okinawa,JP,26.3556,127.768,143,Asia/Tokyo
 ROIG,ISG,,Ishigaki Airport,Ishigaki,Okinawa,JP,24.3445,124.187,93,Asia/Tokyo
 ROKJ,UEO,,Kumejima Airport,Kumejima,Okinawa,JP,26.3635,126.714,23,Asia/Tokyo
 ROKR,KJP,,Kerama Airport,Kerama,Okinawa,JP,26.1683,127.293,156,Asia/Tokyo
-ROMD,MMD,,Minami Daito Airport,Minamidaito,Okinawa,JP,25.8465,131.263,167,Asia/Tokyo
+ROMD,MMD,,Minami Daitō Airport,Minamidaitō,Okinawa,JP,25.8465,131.263,167,Asia/Tokyo
 ROMY,MMY,,Miyako Airport,Miyako City,Okinawa,JP,24.7828,125.295,150,Asia/Tokyo
 RORA,AGJ,,Aguni Airport,Aguni,Okinawa,JP,26.5925,127.241,38,Asia/Tokyo
 RORE,IEJ,,Ie Jima Airport,Ie,Okinawa,JP,26.722,127.785,246,Asia/Tokyo
 RORH,HTR,,Hateruma Airport,Hateruma,Okinawa,JP,24.0589,123.806,43,Asia/Tokyo
-RORK,KTD,,Kitadaito Airport,Kitadaito,Okinawa,JP,25.9447,131.327,80,Asia/Tokyo
+RORK,KTD,,Kitadaitō Airport,Kitadaitō,Okinawa,JP,25.9447,131.327,80,Asia/Tokyo
 RORS,SHI,,Shimojishima Airport,Miyakojima,Okinawa,JP,24.8267,125.145,54,Asia/Tokyo
 RORT,TRA,,Tarama Airport,Tarama,Okinawa,JP,24.6539,124.675,36,Asia/Tokyo
 RORY,RNJ,,Yoron Airport,Yoron,Kagoshima,JP,27.044,128.40199,52,Asia/Tokyo
@@ -26646,7 +26647,6 @@ YBLN,BQB,,Busselton Regional Airport,Busselton,Western Australia,AU,-33.68842,11
 YBLT,,,Ballarat Airport,,Victoria,AU,-37.5117,143.791,1433,Australia/Melbourne
 YBLU,,,Bellevue Airport,,Western Australia,AU,-27.615,120.612,0,Australia/Perth
 YBMA,ISA,,Mount Isa Airport,Mount Isa,Queensland,AU,-20.6639,139.489,1121,Australia/Brisbane
-YBMC,MCY,,Sunshine Coast Airport,Maroochydore,Queensland,AU,-26.6033,153.091,15,Australia/Brisbane
 YBMD,,,Bloomfield River Airport,,Queensland,AU,-15.9,145.33299,0,Australia/Brisbane
 YBMI,,,Boomi Airport,,New South Wales,AU,-28.7333,149.58299,0,Australia/Sydney
 YBMK,MKY,,Mackay Airport,Mackay,Queensland,AU,-21.1717,149.17999,19,Australia/Brisbane
@@ -26691,6 +26691,7 @@ YBSG,,,RAAF Scherger,Weipa,Queensland,AU,-12.6239,142.08701,145,Australia/Brisba
 YBSP,,,Bond Springs Airport,,Northern Territory,AU,-23.515,133.843,0,Australia/Darwin
 YBSR,,,Blackstone Airport,,Western Australia,AU,-25.9867,128.28799,0,Australia/Perth
 YBSS,,,Bacchus Marsh Airport,,Victoria,AU,-37.73333,144.42167,520,Australia/Melbourne
+YBSU,MCY,,Sunshine Coast Airport,Sunshine Coast,Queensland,AU,-26.603333,153.091111,15,Australia/Brisbane
 YBTD,,,Brighton Downs Airport,,Queensland,AU,-23.35,143.533,0,Australia/Brisbane
 YBTH,BHS,,Bathurst Airport,Bathurst,New South Wales,AU,-33.4094,149.65199,2435,Australia/Sydney
 YBTI,BRT,,Bathurst Island Airport,Wurrumiyanga,Northern Territory,AU,-11.7692,130.62,67,Australia/Darwin
@@ -26991,6 +26992,7 @@ YEUO,,,Eulo Airport,,Queensland,AU,-28.1667,145.04201,152,Australia/Brisbane
 YEVA,EVD,,Eva Downs Airport,Eva Downs,Northern Territory,AU,-18.001,134.86301,0,Australia/Darwin
 YEVD,EVH,,Evans Head Aerodrome,Evans Head,New South Wales,AU,-29.0933,153.42,20,Australia/Sydney
 YEVP,,,Everard Park Airport,,South Australia,AU,-27.0167,132.717,0,Australia/Adelaide
+YEWA,WHB,,Eliwana Airport,Eliwana,Western Australia,AU,-22.428889,116.887222,1576,Australia/Perth
 YEXM,EXM,,Exmouth Airport,Exmouth,Western Australia,AU,-22.0333,114.1,0,Australia/Perth
 YEYD,,,Evelyn Downs Airport,,South Australia,AU,-28.2047,134.48801,0,Australia/Adelaide
 YFBS,FRB,,Forbes Airport,Forbes,New South Wales,AU,-33.3636,147.935,760,Australia/Sydney
@@ -27140,6 +27142,7 @@ YHTS,,,Harts Range Airport,,Northern Territory,AU,-22.985,134.918,0,Australia/Da
 YHUG,HGD,,Hughenden Airport,Hughenden,Queensland,AU,-20.815,144.22501,1043,Australia/Brisbane
 YHVH,,,Harvest Home Airport,,Queensland,AU,-20.6833,146.64999,0,Australia/Brisbane
 YHYD,,,Hyden Airport,,Western Australia,AU,-32.4333,118.867,0,Australia/Perth
+YIBO,IBM,,Iron Bridge Airport,Iron Bridge,Western Australia,AU,-21.286667,118.883056,666,Australia/Perth
 YIDK,IDK,,Indulkana Airport,Indulkana,South Australia,AU,-26.9667,133.325,401,Australia/Adelaide
 YIDR,,,Idracowra Airport,,Northern Territory,AU,-25.0633,133.733,0,Australia/Darwin
 YIFL,IFL,,Innisfail Airport,Innisfail,Queensland,AU,-17.5594,146.01199,46,Australia/Brisbane
@@ -27230,6 +27233,7 @@ YKKG,KFG,,Kalkgurung Airport,Daguragu,Northern Territory,AU,-17.4319,130.808,646
 YKKH,,,Kokatha Airport,,South Australia,AU,-31.2917,135.242,0,Australia/Adelaide
 YKLA,KOH,,Koolatah Airport,,Queensland,AU,-15.9167,142.45,0,Australia/Brisbane
 YKLB,KKP,,Koolburra Airport,Koolburra,Queensland,AU,-15.3189,143.955,350,Australia/Brisbane
+YKLC,KCI,,Koolan Island Airport,Koolan Island,Western Australia,AU,-16.125833,123.734722,540,Australia/Perth
 YKLE,,,Killarney Airport,,Northern Territory,AU,-16.25,131.74699,194,Australia/Darwin
 YKLG,,,Kalinga Airport,,Queensland,AU,-15.2,143.85001,0,Australia/Brisbane
 YKLL,,,Kallala Airport,,Queensland,AU,-21.75,138.883,0,Australia/Brisbane
@@ -27772,6 +27776,7 @@ YSBK,BWU,,Sydney Bankstown Airport,Sydney,New South Wales,AU,-33.9244,150.98801,
 YSBO,,,Stanbroke Airport,,Queensland,AU,-21.5667,139.717,0,Australia/Brisbane
 YSCA,,,Scotia Sanctuary Airport,,New South Wales,AU,-33.2072,141.173,177,Australia/Sydney
 YSCB,CBR,,Canberra International Airport,Canberra,ACT,AU,-35.3069,149.19501,1886,Australia/Sydney
+YSCD,WCD,,Carosue Dam Airport,Carosue Dam,Western Australia,AU,-30.173611,122.322222,1291,Australia/Perth
 YSCH,CFS,,Coffs Harbour Airport,Coffs Harbour,New South Wales,AU,-30.3206,153.116,18,Australia/Sydney
 YSCN,CDU,,Camden Airport,Camden,New South Wales,AU,-34.0403,150.687,230,Australia/Sydney
 YSCO,NSO,,Scone Airport,Scone,New South Wales,AU,-32.0372,150.832,745,Australia/Sydney
@@ -27989,6 +27994,7 @@ YWEO,,,Wertaloona Airport,,South Australia,AU,-30.65,139.35001,0,Australia/Adela
 YWER,,,Wernadinga Airport,,Queensland,AU,-18.1333,139.967,0,Australia/Brisbane
 YWEX,,,Well 33 Airport,,Western Australia,AU,-22.3667,124.767,0,Australia/Perth
 YWFD,,,Western Field Airport,,Western Australia,AU,-19.2833,125.417,0,Australia/Perth
+YWGA,GYB,,Wodgina Airport,Wodgina,Western Australia,AU,-21.035833,118.643611,411,Australia/Perth
 YWGN,,,Wagin Airport,,Western Australia,AU,-33.3333,117.367,0,Australia/Perth
 YWGT,WGT,,Wangaratta Airport,Wangaratta,Victoria,AU,-36.4158,146.30701,504,Australia/Melbourne
 YWGW,,,Wongawol Airport,,Western Australia,AU,-26.1333,121.967,0,Australia/Perth
