@@ -7,22 +7,23 @@
  "attribution": "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0.",
  "sourceUrl": "https://github.com/adsblol",
  "file": "observed_routes.json.gz",
- "sizeBytes": 3292429,
- "sha256": "a513bd76fc196bf31c35d3480ddf8f18993a4f4f7318f98cc19ebc110a16c3c7",
- "airportPairs": 7181,
- "routeCount": 10040,
- "flightsCounted": 21076,
+ "sizeBytes": 5258307,
+ "sha256": "6996bd54ea71bc91875cca7babb9361f61dd5144dd281aab64cf790276377edd",
+ "airportPairs": 9457,
+ "routeCount": 14984,
+ "flightsCounted": 40611,
  "confidence": {
-  "MEDIUM": 1157,
-  "LOW": 7965,
-  "HIGH": 918
+  "MEDIUM": 1784,
+  "HIGH": 2066,
+  "LOW": 11134
  },
  "processedDates": [
   "2026-11-20",
   "2026-11-21",
   "2026-11-28",
   "2026-12-04",
-  "2026-12-05"
+  "2026-12-05",
+  "2026-12-06"
  ],
  "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
  "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
@@ -33,7 +34,7 @@
   "operators": "flights per 3-letter ICAO airline code",
   "stats": "last 60 per-flight values behind the medians (internal)"
  },
- "corridorReady": 1863,
+ "corridorReady": 3772,
  "notice": "Observed ADS-B paths are evidence of flown tracks, not filed routes, clearances or proof of airway use. Reference data only.",
  "operationalUse": false,
  "legacyGraphUsed": false,
