@@ -5566,7 +5566,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 56OR,US,45.51594,-122.40645,338,Mount Hood Medical Center Heliport,12102,56OR,heliport,Mount Hood Medical Center Heliport,45.515936687,-122.406449318,338,NA,US,US-OR,Gresham,no,,,56OR,56OR,,https://en.wikipedia.org/wiki/Mount_Hood_Medical_Center_Heliport,
 56PA,US,40.4695,-75.0821,430,Hoge Farm Airport,12103,56PA,small_airport,Hoge Farm Airport,40.46950149536133,-75.08209991455078,430,NA,US,US-PA,Tinicum,no,,,56PA,56PA,,,
 56PN,US,39.9198,-75.1966,30,Atlantic Refining & Marketing Corp Heliport,12104,56PN,heliport,Atlantic Refining & Marketing Corp Heliport,39.9197998046875,-75.19660186767578,30,NA,US,US-PA,Philadelphia,no,,,56PN,56PN,,,
-56S,US,46.0165,-123.905,12,Seaside Municipal Airport,12105,56S,small_airport,Seaside Municipal Airport,46.01649857,-123.9049988,12,NA,US,US-OR,Seaside,no,,,56S,56S,,https://en.wikipedia.org/wiki/Seaside_Municipal_Airport,
+56S,US,46.0147,-123.90771,12,Seaside Municipal Airport,12105,56S,small_airport,Seaside Municipal Airport,46.014705,-123.907712,12,NA,US,US-OR,Seaside,no,,,56S,56S,,https://en.wikipedia.org/wiki/Seaside_Municipal_Airport,
 56TA,US,32.7321,-97.0489,578,Dallas/Fort Worth Medical Center Heliport,12106,56TA,heliport,Dallas/Fort Worth Medical Center Heliport,32.73210144042969,-97.04889678955078,578,NA,US,US-TX,Grand Prairie,no,,,56TA,56TA,,,
 56TE,US,28.71335,-100.45398,871,Air Evac Lifeteam Base 57 Heliport,12107,56TE,heliport,Air Evac Lifeteam Base 57 Heliport,28.71335,-100.453981,871,NA,US,US-TX,Eagle Pass,no,,,56TE,56TE,,,
 56TN,US,35.99703,-83.78486,938,THP District 1 Headquarters Heliport,557962,56TN,heliport,THP District 1 Headquarters Heliport,35.997034,-83.784862,938,NA,US,US-TN,Knoxville,no,,,56TN,56TN,,,
@@ -5590,7 +5590,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 57IN,US,38.85815,-86.51266,660,IU Health Bedford Hospital Heliport,12130,57IN,heliport,IU Health Bedford Hospital Heliport,38.858149,-86.512656,660,NA,US,US-IN,Bedford,no,,,57IN,57IN,,,Bedford Medical Center
 57IS,US,38.3167,-88.2723,420,Dozier Airport,12131,57IS,small_airport,Dozier Airport,38.31669998168945,-88.27230072021484,420,NA,US,US-IL,Fairfield,no,,,57IS,57IS,,,
 57KS,US,39.31505,-95.99347,1135,Get Away Runway,345655,57KS,small_airport,Get Away Runway,39.315047,-95.993467,1135,NA,US,US-KS,Emmett,no,,,57KS,57KS,,,
-57KY,US,37.3694,-82.3242,1700,Belcher Regional Airport,12133,57KY,small_airport,Belcher Regional Airport,37.36940002441406,-82.32420349121094,1700,NA,US,US-KY,Belcher,no,,,57KY,57KY,,,
+57KY,US,37.3694,-82.3242,1700,Belcher Regional Airport,12133,57KY,closed,Belcher Regional Airport,37.3694,-82.324203,1700,NA,US,US-KY,Belcher,no,,,,,,,57KY
 57LA,US,30.39515,-92.21057,41,Acadia Saint Landry Hospital Heliport,12134,57LA,heliport,Acadia Saint Landry Hospital Heliport,30.395147,-92.210568,41,NA,US,US-LA,Church Point,no,,,57LA,57LA,,,ASLH Helipad
 57LS,US,31.20502,-93.27717,245,Prairie Creek Airport,345546,57LS,small_airport,Prairie Creek Airport,31.205025,-93.277166,245,NA,US,US-LA,Leesville,no,,,57LS,57LS,,,
 57MA,US,41.27578,-70.10183,38,Nantucket Cottage Hospital Helipad,332085,57MA,heliport,Nantucket Cottage Hospital Helipad,41.275778,-70.101833,38,NA,US,US-MA,Nantucket,no,,,57MA,57MA,,,
@@ -17962,10 +17962,12 @@ CA-1351,CA,45.5413,-78.69521,1373,Smoke Lake Water Aerodrome,613443,CA-1351,seap
 CA-1352,CA,45.54167,-78.69518,,Smoke Lake Heliport,613444,CA-1352,heliport,Smoke Lake Heliport,45.541675,-78.695176,,NA,CA,CA-ON,Algonquin Park,no,,,,,,,
 CA-1353,CA,43.03403,-79.12599,,Niagara Falls Airport,613445,CA-1353,closed,Niagara Falls Airport,43.034031,-79.125989,,NA,CA,CA-ON,Niagara Falls,no,,,,,,,
 CA-1354,CA,43.03403,-79.12599,,Niagara Falls Airport,613446,CA-1354,closed,Niagara Falls Airport,43.034031,-79.125989,,NA,CA,CA-ON,Niagara Falls,no,,,,,,,
-CA-1355,CA,50.2943,-86.8932,,"Esnagami Lake Water Aerodrome,",613447,CA-1355,seaplane_base,"Esnagami Lake Water Aerodrome,",50.2943,-86.8932,,NA,CA,CA-ON,,no,,,,NX5,,,
-CA-1367,CA,50.2943,-86.8935,966,Esnagami Lake Water Aerodrome,613459,CA-1367,seaplane_base,Esnagami Lake Water Aerodrome,50.2943,-86.8935,966,NA,CA,CA-ON,,no,,,,NX5,,,
+CA-1355,CA,50.2943,-86.8932,,Esnagami Lake Water Aerodrome,613447,CA-1355,seaplane_base,Esnagami Lake Water Aerodrome,50.2943,-86.8932,,NA,CA,CA-ON,,no,,,,NX5,,,
 CA-1368,CA,46.26125,-73.51798,,St-Jean-de-Matha Aerodrome,613482,CA-1368,closed,St-Jean-de-Matha Aerodrome,46.261247,-73.517976,,NA,CA,CA-QC,St-Jean-de-Matha,no,,,,,,,
 CA-1369,CA,46.85277,-71.9212,,St-Leonard-de-Portneuf Aerodrome,613483,CA-1369,closed,St-Leonard-de-Portneuf Aerodrome,46.852766,-71.921203,,NA,CA,CA-QC,St-Leonard-de-Portneuf,no,,,,,,,SP6
+CA-1370,CA,45.70172,-73.96089,,Mirabel Hélico Support Heliport,613498,CA-1370,heliport,Mirabel Hélico Support Heliport,45.701717,-73.960891,,NA,CA,CA-QC,Montreal,no,,,,CMS5,,,
+CA-1371,CA,45.71507,-73.93496,,Héli-Fix Heliport,613499,CA-1371,heliport,Héli-Fix Heliport,45.715075,-73.93496,,NA,CA,CA-QC,Montreal,no,,,,CHF6,,,
+CA-1372,CA,45.53113,-74.04433,,Verger des Cèdres Heliport,613500,CA-1372,heliport,Verger des Cèdres Heliport,45.531131,-74.044326,,NA,CA,CA-QC,St-Joseph-du-Lac,no,,,,CVC3,,,
 CA-CAB5,CA,49.03615,-122.31405,287,Abbotsford (Regional Hospital & Cancer Centre) Heliport,43086,CA-CAB5,heliport,Abbotsford (Regional Hospital & Cancer Centre) Heliport,49.0361500085,-122.314048558,287,NA,CA,CA-BC,Abbotsford,no,,,CAB5,CAB5,,,
 CA00,US,34.4553,-120.647,152,Platform Hermosa Heliport,16531,CA00,heliport,Platform Hermosa Heliport,34.455299377441406,-120.64700317382812,152,NA,US,US-CA,Lompoc,no,,,CA00,CA00,,,
 CA01,US,40.88512,-121.66937,3127,Burney Sheriff's Station Heliport,16532,CA01,heliport,Burney Sheriff's Station Heliport,40.885121,-121.669368,3127,NA,US,US-CA,Burney,no,,,CA01,CA01,,,
@@ -19489,7 +19491,7 @@ CMN6,CA,53.83694,-113.56333,2302,Edmonton/Morinville (Mike's Field) Aerodrome,45
 CMR4,CA,44.495,-80.2925,735,Mountain Road Heliport,562122,CMR4,heliport,Mountain Road Heliport,44.495,-80.2925,735,NA,CA,CA-ON,Collingwood,no,,,CMR4,CMR4,,,
 CMR6,CA,53.01514,-112.83017,2413,Camrose / St Mary's Hospital Heliport,1283,CMR6,heliport,Camrose / St Mary's Hospital Heliport,53.0151382454,-112.830169201,2413,NA,CA,CA-AB,Camrose,no,,,CMR6,CMR6,,,MR6
 CMS2,CA,44.94619,-65.05884,53,Middleton (Soldiers Memorial Hospital) Heliport,1284,CMS2,heliport,Middleton (Soldiers Memorial Hospital) Heliport,44.94619,-65.058841,53,NA,CA,CA-NS,Middleton,no,,,CMS2,CMS2,,https://en.wikipedia.org/wiki/Soldiers_Memorial_Hospital,
-CMS3,CA,46.69,-73.8987,1177,Marina le Nautique Water Aerodrome,320781,CMS3,seaplane_base,Marina le Nautique Water Aerodrome,46.69,-73.898702,1177,NA,CA,CA-QC,St-Michel-des-Saints,no,,,CMS3,CMS3,,https://en.wikipedia.org/wiki/Saint-Michel-des-Saints_(Marina_Le_Nautique)_Water_Aerodrome,
+CMS3,CA,46.69,-73.8987,1177,Marina le Nautique Water Aerodrome,320781,CMS3,seaplane_base,Marina le Nautique Water Aerodrome,46.69,-73.898702,1177,NA,CA,CA-QC,St-Michel-des-Saints,no,,,CMS3,CMS3,,https://en.wikipedia.org/wiki/List_of_airports_in_Quebec#Saint-Michel-des-Saints/Port_Saint_Michel_Water_Aerodrome,
 CMT,BR,-2.2468,-49.56,60,New Cametá Airport,316486,CMT,small_airport,New Cametá Airport,-2.2468,-49.56,60,SA,BR,BR-PA,Cametá,no,,CMT,,,,,
 CMT2,CA,46.08783,-74.60845,790,Mont-Tremblant (Lac Maskinongé) Seaplane Base,321889,CMT2,seaplane_base,Mont-Tremblant (Lac Maskinongé) Seaplane Base,46.087825,-74.608452,790,NA,CA,CA-QC,Mont-Tremblant,no,,,CMT2,CMT2,,https://en.wikipedia.org/wiki/Mont-Tremblant_(Lac_Maskinong%C3%A9)_Water_Aerodrome,
 CMW3,CA,45.16371,-77.09536,990,Matawatchan Aerodrome,46498,CMW3,small_airport,Matawatchan Aerodrome,45.163709,-77.095356,990,NA,CA,CA-ON,Matawatchan,no,,,CMW3,,,https://en.wikipedia.org/wiki/Matawatchan_Aerodrome,
@@ -32755,6 +32757,7 @@ IN94,US,39.1117,-84.8841,879,Dearborn County Hospital Heliport,18163,IN94,helipo
 IN96,US,40.7636,-86.3611,676,Memorial Hospital Heliport,18165,IN96,heliport,Memorial Hospital Heliport,40.76359939575195,-86.36109924316406,676,NA,US,US-IN,Logansport,no,,,IN96,IN96,,,
 IN99,US,39.40702,-86.3057,870,Donica Field,18168,IN99,small_airport,Donica Field,39.407019,-86.305697,870,NA,US,US-IN,Morgantown,no,,,IN99,IN99,,,
 INE,MZ,-18.59,36.4489,22,Chinde Airport,311991,INE,small_airport,Chinde Airport,-18.59,36.4489,22,AF,MZ,MZ-Q,Chinde,no,,,,,,,INE
+IO90,GB,50.66228,-1.59181,105,Needles Lighthouse Helipad,613496,IO90,heliport,Needles Lighthouse Helipad,50.66228,-1.59181,105,EU,GB,GB-ENG,,no,,,IO90,ENG083,,https://en.wikipedia.org/wiki/Needles_Lighthouse,
 IOK,PG,-8.401,146.277,39,Iokea Airport,313294,IOK,small_airport,Iokea Airport,-8.401,146.277,39,OC,PG,PG-GPK,Iokea,no,,IOK,,IOK,,,
 IOP,PG,-8.3614,147.84,95,Ioma Airport,313299,IOP,small_airport,Ioma Airport,-8.3614,147.84,95,OC,PG,PG-NPP,Ioma,no,,IOP,,IOMA,,,
 IQ-0001,IQ,35.1354,43.7252,,Al Fathah Air Base,44494,IQ-0001,small_airport,Al Fathah Air Base,35.135398864746094,43.72520065307617,,AS,IQ,IQ-TS,,no,,,,,,,
@@ -62480,7 +62483,7 @@ SMDA,SR,4.11136,-54.67277,236,Drietabbetje Airport,41506,SMDA,small_airport,Drie
 SMDK,SR,5.35039,-56.36305,,Donderskamp Airstrip,323756,SMDK,small_airport,Donderskamp Airstrip,5.350385,-56.363047,,SA,SR,SR-SI,Donderskamp,no,,,SMDK,,,https://en.wikipedia.org/wiki/Donderskamp_Airstrip,
 SMDO,SR,4.37611,-55.40706,236,Ladouanie Airport,41503,SMDO,small_airport,Ladouanie Airport,4.376108,-55.407057,236,SA,SR,SR-SI,Aurora,no,SMDO,LDO,SMDO,,,https://en.wikipedia.org/wiki/Laduani_Airstrip,Aurora Airstrip
 SMDU,SR,2.5235,-56.3247,880,Alalapadu Airstrip,308269,SMDU,small_airport,Alalapadu Airstrip,2.5235,-56.3247,880,SA,SR,SR-SI,Alalapadi,no,,,SMDU,,,https://en.wikipedia.org/wiki/Alalapadu_Airstrip,
-SMEG,SR,5.86381,-55.1895,49,Eduard Alexander Gummels Airport,598609,SR-0009,small_airport,Eduard Alexander Gummels Airport,5.863807,-55.189504,49,SA,SR,SR-PM,Kwatta,yes,SMEG,EAX,SMEG,,https://eagairport.sr/,https://en.wikipedia.org/wiki/Eduard_Alexander_Gummels_Airport,
+SMEG,SR,5.86381,-55.1895,49,Eduard Alexander Gummels Airport,598609,SR-0009,medium_airport,Eduard Alexander Gummels Airport,5.863807,-55.189504,49,SA,SR,SR-PM,Kwatta,yes,SMEG,EAX,SMEG,,https://eagairport.sr/,https://en.wikipedia.org/wiki/Eduard_Alexander_Gummels_Airport,
 SMGA,SR,4.45417,-54.44583,192,Gakaba Airstrip,323761,SMGA,small_airport,Gakaba Airstrip,4.454167,-54.445833,192,SA,SR,SR-SI,Gakaba,no,,,SMGA,,,https://en.wikipedia.org/wiki/Gakaba_Airstrip,
 SMGH,SR,4.0583,-54.7861,280,Godo Holo Airstrip,308268,SMGH,small_airport,Godo Holo Airstrip,4.0583,-54.7861,280,SA,SR,SR-SI,Pikienkondre of Miranda,yes,SMGH,,SMGH,,,https://en.wikipedia.org/wiki/Godo_Holo_Airstrip,
 SMGR,SR,5.09167,-55.24917,,Gross Rosebel Airstrip,323762,SMGR,small_airport,Gross Rosebel Airstrip,5.091667,-55.249167,,SA,SR,SR-BR,,no,,,SMGR,,,https://en.wikipedia.org/wiki/Gross_Rosebel_Airstrip,
