@@ -58,6 +58,7 @@ def register(index_path: Path = INDEX, manifest_path: Path = MANIFEST, scope_pat
         "flightsCounted": index["flightsCounted"],
         "sizeBytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "packFile": "routes/observed/" + index["file"],
         "packSizeBytes": index["sizeBytes"], "packSha256": index["sha256"],
+        "regionPacks": [{**r, "file": "routes/observed/" + r["file"]} for r in index.get("regions", [])],
         "sourceProvider": "ADSB.lol", "sourceUrl": index["sourceUrl"],
         "license": "ODbL 1.0 (attribution and share-alike apply)", "licenseUrl": index["licenseUrl"],
         "licenseStatus": "odbl_1_0_share_alike_obligations_unreviewed_personal_use_only",

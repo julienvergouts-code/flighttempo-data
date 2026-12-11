@@ -19,6 +19,7 @@ Evidence of what aircraft flew, not a filed route, a clearance or proof that an 
 from __future__ import annotations
 
 import argparse
+import resource
 import csv
 import gzip
 import hashlib
@@ -55,7 +56,16 @@ MIN_FLIGHTS_FOR_WIDTH = 3
 MIN_HALF_WIDTH_NM = 2.0
 ARCHIVE_SLICES = 8        # spread each day's reading over the whole archive (it is ordered by aircraft address)
 PRIORITY_TYPES = {"large_airport", "medium_airport"}
-PACK_NAME = "observed_routes.json.gz"
+PACK_NAME = "observed_routes.json.gz"  # full state (with internal stats); the app reads the regional packs
+REGIONS = {  # by the first letter of the ORIGIN airport's ICAO code
+    "EUR": "ELB", "NAM": "KCP", "CAR": "MT", "SAM": "S", "AFR": "DFGH", "MEA": "O", "SAS": "V",
+    "EAS": "RZ", "SEA_OC": "WYNA", "CIS": "U",
+}
+
+
+def region_of(origin: str) -> str:
+    first = origin[:1].upper()
+    return next((r for r, letters in REGIONS.items() if first in letters), "OTHER")
 ATTRIBUTION = "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0."
 LICENSE_URL = "https://opendatacommons.org/licenses/odbl/1-0/"
 SOURCE_URL = "https://github.com/adsblol"
@@ -386,13 +396,15 @@ def load_existing(out: Path) -> dict:
     return {"processedDates": [], "pairs": {}}
 
 
-def pack_bytes(state: dict) -> bytes:
+def pack_bytes(state: dict, pairs: dict | None = None, internal: bool = True) -> bytes:
+    pairs = state["pairs"] if pairs is None else pairs
+    strip = (lambda c: c) if internal else (lambda c: {k: v for k, v in c.items() if k not in ("stats", "centreN")})
     body = {"schema": 2, "source": "ADSB.lol globe_history", "license": "ODbL 1.0", "licenseUrl": LICENSE_URL,
             "attribution": ATTRIBUTION, "processedDates": sorted(set(state["processedDates"])),
             "privacy": "No aircraft identifiers, callsigns or timestamps are stored; operators are counted by their "
                        "3-letter ICAO airline code only.",
-            "pairs": {k: sorted(v, key=lambda c: (-c["samples"], c["lastObserved"]))
-                      for k, v in sorted(state["pairs"].items())}}
+            "pairs": {k: [strip(c) for c in sorted(v, key=lambda c: (-c["samples"], c["lastObserved"]))]
+                      for k, v in sorted(pairs.items())}}
     raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     buf = io.BytesIO()
     with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0, compresslevel=9) as gz:
@@ -436,10 +448,32 @@ def atomic_write(path: Path, data: bytes) -> None:
         raise
 
 
+def write_regions(state: dict, out: Path) -> list[dict]:
+    """One app pack per origin region (no internal stats), so the app downloads only the area it flies."""
+    by_region: dict[str, dict] = defaultdict(dict)
+    for key, routes in state["pairs"].items():
+        by_region[region_of(key.split("-", 1)[0])][key] = routes
+    listed = []
+    for region in sorted(by_region):
+        pairs = by_region[region]
+        data = pack_bytes(state, pairs, internal=False)
+        name = f"regions/{region}.json.gz"
+        atomic_write(out / name, data)
+        listed.append({"region": region, "originLetters": REGIONS.get(region, ""), "file": name,
+                       "airportPairs": len(pairs), "routeCount": sum(len(v) for v in pairs.values()),
+                       "sizeBytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    for stale in (out / "regions").glob("*.json.gz"):
+        if stale.name[:-len(".json.gz")] not in by_region:
+            stale.unlink()
+    return listed
+
+
 def write_outputs(state: dict, out: Path) -> dict:
     pack = pack_bytes(state)
     atomic_write(out / PACK_NAME, pack)
     index = build_index(state, pack)
+    index["regions"] = write_regions(state, out)
+    index["regionRule"] = "A route is in the pack of its origin airport's region (first letter of its ICAO code)."
     atomic_write(out / "index.json", (json.dumps(index, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     return index
 
@@ -505,7 +539,8 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
         requests_made = raw.range_requests
     state["processedDates"].append(date)
     return {"status": "ok", "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
-            "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made}
+            "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made,
+            "peakMemoryMb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
 
 
 def main() -> int:
