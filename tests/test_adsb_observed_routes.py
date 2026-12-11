@@ -201,6 +201,21 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(set(body["pairs"]["EBBR-EGLL"][0]),
                          {"samples", "polyline", "lengthNm", "lastObserved", "centreline", "centreN", "halfWidthNm", "stats"})
 
+    def test_regional_packs(self):
+        m.add_route(self.state["pairs"], "KJFK", "EGLL", [(40.6, -73.8), (51.47, -0.46)], "2026-11-20")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "regions").mkdir()
+            (Path(d) / "regions" / "OLD.json.gz").write_bytes(b"x")
+            idx = m.write_outputs(self.state, Path(d))
+            self.assertEqual([(r["region"], r["routeCount"]) for r in idx["regions"]], [("EUR", 1), ("NAM", 1)])
+            self.assertFalse((Path(d) / "regions" / "OLD.json.gz").exists())
+            body = json.loads(gzip.decompress((Path(d) / "regions" / "NAM.json.gz").read_bytes()))
+            self.assertEqual(list(body["pairs"]), ["KJFK-EGLL"])
+            self.assertNotIn("stats", body["pairs"]["KJFK-EGLL"][0])
+        self.assertEqual(m.region_of("LFPG"), "EUR")
+        self.assertEqual(m.region_of("RJTT"), "EAS")
+        self.assertEqual(m.region_of("YSSY"), "SEA_OC")
+
     def test_index_and_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             idx = m.write_outputs(self.state, Path(d))

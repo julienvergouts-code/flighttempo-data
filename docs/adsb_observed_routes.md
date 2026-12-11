@@ -22,6 +22,14 @@ Output: `routes/observed/observed_routes.json.gz` and `routes/observed/index.jso
 Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is read, so this layer is separable from it.
 `tests/test_adsb_observed_routes.py` fails if the code starts mentioning those sources.
 
+## Regional packs (what the app downloads)
+
+`routes/observed/observed_routes.json.gz` is the full working state (with internal `stats`). The app downloads only
+`routes/observed/regions/<REGION>.json.gz`, listed in `index.json` → `regions` with size and SHA-256. A route sits in
+the pack of its origin airport's region, by the first letter of the origin's ICAO code:
+EUR (E, L, B), NAM (K, C, P), CAR (M, T), SAM (S), AFR (D, F, G, H), MEA (O), SAS (V), EAS (R, Z), SEA_OC (W, Y, N, A),
+CIS (U). Regional packs carry the same fields without `stats`/`centreN`. Each run also logs `peakMemoryMb`.
+
 ## Corridors (schema 2)
 
 Every flight that joins a route also updates the route's corridor:
