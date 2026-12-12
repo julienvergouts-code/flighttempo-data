@@ -40,6 +40,8 @@ jobs:
       - name: Learn routes from the archive day (a missing archive day is skipped, nothing is published)
         id: learn
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ARGS="--max-flights ${{ inputs.max_flights || '20000' }} --max-members 100000 --budget-minutes 80"
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
@@ -73,6 +75,8 @@ jobs:
               fi
             done
           fi
-      - name: Warn if the importer failed (the run still succeeds, nothing bad was published)
+      - name: Fail the run if the importer failed (nothing from it was published)
         if: steps.learn.outcome == 'failure'
-        run: echo "::warning::ADS-B observed-route import failed; see the learn step log. Nothing was published."
+        run: |
+          echo "::error::ADS-B observed-route import failed; see the learn step log. Nothing new was published."
+          exit 1
