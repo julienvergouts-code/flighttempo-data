@@ -1,0 +1,88 @@
+name: Build navigation.db for the app
+
+# One SQLite file (schema 1) the FlightTempo app installs as a whole: docs/navigation_db.md.
+# Built every day from the published layers; offered to the app only when the AIRAC cycle changes, or weekly
+# when its inputs changed. The .gz is a release asset (versioned name), so the repository does not grow by
+# ~23 MB per build; the manifest's sqliteDatabase entry points at the exact asset and its checksums.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publish even if nothing changed"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "10 6 * * *"
+  pull_request:
+    paths:
+      - "scripts/build_navigation_db.py"
+      - "scripts/publish_navigation_db.py"
+      - "scripts/register_navigation_db_manifest.py"
+      - "tests/test_navigation_db.py"
+      - ".github/workflows/build-navigation-db.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('flighttempo-pr-{0}', github.workflow) || 'flighttempo-shared-manifest-updates' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_navigation_db.py' -v
+      - name: Mode from the usage scope
+        id: mode
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import sys; sys.path.insert(0, "scripts")
+          from commercial_rights import personal_scope_active
+          print("mode=" + ("personal" if personal_scope_active() else "commercial"))
+          PY
+      - name: Build and check navigation.db (the app's own install checks)
+        run: python scripts/build_navigation_db.py --mode ${{ steps.mode.outputs.mode }} --report build/navdb_report.json
+      - name: Decide whether to offer it to the app
+        id: decide
+        run: python scripts/publish_navigation_db.py decide --report build/navdb_report.json ${{ inputs.force && '--force' || '' }} >> "$GITHUB_OUTPUT"
+      - name: Upload the release asset
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: |
+          set -e
+          gh release view navdb >/dev/null 2>&1 || gh release create navdb --title "navigation.db for the FlightTempo app" \
+            --notes "SQLite navigation database (schema 1). The current file is the one navigation_manifest.json names under sqliteDatabase."
+          cp build/navigation_db/navigation.db.gz "build/${{ steps.decide.outputs.asset }}"
+          gh release upload navdb "build/${{ steps.decide.outputs.asset }}" --clobber
+      - name: Descriptor, manifest entry, rights gate
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: |
+          python scripts/publish_navigation_db.py descriptor --report build/navdb_report.json
+          python scripts/register_navigation_db_manifest.py
+          python scripts/enforce_app_manifest_rights.py
+      - name: Publish
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add navigation/navigation_db.json navigation_manifest.json
+          git commit -m "chore(navdata): publish navigation.db ${{ steps.decide.outputs.asset }} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Keep only the current and previous database assets
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: |
+          gh release view navdb --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[2:] | .[].name' |
+            while read -r name; do gh release delete-asset navdb "$name" -y; done
