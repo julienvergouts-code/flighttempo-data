@@ -182,7 +182,7 @@
     "siaOverseasAirwaySegments": true,
     "siaOverseasAirspace": true,
     "eurocontrolFraPoints": true,
-    "sqliteNavigationDatabase": false
+    "sqliteNavigationDatabase": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2502,5 +2502,57 @@
       ],
       "note": "Data that may only be used personally (non-commercial, legacy or unverified licences). A public or paid build must hide these layers and keep the switch off."
     }
+  },
+  "sqliteDatabase": {
+    "schemaVersion": 1,
+    "version": 20261212,
+    "airacCycle": "2612",
+    "builtAtUtc": "2026-12-12T06:03:40Z",
+    "rtreeEnabled": true,
+    "file": "navigation/navigation.db",
+    "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261212-personal.db.gz",
+    "sha256": "fc908f486df140055e167bac6e5fbb8169e1f0a7490598648908181b3b37bbec",
+    "sizeBytes": 60047360,
+    "compressedSha256": "f607a6e9230776d426268f1f4fa6be1f4057438d7b8a803f4fb94389b4f103d3",
+    "compressedSizeBytes": 22947842,
+    "licenseMode": "personal",
+    "effectiveDate": "2026-11-26",
+    "expiryDate": "2026-12-23",
+    "procedureCycles": {
+      "SID": "2612",
+      "STAR": "2612",
+      "APPROACH": "2611"
+    },
+    "rows": {
+      "airports": 33749,
+      "runways": 48633,
+      "waypoints": 143494,
+      "navaids": 11451,
+      "airways": 18667,
+      "procedures": 192512
+    },
+    "sources": {
+      "waypoints": {
+        "FAA_NASR": 69408,
+        "SIA_FRANCE": 1841,
+        "SIA_OVERSEAS": 508,
+        "FLIGHTGEAR_2012": 71737
+      },
+      "navaids": {
+        "FAA_NASR": 1515,
+        "SIA_FRANCE": 93,
+        "SIA_OVERSEAS": 46,
+        "OFMA": 877,
+        "OURAIRPORTS": 8920
+      },
+      "airways": {
+        "FAA_NASR": 17178,
+        "SIA_FRANCE": 1258,
+        "SIA_OVERSEAS": 231
+      }
+    },
+    "inputsSha256": "c26d3f72f5b2033690f7f2a7f2d60242976078a2e40f369c8dee325a1dd924e8",
+    "note": "Personal-use build: includes FlightGear 2012 fixes (unverified, is_verified_airac = 0).",
+    "operationalUse": false
   }
 }
