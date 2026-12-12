@@ -1,4 +1,4 @@
-#version,20261211
+#version,20261212
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT,timeZoneSource
 ,00AA,America/Chicago,Aero B Ranch Airport,38.7040,-101.4739,3435,,-1,,-1,,0,323361,small_airport,NA,US,US-KS,Leoti,no,00AA,00AA,,,,,,,,,,,,,,,,,,airportsdata
 ,00AK,America/Anchorage,Lowell Field,59.9477,-151.6925,450,N/S,-1,N/S,,2500,1,6524,small_airport,NA,US,US-AK,Anchor Point,no,00AK,00AK,,,,255155,40,GRVL,0,,,,,,,,,,,airportsdata
@@ -6155,7 +6155,6 @@ VCF,AR-0017,America/Argentina/Salta,Valcheta Airport,-40.7000,-66.1500,629,9/27,
 ,AR89,America/Chicago,Landers Loop Airport,35.4001,-93.0660,730,02/20,-1,02/20,,2100,1,16376,small_airport,NA,US,US-AR,Dover,no,AR89,AR89,,,,248766,100,TURF,0,,,,,,,,,300,270,airportsdata
 ,AR91,America/Chicago,Circle S Farms Airport,36.2259,-94.0321,1200,18/36,-1,18/36,,2050,1,16378,small_airport,NA,US,US-AR,Lowell,no,AR91,AR91,,,,254833,100,TURF,0,,,,,,,,,,,airportsdata
 ,AR93,America/Chicago,Ark-Mo Airport,36.4861,-90.2776,308,09/27,-1,09/27,,2400,1,16380,small_airport,NA,US,US-AR,Pollard,no,AR93,AR93,,,,252408,90,TURF,0,,,,,,,,,,,nearest_airport_same_region
-,AR97,America/Chicago,Chael Airport,35.2201,-92.4965,320,18/36,-1,18/36,,2500,1,16383,small_airport,NA,US,US-AR,Wooster,no,AR97,AR97,,,,246466,60,TURF,0,,,,,,,,,,,nearest_airport_same_region
 ARP,ARP,Pacific/Port_Moresby,Aragip Airport,-9.8833,149.4833,1750,,-1,,-1,,0,301707,small_airport,OC,PG,PG-MBA,,no,,AGP,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AS04,America/Chicago,Hubbards Airport,34.5662,-90.9989,183,18/36,-1,18/36,,794,1,598948,small_airport,NA,US,US-AR,Marvell,no,AS04,AS04,,,,598949,100,Turf,0,34.567297,-90.998865,,,,34.565115,-90.998879,,,,airportsdata
 ,AS11,America/Chicago,Rohrscheib Airport,34.4473,-90.8075,170,11/29,-1,11/29,,2672,1,596138,small_airport,NA,US,US-AR,Helena,no,AS11,AS11,,,,596139,80,Turf,0,34.448611,-90.811667,,,,34.446111,-90.803333,,,,airportsdata

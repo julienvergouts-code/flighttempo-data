@@ -3,7 +3,7 @@
   "provider": "FAA",
   "dataset": "Prohibitions, Restrictions and Notices (PRN) — KICZ NOTAM references",
   "sourcePage": "https://www.faa.gov/air_traffic/publications/us_restrictions/index.cfm",
-  "generatedAtUtc": "2026-12-11T23:39:27.828805+00:00",
+  "generatedAtUtc": "2026-12-12T06:02:55.712764+00:00",
   "currentnessWarning": "The FAA PRN page is an official index, not a live NOTAM cancellation/status API. Do not hard-block a route solely from this file without checking the current NOTAM and applicability.",
   "records": [
     {
