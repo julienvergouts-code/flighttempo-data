@@ -10,6 +10,7 @@ import bisect
 import gzip
 import io
 import json
+import os
 import re
 import time
 import zlib
@@ -165,12 +166,34 @@ class HTTPRangeConcatReader(io.RawIOBase):
         return count
 
 
+def api_get(session: requests.Session, url: str, attempts: int = 4, max_wait_s: int = 600, sleep=time.sleep):
+    """GitHub API GET, authenticated when GITHUB_TOKEN is set (5,000 requests/hour instead of 60 per runner IP,
+    which shared runners exhaust), waiting for the rate-limit reset on a 403/429 instead of failing."""
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    for attempt in range(attempts):
+        response = session.get(url, headers=headers, timeout=30)
+        limited = response.status_code in (403, 429) and (
+            response.headers.get("X-RateLimit-Remaining") == "0" or "rate limit" in response.text.lower())
+        if not limited or attempt == attempts - 1:
+            return response
+        reset = response.headers.get("Retry-After") or response.headers.get("X-RateLimit-Reset")
+        wait = 60 * (attempt + 1)
+        if reset and reset.isdigit():
+            value = int(reset)
+            wait = value if value < 10**9 else value - int(time.time())
+        sleep(max(5, min(max_wait_s, wait + 5)))
+    return response
+
+
 def release_asset_specs(date: str, session: requests.Session) -> tuple[dict, list[dict]]:
     day = datetime.strptime(date, "%Y-%m-%d")
     for channel in ("prod", "staging"):
         tag = f"v{day:%Y.%m.%d}-planes-readsb-{channel}-0"
         url = API.format(year=day.year, tag=tag)
-        response = session.get(url, timeout=30)
+        response = api_get(session, url)
         if response.status_code == 404:
             continue
         response.raise_for_status()

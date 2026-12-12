@@ -5,6 +5,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+import unittest.mock
 from collections import Counter
 from pathlib import Path
 
@@ -265,3 +266,33 @@ class IndependenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RateLimitTests(unittest.TestCase):
+    class Resp:
+        def __init__(self, status, headers=None, text=""):
+            self.status_code, self.headers, self.text = status, headers or {}, text
+
+    class Session:
+        def __init__(self, responses):
+            self.responses, self.calls = list(responses), []
+
+        def get(self, url, headers=None, timeout=None):
+            self.calls.append(headers)
+            return self.responses.pop(0)
+
+    def test_waits_for_reset_then_succeeds_and_sends_token(self):
+        import adsb_archive as arch
+        session = self.Session([self.Resp(403, {"X-RateLimit-Remaining": "0", "Retry-After": "30"}, "rate limit exceeded"),
+                                self.Resp(200)])
+        waits = []
+        with unittest.mock.patch.dict("os.environ", {"GITHUB_TOKEN": "t"}):
+            r = arch.api_get(session, "https://api.github.com/x", sleep=waits.append)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(waits, [35])
+        self.assertEqual(session.calls[0]["Authorization"], "Bearer t")
+
+    def test_other_errors_return_at_once(self):
+        import adsb_archive as arch
+        session = self.Session([self.Resp(404)])
+        self.assertEqual(arch.api_get(session, "u", sleep=lambda s: None).status_code, 404)
