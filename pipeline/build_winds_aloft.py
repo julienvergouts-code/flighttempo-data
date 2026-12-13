@@ -130,6 +130,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--source", default="aws", help="ecmwf-opendata source: aws, ecmwf, azure, google")
     a = ap.parse_args(argv)
+    a.out.mkdir(parents=True, exist_ok=True)
     grib = a.out.parent / "ecmwf_pl.grib2"
     run = fetch(grib, a.source)
     meta = build(a.out, grib, run)
