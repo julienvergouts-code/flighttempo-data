@@ -22,6 +22,7 @@
     {"id": "observed_routes", "label": "Observed routes from ADS-B (test)", "group": "experimental", "datasets": ["adsb_observed_routes"], "defaultOn": false},
     {"id": "airport_reference_enriched", "label": "Airport reference (OurAirports + airport time zones)", "group": "reference", "datasets": ["airport_reference"], "defaultOn": true},
     {"id": "sigmets_us", "label": "SIGMETs issued by the US (live)", "group": "weather", "datasets": ["sigmets_us"], "defaultOn": true, "note": "Refreshed every 30 min. Hide SIGMETs past validTo and treat the file as stale after 90 min."},
+    {"id": "winds_aloft", "label": "Winds and temperatures aloft, worldwide (ECMWF)", "group": "weather", "datasets": ["winds_aloft_ecmwf"], "defaultOn": true, "note": "CC BY 4.0: show the ECMWF attribution. Planning only."},
     {"id": "sigmets_world", "label": "SIGMETs, rest of world (live, test phase)", "group": "weather", "datasets": ["sigmets_international"], "defaultOn": true, "note": "Issued by other states' weather offices; commercial reuse terms not stated. Switch off before any paid release."}
   ],
   "priority": {

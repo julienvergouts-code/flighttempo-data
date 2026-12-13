@@ -182,7 +182,8 @@
     "siaOverseasAirwaySegments": true,
     "siaOverseasAirspace": true,
     "eurocontrolFraPoints": true,
-    "sqliteNavigationDatabase": true
+    "sqliteNavigationDatabase": true,
+    "windsAloftEcmwf": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -1893,6 +1894,36 @@
       "downloadPurpose": "regional_reference_only",
       "operationallyAvailable": false,
       "status": "partial_current_cycle_regional_reference_dataset"
+    },
+    {
+      "id": "winds_aloft_ecmwf",
+      "path": "weather/winds_aloft/winds_aloft_ecmwf.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/winds_aloft/winds_aloft_ecmwf.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/winds-aloft-latest/meta.json",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 1844,
+      "sha256": "2d816f2739d3b87970393259e8a755774ed079ad9c5d5d1fdb2109956a83e6bb",
+      "format": "descriptor JSON pointing at live gridded wind files",
+      "sourceProvider": "ECMWF",
+      "sourceUrl": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+      "coverage": "Worldwide, 1-degree grid, FL050 to FL450, 0 to 48 h",
+      "license": "CC BY 4.0 (ECMWF open data, with the ECMWF Terms of Use)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Contains modified ECMWF open data (IFS), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "usageConditions": [
+        "Credit ECMWF as in the attribution and say the data were modified (thinned, re-encoded).",
+        "Do not imply ECMWF endorsement.",
+        "Planning only."
+      ],
+      "dataCycle": "live_12_hours",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_open_licence_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
     }
   ],
   "downloadContract": {
@@ -2466,6 +2497,24 @@
       "recordCount": 0,
       "fallbackFor": [],
       "note": "Refreshed every 30 min. Hide SIGMETs past validTo and treat the file as stale after 90 min."
+    },
+    {
+      "id": "winds_aloft",
+      "label": "Winds and temperatures aloft, worldwide (ECMWF)",
+      "group": "weather",
+      "datasets": [
+        "winds_aloft_ecmwf"
+      ],
+      "availableDatasets": [
+        "winds_aloft_ecmwf"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "CC BY 4.0: show the ECMWF attribution. Planning only."
     },
     {
       "id": "sigmets_world",
