@@ -362,6 +362,8 @@ jobs:
         run: python3 scripts/register_airport_timezones_manifest.py
       - name: Register live SIGMET layers in navigation manifest
         run: python3 scripts/register_sigmets_manifest.py
+      - name: Register worldwide winds aloft (ECMWF) in navigation manifest
+        run: python3 scripts/register_winds_aloft_manifest.py
       - name: Register OFMA navaids in navigation manifest
         run: python3 scripts/register_ofma_navaids_manifest.py
       - name: Register SIA overseas datasets in navigation manifest

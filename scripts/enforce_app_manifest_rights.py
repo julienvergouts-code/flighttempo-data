@@ -74,6 +74,7 @@ CAPABILITY_FLAGS = {
     "airport_timezones": ("airportTimeZones",),
     "sigmets_us": ("sigmetsUs",),
     "sigmets_international": ("sigmetsInternational",),
+    "winds_aloft_ecmwf": ("windsAloftEcmwf",),
     "ofma_navaids": ("ofmaNavaids",),
     "sia_overseas_fixes": ("siaOverseasFixes",),
     "sia_overseas_navaids": ("siaOverseasNavaids",),

@@ -1,0 +1,66 @@
+name: Update winds aloft (ECMWF open data)
+
+# Worldwide winds/temperatures aloft from ECMWF IFS open data (CC BY 4.0): 8 levels FL050-FL450, steps 0-48 h,
+# 1-degree grid, int8 gzip files on the rolling release winds-aloft-latest. No git commits: the manifest only
+# carries the descriptor (scripts/register_winds_aloft_manifest.py, run by the daily navigation rebuild).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 8,20 * * *"
+  pull_request:
+    paths:
+      - "pipeline/build_winds_aloft.py"
+      - "tests/test_winds_aloft.py"
+      - ".github/workflows/update-winds-aloft.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: winds-aloft-${{ github.event_name == 'pull_request' && 'pr' || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  winds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install requests pygrib numpy
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_winds_aloft.py' -v
+      - name: Fetch the latest IFS run and build the wind files
+        run: python pipeline/build_winds_aloft.py --out /tmp/winds/out || python pipeline/build_winds_aloft.py --out /tmp/winds/out --source aws
+      - name: Check the output
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, sys
+          sys.path.insert(0, "pipeline")
+          from build_winds_aloft import decode_step
+          m = json.load(open("/tmp/winds/out/meta.json"))
+          assert len(m["files"]) == 9, m["files"]
+          for f in m["files"]:
+              raw = open("/tmp/winds/out/" + f["file"], "rb").read()
+              assert hashlib.sha256(raw).hexdigest() == f["sha256"]
+              a = decode_step(gzip.decompress(raw))
+              jet = (a[5, 0] ** 2 + a[5, 1] ** 2) ** 0.5           # 250 hPa speed, kt
+              t500 = a[2, 2]
+              assert 80 < jet.max() < 260, jet.max()                 # a jet stream somewhere, nothing absurd
+              assert -45 < t500.mean() < -5, t500.mean()             # 500 hPa mean temperature, degC
+          print("ok", m["runUtc"], sum(f["sizeBytes"] for f in m["files"]), "bytes")
+          PY
+      - name: Publish to the rolling release (data files first, meta.json last)
+        if: github.event_name != 'pull_request'
+        run: |
+          set -e
+          gh release view winds-aloft-latest >/dev/null 2>&1 || gh release create winds-aloft-latest \
+            --title "Winds aloft (ECMWF open data, rolling)" \
+            --notes "Worldwide winds and temperatures aloft from ECMWF IFS open data, CC BY 4.0. See weather/winds_aloft/ and docs/winds_aloft.md."
+          gh release upload winds-aloft-latest /tmp/winds/out/winds_f*.bin.gz --clobber
+          gh release upload winds-aloft-latest /tmp/winds/out/meta.json --clobber

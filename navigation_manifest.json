@@ -182,7 +182,8 @@
     "siaOverseasAirwaySegments": true,
     "siaOverseasAirspace": true,
     "eurocontrolFraPoints": true,
-    "sqliteNavigationDatabase": true
+    "sqliteNavigationDatabase": true,
+    "windsAloftEcmwf": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -932,34 +933,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "6b8932c71b2a7b2b8a39e4ce0589678d05723399dced484f8b8fc97a313c41d7",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -1893,6 +1866,36 @@
       "operationallyAvailable": false,
       "legacyGraphUsed": false,
       "status": "test_phase_not_published_to_app"
+    },
+    {
+      "id": "winds_aloft_ecmwf",
+      "path": "weather/winds_aloft/winds_aloft_ecmwf.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/winds_aloft/winds_aloft_ecmwf.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/winds-aloft-latest/meta.json",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 1844,
+      "sha256": "2d816f2739d3b87970393259e8a755774ed079ad9c5d5d1fdb2109956a83e6bb",
+      "format": "descriptor JSON pointing at live gridded wind files",
+      "sourceProvider": "ECMWF",
+      "sourceUrl": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+      "coverage": "Worldwide, 1-degree grid, FL050 to FL450, 0 to 48 h",
+      "license": "CC BY 4.0 (ECMWF open data, with the ECMWF Terms of Use)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Contains modified ECMWF open data (IFS), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "usageConditions": [
+        "Credit ECMWF as in the attribution and say the data were modified (thinned, re-encoded).",
+        "Do not imply ECMWF endorsement.",
+        "Planning only."
+      ],
+      "dataCycle": "live_12_hours",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_open_licence_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
     }
   ],
   "downloadContract": {
@@ -2242,14 +2245,18 @@
         "ofma_ofmx_vfr_reference_points"
       ],
       "availableDatasets": [
-        "faa_vfr_reporting_points",
-        "ofma_ofmx_vfr_reference_points"
+        "faa_vfr_reporting_points"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "ofma_ofmx_vfr_reference_points",
+          "reason": "not_in_manifest"
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 5419,
+      "recordCount": 681,
       "fallbackFor": [],
       "note": ""
     },
@@ -2466,6 +2473,24 @@
       "recordCount": 0,
       "fallbackFor": [],
       "note": "Refreshed every 30 min. Hide SIGMETs past validTo and treat the file as stale after 90 min."
+    },
+    {
+      "id": "winds_aloft",
+      "label": "Winds and temperatures aloft, worldwide (ECMWF)",
+      "group": "weather",
+      "datasets": [
+        "winds_aloft_ecmwf"
+      ],
+      "availableDatasets": [
+        "winds_aloft_ecmwf"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "CC BY 4.0: show the ECMWF attribution. Planning only."
     },
     {
       "id": "sigmets_world",
