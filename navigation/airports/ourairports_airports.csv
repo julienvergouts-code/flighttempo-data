@@ -9860,7 +9860,7 @@ AF-0001,AF,33.4853,67.1441,8324,Ajrestan Airport,35352,AF-0001,small_airport,Ajr
 AF-0002,AF,36.6461,67.0323,1378,Dehdadi Airport,35353,AF-0002,small_airport,Dehdadi Airport,36.646099,67.032303,1378,AS,AF,AF-BAL,Dehdadi,no,,,,,,,Camp Shaheen
 AF-0003,AF,35.14252,69.30474,5569,Charikar Airport,35354,AF-0003,small_airport,Charikar Airport,35.142523,69.304742,5569,AS,AF,AF-KAP,Golbahar,no,,,,,,,
 AF-0004,AF,31.04394,64.15392,2333,Dostmohammadkhan Kalay Airport,35355,AF-0004,closed,Dostmohammadkhan Kalay Airport,31.043942,64.153919,2333,AS,AF,AF-HEL,Dostmohammadkhan Kalay,no,,,,,,,
-AF-0006,AF,34.17197,69.03531,,Mohammad Agha Wuluswali Airport,341243,AF-0006,small_airport,Mohammad Agha Wuluswali Airport,34.171971,69.035309,,AS,AF,AF-LOW,Mohammad Agha,no,,,,,,,
+AF-0006,AF,34.17197,69.03531,,Mohammad Agha Wuluswali Airport,341243,AF-0006,small_airport,Mohammad Agha Wuluswali Airport,34.171971,69.035309,,AS,AF,AF-LOG,Mohammad Agha,no,,,,,,,
 AF-0007,AF,35.20858,71.52322,,Forward Operating Base Bostick Heliport,341247,AF-0007,heliport,Forward Operating Base Bostick Heliport,35.208583,71.523219,,AS,AF,AF-KNR,Naray,no,,,,,,,
 AF-0008,AF,34.54854,69.06869,,Camp Qargha North Heliport,341248,AF-0008,heliport,Camp Qargha North Heliport,34.548535,69.06869,,AS,AF,AF-KAB,Kabul,no,,,,,,,Camp Phoenix
 AF-0009,AF,34.53975,69.07196,,Camp Qargha South Heliport,341249,AF-0009,heliport,Camp Qargha South Heliport,34.539752,69.071963,,AS,AF,AF-KAB,Kabul,no,,,,,,,Camp Phoenix
@@ -9879,7 +9879,7 @@ AF-0027,AF,30.49337,64.52036,3229,Camp Rhino Airstrip,604770,AF-0027,small_airpo
 AF04,AF,30.30322,61.8689,,Helmand Airport,35359,AF04,small_airport,Helmand Airport,30.303216,61.868904,,AS,AF,AF-NIM,Tofangca,no,,,,AF04,,,
 AF06,AF,37.0711,69.495,1645,Khwaja Ghar North Airport,35360,AF06,small_airport,Khwaja Ghar North Airport,37.071098,69.495003,1645,AS,AF,AF-TAK,Khwaja Ghar,no,,,,,,,Khvej Ghar North
 AF07,AF,37.06162,69.48776,1645,Khwaja Ghar South Airport,35361,AF07,small_airport,Khwaja Ghar South Airport,37.061623,69.487765,1645,AS,AF,AF-TAK,Khwaja Ghar,no,,,,,,,Khvej Ghar South
-AF08,AF,34.1929,69.1357,6273,Kutub Khel Airport,35362,AF08,small_airport,Kutub Khel Airport,34.192902,69.135696,6273,AS,AF,AF-LOW,Kutub Khel,no,,,,,,,Kotubkhel
+AF08,AF,34.1929,69.1357,6273,Kutub Khel Airport,35362,AF08,small_airport,Kutub Khel Airport,34.192902,69.135696,6273,AS,AF,AF-LOG,Kutub Khel,no,,,,,,,Kotubkhel
 AF09,AF,34.6871,66.8932,8650,Nayak Airport,35363,AF09,small_airport,Nayak Airport,34.687099,66.893204,8650,AS,AF,AF-BAM,Yakawlang,no,,,,,,,
 AF13,AF,34.7786,67.48956,10490,Shebartu Landing Zone Airport,35367,AF13,small_airport,Shebartu Landing Zone Airport,34.778601,67.489557,10490,AS,AF,AF-BAM,Bum-e Shebar,no,,,,,,,Sheber Too
 AF14,AF,32.7451,62.5987,2622,Tapa Airport,35368,AF14,small_airport,Tapa Airport,32.745098,62.598701,2622,AS,AF,AF-FRA,Farah Rud,no,,,,,,,
@@ -28422,7 +28422,7 @@ FYOM,NA,-21.415,15.9381,3993,Omaruru Airport,29602,FYOM,small_airport,Omaruru Ai
 FYON,NA,-22.0139,16.8975,4321,Okahandja Airstrip,29599,FYON,small_airport,Okahandja Airstrip,-22.013900756835938,16.897499084472656,4321,AF,NA,NA-OD,Okahandja,no,,,FYON,,,,
 FYOO,NA,-19.1492,15.9119,3911,Okaukuejo Airport,29600,FYOO,small_airport,Okaukuejo Airport,-19.1492,15.9119,3911,AF,NA,NA-KU,Okaukuejo,no,FYOO,OKF,FYOO,,,https://en.wikipedia.org/wiki/Okaukuejo_Airport,
 FYOP,NA,-18.05602,13.85206,3770,Opuwa Airport,318394,FYOP,small_airport,Opuwa Airport,-18.056022,13.852061,3770,AF,NA,NA-KU,Opuwa,no,FYOP,OPW,FYOP,,,https://en.wikipedia.org/wiki/Opuwa_Airport,
-FYOS,NA,-17.797,15.6993,3616,Oshakati Airport,315376,FYOS,small_airport,Oshakati Airport,-17.797,15.6993,3616,AF,NA,NA-ON,Oshakati,no,FYOS,OHI,FYOS,,,https://en.wikipedia.org/wiki/Oshakati_Airport,
+FYOS,NA,-17.797,15.6993,3616,Oshakati Airport,315376,FYOS,small_airport,Oshakati Airport,-17.797,15.6993,3616,AF,NA,NA-ON,Oshakati,no,FYOS,,FYOS,,,https://en.wikipedia.org/wiki/Oshakati_Airport,OHI
 FYOU,NA,-18.6094,17.1497,3625,Operet Airport,29608,FYOU,small_airport,Operet Airport,-18.609399795532227,17.149700164794922,3625,AF,NA,NA-OT,Operet,no,,,FYOU,,,,
 FYOW,NA,-20.43301,16.6608,4859,Otjiwarongo Airport,29610,FYOW,small_airport,Otjiwarongo Airport,-20.433012,16.660801,4859,AF,NA,NA-OD,Otjiwarongo,no,FYOW,OTJ,FYOW,,,https://en.wikipedia.org/wiki/Otjiwarongo_Airport,
 FYPO,NA,-23.65,17.73,4177,Pokweni Glider Airport,29612,FYPO,small_airport,Pokweni Glider Airport,-23.649999618530273,17.729999542236328,4177,AF,NA,NA-HA,,no,,,FYPO,,,,
@@ -28858,7 +28858,7 @@ GB-0041,GB,55.42032,-1.59974,77,RAF Boulmer,307389,GB-0041,heliport,RAF Boulmer,
 GB-0042,GB,50.97251,-1.24849,203,Lower Upham Airfield,307392,GB-0042,small_airport,Lower Upham Airfield,50.972508,-1.248493,203,EU,GB,GB-ENG,"Southampton, Hampshire",no,,,,,https://www.solentflight.co.uk/,,"Bishops Waltham, Phoenix Farm, Solent Flight"
 GB-0043,GB,57.65696,-3.0659,,RAF Dallachy Air Base,331364,GB-0043,closed,RAF Dallachy Air Base,57.656957,-3.065902,,EU,GB,GB-SCT,"Fochabers, Moray",no,,,,,,,
 GB-0044,GB,51.4967,-1.71271,450,Lower Upham Farm Aerodrome,307395,GB-0044,small_airport,Lower Upham Farm Aerodrome,51.496695,-1.712708,450,EU,GB,GB-ENG,"Marlborough, Wiltshire",no,,,,,,,
-GB-0045,GB,51.39024,-1.73343,623,Clench Common Airfield,307401,GB-0045,small_airport,Clench Common Airfield,51.390238,-1.733427,623,EU,GB,GB-ENG,"Marlborough, Wiltshire",no,,,,GB0045,https://www.gsaviation.co.uk/airfield-information/,,"GS Aviation, EG20"
+GB-0045,GB,51.39024,-1.73343,623,Clench Common Airfield,307401,GB-0045,small_airport,Clench Common Airfield,51.390238,-1.733427,623,EU,GB,GB-ENG,"Marlborough, Wiltshire",no,,,,,https://www.gsaviation.co.uk/airfield-information/,,"GS Aviation, EG20"
 GB-0046,GB,52.3674,-0.47824,230,Keyston Airfield,307406,GB-0046,small_airport,Keyston Airfield,52.367395,-0.478239,230,EU,GB,GB-ENG,"Huntingdon, Cambridgeshire",no,,,,,,,
 GB-0047,GB,52.89381,1.32106,181,Northrepps Aerodrome,307624,GB-0047,small_airport,Northrepps Aerodrome,52.893807,1.32106,181,EU,GB,GB-ENG,"Cromer, Norfolk",no,,,,,http://www.northreppsaerodrome.co.uk/,https://en.wikipedia.org/wiki/Northrepps_Aerodrome,
 GB-0048,GB,57.75334,-3.94279,22,Easter Airfield,307412,GB-0048,small_airport,Easter Airfield,57.753343,-3.94279,22,EU,GB,GB-SCT,"Tain, Ross",no,,,,,,,
@@ -29225,7 +29225,7 @@ GB-0408,GB,50.92405,-0.47475,,Southdown Gliding Club,320479,GB-0408,small_airpor
 GB-0409,GB,56.32485,-3.74637,120,Skydive Strathallan,320499,GB-0409,small_airport,Skydive Strathallan,56.324852,-3.746366,120,EU,GB,GB-SCT,"Auchterarder, Perth and Kinross",no,,,,,http://skydivestrathallan.co.uk,,
 GB-0410,GB,54.38657,-6.40018,,Tandragee Airstrip,320500,GB-0410,small_airport,Tandragee Airstrip,54.3865651,-6.4001751,,EU,GB,GB-NIR,Craigavon,no,,,,,http://kernanaviation.co.uk,,
 GB-0411,GB,52.43866,-1.04179,525,Husbands Bosworth Airfield,320506,GB-0411,small_airport,Husbands Bosworth Airfield,52.438656,-1.041789,525,EU,GB,GB-ENG,"Lutterworth, Leicestershire",no,,,,,,,"Gliding Centre, RAF Husbands Bosworth"
-GB-0412,GB,51.47981,-1.56045,,Membury Airfield,320507,GB-0412,small_airport,Membury Airfield,51.479812,-1.560453,,EU,GB,GB-ENG,"Hungerford, Berkshire",no,,,,GB0412,,,RAF Membury
+GB-0412,GB,51.47981,-1.56045,,Membury Airfield,320507,GB-0412,small_airport,Membury Airfield,51.479812,-1.560453,,EU,GB,GB-ENG,"Hungerford, Berkshire",no,,,,,,,RAF Membury
 GB-0413,GB,55.67664,-2.60787,,Nether Huntlywood Airstrip,320508,GB-0413,small_airport,Nether Huntlywood Airstrip,55.676638,-2.60787,,EU,GB,GB-SCT,,no,,,,,,,
 GB-0414,GB,51.87871,-1.21877,282,RAF Weston-on-the-Green,320548,GB-0414,small_airport,RAF Weston-on-the-Green,51.878712,-1.218775,282,EU,GB,GB-ENG,"Bicester, Oxfordshire",no,,,,,,https://en.wikipedia.org/wiki/RAF_Weston-on-the-Green,Weston-on-the-Green
 GB-0415,GB,51.3129,-2.11158,,RAF Keevil,320551,GB-0415,small_airport,RAF Keevil,51.3129023,-2.111585,,EU,GB,GB-ENG,Keevil,no,,,,,,https://en.wikipedia.org/wiki/RAF_Keevil,
@@ -31323,7 +31323,7 @@ HT-0006,HT,18.85264,-71.8171,,Belladère Airport,338042,HT-0006,closed,Belladèr
 HT-0007,HT,18.61667,-74.41667,,Dame-Marie Airport,338043,HT-0007,small_airport,Dame-Marie Airport,18.616667,-74.416667,,NA,HT,HT-GA,Dame-Marie,no,,,,DMM,,,
 HT-0008,HT,18.28624,-73.11192,,Fond-des-Blancs Airport,338044,HT-0008,small_airport,Fond-des-Blancs Airport,18.286235,-73.111922,,NA,HT,HT-SD,Fond-des-Blancs,no,,,,,,,
 HT-0009,HT,19.83427,-73.35812,69,Môle-Saint-Nicolas Airport,338045,HT-0009,small_airport,Môle-Saint-Nicolas Airport,19.834269,-73.358116,69,NA,HT,HT-NO,Môle-Saint-Nicolas,no,,,,,,,
-HT-0010,HT,19.5375,-71.72861,,Ouanaminthe Airport,338046,HT-0010,small_airport,Ouanaminthe Airport,19.5375,-71.72861,,NA,HT,HT-NE,Ouanaminthe,no,,,,OAN,,,
+HT-0010,HT,19.5375,-71.72861,124,Ouanaminthe Airport,338046,HT-0010,small_airport,Ouanaminthe Airport,19.5375,-71.72861,124,NA,HT,HT-NE,Ouanaminthe,no,,,,OAN,,https://en.wikipedia.org/wiki/Ouanaminthe_Airport,
 HT-0011,HT,19.68055,-71.90555,,Phaeton Airport,338047,HT-0011,small_airport,Phaeton Airport,19.68055,-71.90555,,NA,HT,HT-NE,Phaeton,no,,,,FLT,,,
 HT-0012,HT,19.32361,-72.11666,,Pignon Airport,338048,HT-0012,small_airport,Pignon Airport,19.32361,-72.11666,,NA,HT,HT-ND,Pignon,no,,,,,,,
 HT-0013,HT,18.06444,-73.9125,,Port-Salut Airport,338049,HT-0013,small_airport,Port-Salut Airport,18.06444,-73.9125,,NA,HT,HT-SD,Port-Salut,no,,,,,,,
@@ -51624,7 +51624,7 @@ NZOP,NZ,-38.0225,177.30701,30,Opotiki Airport,30217,NZOP,small_airport,Opotiki A
 NZOR,NZ,-45.09934,170.96748,13,Oamaru Hospital Heliport,429845,NZOR,heliport,Oamaru Hospital Heliport,-45.099344,170.967479,13,OC,NZ,NZ-OTA,Oamaru,no,,,NZOR,,,,
 NZOS,NZ,-35.22242,174.23083,,Otehei Bay Helibarge,605003,NZOS,heliport,Otehei Bay Helibarge,-35.22242,174.230833,,OC,NZ,NZ-NTL,Otehei Bay,no,NZOS,,NZOS,,,,"Otehei Bay Restaurant, Otehei Bay"
 NZOT,NZ,-40.78558,175.1513,114,Otaki Airport,329325,NZOT,small_airport,Otaki Airport,-40.785582,175.1513,114,OC,NZ,NZ-WGN,Otaki,yes,NZOT,,NZOT,,,,
-NZOU,NZ,-44.97,171.082,99,Oamaru Airport,5047,NZOU,medium_airport,Oamaru Airport,-44.970001,171.082001,99,OC,NZ,NZ-OTA,,no,NZOU,OAM,NZOU,,,https://en.wikipedia.org/wiki/Oamaru_Aerodrome,
+NZOU,NZ,-44.97,171.082,99,Oamaru Airport,5047,NZOU,medium_airport,Oamaru Airport,-44.970001,171.082001,99,OC,NZ,NZ-OTA,Oamaru,no,NZOU,,NZOU,,https://www.waitaki.govt.nz/Council/Council-Property/Oamaru-Airport,https://en.wikipedia.org/wiki/Oamaru_Aerodrome,OAM
 NZOW,NZ,-36.80528,175.07086,,Onetangi Heliport,605002,NZOW,heliport,Onetangi Heliport,-36.805277,175.07086,,OC,NZ,NZ-NTL,Onetangi,no,NZOW,,NZOW,,,,Onetangi
 NZOX,NZ,-36.1464,175.41901,10,Okiwi Station Airport,30208,NZOX,small_airport,Okiwi Station Airport,-36.1464,175.419006,10,OC,NZ,NZ-AUK,,no,NZOX,,NZOX,,,https://en.wikipedia.org/wiki/Okiwi_Airfield,
 NZPA,NZ,-35.28374,174.09048,20,Paihia HEMS Heliport,30232,NZPA,heliport,Paihia HEMS Heliport,-35.283742,174.090478,20,OC,NZ,NZ-NTL,,no,,,NZPA,,,,
@@ -51774,7 +51774,7 @@ OAKB,AF,34.5659,69.2123,5877,Kabul International Airport,5072,OAKB,large_airport
 OAKG,AF,37.083,69.367,1607,Khoja-i-Ghar Airport,32079,OAKG,small_airport,Khoja-i-Ghar Airport,37.083,69.366997,1607,AS,AF,AF-TAK,Khoja-i-Ghar,no,,,OAKG,,,,Khojaghar
 OAKN,AF,31.50577,65.84796,3337,Ahmad Shah Baba International Airport,5073,OAKN,large_airport,Ahmad Shah Baba International Airport,31.505769,65.847963,3337,AS,AF,AF-KAN,Kandahar,yes,OAKN,KDH,OAKN,,,https://en.wikipedia.org/wiki/Kandahar_International_Airport,"Kandahar International Airport, Kandahar Airfield"
 OAKS,AF,33.2846,69.80734,4204,Khost International Airport,332240,OAKS,medium_airport,Khost International Airport,33.284605,69.80734,4204,AS,AF,AF-KHO,Khost,yes,OAKS,KHT,OAKS,,,https://en.wikipedia.org/wiki/Khost_International_Airport,FOB Chapman
-OALG,AF,33.9865,69.0231,6333,Logar Airport,35375,AF-0021,small_airport,Logar Airport,33.9865,69.023102,6333,AS,AF,AF-LOW,,no,OALG,,OALG,,,,
+OALG,AF,33.9865,69.0231,6333,Logar Airport,35375,AF-0021,small_airport,Logar Airport,33.9865,69.023102,6333,AS,AF,AF-LOG,,no,OALG,,OALG,,,,
 OALP,AF,37.24444,74.25194,13340,Little Pamir Airport,353642,OALP,small_airport,Little Pamir Airport,37.244444,74.251944,13340,AS,AF,AF-BDS,Erghail,no,,,OALP,,,,
 OAMK,AF,32.8796,67.8486,6600,Muqur Airport,35377,AF-0023,small_airport,Muqur Airport,32.879601,67.848602,6600,AS,AF,AF-GHA,Muqur,no,OAMK,,OAMK,,,,
 OAMN,AF,35.9308,64.7609,2743,Maymana Zahiraddin Faryabi Airport,5074,OAMN,medium_airport,Maymana Zahiraddin Faryabi Airport,35.930801,64.760902,2743,AS,AF,AF-FYB,Maymana,no,OAMN,MMZ,OAMN,,,https://en.wikipedia.org/wiki/Maymana_Airport,Maimana
@@ -51792,7 +51792,7 @@ OARZ,AF,36.02989,70.71416,,Razer Airport,35382,OARZ,small_airport,Razer Airport,
 OASA,AF,33.12575,68.83852,7340,Sharana Airstrip,32081,OASA,small_airport,Sharana Airstrip,33.12575,68.838517,7340,AS,AF,AF-PKA,Sharana,no,OASA,OAS,OASA,,,https://en.wikipedia.org/wiki/Sharana_Airstrip,Sharana Air Base
 OASD,AF,33.3913,62.261,3773,Shindand Air Base,5076,OASD,small_airport,Shindand Air Base,33.3913,62.261002,3773,AS,AF,AF-FRA,Shindand,no,OASD,OAH,OASD,,,https://en.wikipedia.org/wiki/Shindand_Air_Base,
 OASG,AF,36.75108,65.91304,1053,Sheberghan Airport,5077,OASG,small_airport,Sheberghan Airport,36.751076,65.913038,1053,AS,AF,AF-JOW,Sheberghan,no,OASG,,OASG,,,https://en.wikipedia.org/wiki/Sheberghan_Airfield,
-OASH,AF,33.92222,69.07794,6890,Shank Air Base,301188,OASH,small_airport,Shank Air Base,33.922217,69.07794,6890,AS,AF,AF-LOW,Baraki Barak,no,OASH,OAA,OASH,,,https://en.wikipedia.org/wiki/Forward_Operating_Base_Shank,"Camp Dahlke, Camp Maiwand"
+OASH,AF,33.92222,69.07794,6890,Shank Air Base,301188,OASH,small_airport,Shank Air Base,33.922217,69.07794,6890,AS,AF,AF-LOG,Baraki Barak,no,OASH,OAA,OASH,,,https://en.wikipedia.org/wiki/Forward_Operating_Base_Shank,"Camp Dahlke, Camp Maiwand"
 OASL,AF,33.3638,69.9561,3780,Salerno Airport,35365,OASL,small_airport,Salerno Airport,33.3638,69.9561,3780,AS,AF,AF-KHO,Khost,no,OASL,OLR,OASL,,,https://en.wikipedia.org/wiki/FOB_Salerno,FOB Salerno
 OASN,AF,37.49764,71.50848,6700,Sheghnan Airport,32288,OASN,small_airport,Sheghnan Airport,37.497642,71.508484,6700,AS,AF,AF-BDS,Shiveh,no,OASN,SGA,OASN,,,https://en.wikipedia.org/wiki/Sheghnan_Airport,
 OATD,AF,35.2222,62.2906,2600,Toorghodi Heliport,35370,AF-0019,heliport,Toorghodi Heliport,35.222198,62.2906,2600,AS,AF,AF-HER,Kara Tapa,no,OATD,,,,,,
@@ -57423,7 +57423,7 @@ SAVD,AR,-42.0292,-71.1725,2355,El Maitén Airport,29847,SAVD,small_airport,El Ma
 SAVE,AR,-42.908,-71.1395,2621,Esquel Brigadier Antonio Parodi International Airport,5823,SAVE,medium_airport,Esquel Brigadier Antonio Parodi International Airport,-42.908001,-71.139503,2621,SA,AR,AR-U,Esquel,yes,SAVE,EQS,SAVE,ESQ,,https://en.wikipedia.org/wiki/Esquel_Airport,
 SAVH,AR,-46.53852,-68.96532,1082,Las Heras Airport,5824,SAVH,medium_airport,Las Heras Airport,-46.538517,-68.965323,1082,SA,AR,AR-Z,Las Heras,yes,SAVH,LHS,SAVH,CLH,,https://en.wikipedia.org/wiki/Colonia_Las_Heras_Airport,
 SAVJ,AR,-41.3209,-69.5749,2925,Ingeniero Jacobacci - Captain H R Bordón Airport,5825,SAVJ,small_airport,Ingeniero Jacobacci - Captain H R Bordón Airport,-41.3209,-69.574898,2925,SA,AR,AR-R,Ingeniero Jacobacci,no,SAVJ,IGB,SAVJ,IJC,,https://en.wikipedia.org/wiki/Ingeniero_Jacobacci_Airport,
-SAVM,AR,-45.5752,-69.077,889,Lago Musters Airport,39074,SAVM,small_airport,Lago Musters Airport,-45.5752,-69.077,889,SA,AR,AR-U,Sarmiento,no,SAVM,OLN,SAVM,LGM,,https://en.wikipedia.org/wiki/Lago_Musters_Airport,
+SAVM,AR,-45.5752,-69.077,889,Lago Musters Airport,39074,SAVM,small_airport,Lago Musters Airport,-45.5752,-69.077,889,SA,AR,AR-U,Sarmiento,no,SAVM,,SAVM,LGM,,https://en.wikipedia.org/wiki/Lago_Musters_Airport,OLN
 SAVN,AR,-40.7512,-65.0343,85,Antoine de Saint Exupéry Airport,5826,SAVN,small_airport,Antoine de Saint Exupéry Airport,-40.7512,-65.0343,85,SA,AR,AR-R,San Antonio Oeste,yes,SAVN,OES,SAVN,SAN,,https://en.wikipedia.org/wiki/Antoine_de_Saint_Exupéry_Airport,
 SAVP,AR,-43.8667,-69.05,575,Paso De Los Indios Airport,39075,SAVP,small_airport,Paso De Los Indios Airport,-43.8666992188,-69.05000305179999,575,SA,AR,AR-U,Paso de los Indios,no,,,SAVP,IND,,,
 SAVQ,AR,-41.2431,-68.7078,2912,Maquinchao Airport,30113,SAVQ,small_airport,Maquinchao Airport,-41.2430992126,-68.7078018188,2912,SA,AR,AR-R,Maquinchao,no,SAVQ,MQD,SAVQ,MAQ,,,
@@ -63259,7 +63259,7 @@ SNTD,BR,-16.5862,-46.5011,1844,Fazenda Mamoneira Airport,398,SNTD,small_airport,
 SNTE,BR,-23.34278,-47.30611,2139,Terras II Heliport,327415,SNTE,heliport,Terras II Heliport,-23.342778,-47.306111,2139,SA,BR,BR-SP,Itu,no,,,SNTE,SP0731,,,
 SNTF,BR,-17.52439,-39.6685,344,9 de Maio - Teixeira de Freitas Airport,399,SNTF,small_airport,9 de Maio - Teixeira de Freitas Airport,-17.524392,-39.668499,344,SA,BR,BR-BA,Teixeira de Freitas,no,SNTF,TXF,SNTF,BA0016,,https://en.wikipedia.org/wiki/Teixeira_de_Freitas_Airport,
 SNTH,BR,-3.21167,-45.03333,49,Fazenda São Francisco Heliport,327413,SNTH,heliport,Fazenda São Francisco Heliport,-3.211666,-45.033333,49,SA,BR,BR-MA,Viana,no,,,SNTH,,,,
-SNTI,BR,-1.86798,-55.5146,328,Óbidos Municipal Airport,400,SNTI,small_airport,Óbidos Municipal Airport,-1.867981,-55.514596,328,SA,BR,BR-PA,Óbidos,no,SNTI,OBI,SNTI,PA0016,,https://en.wikipedia.org/wiki/Óbidos_Airport,
+SNTI,BR,-1.86798,-55.5146,328,Óbidos Municipal Airport,400,SNTI,small_airport,Óbidos Municipal Airport,-1.867981,-55.514596,328,SA,BR,BR-PA,Óbidos,no,SNTI,,SNTI,PA0016,,https://en.wikipedia.org/wiki/Óbidos_Airport,
 SNTK,BR,-18.71871,-47.48519,2969,Monte Carmelo Airport,30155,SNTK,small_airport,Monte Carmelo Airport,-18.718712,-47.485187,2969,SA,BR,BR-MG,Monte Carmelo,no,,,SD4L,MG0067,,,SNTK
 SNTL,BR,-4.85762,-40.37473,1207,Brigadeiro Sampaio Airport,401,SNTL,small_airport,Brigadeiro Sampaio Airport,-4.857619,-40.37473,1207,SA,BR,BR-CE,Tamboril,no,,,SNXA,CE0132,,,"SNTL, Tamboril Airport"
 SNTM,BR,-17.2672,-42.72679,2629,Turmalina Regional Airport,37267,SNTM,closed,Turmalina Regional Airport,-17.267198,-42.726794,2629,SA,BR,BR-MG,Turmalina,no,,,,,,,"SNTM, MG0068"
