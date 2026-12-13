@@ -71,14 +71,68 @@ def thin(values: np.ndarray, lats: np.ndarray, lons: np.ndarray) -> tuple[np.nda
     return np.asarray(grid, dtype=np.float32), float(lons[0, 0])
 
 
-def fetch(target: Path, source: str):
-    from ecmwf.opendata import Client
+BASES = {"ecmwf": "https://data.ecmwf.int/forecasts",
+         "aws": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"}
 
-    client = Client(source=source, model="ifs", resol="0p25")
-    request = dict(type="fc", levtype="pl", levelist=LEVELS_HPA, param=PARAMS, step=STEPS)
-    run = client.latest(**request)
-    result = client.retrieve(date=run.strftime("%Y%m%d"), time=run.hour, target=str(target), **request)
-    return result.datetime
+
+def step_url(base: str, run: datetime, step: int, ext: str) -> str:
+    d, h = run.strftime("%Y%m%d"), run.strftime("%H")
+    return f"{base}/{d}/{h}z/ifs/0p25/oper/{d}{h}0000-{step}h-oper-fc.{ext}"
+
+
+def latest_run(session, base: str, now: datetime | None = None) -> datetime:
+    """Newest 00/06/12/18z run whose last needed step is already published."""
+    now = now or datetime.now(timezone.utc)
+    run = now.replace(minute=0, second=0, microsecond=0, hour=now.hour - now.hour % 6)
+    for _ in range(8):
+        if session.head(step_url(base, run, STEPS[-1], "index"), timeout=30).status_code == 200:
+            return run
+        run -= timedelta(hours=6)
+    raise RuntimeError("no complete IFS run found in the last 48 h")
+
+
+def wanted(index_text: str) -> list[tuple[int, int]]:
+    """Byte ranges (offset, length) of u, v, t on our pressure levels, from an ECMWF .index file (JSON lines)."""
+    out = []
+    for line in index_text.splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec.get("levtype") == "pl" and rec.get("param") in PARAMS and int(rec.get("levelist", -1)) in LEVELS_HPA:
+            out.append((int(rec["_offset"]), int(rec["_length"])))
+    return sorted(out)
+
+
+def fetch(target: Path, source: str) -> datetime:
+    """Download only the needed GRIB messages (byte ranges from the .index files), 16 at a time."""
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+
+    session = requests.Session()
+    session.headers["User-Agent"] = "flighttempo-data winds-aloft (github.com/julienvergouts-code/flighttempo-data)"
+    base = BASES[source]
+    run = latest_run(session, base)
+    jobs = []
+    for step in STEPS:
+        index = session.get(step_url(base, run, step, "index"), timeout=60)
+        index.raise_for_status()
+        ranges = wanted(index.text)
+        if len(ranges) != len(PARAMS) * len(LEVELS_HPA):
+            raise RuntimeError(f"step {step}: {len(ranges)} matching fields in the index")
+        jobs += [(step_url(base, run, step, "grib2"), off, length) for off, length in ranges]
+
+    def get(job):
+        url, off, length = job
+        for attempt in range(4):
+            r = session.get(url, headers={"Range": f"bytes={off}-{off + length - 1}"}, timeout=120)
+            if r.status_code == 206 and len(r.content) == length:
+                return r.content
+        raise RuntimeError(f"range {off}+{length} of {url} failed ({r.status_code})")
+
+    with ThreadPoolExecutor(16) as pool, target.open("wb") as fh:
+        for chunk in pool.map(get, jobs):
+            fh.write(chunk)
+    return run
 
 
 def build(out: Path, grib: Path, run: datetime) -> dict:
@@ -128,7 +182,7 @@ def build(out: Path, grib: Path, run: datetime) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--source", default="aws", help="ecmwf-opendata source: aws, ecmwf, azure, google")
+    ap.add_argument("--source", default="ecmwf", choices=sorted(BASES), help="data.ecmwf.int or its AWS mirror")
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     grib = a.out.parent / "ecmwf_pl.grib2"

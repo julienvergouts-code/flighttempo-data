@@ -46,6 +46,20 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(grid[0, 0], 90.0)
 
 
+class IndexTests(unittest.TestCase):
+    def test_wanted_picks_only_our_fields(self):
+        import json
+        lines = [json.dumps({"levtype": "pl", "param": p, "levelist": str(lv), "_offset": i * 10, "_length": 10})
+                 for i, (p, lv) in enumerate([("u", 250), ("t", 500), ("q", 250), ("u", 925), ("v", 150)])]
+        lines.append(json.dumps({"levtype": "sfc", "param": "2t", "_offset": 999, "_length": 5}))
+        self.assertEqual(w.wanted("\n".join(lines)), [(0, 10), (10, 10), (40, 10)])
+
+    def test_step_url(self):
+        from datetime import datetime
+        self.assertEqual(w.step_url(w.BASES["ecmwf"], datetime(2026, 12, 13, 0), 48, "index"),
+                         "https://data.ecmwf.int/forecasts/20261213/00z/ifs/0p25/oper/20261213000000-48h-oper-fc.index")
+
+
 class RegisterTests(unittest.TestCase):
     def test_commercial_tier(self):
         import json
