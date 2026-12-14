@@ -7,7 +7,7 @@
     "license": "CC0-1.0"
   },
   "description": "Worldwide airline reference directory; not a timetable or proof of current operations.",
-  "recordCount": 3849,
+  "recordCount": 3851,
   "records": [
     {
       "wikidataId": "Q209104",
@@ -28189,6 +28189,24 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q23073577"
     },
     {
+      "wikidataId": "Q1572717",
+      "name": "Flyplus",
+      "iataCodes": [
+        "NE"
+      ],
+      "icaoCodes": [
+        "NMA"
+      ],
+      "callsigns": [],
+      "countries": [
+        "Egypt"
+      ],
+      "inception": "2010-01-01T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q1572717"
+    },
+    {
       "wikidataId": "Q105720709",
       "name": "Flyr",
       "iataCodes": [
@@ -42194,24 +42212,6 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q14628864"
     },
     {
-      "wikidataId": "Q1572717",
-      "name": "Nesma Airlines",
-      "iataCodes": [
-        "NE"
-      ],
-      "icaoCodes": [
-        "NMA"
-      ],
-      "callsigns": [],
-      "countries": [
-        "Saudi Arabia"
-      ],
-      "inception": "2010-01-01T00:00:00Z",
-      "dissolution": null,
-      "operatingStatus": "not_verified",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q1572717"
-    },
-    {
       "wikidataId": "Q2177161",
       "name": "NetherLines",
       "iataCodes": [
@@ -46708,6 +46708,24 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q24706441"
     },
     {
+      "wikidataId": "Q1539501",
+      "name": "PLUNA",
+      "iataCodes": [
+        "PU"
+      ],
+      "icaoCodes": [
+        "PUA"
+      ],
+      "callsigns": [],
+      "countries": [
+        "Uruguay"
+      ],
+      "inception": "1936-11-20T00:00:00Z",
+      "dissolution": "2012-07-05T00:00:00Z",
+      "operatingStatus": "dissolved",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q1539501"
+    },
+    {
       "wikidataId": "Q18026968",
       "name": "Plus Ultra Líneas Aéreas",
       "iataCodes": [
@@ -48667,6 +48685,22 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q1424207"
     },
     {
+      "wikidataId": "Q142437864",
+      "name": "Q142437864",
+      "iataCodes": [],
+      "icaoCodes": [
+        "CPV"
+      ],
+      "callsigns": [],
+      "countries": [
+        "Italy"
+      ],
+      "inception": "1999-01-01T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q142437864"
+    },
+    {
       "wikidataId": "Q14254215",
       "name": "Q14254215",
       "iataCodes": [
@@ -48751,24 +48785,6 @@
       "dissolution": "2018-12-12T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q1535950"
-    },
-    {
-      "wikidataId": "Q1539501",
-      "name": "Q1539501",
-      "iataCodes": [
-        "PU"
-      ],
-      "icaoCodes": [
-        "PUA"
-      ],
-      "callsigns": [],
-      "countries": [
-        "Uruguay"
-      ],
-      "inception": "1936-11-20T00:00:00Z",
-      "dissolution": "2012-07-05T00:00:00Z",
-      "operatingStatus": "dissolved",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q1539501"
     },
     {
       "wikidataId": "Q1549255",
@@ -52004,6 +52020,24 @@
       "dissolution": "2002-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q7335333"
+    },
+    {
+      "wikidataId": "Q142400514",
+      "name": "Rise Air",
+      "iataCodes": [
+        "4T"
+      ],
+      "icaoCodes": [
+        "WEW"
+      ],
+      "callsigns": [],
+      "countries": [
+        "Canada"
+      ],
+      "inception": "2021-01-01T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q142400514"
     },
     {
       "wikidataId": "Q7338963",
@@ -61571,7 +61605,7 @@
       "wikidataId": "Q4051714",
       "name": "Transwest Air",
       "iataCodes": [
-        "9T"
+        "4T"
       ],
       "icaoCodes": [
         "ABS"
@@ -65173,7 +65207,7 @@
       "countries": [
         "Botswana"
       ],
-      "inception": "1991-01-01T00:00:00Z",
+      "inception": "2011-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q1371291"
