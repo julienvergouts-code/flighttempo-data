@@ -1543,18 +1543,18 @@
    "region": "US",
    "file": "US.json.gz",
    "featureCount": 7672,
-   "sizeBytes": 5884073,
-   "sha256": "4c7858fd1b983fd89df01b3b01d3f843e08249a7346b4eb6dd82ba47972d6a6a",
+   "sizeBytes": 5885078,
+   "sha256": "ddc35ffcc87f429c36eff20cd41bd79338af36264b4c27e7099297d959144dbc",
    "types": {
     "CTR": 1287,
     "CTA": 4336,
-    "ALERT": 48,
-    "SPORT": 682,
     "MTA": 597,
     "R": 487,
+    "SPORT": 682,
     "WARNING": 215,
-    "P": 7,
-    "PROTECTED": 13
+    "ALERT": 48,
+    "PROTECTED": 13,
+    "P": 7
    }
   },
   {
