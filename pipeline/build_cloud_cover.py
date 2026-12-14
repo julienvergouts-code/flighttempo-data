@@ -62,8 +62,15 @@ def fetch(target: Path, source: str) -> datetime:
     import requests
     from concurrent.futures import ThreadPoolExecutor
 
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+
     session = requests.Session()
     session.headers["User-Agent"] = "flighttempo-data cloud-cover (github.com/julienvergouts-code/flighttempo-data)"
+    # The ECMWF hosts drop connections or return 503 while a run is still being published: back off and retry.
+    retry = Retry(total=6, backoff_factor=20, status_forcelist=[429, 500, 502, 503, 504],
+                  allowed_methods=["GET", "HEAD"], raise_on_status=False)
+    session.mount("https://", HTTPAdapter(max_retries=retry))
     base = BASES[source]
     run = latest_run(session, base)
     jobs = []
