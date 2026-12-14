@@ -1,0 +1,66 @@
+name: Update cloud cover (ECMWF open data)
+
+# Worldwide total, low, medium and high cloud cover from ECMWF IFS open data (CC BY 4.0): steps 0-48 h, 1-degree grid,
+# uint8 gzip files on the rolling release cloud-cover-latest. No git commits: the manifest only carries the descriptor
+# (scripts/register_cloud_cover_manifest.py, run by the daily navigation rebuild).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 8,20 * * *"
+  pull_request:
+    paths:
+      - "pipeline/build_cloud_cover.py"
+      - "tests/test_cloud_cover.py"
+      - ".github/workflows/update-cloud-cover.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-cover-${{ github.event_name == 'pull_request' && 'pr' || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install requests pygrib numpy
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_cloud_cover.py' -v
+      - name: Fetch the latest IFS run and build the cloud files
+        run: python pipeline/build_cloud_cover.py --out /tmp/cloud/out || python pipeline/build_cloud_cover.py --out /tmp/cloud/out --source aws
+      - name: Check the output
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, sys
+          sys.path.insert(0, "pipeline")
+          from build_cloud_cover import decode_step
+          m = json.load(open("/tmp/cloud/out/meta.json"))
+          assert len(m["files"]) == 9, m["files"]
+          for f in m["files"]:
+              raw = open("/tmp/cloud/out/" + f["file"], "rb").read()
+              assert hashlib.sha256(raw).hexdigest() == f["sha256"]
+              a = decode_step(gzip.decompress(raw))
+              assert a.shape == (4, 181, 360) and a.max() <= 100
+              total = a[0].astype(float)
+              # global mean total cloud cover is typically 50-70 %; a broken decode would fall far outside this
+              assert 30 < total.mean() < 85, total.mean()
+          print("ok", m["runUtc"], sum(f["sizeBytes"] for f in m["files"]), "bytes")
+          PY
+      - name: Publish to the rolling release (data files first, meta.json last)
+        if: github.event_name != 'pull_request'
+        run: |
+          set -e
+          gh release view cloud-cover-latest >/dev/null 2>&1 || gh release create cloud-cover-latest \
+            --title "Cloud cover (ECMWF open data, rolling)" \
+            --notes "Worldwide total, low, medium and high cloud cover from ECMWF IFS open data, CC BY 4.0. See weather/cloud_cover/ and docs/cloud_cover.md."
+          gh release upload cloud-cover-latest /tmp/cloud/out/cloud_f*.bin.gz --clobber
+          gh release upload cloud-cover-latest /tmp/cloud/out/meta.json --clobber

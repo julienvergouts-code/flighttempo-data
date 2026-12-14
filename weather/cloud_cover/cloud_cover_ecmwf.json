@@ -1,0 +1,25 @@
+{
+ "id": "cloud_cover_ecmwf",
+ "label": "Cloud cover worldwide, total/low/medium/high (ECMWF IFS)",
+ "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-cover-latest/meta.json",
+ "fileBaseUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-cover-latest/",
+ "format": "meta.json + one gzip uint8 file per forecast step (cloud_fNNN.bin.gz); layout in meta.encoding/grid",
+ "refreshMinutes": 720,
+ "maxAgeMinutes": 1800,
+ "types": "0 total, 1 low, 2 medium, 3 high cover, each in percent (0 to 100) of the sky at the point",
+ "steps": "0 to 48 h every 6 h from the run time",
+ "rules": [
+  "Download meta.json, then each file it lists; accept a file only if its sha256 matches; keep the last good set.",
+  "Value at a point: bilinear between the 4 surrounding 1-degree grid points (wrap longitude).",
+  "Between steps: linearly in time. Cover is a share of the sky, not a cloud layer with a height.",
+  "Treat the data as stale when generatedAtUtc is older than maxAgeMinutes; never extrapolate past the last step.",
+  "Show the attribution wherever the cloud cover is used.",
+  "Planning only: not an approved meteorological source for flight operations."
+ ],
+ "source": "ECMWF open data (IFS 0.25 deg, surface cloud cover fields)",
+ "sourceUrl": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+ "license": "CC BY 4.0 (ECMWF open data, with the ECMWF Terms of Use)",
+ "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "termsUrl": "https://apps.ecmwf.int/datasets/licences/general",
+ "attribution": "Contains modified ECMWF open data (IFS), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+}

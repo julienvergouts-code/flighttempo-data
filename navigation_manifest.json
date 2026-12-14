@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-14T18:04:18.435641+00:00",
+  "generatedAtUtc": "2026-12-14T19:55:04.088946+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -183,7 +183,8 @@
     "siaOverseasAirspace": true,
     "eurocontrolFraPoints": true,
     "sqliteNavigationDatabase": true,
-    "windsAloftEcmwf": true
+    "windsAloftEcmwf": true,
+    "cloudCoverEcmwf": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -1805,34 +1806,6 @@
       "operationallyAvailable": false
     },
     {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "bb6489200932b42f031a6734d963a14e617195adfeb5ef6573177dfee93b57d4",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
-    },
-    {
       "id": "openaip_airspace",
       "path": "airspace/openaip/index.json",
       "available": true,
@@ -1919,6 +1892,64 @@
       "operationallyAvailable": false,
       "status": "personal_use_only",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/openaip_reporting_points.csv"
+    },
+    {
+      "id": "cloud_cover_ecmwf",
+      "path": "weather/cloud_cover/cloud_cover_ecmwf.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/cloud_cover/cloud_cover_ecmwf.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-cover-latest/meta.json",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 1711,
+      "sha256": "38701cf92b780e9b904238c1734bf3a65fca6515a98a7a84afc5e5b477cc817d",
+      "format": "descriptor JSON pointing at live gridded cloud cover files",
+      "sourceProvider": "ECMWF",
+      "sourceUrl": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+      "coverage": "Worldwide, 1-degree grid, total/low/medium/high cover, 0 to 48 h",
+      "license": "CC BY 4.0 (ECMWF open data, with the ECMWF Terms of Use)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Contains modified ECMWF open data (IFS), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "usageConditions": [
+        "Credit ECMWF as in the attribution and say the data were modified (thinned, re-encoded).",
+        "Do not imply ECMWF endorsement.",
+        "Planning only."
+      ],
+      "dataCycle": "live_12_hours",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_open_licence_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "75c093f223fc69e294bfa587eec06faf083a12d560f64e8a04a12b8968bb742b",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2510,6 +2541,24 @@
       "recordCount": 0,
       "fallbackFor": [],
       "note": "CC BY 4.0: show the ECMWF attribution. Planning only."
+    },
+    {
+      "id": "cloud_cover",
+      "label": "Cloud cover, worldwide (ECMWF)",
+      "group": "weather",
+      "datasets": [
+        "cloud_cover_ecmwf"
+      ],
+      "availableDatasets": [
+        "cloud_cover_ecmwf"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "CC BY 4.0: show the ECMWF attribution. Cover as a share of sky, not cloud layers with heights. Planning only."
     },
     {
       "id": "sigmets_world",
