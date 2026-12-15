@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-14T23:02:17.254660+00:00",
+  "generatedAtUtc": "2026-12-15T01:24:10.467292+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -184,7 +184,8 @@
     "eurocontrolFraPoints": true,
     "sqliteNavigationDatabase": true,
     "windsAloftEcmwf": true,
-    "cloudCoverEcmwf": true
+    "cloudCoverEcmwf": true,
+    "cloudLayersGfs": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -1211,34 +1212,6 @@
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/ofma/navaids.csv"
     },
     {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "dd9bb707e856f2c14b84db67c081923bb9e13bc064782b1b3697fd3a52114f7e",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
-    },
-    {
       "id": "openaip_airspace",
       "path": "airspace/openaip/index.json",
       "available": true,
@@ -1950,6 +1923,64 @@
         "ofma"
       ],
       "downloadPurpose": "reference_only"
+    },
+    {
+      "id": "cloud_layers_gfs",
+      "path": "weather/cloud_layers/cloud_layers_gfs.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/cloud_layers/cloud_layers_gfs.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-layers-gfs-latest/meta.json",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 2147,
+      "sha256": "71f684d8ff1c1ae1f75981a3e305966d5d39593c199ba1c24515ac7317c5adb2",
+      "format": "descriptor JSON pointing at live gridded cloud layer files",
+      "sourceProvider": "NOAA NCEP",
+      "sourceUrl": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+      "coverage": "Worldwide, 1-degree grid, cloud bases/tops and 21-level cover profile, 0 to 48 h",
+      "license": "CC0 1.0 (NOAA Open Data Dissemination)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Contains modified NOAA NCEP GFS data (CC0). Not endorsed by NOAA.",
+      "usageConditions": [
+        "Do not state or imply endorsement by or affiliation with NOAA.",
+        "Do not present the data as original, unaltered NOAA data (they are thinned and re-encoded).",
+        "Planning only."
+      ],
+      "dataCycle": "live_6_hours",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_open_licence_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "85ce2af81d3d6979050cbdbfbb3063d70b48d2cbdfe8270c6f2e907a6a635d1c",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2541,6 +2572,24 @@
       "recordCount": 0,
       "fallbackFor": [],
       "note": "CC BY 4.0: show the ECMWF attribution. Planning only."
+    },
+    {
+      "id": "cloud_layers",
+      "label": "Cloud bases, tops and vertical profile, worldwide (GFS)",
+      "group": "weather",
+      "datasets": [
+        "cloud_layers_gfs"
+      ],
+      "availableDatasets": [
+        "cloud_layers_gfs"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "NOAA CC0. Model estimate: label as GFS on the VSD; METAR bases remain the observed values. Planning only."
     },
     {
       "id": "cloud_cover",

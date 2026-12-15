@@ -76,6 +76,7 @@ CAPABILITY_FLAGS = {
     "sigmets_international": ("sigmetsInternational",),
     "winds_aloft_ecmwf": ("windsAloftEcmwf",),
     "cloud_cover_ecmwf": ("cloudCoverEcmwf",),
+    "cloud_layers_gfs": ("cloudLayersGfs",),
     "ofma_navaids": ("ofmaNavaids",),
     "sia_overseas_fixes": ("siaOverseasFixes",),
     "sia_overseas_navaids": ("siaOverseasNavaids",),

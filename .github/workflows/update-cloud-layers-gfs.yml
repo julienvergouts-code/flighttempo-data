@@ -1,0 +1,81 @@
+name: Update cloud layers (NOAA GFS)
+
+# Worldwide cloud bases, tops, ceiling and a 21-level cloud cover profile from NOAA GFS (CC0), for the VSD.
+# 1-degree grid, steps 0-48 h, gzip files on the rolling release cloud-layers-gfs-latest. No git commits: the
+# manifest only carries the descriptor (scripts/register_cloud_layers_gfs_manifest.py, run by the daily rebuild).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 4,10,16,22 * * *"
+  pull_request:
+    paths:
+      - "pipeline/build_cloud_layers_gfs.py"
+      - "tests/test_cloud_layers_gfs.py"
+      - ".github/workflows/update-cloud-layers-gfs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-layers-gfs-${{ github.event_name == 'pull_request' && 'pr' || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  layers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install requests pygrib numpy
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_cloud_layers_gfs.py' -v
+      - name: Fetch the latest GFS run and build the files
+        run: python pipeline/build_cloud_layers_gfs.py --out /tmp/gfs/out
+      - name: Check the output
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, sys
+          import numpy as np
+          sys.path.insert(0, "pipeline")
+          from build_cloud_layers_gfs import decode_layers, decode_profile, LAYER_FIELDS, MISSING
+          m = json.load(open("/tmp/gfs/out/meta.json"))
+          assert len(m["files"]) == 17, len(m["files"])
+          names = [n for n, *_ in LAYER_FIELDS]
+          for f in m["files"]:
+              raw = open("/tmp/gfs/out/" + f["file"], "rb").read()
+              assert hashlib.sha256(raw).hexdigest() == f["sha256"]
+              if f["kind"] == "profile":
+                  a = decode_profile(gzip.decompress(raw))
+                  assert a.max() <= 100 and 5 < a.mean() < 60, a.mean()
+                  continue
+              a = decode_layers(gzip.decompress(raw))
+              def present(n): return a[names.index(n)] != MISSING
+              report = {}
+              for layer in ("low", "mid", "high"):
+                  b, t = a[names.index(layer + "Base")], a[names.index(layer + "Top")]
+                  both = (b != MISSING) & (t != MISSING)
+                  share = present(layer + "Base").mean()
+                  assert 0.05 < share < 0.95, (layer, share)                    # some cloud, not everywhere
+                  assert (t[both] >= b[both]).mean() > 0.99, layer              # tops above bases
+                  report[layer] = (round(float(share), 2), int(np.median(b[both])), int(np.median(t[both])))
+              ct = a[names.index("convTop")]
+              assert ct[ct != MISSING].max() > 300, "no convective tops above FL300 anywhere"
+              assert (report["low"][1] < report["mid"][1] < report["high"][1]), report
+              print(f["file"], "share, median base FL, median top FL:", report)
+          print("ok", m["runUtc"], sum(f["sizeBytes"] for f in m["files"]), "bytes")
+          PY
+      - name: Publish to the rolling release (data files first, meta.json last)
+        if: github.event_name != 'pull_request'
+        run: |
+          set -e
+          gh release view cloud-layers-gfs-latest >/dev/null 2>&1 || gh release create cloud-layers-gfs-latest \
+            --title "Cloud layers (NOAA GFS, rolling)" \
+            --notes "Worldwide cloud bases, tops, ceiling and 21-level cloud cover profile from NOAA GFS (CC0). See weather/cloud_layers/ and docs/cloud_layers_gfs.md."
+          gh release upload cloud-layers-gfs-latest /tmp/gfs/out/layers_f*.bin.gz /tmp/gfs/out/profile_f*.bin.gz --clobber
+          gh release upload cloud-layers-gfs-latest /tmp/gfs/out/meta.json --clobber

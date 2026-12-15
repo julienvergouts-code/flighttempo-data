@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedUtc": "2026-12-14T21:09:16Z",
+  "generatedUtc": "2026-12-15T01:23:54Z",
   "airac": "2612",
   "count": 4738,
   "regions": [
@@ -397,7 +397,7 @@
       "sourcePage": "https://openflightmaps.org/downloads/lo/",
       "sourcePageSha256": "f4243edd296b886dbbf1be357c92b5c21f8742cb567d2cf36afd257cf8eab350",
       "publicationServiceUrl": "https://snapshots.openflightmaps.org/publicationServices/LOVV_2612.xml",
-      "publicationServiceSha256": "c6e24eb4cc0085c22cbd665c395da83754eefd348b6805bdf9c0f630c0404a4e",
+      "publicationServiceSha256": "332530d822ade0da641d8642362923231efa4694ca0ad04b86d53361e4f8e723",
       "downloadUrl": "https://snapshots.openflightmaps.org/live/2612/ofmx/lovv/latest/ofmx_lo.zip",
       "cycle": "2612",
       "effectiveDate": null,
@@ -475,7 +475,7 @@
     "implementation": "scripts/exact_point_matching.py",
     "currentGlobalIFRSourceStatus": "No current commercially reusable worldwide IFR fix layer is active in this repository; the stale 2012.08 global baseline remains excluded from app downloads."
   },
-  "sha256": "dd9bb707e856f2c14b84db67c081923bb9e13bc064782b1b3697fd3a52114f7e",
+  "sha256": "85ce2af81d3d6979050cbdbfbb3063d70b48d2cbdfe8270c6f2e907a6a635d1c",
   "sizeBytes": 453373,
   "operationalUse": false,
   "stablePointIds": true
