@@ -184,7 +184,8 @@
     "eurocontrolFraPoints": true,
     "sqliteNavigationDatabase": true,
     "windsAloftEcmwf": true,
-    "cloudCoverEcmwf": true
+    "cloudCoverEcmwf": true,
+    "cloudLayersGfs": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -1950,6 +1951,36 @@
         "ofma"
       ],
       "downloadPurpose": "reference_only"
+    },
+    {
+      "id": "cloud_layers_gfs",
+      "path": "weather/cloud_layers/cloud_layers_gfs.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/weather/cloud_layers/cloud_layers_gfs.json",
+      "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-layers-gfs-latest/meta.json",
+      "available": true,
+      "liveData": true,
+      "sizeBytes": 2147,
+      "sha256": "71f684d8ff1c1ae1f75981a3e305966d5d39593c199ba1c24515ac7317c5adb2",
+      "format": "descriptor JSON pointing at live gridded cloud layer files",
+      "sourceProvider": "NOAA NCEP",
+      "sourceUrl": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+      "coverage": "Worldwide, 1-degree grid, cloud bases/tops and 21-level cover profile, 0 to 48 h",
+      "license": "CC0 1.0 (NOAA Open Data Dissemination)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "commercialUseAllowed": true,
+      "attribution": "Contains modified NOAA NCEP GFS data (CC0). Not endorsed by NOAA.",
+      "usageConditions": [
+        "Do not state or imply endorsement by or affiliation with NOAA.",
+        "Do not present the data as original, unaltered NOAA data (they are thinned and re-encoded).",
+        "Planning only."
+      ],
+      "dataCycle": "live_6_hours",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "provider_open_licence_statement",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only"
     }
   ],
   "downloadContract": {
@@ -2541,6 +2572,24 @@
       "recordCount": 0,
       "fallbackFor": [],
       "note": "CC BY 4.0: show the ECMWF attribution. Planning only."
+    },
+    {
+      "id": "cloud_layers",
+      "label": "Cloud bases, tops and vertical profile, worldwide (GFS)",
+      "group": "weather",
+      "datasets": [
+        "cloud_layers_gfs"
+      ],
+      "availableDatasets": [
+        "cloud_layers_gfs"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "NOAA CC0. Model estimate: label as GFS on the VSD; METAR bases remain the observed values. Planning only."
     },
     {
       "id": "cloud_cover",

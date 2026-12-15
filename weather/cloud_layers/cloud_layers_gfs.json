@@ -1,0 +1,28 @@
+{
+ "id": "cloud_layers_gfs",
+ "label": "Cloud bases, tops and vertical profile, worldwide (NOAA GFS)",
+ "liveUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-layers-gfs-latest/meta.json",
+ "fileBaseUrl": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/cloud-layers-gfs-latest/",
+ "format": "meta.json + per step layers_fNNN.bin.gz (uint16 bases/tops/cover) and profile_fNNN.bin.gz (uint8 cover on 21 levels)",
+ "refreshMinutes": 360,
+ "maxAgeMinutes": 1800,
+ "layers": "low/middle/high base and top, convective base and top (FL, ISA pressure altitude), ceiling (ft MSL), low/middle/high cover (%); 65535 = none",
+ "profile": "cloud cover (%) on 21 pressure levels 1000-100 hPa, listed with their flight level in meta.profileLevels",
+ "steps": "layers 6 to 48 h, profile 0 to 48 h, every 6 h from the run time",
+ "rules": [
+  "Download meta.json, then each file it lists; accept a file only if its sha256 matches; keep the last good set.",
+  "Cover values (layer cover and profile): bilinear between the 4 surrounding 1-degree grid points (wrap longitude).",
+  "Bases and tops: take the nearest grid point, do not average a base with a missing value; between steps use the nearer step.",
+  "VSD slice: sample the profile along the route; a level with cover >= 50 % is drawn as cloud, 20-50 % as scattered.",
+  "Label everything as a model estimate (GFS); METAR bases stay the only observed bases.",
+  "Treat the data as stale when generatedAtUtc is older than maxAgeMinutes; never extrapolate past the last step.",
+  "Show the attribution wherever the cloud data are used.",
+  "Planning only: not an approved meteorological source for flight operations."
+ ],
+ "source": "NOAA NCEP GFS 0.25 deg (pgrb2), via NOAA Open Data Dissemination on AWS",
+ "sourceUrl": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+ "license": "CC0 1.0 (NOAA Open Data Dissemination)",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "termsUrl": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+ "attribution": "Contains modified NOAA NCEP GFS data (CC0). Not endorsed by NOAA."
+}
