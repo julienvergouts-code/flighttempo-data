@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "airspace_filter.json",
-      "sha256": "81f1ce16a5c328cfb4c4cf4e54facbcbee043ae524049c8232750cb14e8d1a24",
+      "sha256": "e69bf489e8ec661bdf0d3652dfe48a6586ffe43bdd7595edfb7aed0a35b18a91",
       "sizeBytes": 23737,
       "recordCount": 16
     },
@@ -20,7 +20,7 @@
     },
     {
       "path": "faa_prn_notams.json",
-      "sha256": "6dd59d8e59ab6c36923b24d6b612916853c90b0a924c51c81d80e22ce86ca9c8",
+      "sha256": "6ad787cd653a424ae09b9bc63a173086bb92593d030a3a6560ad51c40289cfa2",
       "sizeBytes": 59342,
       "recordCount": 16
     }
