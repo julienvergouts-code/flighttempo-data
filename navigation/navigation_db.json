@@ -1,15 +1,15 @@
 {
  "schemaVersion": 1,
- "version": 20261212,
+ "version": 20261219,
  "airacCycle": "2612",
- "builtAtUtc": "2026-12-12T06:03:40Z",
+ "builtAtUtc": "2026-12-19T11:55:52Z",
  "rtreeEnabled": true,
  "file": "navigation/navigation.db",
- "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261212-personal.db.gz",
- "sha256": "fc908f486df140055e167bac6e5fbb8169e1f0a7490598648908181b3b37bbec",
+ "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261219-personal.db.gz",
+ "sha256": "587aa529e3e1de7f156d3d77735aa376cb72bb54cebdc113c8c40a7215ceafae",
  "sizeBytes": 60047360,
- "compressedSha256": "f607a6e9230776d426268f1f4fa6be1f4057438d7b8a803f4fb94389b4f103d3",
- "compressedSizeBytes": 22947842,
+ "compressedSha256": "f9d1b4da8175bc99dc6c83f3839bb836dfad201462557d1b57de8163d71735d8",
+ "compressedSizeBytes": 22947775,
  "licenseMode": "personal",
  "effectiveDate": "2026-11-26",
  "expiryDate": "2026-12-23",
@@ -46,7 +46,7 @@
    "SIA_OVERSEAS": 231
   }
  },
- "inputsSha256": "c26d3f72f5b2033690f7f2a7f2d60242976078a2e40f369c8dee325a1dd924e8",
+ "inputsSha256": "ef87fef6b7867df62f452209d6735a1f42d4d8a72fef0f65ff9026addce65297",
  "note": "Personal-use build: includes FlightGear 2012 fixes (unverified, is_verified_airac = 0).",
  "operationalUse": false
 }
