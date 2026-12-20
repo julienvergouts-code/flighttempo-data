@@ -21,9 +21,15 @@ from commercial_rights import personal_scope_active  # noqa: E402
 INDEX = ROOT / "routes" / "observed" / "index.json"
 MANIFEST = ROOT / "navigation_manifest.json"
 RAW_MAIN = "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/"
+RELEASE_BASE = "https://github.com/julienvergouts-code/flighttempo-data/releases/download/adsb-observed-routes-latest/"
 
 
 STATUS = ROOT / "data" / "adsb_status.json"
+
+
+def asset_name(file: str) -> str:
+    """Name of a data file on the release: regions/NAM.json.gz -> region_NAM.json.gz; the full state keeps its name."""
+    return "region_" + file.split("/", 1)[1] if file.startswith("regions/") else file
 
 
 def feeds_app_enabled(path: Path | None = None) -> bool:
@@ -56,9 +62,10 @@ def register(index_path: Path = INDEX, manifest_path: Path = MANIFEST, scope_pat
         "id": "adsb_observed_routes", "path": "routes/observed/index.json", "available": live, "testPhase": not feeds_app,
         "recordCount": index["routeCount"], "airportPairs": index["airportPairs"],
         "flightsCounted": index["flightsCounted"],
-        "sizeBytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "packFile": "routes/observed/" + index["file"],
+        "sizeBytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "packFile": index["file"],
         "packSizeBytes": index["sizeBytes"], "packSha256": index["sha256"],
-        "regionPacks": [{**r, "file": "routes/observed/" + r["file"]} for r in index.get("regions", [])],
+        "regionPacks": [{**r, "assetName": asset_name(r["file"])} for r in index.get("regions", [])],
+        "dataLocation": "release adsb-observed-routes-latest (data files are not in git history); the index stays in git",
         "sourceProvider": "ADSB.lol", "sourceUrl": index["sourceUrl"],
         "license": "ODbL 1.0 (attribution and share-alike apply)", "licenseUrl": index["licenseUrl"],
         "licenseStatus": "odbl_1_0_share_alike_obligations_unreviewed_personal_use_only",
@@ -72,6 +79,9 @@ def register(index_path: Path = INDEX, manifest_path: Path = MANIFEST, scope_pat
     }
     if live:
         entry["downloadUrl"] = RAW_MAIN + "routes/observed/index.json"
+        entry["packDownloadUrl"] = RELEASE_BASE + asset_name(index["file"])
+        for pack in entry["regionPacks"]:
+            pack["downloadUrl"] = RELEASE_BASE + pack["assetName"]
     manifest["datasets"] = rest + [entry]
     caps["adsbObservedRoutes"] = live
     manifest.setdefault("statistics", {})["adsbObservedRoutes"] = index["routeCount"]

@@ -17,6 +17,10 @@ on:
         description: 'Count the day again even if it was already processed (true/false)'
         required: false
         default: 'false'
+      bootstrap:
+        description: 'ONE TIME: seed the release from the repository copy, then stop (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -26,7 +30,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  bootstrap:
+    if: ${{ inputs.bootstrap == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed the rolling release from the repository copy (refuses if the state asset already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG=adsb-observed-routes-latest
+          if gh api repos/${{ github.repository }}/releases/tags/$TAG --jq '.assets[].name' 2>/dev/null | grep -qx observed_routes.json.gz; then
+            echo "State asset already on the release; nothing to do."; exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json
+          idx = json.load(open("routes/observed/index.json"))
+          sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+          assert sha("routes/observed/" + idx["file"]) == idx["sha256"], "state file does not match index.json"
+          for r in idx["regions"]:
+              assert sha("routes/observed/" + r["file"]) == r["sha256"], r["region"]
+          print("checksums match index.json:", idx["flightsCounted"], "flights,", len(idx["regions"]), "regions")
+          PY
+          mkdir -p "$RUNNER_TEMP/assets"
+          cp routes/observed/observed_routes.json.gz "$RUNNER_TEMP/assets/"
+          for f in routes/observed/regions/*.json.gz; do cp "$f" "$RUNNER_TEMP/assets/region_$(basename "$f")"; done
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "ADS-B observed routes (rolling, test phase)" \
+            --notes "Working state and regional packs of the ADS-B observed-route layer (ADSB.lol, ODbL 1.0). Test phase: not published to the app. Updated by the daily workflow; the small index stays in the repository at routes/observed/index.json." \
+            --latest=false --prerelease
+          gh release upload $TAG "$RUNNER_TEMP"/assets/* --clobber
+          gh api repos/${{ github.repository }}/releases/tags/$TAG --jq '.assets[] | [.name,.size] | @tsv'
   update:
+    if: ${{ inputs.bootstrap != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
@@ -37,6 +73,19 @@ jobs:
       - run: python -m pip install -r pipeline/requirements.txt
       - name: Tests
         run: python -m unittest tests.test_adsb_observed_routes tests.test_register_adsb_observed_manifest tests.test_personal_use_scope
+      - name: Load the working state from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          URL=$(gh api repos/${{ github.repository }}/releases/tags/adsb-observed-routes-latest --jq '.assets[] | select(.name=="observed_routes.json.gz") | .url' 2>/dev/null || true)
+          if [ -z "$URL" ]; then echo "::error::observed_routes.json.gz is missing from release adsb-observed-routes-latest; refusing to start from an empty state."; exit 1; fi
+          mkdir -p routes/observed
+          gh api -H "Accept: application/octet-stream" "$URL" > "$RUNNER_TEMP/state.json.gz"
+          gzip -t "$RUNNER_TEMP/state.json.gz"
+          mv "$RUNNER_TEMP/state.json.gz" routes/observed/observed_routes.json.gz
+          sha256sum routes/observed/observed_routes.json.gz | cut -d' ' -f1 > "$RUNNER_TEMP/state.before"
+          echo "State loaded: $(stat -c%s routes/observed/observed_routes.json.gz) bytes"
       - name: Learn routes from the archive day (a missing archive day is skipped, nothing is published)
         id: learn
         continue-on-error: true
@@ -47,6 +96,26 @@ jobs:
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           python pipeline/adsb_observed_routes.py $ARGS
+      - name: Publish the state and regional packs to the release (before the index is committed)
+        if: steps.learn.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          AFTER=$(sha256sum routes/observed/observed_routes.json.gz | cut -d' ' -f1)
+          if [ "$AFTER" = "$(cat "$RUNNER_TEMP/state.before")" ]; then echo "State unchanged; nothing to upload."; exit 0; fi
+          python3 - <<'PY'
+          import json, subprocess
+          new = json.load(open("routes/observed/index.json"))
+          old = json.loads(subprocess.run(["git", "show", "HEAD:routes/observed/index.json"], capture_output=True, text=True, check=True).stdout)
+          for k in ("flightsCounted", "airportPairs", "routeCount"):
+              assert new[k] >= old[k], f"{k} shrank {old[k]} -> {new[k]}; refusing to overwrite the release"
+          print("counts did not shrink:", old["flightsCounted"], "->", new["flightsCounted"], "flights")
+          PY
+          mkdir -p "$RUNNER_TEMP/assets"
+          cp routes/observed/observed_routes.json.gz "$RUNNER_TEMP/assets/"
+          for f in routes/observed/regions/*.json.gz; do cp "$f" "$RUNNER_TEMP/assets/region_$(basename "$f")"; done
+          gh release upload adsb-observed-routes-latest "$RUNNER_TEMP"/assets/* --clobber
       - name: Register layer
         run: python scripts/register_adsb_observed_manifest.py
       - name: Re-apply cycle and rights gate
@@ -57,7 +126,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add routes navigation_manifest.json
+          git add routes/observed/index.json navigation_manifest.json
           if git diff --cached --quiet; then echo "No changes."; else
             git commit -m "chore(navdata): update ADS-B observed routes [skip ci]"
             mkdir -p "$RUNNER_TEMP/observed" && cp -r routes/observed/. "$RUNNER_TEMP/observed/"
@@ -70,7 +139,7 @@ jobs:
                 mkdir -p routes/observed && cp -r "$RUNNER_TEMP/observed/." routes/observed/
                 python scripts/register_adsb_observed_manifest.py
                 python scripts/enforce_app_manifest_rights.py
-                git add routes navigation_manifest.json
+                git add routes/observed/index.json navigation_manifest.json
                 git commit -q -m "chore(navdata): update ADS-B observed routes [skip ci]" || break
               fi
             done
