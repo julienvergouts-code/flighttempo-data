@@ -75,6 +75,8 @@ jobs:
           python-version: '3.12'
       - name: Install unit-test fixture dependency
         run: python3 -m pip install -r requirements-aerosors.txt
+      - name: Install numpy for the weather pipeline unit tests (winds, cloud cover, cloud layers)
+        run: python3 -m pip install numpy
       - name: Reconcile EASA reference snapshot checksum before repository tests
         run: |
           python3 - <<'PY'
