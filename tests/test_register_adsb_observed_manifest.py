@@ -14,7 +14,8 @@ class T(unittest.TestCase):
     def setup(self, d, scope):
         d = Path(d)
         (d / "i.json").write_text(json.dumps({"routeCount": 4, "airportPairs": 3, "flightsCounted": 9, "sizeBytes": 10,
-            "sha256": "ab", "file": "observed_routes.json.gz", "sourceUrl": "u", "licenseUrl": "l", "attribution": "a"}))
+            "sha256": "ab", "file": "observed_routes.json.gz", "sourceUrl": "u", "licenseUrl": "l", "attribution": "a",
+            "regions": [{"region": "EUR", "file": "regions/EUR.json.gz", "sizeBytes": 5, "sha256": "cd"}]}))
         (d / "m.json").write_text(json.dumps({"datasets": [], "capabilities": {}}))
         (d / "s.json").write_text(json.dumps(scope))
         (d / "st.json").write_text(json.dumps({"feedsApp": True}))
@@ -29,6 +30,24 @@ class T(unittest.TestCase):
             self.assertIsNone(cr.redistribution_block_reason(e, True))
             self.assertIsNotNone(cr.redistribution_block_reason(e, False))
             self.assertTrue(json.loads((d / "m.json").read_text())["capabilities"]["adsbObservedRoutes"])
+
+    def test_live_layer_points_at_the_release_not_at_git(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = self.setup(t, {"scope": "personal", "confirmedBy": "me"})
+            e = r.register(d / "i.json", d / "m.json", d / "s.json", d / "st.json")
+            base = "https://github.com/julienvergouts-code/flighttempo-data/releases/download/adsb-observed-routes-latest/"
+            self.assertEqual(e["packDownloadUrl"], base + "observed_routes.json.gz")
+            self.assertEqual(e["regionPacks"][0]["assetName"], "region_EUR.json.gz")
+            self.assertEqual(e["regionPacks"][0]["downloadUrl"], base + "region_EUR.json.gz")
+            self.assertNotIn("raw.githubusercontent.com", json.dumps(e["regionPacks"]))
+
+    def test_test_phase_publishes_no_data_urls(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = self.setup(t, {"scope": "personal", "confirmedBy": "me"})
+            (d / "st.json").write_text(json.dumps({"feedsApp": False}))
+            e = r.register(d / "i.json", d / "m.json", d / "s.json", d / "st.json")
+            self.assertNotIn("packDownloadUrl", e)
+            self.assertTrue(all("downloadUrl" not in p for p in e["regionPacks"]))
 
     def test_test_phase_keeps_it_out_of_the_app(self):
         with tempfile.TemporaryDirectory() as t:
