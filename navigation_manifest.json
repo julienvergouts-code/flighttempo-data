@@ -1766,30 +1766,6 @@
       "status": "reference_dataset"
     },
     {
-      "id": "faa_prn_notams",
-      "path": "airspace/faa_prn_notams.json",
-      "available": false,
-      "recordCount": 16,
-      "sizeBytes": 59342,
-      "sha256": "5d9aa2a6b65e997477f3ad3dd0141cafcf8774a581c92dbc2da52cf7a164e3bd",
-      "license": "FAA government source; public information",
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "operationallyAvailable": false,
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
-    },
-    {
-      "id": "route_policy",
-      "path": "airspace/route_policy.json",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/route_policy.json",
-      "available": true,
-      "recordCount": 1,
-      "sizeBytes": 2075,
-      "sha256": "773b000d643bf8e4d82bbc6734ae439765d184d3154c32f1c8ac018db70ff88a",
-      "license": "FlightTempo original configuration",
-      "status": "route_preview_policy",
-      "operationallyAvailable": false
-    },
-    {
       "id": "easa_czibs",
       "path": "airspace/advisories/easa_czibs.json",
       "available": false,
@@ -1819,23 +1795,6 @@
       "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
       "dataCycle": "not_applicable",
       "downloadPurpose": "operator_scope_safety_directive_reference_only",
-      "operationallyAvailable": false,
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
-    },
-    {
-      "id": "airspace_filter",
-      "path": "airspace/airspace_filter.json",
-      "available": false,
-      "recordCount": 16,
-      "sizeBytes": 23737,
-      "sha256": "f43fa4a8561eb586d52e1b04265505542173cd59310bdac12ea01f536523256e",
-      "sourceProvider": "European Union Aviation Safety Agency (EASA)",
-      "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
-      "license": "EASA website copyright notice: reproduction authorised provided source is acknowledged",
-      "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
-      "dataCycle": "not_applicable",
-      "downloadPurpose": "route_preview_advisory_filter_only",
       "operationallyAvailable": false,
       "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
       "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
@@ -1986,6 +1945,42 @@
       "operationallyAvailable": false,
       "legacyGraphUsed": false,
       "status": "test_phase_not_published_to_app"
+    },
+    {
+      "id": "faa_prn_notams",
+      "path": "airspace/faa_prn_notams.json",
+      "available": false,
+      "recordCount": 16,
+      "sizeBytes": 59342,
+      "sha256": "a02069f2dc410604472446efb254900d4bdb4a81ff8a61495f0df19c1a986551",
+      "license": "FAA government source; public information",
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "airspace_filter",
+      "path": "airspace/airspace_filter.json",
+      "available": false,
+      "recordCount": 16,
+      "sizeBytes": 23737,
+      "sha256": "f43fa4a8561eb586d52e1b04265505542173cd59310bdac12ea01f536523256e",
+      "license": "EASA acknowledgement + OpenAIP CC BY-NC 4.0 + FAA reference",
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "operationallyAvailable": false,
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "route_policy",
+      "path": "airspace/route_policy.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/route_policy.json",
+      "available": true,
+      "recordCount": 1,
+      "sizeBytes": 2075,
+      "sha256": "773b000d643bf8e4d82bbc6734ae439765d184d3154c32f1c8ac018db70ff88a",
+      "license": "FlightTempo original configuration",
+      "status": "route_preview_policy",
+      "operationallyAvailable": false
     }
   ],
   "downloadContract": {
