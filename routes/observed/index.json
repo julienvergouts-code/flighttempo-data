@@ -7,15 +7,15 @@
  "attribution": "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0.",
  "sourceUrl": "https://github.com/adsblol",
  "file": "observed_routes.json.gz",
- "sizeBytes": 10526621,
- "sha256": "33743bd5d4b8fd3a4f7a8a416727376bd721e0e8acbee88a287938600430276b",
- "airportPairs": 14395,
- "routeCount": 27972,
- "flightsCounted": 134094,
+ "sizeBytes": 11009583,
+ "sha256": "d5442edf9cfeb4cce87c153995938624fa5c0a33a21352e2ccea8061c01870eb",
+ "airportPairs": 14893,
+ "routeCount": 29142,
+ "flightsCounted": 144691,
  "confidence": {
-  "LOW": 18734,
-  "MEDIUM": 3270,
-  "HIGH": 5968
+  "LOW": 19467,
+  "MEDIUM": 3376,
+  "HIGH": 6299
  },
  "processedDates": [
   "2026-11-20",
@@ -31,7 +31,8 @@
   "2026-12-13",
   "2026-12-14",
   "2026-12-15",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-17"
  ],
  "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
  "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
@@ -42,7 +43,7 @@
   "operators": "flights per 3-letter ICAO airline code",
   "stats": "last 60 per-flight values behind the medians (internal)"
  },
- "corridorReady": 9213,
+ "corridorReady": 9653,
  "notice": "Observed ADS-B paths are evidence of flown tracks, not filed routes, clearances or proof of airway use. Reference data only.",
  "operationalUse": false,
  "legacyGraphUsed": false,
@@ -52,19 +53,19 @@
    "region": "AFR",
    "originLetters": "DFGH",
    "file": "regions/AFR.json.gz",
-   "airportPairs": 64,
-   "routeCount": 83,
-   "sizeBytes": 31107,
-   "sha256": "a037f20148b9fa2c4ad03d2562af757adead6bad1f7250919e5e8b8d57a048c4"
+   "airportPairs": 69,
+   "routeCount": 89,
+   "sizeBytes": 33010,
+   "sha256": "22d22cfd455f6f4f7caafd0d2a6a9e08f6ad9c258d174c937ea5c0bec08d8693"
   },
   {
    "region": "CAR",
    "originLetters": "MT",
    "file": "regions/CAR.json.gz",
-   "airportPairs": 169,
-   "routeCount": 300,
-   "sizeBytes": 118258,
-   "sha256": "243a3e9f7183813ea7b0920b843ccb6ed902a4819325ab12b2a1d84baa402ffa"
+   "airportPairs": 175,
+   "routeCount": 318,
+   "sizeBytes": 125381,
+   "sha256": "2c668b797af14f11940ea58f990de570c2c4a9f8bf869f9ff751f936b5d8a5f2"
   },
   {
    "region": "CIS",
@@ -72,71 +73,71 @@
    "file": "regions/CIS.json.gz",
    "airportPairs": 2,
    "routeCount": 3,
-   "sizeBytes": 1487,
-   "sha256": "542c980dbbfd9cfc7bb25b87493c7bee6465a77ab0af1df0da149cce3695e0b3"
+   "sizeBytes": 1489,
+   "sha256": "107a0e9f11ffff33375d4b0854e779a724772dec8737e8088beb7f286b60d818"
   },
   {
    "region": "EAS",
    "originLetters": "RZ",
    "file": "regions/EAS.json.gz",
-   "airportPairs": 180,
-   "routeCount": 390,
-   "sizeBytes": 98547,
-   "sha256": "af9ee399befb19a2250ef9b5d51371010d3c1c65061108f8be543033c3c64272"
+   "airportPairs": 185,
+   "routeCount": 403,
+   "sizeBytes": 101581,
+   "sha256": "61e3c4d9009b679f210624a873d612debb42d1786fae1ca2e701cf01767c8f50"
   },
   {
    "region": "EUR",
    "originLetters": "ELB",
    "file": "regions/EUR.json.gz",
-   "airportPairs": 6005,
-   "routeCount": 10106,
-   "sizeBytes": 3094947,
-   "sha256": "65888ecb6fe9616e1741dc2017b95dd6811310518d52ec562cc5a3e76cd8b42d"
+   "airportPairs": 6162,
+   "routeCount": 10568,
+   "sizeBytes": 3241768,
+   "sha256": "e9c1ee1a531a9ca723662f11bf57006ca98e635c3dee47cb563e21a0d680c419"
   },
   {
    "region": "MEA",
    "originLetters": "O",
    "file": "regions/MEA.json.gz",
-   "airportPairs": 62,
-   "routeCount": 109,
-   "sizeBytes": 36945,
-   "sha256": "ce52de271431d2048ec708fcf33f861e3bc3e5494b2a9fdbc2ec284a00fc6f00"
+   "airportPairs": 65,
+   "routeCount": 118,
+   "sizeBytes": 39267,
+   "sha256": "4dbca97a543df43af20f7d0320b1c0320a28bd9acbfcb73355eddb4651bf6d2f"
   },
   {
    "region": "NAM",
    "originLetters": "KCP",
    "file": "regions/NAM.json.gz",
-   "airportPairs": 7614,
-   "routeCount": 16366,
-   "sizeBytes": 5858048,
-   "sha256": "4bfdd40c893962308b0db11bdd7ca8fae70065024ef981132a853d230ec79f5e"
+   "airportPairs": 7929,
+   "routeCount": 17004,
+   "sizeBytes": 6098006,
+   "sha256": "8385141d33b73534d517767ac0f610135736e98f1d053691fca68faa28c1c465"
   },
   {
    "region": "SAM",
    "originLetters": "S",
    "file": "regions/SAM.json.gz",
-   "airportPairs": 61,
-   "routeCount": 119,
-   "sizeBytes": 36596,
-   "sha256": "22579740d3fcf7f5f1d1a97bfa3c1fc329a92c2d703e60a1fd4fe9f697044fb0"
+   "airportPairs": 63,
+   "routeCount": 127,
+   "sizeBytes": 39023,
+   "sha256": "729a28bd972d8312e10ea024fa84c54618cded0f9c8bdf765c1022a4c4001961"
   },
   {
    "region": "SAS",
    "originLetters": "V",
    "file": "regions/SAS.json.gz",
-   "airportPairs": 70,
-   "routeCount": 112,
-   "sizeBytes": 31914,
-   "sha256": "cd53570e75ecf58e31d11c3505c684ef357cfed5e59b9732a0b98258affae4a2"
+   "airportPairs": 72,
+   "routeCount": 117,
+   "sizeBytes": 33337,
+   "sha256": "f7c16c9a69f655298f0933b7c16d6e03f1a9844232dbd93d90ce032b3207e6d4"
   },
   {
    "region": "SEA_OC",
    "originLetters": "WYNA",
    "file": "regions/SEA_OC.json.gz",
-   "airportPairs": 168,
-   "routeCount": 384,
-   "sizeBytes": 96185,
-   "sha256": "8c2dd3b7d9c37039048be49bc6b95e1d8fd14f586c27f5510162bc9fd44da126"
+   "airportPairs": 171,
+   "routeCount": 395,
+   "sizeBytes": 99140,
+   "sha256": "cc3245afda5215c939ef0fa07e1fe7c51b26144b8c66a7d85d25028092cc3621"
   }
  ],
  "regionRule": "A route is in the pack of its origin airport's region (first letter of its ICAO code)."
