@@ -1,0 +1,2485 @@
+{
+ "schemaVersion": 1,
+ "dataset": "transition_altitudes",
+ "purpose": "Planning information only. Not for operational use: always verify the transition altitude on the current approach or terminal chart.",
+ "units": "feet AMSL unless a note says otherwise",
+ "statusKey": {
+  "confirmed_aip": "Value read on an official AIP, eAIP or regulatory page by the maintainer.",
+  "listed_aip": "Credited to an official AIP in the compiled list; the page was not read by the maintainer.",
+  "reference": "Secondary, community or chart reference. Use as a hint only.",
+  "see_chart": "No reliable figure. The TA is on the chart."
+ },
+ "taKindKey": {
+  "fixed": "One value for the whole scope.",
+  "default": "Default value with the listed exceptions.",
+  "typical": "A typical or reference value; the real TA varies by TMA or aerodrome.",
+  "none": "No single value: use exceptions, the formula or the chart."
+ },
+ "scopeKey": {
+  "uniform_fir": "Same TA across the FIR or state.",
+  "default_with_exceptions": "A default plus listed exceptions.",
+  "per_tma_or_ad": "Set per TMA or aerodrome.",
+  "elevation_formula": "Computed from aerodrome elevation (offsetFt above it, rounded up to roundUpToFt when stated). Do not compute it for aerodromes outside appliesTo.",
+  "pending": "Not known."
+ },
+ "lookup": "Match the aerodrome ICAO code first against exceptions[].icao, then the longest icaoPrefixes entry. Prefixes are a best-effort hint.",
+ "coverageNote": "States and territories not listed (other African and Caribbean states, for example) have no value here: use the chart.",
+ "license": "Facts compiled from state AIPs and secondary references; commercial reuse of the compiled table has not been reviewed.",
+ "statusCounts": {
+  "reference": 64,
+  "confirmed_aip": 22,
+  "listed_aip": 34,
+  "see_chart": 25
+ },
+ "countries": [
+  {
+   "id": "AL",
+   "name": "Albania",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LA"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Tirana FIR. Official eAIP page not found."
+  },
+  {
+   "id": "AD",
+   "name": "Andorra",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LESU"
+   ],
+   "taKind": "fixed",
+   "taFt": 8000,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "notes": "La Seu d'Urgell, from the Spanish AIP (ENAIRE).",
+   "sourceUrl": "https://aip.enaire.es/AIP/contenido_AMDT/LE_Amdt_2026_403_ENR_1_7_en.pdf",
+   "edition": "AMDT 2026/403"
+  },
+  {
+   "id": "AT",
+   "name": "Austria",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LO"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "Value effective from the 24 Dec 2026 cycle; the prior cycle's value was not read.",
+   "edition": "effective 2026-12-24"
+  },
+  {
+   "id": "BE",
+   "name": "Belgium",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EB"
+   ],
+   "taKind": "fixed",
+   "taFt": 4500,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Brussels FIR. skeyes portal is gated."
+  },
+  {
+   "id": "BA",
+   "name": "Bosnia and Herzegovina",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LQ"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "sourceUrl": "https://eaip.bhansa.gov.ba/2026-11-26-AIRAC/html/eAIP/LQ-ENR-1.7-en-GB.html",
+   "edition": "2026-11-26"
+  },
+  {
+   "id": "BG",
+   "name": "Bulgaria",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LB"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "see_chart"
+  },
+  {
+   "id": "HR",
+   "name": "Croatia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LD"
+   ],
+   "taKind": "fixed",
+   "taFt": 9500,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Zagreb FIR. ENR 1.7.2.1.1 cited, PDF not read."
+  },
+  {
+   "id": "CY",
+   "name": "Cyprus",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LC"
+   ],
+   "taKind": "fixed",
+   "taFt": 9000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Nicosia FIR."
+  },
+  {
+   "id": "CZ",
+   "name": "Czech Republic",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LK"
+   ],
+   "taKind": "default",
+   "taFt": 5000,
+   "scope": "default_with_exceptions",
+   "status": "confirmed_aip",
+   "notes": "All FIR 5,000 ft AMSL. Outside a TMA the TA rises to the minimum flight altitude on ATS routes above 5,000 ft, and in terrain above 4,000 ft to 1,000 ft AGL.",
+   "sourceUrl": "https://aim.rlp.cz/eaip/html/eAIP/LK-ENR-1.7-en-GB.html",
+   "edition": "live eAIP"
+  },
+  {
+   "id": "DK",
+   "name": "Denmark",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EK"
+   ],
+   "taKind": "default",
+   "taFt": 3000,
+   "scope": "default_with_exceptions",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Copenhagen Area",
+     "taFt": 5000,
+     "status": "confirmed_aip"
+    }
+   ],
+   "edition": "2022",
+   "recheck": true
+  },
+  {
+   "id": "EE",
+   "name": "Estonia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EE"
+   ],
+   "taKind": "fixed",
+   "taFt": 5000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "sourceUrl": "https://eaip.eans.ee/2025-06-12/html/eAIP/EE-ENR-1.7-en-GB.html",
+   "edition": "2025-06-12 (same text in 2026-05-14)"
+  },
+  {
+   "id": "FO",
+   "name": "Faroe Islands",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EKVG"
+   ],
+   "taKind": "fixed",
+   "taFt": 7500,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Vagar (EKVG)."
+  },
+  {
+   "id": "FI",
+   "name": "Finland",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EF"
+   ],
+   "taKind": "default",
+   "taFt": 5000,
+   "scope": "default_with_exceptions",
+   "status": "listed_aip",
+   "exceptions": [
+    {
+     "where": "Kirkenes TMA (as listed)",
+     "taFt": 7000,
+     "status": "reference",
+     "notes": "Kirkenes is Norwegian airspace; check against the Norwegian row."
+    }
+   ],
+   "sourceUrl": "https://www.ais.fi/eaip/006-2022_2022_12_29/eAIP/EF-ENR%201.7-en-GB.html",
+   "edition": "2022-12-29",
+   "recheck": true
+  },
+  {
+   "id": "FR",
+   "name": "France",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LF"
+   ],
+   "taKind": "typical",
+   "taFt": 5000,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Paris Charles de Gaulle",
+     "taFt": 5000,
+     "status": "listed_aip",
+     "icao": "LFPG",
+     "notes": "Paris TMA, 2026-11-26 listed."
+    }
+   ],
+   "notes": "A TA is set per TMA and published on the IAC; 5,000 ft is the reference value (the VFR chart shows it only when different).",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/14625283",
+   "edition": "2022 PAC-N text; 2021 mainland edition"
+  },
+  {
+   "id": "DE",
+   "name": "Germany",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "ED",
+    "ET"
+   ],
+   "taKind": "fixed",
+   "taFt": 5000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "From a EUROCONTROL harmonisation document, not an AIP. Verify local exceptions."
+  },
+  {
+   "id": "GR",
+   "name": "Greece",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LG"
+   ],
+   "taKind": "typical",
+   "taFt": 9000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Athens."
+  },
+  {
+   "id": "GL",
+   "name": "Greenland",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "BG"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Nuuk",
+     "taFt": 7000,
+     "status": "reference",
+     "icao": "BGGH"
+    },
+    {
+     "where": "Narsarsuaq",
+     "taFt": 9000,
+     "status": "reference",
+     "icao": "BGBW"
+    }
+   ],
+   "notes": "6,000 to 10,000 ft by aerodrome."
+  },
+  {
+   "id": "HU",
+   "name": "Hungary",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LH"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "edition": "2021 read; 2025-02-20 listed",
+   "recheck": true
+  },
+  {
+   "id": "IS",
+   "name": "Iceland",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "BI"
+   ],
+   "taKind": "fixed",
+   "taFt": 7000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Reykjavik FIR; cited from VATSIM Scandinavia documents."
+  },
+  {
+   "id": "IE",
+   "name": "Ireland",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EI"
+   ],
+   "taKind": "typical",
+   "taFt": 5000,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Dublin",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EIDW"
+    },
+    {
+     "where": "Donegal",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EIDL"
+    },
+    {
+     "where": "Galway",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EICM"
+    },
+    {
+     "where": "Sligo",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EISG"
+    },
+    {
+     "where": "Waterford",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EIWF"
+    }
+   ],
+   "notes": "Published per ATC aerodrome.",
+   "sourceUrl": "https://www.airnav.ie/getattachment/5fe173bf-4146-43e5-9f44-9554e3f0de76/EI_ENR_1_7_EN-(1).pdf?lang=en-IE",
+   "edition": "2024-05-16"
+  },
+  {
+   "id": "IT",
+   "name": "Italy",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LI"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Rome Fiumicino",
+     "taFt": 6000,
+     "status": "reference",
+     "icao": "LIRF"
+    }
+   ],
+   "notes": "Per aerodrome."
+  },
+  {
+   "id": "XK",
+   "name": "Kosovo",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "BK"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "see_chart",
+   "notes": "The only figure found (13,000 ft) comes from a proprietary chart product and is not used."
+  },
+  {
+   "id": "LV",
+   "name": "Latvia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EV"
+   ],
+   "taKind": "fixed",
+   "taFt": 5000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "sourceUrl": "https://ais.lgs.lv/aixm_eaip/2021-09-09-AIRAC/html/eAIP/EV-ENR-1.7-en-GB.html",
+   "edition": "2021-09-09",
+   "recheck": true
+  },
+  {
+   "id": "LT",
+   "name": "Lithuania",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EY"
+   ],
+   "taKind": "fixed",
+   "taFt": 5000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "sourceUrl": "https://www.ans.lt/a1/aip/04_29Oct2026/2026-10-29-000000/html/eAIP/EY-ENR-1.7-en-US.html",
+   "edition": "2026-10-29"
+  },
+  {
+   "id": "LU",
+   "name": "Luxembourg",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EL"
+   ],
+   "taKind": "typical",
+   "taFt": 5000,
+   "scope": "per_tma_or_ad",
+   "status": "reference"
+  },
+  {
+   "id": "MT",
+   "name": "Malta",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LM"
+   ],
+   "taKind": "typical",
+   "taFt": 5000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Luqa."
+  },
+  {
+   "id": "MD",
+   "name": "Moldova",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LU"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "MC",
+   "name": "Monaco",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LN"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "ME",
+   "name": "Montenegro",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LY"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "Shared SMATSA AIP with Serbia. Podgorica and Tivat pages listed but not read; Serbia is confirmed.",
+   "sourceUrl": "https://smatsa.rs/upload/aip/published/26-Nov-2026-A/2026-11-26-AIRAC/html/eAIP/LY-AD-2.LYPG-en-GB.html",
+   "edition": "2026-11-26"
+  },
+  {
+   "id": "NL",
+   "name": "Netherlands",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EH"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "3,000 ft for IFR and 3,500 ft for VFR, whole Amsterdam FIR.",
+   "edition": "2026-04 eAIP"
+  },
+  {
+   "id": "MK",
+   "name": "North Macedonia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LW"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Skopje FIR."
+  },
+  {
+   "id": "NO",
+   "name": "Norway",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EN"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "exceptions": [
+    {
+     "where": "Kirkenes and offshore QNH areas",
+     "taFt": 7000,
+     "status": "listed_aip",
+     "icao": "ENKR"
+    }
+   ],
+   "edition": "2026-11-26"
+  },
+  {
+   "id": "PL",
+   "name": "Poland",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EP"
+   ],
+   "taKind": "fixed",
+   "taFt": 6500,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "FIR EPWW 6,500 ft QNH, from the official Polish legal text (Dz.U. 2024 poz. 88), not the AIP page.",
+   "sourceUrl": "https://eli.gov.pl/api/acts/DU/2024/88/text/I/D20240088.pdf"
+  },
+  {
+   "id": "PT",
+   "name": "Portugal",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LP"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Lisbon",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPPT"
+    },
+    {
+     "where": "Porto",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPPR"
+    },
+    {
+     "where": "Faro",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPFR"
+    },
+    {
+     "where": "Cascais",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPCS"
+    },
+    {
+     "where": "Beja",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPBJ"
+    },
+    {
+     "where": "Evora",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPEV"
+    },
+    {
+     "where": "Santa Maria",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "LPAZ"
+    },
+    {
+     "where": "Madeira",
+     "taFt": 5000,
+     "status": "reference",
+     "icao": "LPMA"
+    },
+    {
+     "where": "Porto Santo",
+     "taFt": 5000,
+     "status": "reference",
+     "icao": "LPPS"
+    },
+    {
+     "where": "Ponta Delgada",
+     "taFt": 6000,
+     "status": "reference",
+     "icao": "LPPD"
+    },
+    {
+     "where": "Vila Real",
+     "taFt": 8000,
+     "status": "reference",
+     "icao": "LPVR"
+    },
+    {
+     "where": "Braganca",
+     "taFt": 8000,
+     "status": "reference",
+     "icao": "LPBG"
+    }
+   ],
+   "notes": "Per aerodrome; NAV Portugal portal is gated."
+  },
+  {
+   "id": "RO",
+   "name": "Romania",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LR"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "No national value; published per aerodrome in AD 2.17.",
+   "sourceUrl": "https://www.aisro.ro/aip/2026-10-29/DOCS/AIP/ENR/ENR1/LR_ENR_1_7_en.pdf",
+   "edition": "2026-10-29"
+  },
+  {
+   "id": "RS",
+   "name": "Serbia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LY"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "10,000 ft AMSL (3,050 m) on the Belgrade, Kraljevo, Nis, Kostolac, Zrenjanin and Sremska Mitrovica pages read.",
+   "sourceUrl": "https://smatsa.rs/upload/aip/published/13-Jun-2025-NA/2025-06-13/graphics/eAIP/6530078_LY_AD_2_LYBT_2-24-12-9_en.pdf",
+   "edition": "2024-2026 SMATSA pages"
+  },
+  {
+   "id": "SK",
+   "name": "Slovakia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LZ"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "sourceUrl": "https://aim.lps.sk/web/eAIP_SR/AIP_SR_EFF_26NOV2026_amdt/pdf/aip/LZ_ENR_1_7_en.pdf",
+   "edition": "2026-11-26"
+  },
+  {
+   "id": "SI",
+   "name": "Slovenia",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LJ"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "ES",
+   "name": "Spain",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LE",
+    "GC"
+   ],
+   "taKind": "default",
+   "taFt": 6000,
+   "scope": "default_with_exceptions",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Andorra-La Seu d'Urgell",
+     "taFt": 8000,
+     "status": "confirmed_aip",
+     "icao": "LESU"
+    },
+    {
+     "where": "Madrid-Barajas",
+     "taFt": 13000,
+     "status": "confirmed_aip",
+     "icao": "LEMD"
+    },
+    {
+     "where": "Getafe",
+     "taFt": 13000,
+     "status": "confirmed_aip",
+     "icao": "LEGT"
+    },
+    {
+     "where": "Cuatro Vientos",
+     "taFt": 13000,
+     "status": "confirmed_aip",
+     "icao": "LECU"
+    },
+    {
+     "where": "Torrejon",
+     "taFt": 13000,
+     "status": "confirmed_aip",
+     "icao": "LETO"
+    },
+    {
+     "where": "Malaga",
+     "taFt": 13000,
+     "status": "confirmed_aip",
+     "icao": "LEMG"
+    },
+    {
+     "where": "Granada-Jaen (LEGR)",
+     "taFt": 13000,
+     "status": "listed_aip",
+     "icao": "LEGR",
+     "notes": "Read as 7,000 ft in AMDT 2026/403; 13,000 ft credited to a later amendment."
+    }
+   ],
+   "notes": "6,000 ft general. ENR 1.7 AMDT 2026/403 reads Granada at 7,000 ft; a later amendment (413/26) is credited with 13,000 ft. Verify.",
+   "sourceUrl": "https://aip.enaire.es/AIP/contenido_AMDT/LE_Amdt_2026_403_ENR_1_7_en.pdf",
+   "edition": "AMDT 2026/403"
+  },
+  {
+   "id": "SE",
+   "name": "Sweden",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "ES"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Generally the higher of 5,000 ft or 3,000 ft AGL."
+  },
+  {
+   "id": "CH",
+   "name": "Switzerland",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LS"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Zurich",
+     "taFt": 7000,
+     "status": "reference",
+     "icao": "LSZH"
+    }
+   ]
+  },
+  {
+   "id": "TR",
+   "name": "Turkiye",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "LT"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Kars",
+     "taFt": 12000,
+     "status": "confirmed_aip",
+     "icao": "LTCF"
+    },
+    {
+     "where": "Zafer",
+     "taFt": 10000,
+     "status": "confirmed_aip",
+     "icao": "LTBZ"
+    },
+    {
+     "where": "Gazipasa",
+     "taFt": 15000,
+     "status": "confirmed_aip",
+     "icao": "LTFG"
+    },
+    {
+     "where": "Dalaman",
+     "taFt": 12000,
+     "status": "confirmed_aip",
+     "icao": "LTBS"
+    },
+    {
+     "where": "Istanbul",
+     "taFt": 12000,
+     "status": "listed_aip",
+     "icao": "LTFM",
+     "notes": "Credited to AD 2 LTFM (2026-06-11); page not read."
+    }
+   ],
+   "notes": "Per aerodrome, 10,000 to 15,000 ft.",
+   "sourceUrl": "https://dhmi.gov.tr/AIPDocuments/LT_AD_2_LTCF_en.pdf"
+  },
+  {
+   "id": "UA",
+   "name": "Ukraine",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "UK"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "uniform_fir",
+   "status": "see_chart",
+   "notes": "The only figure found (10,000 ft) comes from a proprietary chart product and is not used."
+  },
+  {
+   "id": "GB",
+   "name": "United Kingdom",
+   "region": "Europe",
+   "icaoPrefixes": [
+    "EG"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "London Heathrow",
+     "taFt": 6000,
+     "status": "reference",
+     "icao": "EGLL"
+    }
+   ],
+   "notes": "3,000 ft outside controlled airspace; 4,000 to 6,000 ft in TMAs."
+  },
+  {
+   "id": "AF",
+   "name": "Afghanistan",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OA"
+   ],
+   "taKind": "typical",
+   "taFt": 14000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Kabul."
+  },
+  {
+   "id": "BH",
+   "name": "Bahrain",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OB"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "tlFl": 150,
+   "sourceUrl": "https://aim.mtt.gov.bh/eAIP/2023-10-05-AIRAC/html/eAIP/OB-ENR-1.7-en-BH.html",
+   "edition": "2023-10-05",
+   "recheck": true
+  },
+  {
+   "id": "IR",
+   "name": "Iran",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OI"
+   ],
+   "taKind": "typical",
+   "taFt": 9000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Tehran TMA; not necessarily nationwide."
+  },
+  {
+   "id": "IQ",
+   "name": "Iraq",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OR"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "reference",
+   "notes": "Transition level FL160 (FL170 below 980 hPa); TA not stated."
+  },
+  {
+   "id": "IL",
+   "name": "Israel",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "LL"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "tlFl": 200,
+   "notes": "Only a virtual-ATC wiki was found: 18,000 ft over the sea and 35,000 ft over land. A listing also cites a regional-QNH rule below FL330. The official LL-ENR-1.7 page was not read.",
+   "sourceUrl": "https://e-aip.azurefd.net/2026-08-06-AIRAC/html/eAIP/LL-ENR-1.7-en-GB.html",
+   "recheck": true
+  },
+  {
+   "id": "JO",
+   "name": "Jordan",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OJ"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Current AIP is not indexed; the 2007 ENR 1.7 does not show the value."
+  },
+  {
+   "id": "KW",
+   "name": "Kuwait",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OK"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Full AIP PDF not read."
+  },
+  {
+   "id": "LB",
+   "name": "Lebanon",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OL"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "OM",
+   "name": "Oman",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OO"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "tlFl": 150,
+   "sourceUrl": "https://aim.caa.gov.om/eAIP_AMDT_02-25/final/2025-05-15-Non-AIRAC/html/eAIP/ENR-1.7-en-GB.html",
+   "edition": "2025-05-15",
+   "recheck": true
+  },
+  {
+   "id": "QA",
+   "name": "Qatar",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OT"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "tlFl": 150,
+   "sourceUrl": "https://aim.gov.qa/AIP/11-JUN-2026/AIP-29/2026-08-06-000000/pdf/QA-ENR-1.7.pdf",
+   "edition": "2026-08-06",
+   "recheck": true
+  },
+  {
+   "id": "SA",
+   "name": "Saudi Arabia",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OE"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "tlFl": 150,
+   "sourceUrl": "https://aimss.sans.com.sa/assets/FileManagerFiles/AIRAC%20AIP%20AMDT%2004_26_2026_04_16/eAIP/ENR%201.7-en-GB.html",
+   "edition": "2026-04-16"
+  },
+  {
+   "id": "SY",
+   "name": "Syria",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OS"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Damascus FIR."
+  },
+  {
+   "id": "AE",
+   "name": "United Arab Emirates",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OM"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "GCAA portal is gated."
+  },
+  {
+   "id": "YE",
+   "name": "Yemen",
+   "region": "Middle East",
+   "icaoPrefixes": [
+    "OY"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "BD",
+   "name": "Bangladesh",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VG"
+   ],
+   "taKind": "fixed",
+   "taFt": 6000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "BT",
+   "name": "Bhutan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VQ"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "tlFl": 200,
+   "notes": "Paro. Flight levels are not authorised below 18,000 ft.",
+   "sourceUrl": "https://www.doat.gov.bt/aipp/wp-content/uploads/2018/11/ENR1_7-Altimeter-Setting-Procedure.pdf?ver=1793762964",
+   "edition": "2018 (2nd edition)",
+   "recheck": true
+  },
+  {
+   "id": "BN",
+   "name": "Brunei",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "WB"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "Stated in the Singapore AIP as common for Brunei, Malaysia and Singapore, except 10 NM around Mount Kinabalu.",
+   "edition": "2026-03 Singapore AIP"
+  },
+  {
+   "id": "CN",
+   "name": "China (mainland)",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "Z"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Metric; typically 3,000 m (about 9,850 ft), varies by aerodrome."
+  },
+  {
+   "id": "GE",
+   "name": "Georgia",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UG"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Tbilisi",
+     "taFt": 11000,
+     "status": "reference",
+     "icao": "UGTB"
+    },
+    {
+     "where": "Kutaisi",
+     "taFt": 7000,
+     "status": "reference",
+     "icao": "UGKO"
+    },
+    {
+     "where": "Batumi",
+     "taFt": 7000,
+     "status": "reference",
+     "icao": "UGSB"
+    }
+   ]
+  },
+  {
+   "id": "HK",
+   "name": "Hong Kong",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VH"
+   ],
+   "taKind": "fixed",
+   "taFt": 9000,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "tlFl": 110,
+   "edition": "2026 ENR 1.7 and VHHH charts"
+  },
+  {
+   "id": "IN",
+   "name": "India",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VA",
+    "VE",
+    "VI",
+    "VO"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "minTaFt": 4000,
+   "notes": "No national value; a TA is set per aerodrome, never below 4,000 ft.",
+   "sourceUrl": "https://aim-india.aai.aero.in/eAIP_Archive/11-10-2018/eAIP/IN-ENR%201.7-en-GB.html",
+   "edition": "2018 archive",
+   "recheck": true
+  },
+  {
+   "id": "ID",
+   "name": "Indonesia",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "WI",
+    "WA"
+   ],
+   "taKind": "typical",
+   "taFt": 11000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Verify national applicability."
+  },
+  {
+   "id": "JP",
+   "name": "Japan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "RJ",
+    "RO"
+   ],
+   "taKind": "fixed",
+   "taFt": 14000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "AIS Japan portal is gated."
+  },
+  {
+   "id": "KZ",
+   "name": "Kazakhstan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UA"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "MY",
+   "name": "Malaysia",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "WM",
+    "WB"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "Stated in the Singapore AIP as common for Brunei, Malaysia and Singapore, except 10 NM around Mount Kinabalu. CAAM's own page was not read.",
+   "edition": "2026-03 Singapore AIP"
+  },
+  {
+   "id": "MV",
+   "name": "Maldives",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VR"
+   ],
+   "taKind": "typical",
+   "taFt": 11000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Male."
+  },
+  {
+   "id": "MM",
+   "name": "Myanmar",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VY"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "minTaFt": 3000,
+   "notes": "At least 3,000 ft above the aerodrome, rounded up to the next 1,000 ft; fixed values are tabulated in ENR 1.7-4 (6,000 to 13,000 ft listed).",
+   "sourceUrl": "https://www.ais.gov.mm/eAIP/2018-03-01-AIRAC/pdf/ENR-1.7.pdf",
+   "edition": "2016-2018",
+   "recheck": true
+  },
+  {
+   "id": "NP",
+   "name": "Nepal",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VN"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "uniform_fir",
+   "status": "see_chart",
+   "tlFl": 150,
+   "notes": "Listed as 13,500 ft, but the only 13,500 ft found is a TMA ceiling, not a TA. Left unset until the page is read."
+  },
+  {
+   "id": "PH",
+   "name": "Philippines",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "RP"
+   ],
+   "taKind": "typical",
+   "taFt": 11000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Manila chart (2024); CAAP page not read."
+  },
+  {
+   "id": "SG",
+   "name": "Singapore",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "WS"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "tlFl": 130,
+   "sourceUrl": "https://aim-sg.caas.gov.sg/aim-content/uploads/aip/31-MAR-2026/AIP/2026-03-19-000000/html/eAIP/SG-ENR-1.7-en-GB.html",
+   "edition": "2026-03"
+  },
+  {
+   "id": "KR",
+   "name": "South Korea",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "RK"
+   ],
+   "taKind": "fixed",
+   "taFt": 14000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "tlFl": 140,
+   "sourceUrl": "https://aim.koca.go.kr/eaipPub/Package/2022-02-10/html/eAIP/KR-ENR-1.7-en-GB.html",
+   "edition": "2022-02-10",
+   "recheck": true
+  },
+  {
+   "id": "LK",
+   "name": "Sri Lanka",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VC"
+   ],
+   "taKind": "typical",
+   "taFt": 11000,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Anuradhapura (VCCA) and Colombo (VCBI) pages list 11,000 ft.",
+   "sourceUrl": "https://www.airport.lk/aasl/AIS/AMDT%20WEB/AIP%20FROM%2011%20MAR%202025/htm/124.htm",
+   "edition": "2024-2025"
+  },
+  {
+   "id": "TW",
+   "name": "Taiwan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "RC"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "tlFl": 130,
+   "sourceUrl": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2003-24_2024_05_16/documents/PDF/RC-ENR%201.7.pdf",
+   "edition": "2024-05-16",
+   "recheck": true
+  },
+  {
+   "id": "TH",
+   "name": "Thailand",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VT"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "tlFl": 130,
+   "sourceUrl": "https://aip.caat.or.th/2022-04-21-AIRAC/html/eAIP/VT-ENR-1.7-en-GB.html",
+   "edition": "2022-04-21",
+   "recheck": true
+  },
+  {
+   "id": "UZ",
+   "name": "Uzbekistan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UTT",
+    "UTS",
+    "UTF"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "VN",
+   "name": "Vietnam",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VV"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Published per aerodrome on the instrument approach charts.",
+   "sourceUrl": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/Related%20Links/2023-01-AMDT/html/eAIP/ENR-1.7-en-GB.html",
+   "edition": "2023-01",
+   "recheck": true
+  },
+  {
+   "id": "AM",
+   "name": "Armenia",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UD"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "AZ",
+   "name": "Azerbaijan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UB"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "KH",
+   "name": "Cambodia",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VD"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "KG",
+   "name": "Kyrgyzstan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UC"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "LA",
+   "name": "Laos",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "VL"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "PK",
+   "name": "Pakistan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "OP"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "TJ",
+   "name": "Tajikistan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UTD"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "TM",
+   "name": "Turkmenistan",
+   "region": "Asia",
+   "icaoPrefixes": [
+    "UTA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "DZ",
+   "name": "Algeria",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "DA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "exceptions": [
+    {
+     "where": "Algiers, 1,200 m",
+     "taFt": 3937,
+     "status": "listed_aip",
+     "icao": "DAAG"
+    },
+    {
+     "where": "Ghardaia, 1,380 m",
+     "taFt": 4528,
+     "status": "listed_aip",
+     "icao": "DAUG"
+    }
+   ],
+   "notes": "Metric, per aerodrome.",
+   "sourceUrl": "https://www.sia-enna.dz/PDF/AIP/AD/AD2/DAAG/IAC2.pdf",
+   "edition": "2026-02-19"
+  },
+  {
+   "id": "AO",
+   "name": "Angola",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "FN"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Huambo",
+     "taFt": 3000,
+     "status": "reference",
+     "icao": "FNHU"
+    },
+    {
+     "where": "Saurimo",
+     "taFt": 6600,
+     "status": "reference",
+     "icao": "FNSO"
+    }
+   ]
+  },
+  {
+   "id": "CV",
+   "name": "Cabo Verde",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "GV"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "minTaFt": 1500,
+   "notes": "At least 1,500 ft above the aerodrome; published in AD 2.17 and on the charts.",
+   "sourceUrl": "https://eaip.asa.cv/2024-02-22-AIRAC/pdf/GV-aip-en-GB.pdf",
+   "edition": "2022-2024"
+  },
+  {
+   "id": "CM",
+   "name": "Cameroon",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "FK"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Maroua-Salak",
+     "taFt": 4500,
+     "status": "reference",
+     "icao": "FKKL"
+    }
+   ]
+  },
+  {
+   "id": "EG",
+   "name": "Egypt",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HE"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Cairo",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "HECA"
+    },
+    {
+     "where": "Sharm El Sheikh",
+     "taFt": 9500,
+     "status": "reference",
+     "icao": "HESH"
+    }
+   ],
+   "notes": "Older AIP extracts."
+  },
+  {
+   "id": "ET",
+   "name": "Ethiopia",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "minTaFt": 1500,
+   "exceptions": [
+    {
+     "where": "Addis Ababa",
+     "taFt": 14000,
+     "status": "reference",
+     "icao": "HAAB"
+    }
+   ],
+   "notes": "At least 1,500 ft AGL."
+  },
+  {
+   "id": "GN",
+   "name": "Guinea",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "GU"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "elevation_formula",
+   "status": "reference",
+   "formula": {
+    "type": "elevation_formula",
+    "offsetFt": 3000,
+    "roundUpToFt": null,
+    "appliesTo": "uncontrolled aerodromes"
+   }
+  },
+  {
+   "id": "KE",
+   "name": "Kenya",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HK"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "exceptions": [
+    {
+     "where": "Malindi",
+     "taFt": 5000,
+     "status": "listed_aip",
+     "icao": "HKML"
+    }
+   ],
+   "notes": "Per aerodrome in AD 2.",
+   "edition": "2024-10-03"
+  },
+  {
+   "id": "MW",
+   "name": "Malawi",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "FW"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "elevation_formula",
+   "status": "reference",
+   "formula": {
+    "type": "elevation_formula",
+    "offsetFt": 3000,
+    "roundUpToFt": null,
+    "appliesTo": "aerodromes"
+   }
+  },
+  {
+   "id": "MU",
+   "name": "Mauritius",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "FI"
+   ],
+   "taKind": "fixed",
+   "taFt": 4000,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Sir Seewoosagur Ramgoolam (FIMP). Transition level FL060 at QNH 980 hPa or more, FL070 at 945 to 979.9 hPa.",
+   "sourceUrl": "https://civil-aviation.govmu.org/eAIP/eAIPMauritius/final/2026-07-23-Extended/html/eAIP/ENR-1.7-en-GB.html",
+   "edition": "2026-07-23"
+  },
+  {
+   "id": "MA",
+   "name": "Morocco",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "GM"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Casablanca",
+     "taFt": 4000,
+     "status": "reference",
+     "icao": "GMMN"
+    }
+   ]
+  },
+  {
+   "id": "RW",
+   "name": "Rwanda",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HR"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Individual aerodrome values."
+  },
+  {
+   "id": "SL",
+   "name": "Sierra Leone",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "GF"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "elevation_formula",
+   "status": "reference",
+   "formula": {
+    "type": "elevation_formula",
+    "offsetFt": 3000,
+    "roundUpToFt": null,
+    "appliesTo": "uncontrolled aerodromes"
+   }
+  },
+  {
+   "id": "SO",
+   "name": "Somalia",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HC"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "elevation_formula",
+   "status": "listed_aip",
+   "formula": {
+    "type": "elevation_formula",
+    "offsetFt": 3000,
+    "roundUpToFt": 1000,
+    "appliesTo": "all other aerodromes in Somalia"
+   },
+   "notes": "3,000 ft above aerodrome elevation, rounded up to the next 1,000 ft; never less than 450 m above an aerodrome.",
+   "sourceUrl": "https://aip.scaa.gov.so/eAIP/HC-ENR-1.7-en-GB.html"
+  },
+  {
+   "id": "ZA",
+   "name": "South Africa",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "FA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "confirmed_aip",
+   "exceptions": [
+    {
+     "where": "Alexander Bay",
+     "taFt": 6000,
+     "status": "confirmed_aip",
+     "icao": "FAAB"
+    },
+    {
+     "where": "Bhisho",
+     "taFt": 7000,
+     "status": "confirmed_aip",
+     "icao": "FABE"
+    },
+    {
+     "where": "Bram Fischer (Bloemfontein)",
+     "taFt": 8000,
+     "status": "confirmed_aip",
+     "icao": "FABL"
+    },
+    {
+     "where": "Cape Town",
+     "taFt": 7500,
+     "status": "confirmed_aip",
+     "icao": "FACT"
+    },
+    {
+     "where": "East London",
+     "taFt": 7000,
+     "status": "confirmed_aip",
+     "icao": "FAEL"
+    },
+    {
+     "where": "George",
+     "taFt": 8000,
+     "status": "confirmed_aip",
+     "icao": "FAGG"
+    },
+    {
+     "where": "George Dick Montshioa",
+     "taFt": 7000,
+     "status": "confirmed_aip",
+     "icao": "FAMM"
+    },
+    {
+     "where": "Giyani",
+     "taFt": 5500,
+     "status": "confirmed_aip",
+     "icao": "FAGY"
+    },
+    {
+     "where": "Rand",
+     "taFt": 8000,
+     "status": "confirmed_aip",
+     "icao": "FAGM"
+    },
+    {
+     "where": "OR Tambo",
+     "taFt": 8000,
+     "status": "listed_aip",
+     "icao": "FAOR"
+    },
+    {
+     "where": "Lanseria",
+     "taFt": 8000,
+     "status": "listed_aip",
+     "icao": "FALA"
+    },
+    {
+     "where": "King Shaka (Durban)",
+     "taFt": 5500,
+     "status": "listed_aip",
+     "icao": "FALE"
+    }
+   ],
+   "notes": "Per aerodrome, 3,500 to 9,500 ft. Within 25 NM of a listed aerodrome its value applies; beyond that in VMC the TA is 2,000 ft above ground.",
+   "edition": "2022",
+   "recheck": true
+  },
+  {
+   "id": "SS",
+   "name": "South Sudan",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HJ"
+   ],
+   "taKind": "default",
+   "taFt": 6000,
+   "scope": "default_with_exceptions",
+   "status": "reference",
+   "notes": "Unless otherwise stated."
+  },
+  {
+   "id": "UG",
+   "name": "Uganda",
+   "region": "Africa",
+   "icaoPrefixes": [
+    "HU"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "elevation_formula",
+   "status": "reference",
+   "formula": {
+    "type": "elevation_formula",
+    "offsetFt": 3000,
+    "roundUpToFt": null,
+    "appliesTo": "aerodromes other than Entebbe"
+   },
+   "exceptions": [
+    {
+     "where": "Entebbe",
+     "taFt": 12000,
+     "status": "reference",
+     "icao": "HUEN"
+    }
+   ],
+   "notes": "12,000 ft at Entebbe; 3,000 ft above elevation, rounded up, at other aerodromes."
+  },
+  {
+   "id": "AR",
+   "name": "Argentina",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference"
+  },
+  {
+   "id": "BS",
+   "name": "Bahamas",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "MY"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "Nassau, US system; the Bahamas AIP page was not read."
+  },
+  {
+   "id": "BO",
+   "name": "Bolivia",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SL"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "La Paz El Alto",
+     "taFt": 18000,
+     "status": "reference",
+     "icao": "SLLP"
+    },
+    {
+     "where": "Palos Blancos",
+     "taFt": 5000,
+     "status": "reference",
+     "icao": "SLPB"
+    }
+   ]
+  },
+  {
+   "id": "BR",
+   "name": "Brazil",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SB",
+    "SD",
+    "SI",
+    "SJ",
+    "SN",
+    "SS",
+    "SW"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Harmonisation to 10,000 ft is under way; check the chart."
+  },
+  {
+   "id": "CA",
+   "name": "Canada",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "CY",
+    "CZ"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip"
+  },
+  {
+   "id": "CL",
+   "name": "Chile",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SC"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Some charts say by ATC."
+  },
+  {
+   "id": "CO",
+   "name": "Colombia",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SK"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "For example Medellin."
+  },
+  {
+   "id": "CU",
+   "name": "Cuba",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "MU"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "exceptions": [
+    {
+     "where": "Havana",
+     "taFt": 3000,
+     "status": "reference",
+     "icao": "MUHA"
+    },
+    {
+     "where": "Cayo Coco",
+     "taFt": 3000,
+     "status": "reference",
+     "icao": "MUCC"
+    },
+    {
+     "where": "Santiago de Cuba",
+     "taFt": 6000,
+     "status": "reference",
+     "icao": "MUCU"
+    }
+   ]
+  },
+  {
+   "id": "DO",
+   "name": "Dominican Republic",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "MD"
+   ],
+   "taKind": "fixed",
+   "taFt": 17000,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Santo Domingo FIR; Punta Cana (MDPC) AD 2.17 also lists 17,000 ft.",
+   "sourceUrl": "https://aip.sna.gob.do/Datos/AMDT_AIRAC/AMDT_AIRAC_10-26/AMDT_AIRAC_10-26.pdf",
+   "edition": "2026-11-26"
+  },
+  {
+   "id": "EC",
+   "name": "Ecuador",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SE"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference"
+  },
+  {
+   "id": "GF",
+   "name": "French Guiana",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SO"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Cayenne TMA.",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/FR-AD-2.SOCA-fr-FR.html",
+   "edition": "2026-10-01"
+  },
+  {
+   "id": "GY",
+   "name": "Guyana",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SY"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Georgetown (SYCJ)."
+  },
+  {
+   "id": "JM",
+   "name": "Jamaica",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "MK"
+   ],
+   "taKind": "fixed",
+   "taFt": 17000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Kingston (MKJP)."
+  },
+  {
+   "id": "MX",
+   "name": "Mexico",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "MM"
+   ],
+   "taKind": "fixed",
+   "taFt": 18500,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "notes": "From a regulatory filing; the live AIP check is pending. 20,000 ft is mentioned for high-terrain FIRs."
+  },
+  {
+   "id": "PY",
+   "name": "Paraguay",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SG"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "PE",
+   "name": "Peru",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SP"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference"
+  },
+  {
+   "id": "PR",
+   "name": "Puerto Rico",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "TJ"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "US system."
+  },
+  {
+   "id": "SR",
+   "name": "Suriname",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SM"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "per_tma_or_ad",
+   "status": "reference",
+   "notes": "Paramaribo (SMJP)."
+  },
+  {
+   "id": "US",
+   "name": "United States",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "K",
+    "PA",
+    "PH"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip"
+  },
+  {
+   "id": "UY",
+   "name": "Uruguay",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SU"
+   ],
+   "taKind": "fixed",
+   "taFt": 3000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "VE",
+   "name": "Venezuela",
+   "region": "Americas",
+   "icaoPrefixes": [
+    "SV"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "per_tma_or_ad",
+   "status": "reference"
+  },
+  {
+   "id": "AS",
+   "name": "American Samoa",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NSTU"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "US system."
+  },
+  {
+   "id": "AU",
+   "name": "Australia",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "Y"
+   ],
+   "taKind": "fixed",
+   "taFt": 10000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "AIP ENR 1.7; the Airservices page was not read."
+  },
+  {
+   "id": "CK",
+   "name": "Cook Islands",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NC"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "sourceUrl": "https://www.transport.gov.ck/wp-content/uploads/2024/06/aip_cookislands_master_13jun24_bkmk.pdf",
+   "edition": "2018 read; 2024-06-13 listed"
+  },
+  {
+   "id": "FJ",
+   "name": "Fiji",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NF"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "tlFl": 130,
+   "notes": "Nadi FIR."
+  },
+  {
+   "id": "PF",
+   "name": "French Polynesia",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NT"
+   ],
+   "taKind": "fixed",
+   "taFt": 9000,
+   "scope": "per_tma_or_ad",
+   "status": "listed_aip",
+   "notes": "Tahiti TMA (NTAA). The AIP page was not readable here, so treat as unverified.",
+   "edition": "2026-10-29"
+  },
+  {
+   "id": "GU",
+   "name": "Guam",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "PG"
+   ],
+   "taKind": "fixed",
+   "taFt": 18000,
+   "scope": "uniform_fir",
+   "status": "listed_aip",
+   "notes": "US system."
+  },
+  {
+   "id": "NC",
+   "name": "New Caledonia",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NW"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "confirmed_aip",
+   "notes": "New Caledonia QNH area.",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/documents/download/f/d/535903",
+   "edition": "SIA AIC 07/18",
+   "recheck": true
+  },
+  {
+   "id": "NZ",
+   "name": "New Zealand",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NZ"
+   ],
+   "taKind": "fixed",
+   "taFt": 13000,
+   "scope": "uniform_fir",
+   "status": "listed_aip"
+  },
+  {
+   "id": "PG",
+   "name": "Papua New Guinea",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "AY"
+   ],
+   "taKind": "fixed",
+   "taFt": 20000,
+   "scope": "uniform_fir",
+   "status": "reference",
+   "tlFl": 210
+  },
+  {
+   "id": "SB",
+   "name": "Solomon Islands",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "AG"
+   ],
+   "taKind": "fixed",
+   "taFt": 11000,
+   "scope": "uniform_fir",
+   "status": "reference"
+  },
+  {
+   "id": "KI",
+   "name": "Kiribati",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NG"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "MH",
+   "name": "Marshall Islands",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "PK"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "FM",
+   "name": "Micronesia",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "PT"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "NR",
+   "name": "Nauru",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "AN"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "PW",
+   "name": "Palau",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "PTRO"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "WS",
+   "name": "Samoa",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NSFA"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "TO",
+   "name": "Tonga",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NFTF"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "TV",
+   "name": "Tuvalu",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NGFU"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  },
+  {
+   "id": "VU",
+   "name": "Vanuatu",
+   "region": "Oceania",
+   "icaoPrefixes": [
+    "NV"
+   ],
+   "taKind": "none",
+   "taFt": null,
+   "scope": "pending",
+   "status": "see_chart"
+  }
+ ]
+}
