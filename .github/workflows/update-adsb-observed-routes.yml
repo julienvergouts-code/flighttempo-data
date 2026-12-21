@@ -96,14 +96,10 @@ jobs:
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           python pipeline/adsb_observed_routes.py $ARGS
-      - name: Publish the state and regional packs to the release (before the index is committed)
+      - name: Refuse to publish a shrinking state
         if: steps.learn.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          AFTER=$(sha256sum routes/observed/observed_routes.json.gz | cut -d' ' -f1)
-          if [ "$AFTER" = "$(cat "$RUNNER_TEMP/state.before")" ]; then echo "State unchanged; nothing to upload."; exit 0; fi
           python3 - <<'PY'
           import json, subprocess
           new = json.load(open("routes/observed/index.json"))
@@ -112,10 +108,6 @@ jobs:
               assert new[k] >= old[k], f"{k} shrank {old[k]} -> {new[k]}; refusing to overwrite the release"
           print("counts did not shrink:", old["flightsCounted"], "->", new["flightsCounted"], "flights")
           PY
-          mkdir -p "$RUNNER_TEMP/assets"
-          cp routes/observed/observed_routes.json.gz "$RUNNER_TEMP/assets/"
-          for f in routes/observed/regions/*.json.gz; do cp "$f" "$RUNNER_TEMP/assets/region_$(basename "$f")"; done
-          gh release upload adsb-observed-routes-latest "$RUNNER_TEMP"/assets/* --clobber
       - name: Register layer
         run: python scripts/register_adsb_observed_manifest.py
       - name: Re-apply cycle and rights gate
@@ -130,9 +122,10 @@ jobs:
           if git diff --cached --quiet; then echo "No changes."; else
             git commit -m "chore(navdata): update ADS-B observed routes [skip ci]"
             mkdir -p "$RUNNER_TEMP/observed" && cp -r routes/observed/. "$RUNNER_TEMP/observed/"
+            pushed=0
             for attempt in 1 2 3; do
               git fetch -q origin main
-              if git rebase origin/main; then git push origin HEAD:main && break
+              if git rebase origin/main; then git push origin HEAD:main && { pushed=1; break; }
               else
                 # the shared manifest changed underneath us: keep our route files, re-register on the new main
                 git rebase --abort; git reset -q --hard origin/main
@@ -143,7 +136,20 @@ jobs:
                 git commit -q -m "chore(navdata): update ADS-B observed routes [skip ci]" || break
               fi
             done
+            if [ "$pushed" != 1 ]; then echo "::error::index was not pushed after 3 attempts; release not updated"; exit 1; fi
           fi
+      - name: Publish the state and regional packs to the release (only after the index commit)
+        if: steps.learn.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          AFTER=$(sha256sum routes/observed/observed_routes.json.gz | cut -d' ' -f1)
+          if [ "$AFTER" = "$(cat "$RUNNER_TEMP/state.before")" ]; then echo "State unchanged; nothing to upload."; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/assets"
+          cp routes/observed/observed_routes.json.gz "$RUNNER_TEMP/assets/"
+          for f in routes/observed/regions/*.json.gz; do cp "$f" "$RUNNER_TEMP/assets/region_$(basename "$f")"; done
+          gh release upload adsb-observed-routes-latest "$RUNNER_TEMP"/assets/* --clobber
       - name: Fail the run if the importer failed (nothing from it was published)
         if: steps.learn.outcome == 'failure'
         run: |

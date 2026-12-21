@@ -64,7 +64,7 @@ def register(index_path: Path = INDEX, manifest_path: Path = MANIFEST, scope_pat
         "flightsCounted": index["flightsCounted"],
         "sizeBytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "packFile": index["file"],
         "packSizeBytes": index["sizeBytes"], "packSha256": index["sha256"],
-        "regionPacks": [{**r, "assetName": asset_name(r["file"])} for r in index.get("regions", [])],
+        "regionPacks": [{**r, "file": asset_name(r["file"]), "assetName": asset_name(r["file"])} for r in index.get("regions", [])],
         "dataLocation": "release adsb-observed-routes-latest (data files are not in git history); the index stays in git",
         "sourceProvider": "ADSB.lol", "sourceUrl": index["sourceUrl"],
         "license": "ODbL 1.0 (attribution and share-alike apply)", "licenseUrl": index["licenseUrl"],
