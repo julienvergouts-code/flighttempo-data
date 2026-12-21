@@ -357,14 +357,14 @@ def build() -> dict:
         "coverageNote": "States and territories not listed (other African and Caribbean states, for example) have no value here: use the chart.",
         "license": "Facts compiled from state AIPs and secondary references; commercial reuse of the compiled table has not been reviewed.",
         "statusCounts": counts,
-        "countries": ROWS,
+        "records": ROWS,
     }
 
 
 def main() -> None:
     data = build()
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{len(data['countries'])} rows written to {OUT.relative_to(ROOT)}: {data['statusCounts']}")
+    print(f"{len(data['records'])} rows written to {OUT.relative_to(ROOT)}: {data['statusCounts']}")
 
 
 if __name__ == "__main__":

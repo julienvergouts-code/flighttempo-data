@@ -1,6 +1,6 @@
 # Transition altitudes (planning table)
 
-`data/transition_altitudes.json` lists the transition altitude (TA) by state or territory,
+`data/transition_altitudes.json` (rows under `records`) lists the transition altitude (TA) by state or territory,
 with per-aerodrome exceptions where it varies. **Planning information only.** The app must
 show every value with "verify on chart"; the approach or terminal chart is the authority.
 

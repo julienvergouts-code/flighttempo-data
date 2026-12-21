@@ -21,7 +21,7 @@ def entry(data_path: Path) -> dict:
         "path": PATH,
         "downloadUrl": RAW_MAIN + PATH,
         "available": True,
-        "recordCount": len(data["countries"]),
+        "recordCount": len(data["records"]),
         "sizeBytes": len(raw),
         "sha256": hashlib.sha256(raw).hexdigest(),
         "format": "JSON, one record per state or territory with per-aerodrome exceptions",

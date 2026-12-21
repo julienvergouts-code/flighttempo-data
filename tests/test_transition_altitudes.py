@@ -21,14 +21,14 @@ class TransitionAltitudeTests(unittest.TestCase):
         self.assertEqual(self.data, json.loads(json.dumps(bta.build())))
 
     def test_every_row_has_a_known_status_kind_and_scope(self):
-        for r in self.data["countries"]:
+        for r in self.data["records"]:
             self.assertIn(r["status"], STATUSES, r["id"])
             self.assertIn(r["taKind"], KINDS, r["id"])
             self.assertIn(r["scope"], SCOPES, r["id"])
             self.assertTrue(r["icaoPrefixes"], r["id"])
 
     def test_a_value_is_present_exactly_when_the_kind_says_so(self):
-        for r in self.data["countries"]:
+        for r in self.data["records"]:
             if r["taKind"] == "none":
                 self.assertIsNone(r["taFt"], r["id"])
             else:
@@ -36,18 +36,18 @@ class TransitionAltitudeTests(unittest.TestCase):
                 self.assertTrue(1000 <= r["taFt"] <= 25000, r["id"])
 
     def test_see_chart_rows_carry_no_value_or_exceptions(self):
-        for r in self.data["countries"]:
+        for r in self.data["records"]:
             if r["status"] == "see_chart":
                 self.assertIsNone(r["taFt"], r["id"])
                 self.assertNotIn("exceptions", r, r["id"])
 
     def test_confirmed_rows_name_their_source(self):
-        for r in self.data["countries"]:
+        for r in self.data["records"]:
             if r["status"] == "confirmed_aip":
                 self.assertTrue(r.get("sourceUrl") or r.get("edition") or r.get("notes"), r["id"])
 
     def test_formula_rows_describe_what_they_apply_to(self):
-        rows = [r for r in self.data["countries"] if r["scope"] == "elevation_formula"]
+        rows = [r for r in self.data["records"] if r["scope"] == "elevation_formula"]
         self.assertTrue(rows)
         for r in rows:
             self.assertEqual(r["formula"]["type"], "elevation_formula")
@@ -56,7 +56,7 @@ class TransitionAltitudeTests(unittest.TestCase):
 
     def test_exception_icao_codes_are_unique_and_valid(self):
         seen = {}
-        for r in self.data["countries"]:
+        for r in self.data["records"]:
             for e in r.get("exceptions", []):
                 self.assertIn(e["status"], STATUSES)
                 if "icao" in e:
@@ -65,13 +65,13 @@ class TransitionAltitudeTests(unittest.TestCase):
                     seen[e["icao"]] = r["id"]
 
     def test_proprietary_chart_values_are_not_ingested(self):
-        by_id = {r["id"]: r for r in self.data["countries"]}
+        by_id = {r["id"]: r for r in self.data["records"]}
         for rid in ("XK", "UA"):
             self.assertEqual(by_id[rid]["status"], "see_chart")
             self.assertIsNone(by_id[rid]["taFt"])
 
     def test_disputed_rows_are_flagged_not_hidden(self):
-        by_id = {r["id"]: r for r in self.data["countries"]}
+        by_id = {r["id"]: r for r in self.data["records"]}
         self.assertEqual(by_id["NP"]["status"], "see_chart")   # 13,500 ft looked like a TMA ceiling
         self.assertEqual(by_id["IL"]["status"], "reference")   # no official page was read
         spain = {e["icao"]: e for e in by_id["ES"]["exceptions"]}
@@ -82,7 +82,7 @@ class TransitionAltitudeTests(unittest.TestCase):
         entry = reg.entry(ROOT / "data" / "transition_altitudes.json")
         self.assertTrue(entry["personalUseOnly"])
         self.assertFalse(entry["commercialUseAllowed"])
-        self.assertEqual(entry["recordCount"], len(self.data["countries"]))
+        self.assertEqual(entry["recordCount"], len(self.data["records"]))
         self.assertIsNone(cr.redistribution_block_reason(entry, personal_scope=True))
         self.assertEqual(cr.redistribution_block_reason(entry, personal_scope=False), "commercial_reuse_not_confirmed")
         manifest = json.loads((ROOT / "navigation_manifest.json").read_text(encoding="utf-8"))
