@@ -1,8 +1,10 @@
-name: Update SIGMETs (live, every 30 min)
+name: Update SIGMETs (live, every 10 min while a run is alive)
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # GitHub starts scheduled runs late and skips some. Each run therefore keeps itself going (below) and a new run
+    # every 30 min takes over from the previous one, so a skipped start no longer leaves the files stale for hours.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   sigmets:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 58
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -23,11 +25,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch and normalise SIGMETs from aviationweather.gov
-        run: python pipeline/import_sigmets.py --out "$RUNNER_TEMP/sigmets"
-      - name: Publish to the rolling release (no git history growth)
+      - name: Fetch, normalise and publish SIGMETs, then repeat every 10 minutes for about 50 minutes
         run: |
           gh release view weather-hazards-latest >/dev/null 2>&1 || \
             gh release create weather-hazards-latest --title "Weather hazards (live)" \
-              --notes "Live SIGMET files for FlightTempo, replaced every 30 minutes. US-issued SIGMETs: NOAA/NWS public domain. International SIGMETs: issued by national weather offices, personal-use tier. See weather/sigmets/*.json in the repo for the format and rules."
-          gh release upload weather-hazards-latest "$RUNNER_TEMP"/sigmets/* --clobber
+              --notes "Live SIGMET files for FlightTempo, replaced every 10 minutes. US-issued SIGMETs: NOAA/NWS public domain. International SIGMETs: issued by national weather offices, personal-use tier. See weather/sigmets/*.json in the repo for the format and rules."
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            rm -rf "$RUNNER_TEMP/sigmets"
+            if python pipeline/import_sigmets.py --out "$RUNNER_TEMP/sigmets" && gh release upload weather-hazards-latest "$RUNNER_TEMP"/sigmets/* --clobber; then
+              ok=$((ok+1)); echo "round $i published"
+            else
+              echo "::warning::round $i failed; the previous files stay on the release"
+            fi
+            [ "$i" = 6 ] || sleep 600
+          done
+          [ "$ok" -gt 0 ] || { echo "::error::no round published"; exit 1; }
