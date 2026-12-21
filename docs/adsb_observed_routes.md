@@ -16,7 +16,7 @@ filed routes, clearances or proof that an airway was used.
    first path seen is kept and flights are counted. At most six routes per pair.
 6. Confidence: LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more.
 
-Output: `routes/observed/observed_routes.json.gz` and `routes/observed/index.json`. Each archive day is counted once
+Output: `routes/observed/index.json` (in git) and the data files, which live on the rolling release `adsb-observed-routes-latest` (not in git: they added about 21 MB of history per day). Each archive day is counted once
 (`processedDates`). No aircraft id, registration, callsign or per-point timestamp is stored.
 
 Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is read, so this layer is separable from it.
@@ -24,8 +24,8 @@ Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is
 
 ## Regional packs (what the app downloads)
 
-`routes/observed/observed_routes.json.gz` is the full working state (with internal `stats`). The app downloads only
-`routes/observed/regions/<REGION>.json.gz`, listed in `index.json` → `regions` with size and SHA-256. A route sits in
+`observed_routes.json.gz` (release asset) is the full working state (with internal `stats`). The app downloads only
+`region_<REGION>.json.gz` release assets (manifest `regionPacks[].downloadUrl`), listed in `index.json` → `regions` with size and SHA-256. A route sits in
 the pack of its origin airport's region, by the first letter of the origin's ICAO code:
 EUR (E, L, B), NAM (K, C, P), CAR (M, T), SAM (S), AFR (D, F, G, H), MEA (O), SAS (V), EAS (R, Z), SEA_OC (W, Y, N, A),
 CIS (U). Regional packs carry the same fields without `stats`/`centreN`. Each run also logs `peakMemoryMb`.
