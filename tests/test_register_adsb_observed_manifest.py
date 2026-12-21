@@ -38,6 +38,7 @@ class T(unittest.TestCase):
             base = "https://github.com/julienvergouts-code/flighttempo-data/releases/download/adsb-observed-routes-latest/"
             self.assertEqual(e["packDownloadUrl"], base + "observed_routes.json.gz")
             self.assertEqual(e["regionPacks"][0]["assetName"], "region_EUR.json.gz")
+            self.assertEqual(e["regionPacks"][0]["file"], "region_EUR.json.gz")  # no git-style path left
             self.assertEqual(e["regionPacks"][0]["downloadUrl"], base + "region_EUR.json.gz")
             self.assertNotIn("raw.githubusercontent.com", json.dumps(e["regionPacks"]))
 
