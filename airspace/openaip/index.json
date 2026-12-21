@@ -651,16 +651,16 @@
   {
    "region": "IE",
    "file": "IE.json.gz",
-   "featureCount": 82,
-   "sizeBytes": 51158,
-   "sha256": "7dbe73490a2a32152c9287ddbafee613fa592b5896f69ab37ae41d15997d3290",
+   "featureCount": 81,
+   "sizeBytes": 45979,
+   "sha256": "91e75d4ad91943044158cbea1f9a0b3a4ce973429dd8a497d4e6dd4cd12484e8",
    "types": {
     "R": 11,
     "D": 8,
     "SPORT": 3,
     "GLIDING": 2,
     "CTR": 9,
-    "CTA": 37,
+    "CTA": 36,
     "ATZ": 6,
     "P": 5,
     "UTA": 1
@@ -693,6 +693,26 @@
     "CTR": 1,
     "OTHER": 3,
     "ATZ": 1
+   }
+  },
+  {
+   "region": "IN",
+   "file": "IN.json.gz",
+   "featureCount": 439,
+   "sizeBytes": 124507,
+   "sha256": "a8d22186636541f4dd07a4f9ebfae6d3cd09bd35622d6dcb5f6f85d5e4cece32",
+   "types": {
+    "P": 20,
+    "CTA": 55,
+    "D": 131,
+    "TMA": 42,
+    "R": 111,
+    "TRA": 24,
+    "ATZ": 13,
+    "CTR": 22,
+    "MATZ": 1,
+    "TSA": 11,
+    "UTA": 9
    }
   },
   {
@@ -1542,19 +1562,19 @@
   {
    "region": "US",
    "file": "US.json.gz",
-   "featureCount": 7672,
-   "sizeBytes": 5885078,
-   "sha256": "ddc35ffcc87f429c36eff20cd41bd79338af36264b4c27e7099297d959144dbc",
+   "featureCount": 7972,
+   "sizeBytes": 6113729,
+   "sha256": "5305a8ebb70e46ecf9ead68d8a8ad77a2b094ef31b72b0c815eb84d53511fd5a",
    "types": {
-    "CTR": 1287,
-    "CTA": 4336,
+    "CTA": 4501,
+    "SPORT": 682,
+    "CTR": 1422,
+    "WARNING": 215,
     "MTA": 597,
     "R": 487,
-    "SPORT": 682,
-    "WARNING": 215,
+    "P": 7,
     "ALERT": 48,
-    "PROTECTED": 13,
-    "P": 7
+    "PROTECTED": 13
    }
   },
   {
