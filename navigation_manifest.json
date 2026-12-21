@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-21T13:51:54.320096+00:00",
+  "generatedAtUtc": "2026-12-21T18:53:41.608757+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -185,7 +185,8 @@
     "sqliteNavigationDatabase": true,
     "windsAloftEcmwf": true,
     "cloudCoverEcmwf": true,
-    "cloudLayersGfs": true
+    "cloudLayersGfs": true,
+    "transitionAltitudes": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -935,34 +936,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "8f37aa20399b5bf0289fe108a50130f305ce9e1d5e455954ceed088527724d6d",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -1982,6 +1955,72 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "transition_altitudes",
+      "path": "data/transition_altitudes.json",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/transition_altitudes.json",
+      "available": true,
+      "recordCount": 145,
+      "sizeBytes": 51545,
+      "sha256": "084d7ab7a9f542ff929e0d8c8ae97bbea2faa3870d6127a5dcfce99b3ddb4661",
+      "format": "JSON, one record per state or territory with per-aerodrome exceptions",
+      "sourceProvider": "State AIPs (ENR 1.7, AD 2) and secondary references, compiled by hand",
+      "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/transition_altitudes.md",
+      "coverage": "Transition altitude by state or territory, with per-aerodrome exceptions where it varies. Every row carries a status (confirmed_aip, listed_aip, reference, see_chart) and, where known, its source page and edition.",
+      "statusCounts": {
+        "reference": 64,
+        "confirmed_aip": 22,
+        "listed_aip": 34,
+        "see_chart": 25
+      },
+      "license": "Facts compiled from state AIPs and secondary references; commercial reuse of the compiled table has not been reviewed",
+      "licenseStatus": "state_aip_facts_personal_use_only",
+      "commercialUseAllowed": false,
+      "attribution": "Transition altitudes compiled from state AIPs and secondary references. Planning information only: verify on the chart.",
+      "usageConditions": [
+        "Planning only. Show the value with 'verify on chart', never as an operational altitude.",
+        "Show the row status: only confirmed_aip rows were read on an official page.",
+        "Personal-use tier: hide in any paid or public release until reuse of the compiled table is reviewed."
+      ],
+      "dataCycle": "manual_updates",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "provenanceVerification": "partly_read_on_official_aip_pages",
+      "operationallyAvailable": false,
+      "downloadPurpose": "planning_awareness_only",
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
+      "status": "personal_use_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "f03fd1e6d728a977d9a40969b512a3d83d002032f1b2fcddf3cac3f796ba7e87",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2521,6 +2560,24 @@
       "note": ""
     },
     {
+      "id": "transition_altitudes",
+      "label": "Transition altitudes (planning, personal use)",
+      "group": "reference",
+      "datasets": [
+        "transition_altitudes"
+      ],
+      "availableDatasets": [
+        "transition_altitudes"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "personal_use_only",
+      "recordCount": 145,
+      "fallbackFor": [],
+      "note": "Compiled from state AIPs and secondary references. Planning only: show 'verify on chart' and the row status. Personal use only: switch off before any paid release."
+    },
+    {
       "id": "airport_reference_enriched",
       "label": "Airport reference (OurAirports + airport time zones)",
       "group": "reference",
@@ -2668,6 +2725,7 @@
         "navaids_openaip",
         "vfr_points_openaip",
         "terrain",
+        "transition_altitudes",
         "sigmets_world"
       ],
       "note": "Data that may only be used personally (non-commercial, legacy or unverified licences). A public or paid build must hide these layers and keep the switch off."
