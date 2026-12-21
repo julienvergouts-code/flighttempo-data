@@ -2,3 +2,7 @@ data/ofma_source_archives/
 __pycache__/
 *.pyc
 .claude/worktrees/
+
+# ADS-B observed-route data lives on release adsb-observed-routes-latest; only index.json is tracked
+routes/observed/observed_routes.json.gz
+routes/observed/regions/
