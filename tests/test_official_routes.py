@@ -1,0 +1,82 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import commercial_rights as cr  # noqa: E402
+import fetch_official_routes as f  # noqa: E402
+import register_official_routes_manifest as reg  # noqa: E402
+
+
+class FakeRef(f.Reference):
+    def __init__(self):
+        self.points, self.airways, self.procedures = {"SSOXS", "BUZRD", "SEY", "LRP"}, {"J64"}, {"PARCH4"}
+        self.legacy_points, self.legacy_airways = {"ENVAR"}, {"M750"}
+
+
+PFR = {"EFF_DATE": "2026/10/29", "ORIGIN_ID": "BOS", "ORIGIN_COUNTRY_CODE": "US", "DSTN_ID": "JFK", "DSTN_COUNTRY_CODE": "US",
+       "PFR_TYPE_CODE": "L", "ROUTE_NO": "1", "SPECIAL_AREA_DESCRIP": "", "ALT_DESCRIP": "110-170", "AIRCRAFT": "TURBOJETS ONLY",
+       "HOURS": "1100-0300", "ROUTE_DIR_DESCRIP": "", "ROUTE_STRING": "SSOXS BUZRD SEY PARCH4"}
+
+
+class OfficialRouteTests(unittest.TestCase):
+    ref = FakeRef()
+
+    def test_altitudes_are_read_only_when_unambiguous(self):
+        self.assertEqual(f.altitude_limits("110-170"), ("110", "170"))
+        self.assertEqual(f.altitude_limits("AOB 100"), ("", "100"))
+        self.assertEqual(f.altitude_limits("5000"), ("", ""))
+
+    def test_preferred_route(self):
+        [r] = f.parse_pfr([PFR], {("US", "BOS"): "KBOS", ("US", "JFK"): "KJFK"}, self.ref, "link", "2026-11-26")
+        self.assertEqual((r["from"], r["to"], r["min_fl"], r["max_fl"], r["route_type"]), ("KBOS", "KJFK", "110", "170", "LOW"))
+        self.assertEqual(r["conditions"], "TURBOJETS ONLY; hours 1100-0300 UTC")
+        self.assertEqual((r["unknown_elements"], r["effective_date"], r["coverage"]), ("", "2026-10-29", "full"))
+        tec = {**PFR, "PFR_TYPE_CODE": "NAR", "ALT_DESCRIP": "5000", "ORIGIN_ID": "ZZZ"}
+        [r] = f.parse_pfr([tec], {}, self.ref, "link", "2026-11-26")
+        self.assertEqual((r["from"], r["from_id"], r["coverage"]), ("", "ZZZ", "partial"))     # never guessed
+        self.assertIn("altitude 5000", r["conditions"])
+
+    def test_ids_are_matched_only_to_one_real_airport(self):
+        codes = f.airport_codes()
+        self.assertEqual([f.to_icao(codes, c, i) for c, i in (("US", "JFK"), ("CA", "CYYZ"), ("PR", "TJSJ"), ("US", "ZNY"), ("US", "WHALE"))],
+                         ["KJFK", "CYYZ", "TJSJ", "", ""])
+
+    def test_coded_departure_route_is_marked_as_an_alternative(self):
+        row = {"RCode": "ABECLTHV", "Orig": "KABE", "Dest": "KCLT", "Route String": "KABE LRP J64 NOWHR KCLT", "CoordReq": "Y",
+               "Play": "", "NavEqp": "1"}
+        [r] = f.parse_cdr([row], self.ref, "link", "2026-11-26")
+        self.assertEqual((r["route"], r["unknown_elements"]), ("LRP J64 NOWHR", "NOWHR"))
+        self.assertIn("not a default route", r["conditions"])
+        self.assertIn("coordination required", r["conditions"])
+
+    def test_reference_check_separates_unknown_from_2012_only(self):
+        self.assertEqual(self.ref.check("SSOXS DCT SEY090045 4530N07000W ENVAR M750 XXXXX"), (["XXXXX"], ["ENVAR", "M750"]))
+
+    def test_aip_routes_name_their_pages_and_match_the_committed_file(self):
+        rows = f.parse_aip(json.loads(f.AIP_JSON.read_text(encoding="utf-8")), f.Reference())
+        hk = next(r for r in rows if (r["from"], r["to"]) == ("VHHH", "RCTP"))
+        self.assertEqual((hk["route"], hk["min_fl"]), ("DALOL V631 ENVAR M750 TONGA", "270"))
+        for r in rows:
+            self.assertTrue(r["source_link"].startswith("https://"))
+        committed = f.rows_of(f.OUT_DIR / f.AIP_FILE)
+        self.assertEqual([r["route"] for r in committed], [r["route"] for r in rows])
+        with self.assertRaises(ValueError):
+            f.parse_aip({"routes": [{"from": "A", "to": "B", "coverage": "full", "sources": [], "checked": "x"}]}, self.ref)
+
+    def test_aip_entry_is_personal_use_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "m.json"
+            m.write_text("{}")
+            self.assertIn("official_routes_aip", reg.register(m))
+            e = next(x for x in json.loads(m.read_text())["datasets"] if x["id"] == "official_routes_aip")
+            self.assertIsNone(cr.redistribution_block_reason(e, personal_scope=True))
+            self.assertEqual(cr.redistribution_block_reason(e, personal_scope=False), "commercial_reuse_not_confirmed")
+
+
+if __name__ == "__main__":
+    unittest.main()

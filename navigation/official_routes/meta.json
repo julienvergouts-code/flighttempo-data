@@ -1,0 +1,15 @@
+{
+ "aip": {
+  "files": {
+   "aip_routes.csv": {
+    "recordCount": 1,
+    "sizeBytes": 793,
+    "sha256": "4229fa29a7785b61a9afed4deb2f903f1c37a7a37d4abd282140fc911c67bed6",
+    "cityPairs": 1,
+    "routesWithUnknownElements": 1,
+    "routesWithLegacyOnlyElements": 1,
+    "routesWithoutIcaoPair": 0
+   }
+  }
+ }
+}
