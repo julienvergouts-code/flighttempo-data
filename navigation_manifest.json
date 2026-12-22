@@ -2093,7 +2093,7 @@
     "airportSource": "https://davidmegginson.github.io/ourairports-data/airports.csv",
     "runwaySource": "https://davidmegginson.github.io/ourairports-data/runways.csv",
     "license": "Public Domain / CC0 as stated by OurAirports",
-    "downloadedAtUtc": "2026-12-22T13:16:14.271411+00:00",
+    "downloadedAtUtc": "2026-12-22T13:57:25.133977+00:00",
     "matchedElevationRecords": 32247,
     "matchedAirportMetadataRecords": 33753,
     "matchedAirportsWithRunways": 27121,
