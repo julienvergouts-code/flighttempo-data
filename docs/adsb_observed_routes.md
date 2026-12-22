@@ -17,7 +17,9 @@ filed routes, clearances or proof that an airway was used.
 6. Confidence: LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more.
 
 Output: `routes/observed/index.json` (in git) and the data files, which live on the rolling release `adsb-observed-routes-latest` (not in git: they added about 21 MB of history per day). Each archive day is counted once
-(`processedDates`). No aircraft id, registration, callsign or per-point timestamp is stored.
+(`processedDates`). Every day is a sample, not the whole archive: `dayCoverage` says per day why each slice stopped, and
+`status: partial` means time ran out (or a slice was unreadable) before the target. Partial days are not read again,
+because that would count their flights twice. Days before 2026-12-20 have no such record. No aircraft id, registration, callsign or per-point timestamp is stored.
 
 Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is read, so this layer is separable from it.
 `tests/test_adsb_observed_routes.py` fails if the code starts mentioning those sources.

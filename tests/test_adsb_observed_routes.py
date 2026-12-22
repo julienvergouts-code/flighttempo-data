@@ -226,6 +226,50 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(json.loads((Path(d) / "index.json").read_text())["sha256"], idx["sha256"])
 
 
+class DayCoverageTests(unittest.TestCase):
+    """scan_archive on a small in-memory archive: a day cut short by time must say so."""
+
+    def scan(self, max_flights=100, budget_s=60.0):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as t:
+            for k in range(6):
+                raw = gzip.compress(json.dumps({"icao": f"abc{k}", "timestamp": 0, "trace": []}).encode())
+                info = tarfile.TarInfo(f"traces/ef/trace_full_abc{k}.json.gz")
+                info.size = len(raw)
+                t.addfile(info, io.BytesIO(raw))
+
+        class Reader(io.BytesIO):
+            total_size, range_requests = len(buf.getvalue()), 0
+
+        state = {"processedDates": [], "pairs": {}}
+        # no network here, and the regression job does not install requests
+        with unittest.mock.patch.dict(sys.modules, {"requests": unittest.mock.MagicMock()}), \
+                unittest.mock.patch.object(arch, "release_asset_specs", return_value=({"tag_name": "t"}, [])), \
+                unittest.mock.patch.object(arch, "HTTPRangeConcatReader", lambda *a: Reader(buf.getvalue())), \
+                unittest.mock.patch.object(arch, "load_trace_member", return_value=({}, None)), \
+                unittest.mock.patch.object(m, "process_document", return_value=1):
+            result = m.scan_archive("2026-12-19", None, state, max_flights, 100, budget_s, slices=1)
+        return result, state
+
+    def test_time_limit_is_recorded_as_partial_and_day_is_not_reread(self):
+        result, state = self.scan(budget_s=0.0)
+        self.assertEqual(result["coverage"]["status"], "partial")
+        self.assertEqual(result["coverage"]["sliceStops"], {"time_limit": 1})
+        self.assertEqual(state["processedDates"], ["2026-12-19"])
+
+    def test_reaching_the_flight_target_or_the_end_is_complete(self):
+        self.assertEqual(self.scan(max_flights=2)[0]["coverage"],
+                         {"status": "sample_complete", "sliceStops": {"flight_target": 1}, "members": 2, "flights": 2})
+        self.assertEqual(self.scan()[0]["coverage"]["sliceStops"], {"archive_end": 1})
+
+    def test_coverage_survives_a_save_and_is_listed_in_the_index(self):
+        _, state = self.scan(budget_s=0.0)
+        with tempfile.TemporaryDirectory() as d:
+            idx = m.write_outputs(state, Path(d))
+            self.assertEqual(idx["dayCoverage"], state["dayCoverage"])
+            self.assertEqual(m.load_existing(Path(d))["dayCoverage"], state["dayCoverage"])
+
+
 class ArchiveTests(unittest.TestCase):
     def tar_with(self, doc, name="trace_full_abcdef.json.gz"):
         raw = gzip.compress(json.dumps(doc).encode())
