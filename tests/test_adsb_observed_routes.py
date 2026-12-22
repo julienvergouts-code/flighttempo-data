@@ -242,7 +242,9 @@ class DayCoverageTests(unittest.TestCase):
             total_size, range_requests = len(buf.getvalue()), 0
 
         state = {"processedDates": [], "pairs": {}}
-        with unittest.mock.patch.object(arch, "release_asset_specs", return_value=({"tag_name": "t"}, [])), \
+        # no network here, and the regression job does not install requests
+        with unittest.mock.patch.dict(sys.modules, {"requests": unittest.mock.MagicMock()}), \
+                unittest.mock.patch.object(arch, "release_asset_specs", return_value=({"tag_name": "t"}, [])), \
                 unittest.mock.patch.object(arch, "HTTPRangeConcatReader", lambda *a: Reader(buf.getvalue())), \
                 unittest.mock.patch.object(arch, "load_trace_member", return_value=({}, None)), \
                 unittest.mock.patch.object(m, "process_document", return_value=1):
