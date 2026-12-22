@@ -167,13 +167,29 @@
    "status": "confirmed_aip",
    "exceptions": [
     {
+     "where": "Copenhagen Kastrup",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EKCH",
+     "notes": "AD 2 EKCH section 17, page dated 27 NOV 25."
+    },
+    {
+     "where": "Roskilde",
+     "taFt": 5000,
+     "status": "confirmed_aip",
+     "icao": "EKRK",
+     "notes": "AD 2 EKRK section 17, AIRAC AMDT 01/26."
+    },
+    {
      "where": "Copenhagen Area",
      "taFt": 5000,
-     "status": "confirmed_aip"
+     "status": "confirmed_aip",
+     "notes": "Airspace, not an aerodrome: its airports are listed by code above."
     }
    ],
-   "edition": "2022",
-   "recheck": true
+   "notes": "Kobenhavn FIR 3,000 ft MSL, except the Copenhagen Area, 5,000 ft MSL.",
+   "sourceUrl": "https://aim.naviair.dk/media/4nwhmutu/20260416_ek_chart_enr_6_anc_denmark_reverse_en_version-16_apr_2026.pdf",
+   "edition": "2026-04-16"
   },
   {
    "id": "EE",
