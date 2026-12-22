@@ -1,5 +1,208 @@
 {
  "schema": 1,
- "pairs": {},
- "days": {}
+ "targetFlights": 5,
+ "searchedWithoutCompleteTrack": [
+  "EDDB-LKPR",
+  "EFTU-ESGG",
+  "EFTU-LFPG",
+  "ESGG-EFTU",
+  "LFPG-EFTU",
+  "LFPG-ESGG",
+  "LKPR-EDDB",
+  "OMDB-RJAA",
+  "RJAA-OMDB",
+  "RPLL-VHHH",
+  "VHHH-RPLL"
+ ],
+ "statusKey": {
+  "found": "at least one complete flight was added that day",
+  "incomplete_track": "aircraft flew it, but receivers missed part of the flight (see whyIncomplete)",
+  "not_flown_or_not_seen": "no direct flight in the archive that day; a low aircraftSeen count means poor receiver coverage at that airport rather than no flights",
+  "already_known": "the target number of flights is reached, no longer searched",
+  "search_failed": "the priority search could not run that day; the general sample still ran"
+ },
+ "pairs": {
+  "VHHH-RPLL": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "RPLL-VHHH": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "OMDB-RJAA": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "RJAA-OMDB": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  },
+  "LFPG-ESGG": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "ESGG-LFPG": {
+   "daysSearched": 1,
+   "flightsKnown": 4,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "ESGG-EFTU": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  },
+  "EFTU-ESGG": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  },
+  "EFTU-LFPG": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  },
+  "LFPG-EFTU": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  },
+  "EDDB-LKPR": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "incomplete_track",
+   "lastDay": "2026-12-12"
+  },
+  "LKPR-EDDB": {
+   "daysSearched": 1,
+   "flightsKnown": 0,
+   "lastStatus": "not_flown_or_not_seen",
+   "lastDay": "2026-12-12"
+  }
+ },
+ "days": {
+  "2026-12-12": {
+   "results": {
+    "VHHH-RPLL": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 830,
+     "aircraftSeenAtDestination": 241,
+     "aircraftSeenAtBoth": 23,
+     "whyIncomplete": {
+      "gap_in_coverage": 21
+     }
+    },
+    "RPLL-VHHH": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 241,
+     "aircraftSeenAtDestination": 830,
+     "aircraftSeenAtBoth": 24,
+     "whyIncomplete": {
+      "gap_in_coverage": 21
+     }
+    },
+    "OMDB-RJAA": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 598,
+     "aircraftSeenAtDestination": 368,
+     "aircraftSeenAtBoth": 1,
+     "whyIncomplete": {
+      "gap_in_coverage": 1
+     }
+    },
+    "RJAA-OMDB": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 368,
+     "aircraftSeenAtDestination": 598,
+     "aircraftSeenAtBoth": 0
+    },
+    "LFPG-ESGG": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 731,
+     "aircraftSeenAtDestination": 61,
+     "aircraftSeenAtBoth": 2,
+     "whyIncomplete": {
+      "failed_quality_checks": 1
+     }
+    },
+    "ESGG-LFPG": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 61,
+     "aircraftSeenAtDestination": 731,
+     "aircraftSeenAtBoth": 3,
+     "whyIncomplete": {
+      "failed_quality_checks": 1,
+      "no_ground_signal_at_origin": 1
+     }
+    },
+    "ESGG-EFTU": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 61,
+     "aircraftSeenAtDestination": 1,
+     "aircraftSeenAtBoth": 1
+    },
+    "EFTU-ESGG": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 1,
+     "aircraftSeenAtDestination": 61,
+     "aircraftSeenAtBoth": 0
+    },
+    "EFTU-LFPG": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 1,
+     "aircraftSeenAtDestination": 731,
+     "aircraftSeenAtBoth": 0
+    },
+    "LFPG-EFTU": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 731,
+     "aircraftSeenAtDestination": 1,
+     "aircraftSeenAtBoth": 0
+    },
+    "EDDB-LKPR": {
+     "status": "incomplete_track",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 275,
+     "aircraftSeenAtDestination": 227,
+     "aircraftSeenAtBoth": 2,
+     "whyIncomplete": {
+      "gap_in_coverage": 1
+     }
+    },
+    "LKPR-EDDB": {
+     "status": "not_flown_or_not_seen",
+     "completeFlights": 0,
+     "aircraftSeenAtOrigin": 227,
+     "aircraftSeenAtDestination": 275,
+     "aircraftSeenAtBoth": 4
+    }
+   }
+  }
+ },
+ "attribution": "Contains information from ADSB.lol, made available under the Open Database License (ODbL) 1.0."
 }
