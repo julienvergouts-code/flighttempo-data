@@ -74,5 +74,12 @@ class RegisterTests(unittest.TestCase):
             self.assertTrue((Path(d) / reg.REL).is_file())
 
 
+class LevelOrderTests(unittest.TestCase):
+    def test_levels_climb_and_include_fl140(self):
+        alts = [w.isa_pressure_altitude_ft(lv) for lv in w.LEVELS_HPA]
+        self.assertEqual(alts, sorted(alts))
+        self.assertEqual([int(round(a / 1000.0)) * 10 for a in alts], [50, 100, 140, 180, 240, 300, 340, 390, 450])
+
+
 if __name__ == "__main__":
     unittest.main()

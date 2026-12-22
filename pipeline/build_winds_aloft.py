@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Winds and temperatures aloft, worldwide, from ECMWF open data (IFS, CC BY 4.0), as small files for the app.
 
-Each run takes the latest IFS forecast, keeps u, v and t on 8 pressure levels (FL050 to FL450) for steps 0 to 48 h
+Each run takes the latest IFS forecast, keeps u, v and t on 9 pressure levels (FL050 to FL450) for steps 0 to 48 h
 every 6 h, thins the 0.25-degree grid to 1 degree and writes one gzip file per step:
 
   winds_fNNN.bin.gz   int8 array [level][u, v, t][lat][lon], row-major
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-LEVELS_HPA = [850, 700, 500, 400, 300, 250, 200, 150]
+LEVELS_HPA = [850, 700, 600, 500, 400, 300, 250, 200, 150]
 STEPS = list(range(0, 49, 6))
 PARAMS = ["u", "v", "t"]
 MS_TO_KT = 1.0 / 0.514444

@@ -1,6 +1,6 @@
 name: Update winds aloft (ECMWF open data)
 
-# Worldwide winds/temperatures aloft from ECMWF IFS open data (CC BY 4.0): 8 levels FL050-FL450, steps 0-48 h,
+# Worldwide winds/temperatures aloft from ECMWF IFS open data (CC BY 4.0): 9 levels FL050-FL450, steps 0-48 h,
 # 1-degree grid, int8 gzip files on the rolling release winds-aloft-latest. No git commits: the manifest only
 # carries the descriptor (scripts/register_winds_aloft_manifest.py, run by the daily navigation rebuild).
 on:
@@ -42,15 +42,17 @@ jobs:
           python - <<'PY'
           import gzip, hashlib, json, sys
           sys.path.insert(0, "pipeline")
-          from build_winds_aloft import decode_step
+          from build_winds_aloft import LEVELS_HPA, decode_step
           m = json.load(open("/tmp/winds/out/meta.json"))
           assert len(m["files"]) == 9, m["files"]
+          assert [l["hPa"] for l in m["levels"]] == LEVELS_HPA, m["levels"]
+          jet_i, t500_i = LEVELS_HPA.index(250), LEVELS_HPA.index(500)
           for f in m["files"]:
               raw = open("/tmp/winds/out/" + f["file"], "rb").read()
               assert hashlib.sha256(raw).hexdigest() == f["sha256"]
               a = decode_step(gzip.decompress(raw))
-              jet = (a[5, 0] ** 2 + a[5, 1] ** 2) ** 0.5           # 250 hPa speed, kt
-              t500 = a[2, 2]
+              jet = (a[jet_i, 0] ** 2 + a[jet_i, 1] ** 2) ** 0.5           # 250 hPa speed, kt
+              t500 = a[t500_i, 2]
               assert 80 < jet.max() < 260, jet.max()                 # a jet stream somewhere, nothing absurd
               assert -45 < t500.mean() < -5, t500.mean()             # 500 hPa mean temperature, degC
           print("ok", m["runUtc"], sum(f["sizeBytes"] for f in m["files"]), "bytes")
