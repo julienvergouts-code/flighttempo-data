@@ -6,8 +6,9 @@ Workflow `update-official-routes.yml` checks daily and changes the files when a 
 | File | Source | Rights |
 |---|---|---|
 | `faa_preferred_routes.csv` | FAA NASR group PFR | US public domain |
-| `faa_coded_departure_routes.csv` | FAA NASR group CDR. Alternatives ATC may assign: never offer one as the default | US public domain |
+| `faa_coded_departure_routes.csv` | FAA NASR group CDR. Alternatives ATC may assign: never offer one as the default. Optional download, 14 MB (`optionalDownload` in the manifest) | US public domain |
 | `aip_routes.csv` | State AIPs, read by hand (`data/official_routes_aip.json`) | Personal use only, reuse not reviewed |
+| `aip_route_points.csv` | Every point of those routes in order, with official coordinates, source and date | Personal use only |
 
 ## Columns
 - `from`, `to`: ICAO codes. Empty when the published id could not be matched to one airport; `from_id`, `to_id` keep that id.
@@ -17,6 +18,13 @@ Workflow `update-official-routes.yml` checks daily and changes the files when a 
 - `unknown_elements`: fixes, airways or procedures in none of our datasets. `legacy_only_elements`: found only in the 2012
   FlightGear set, by name only, so position and airway may differ from today's. Do not draw a route through either without a warning.
 - `effective_date`: the date the source states; FAA preferred-route rows can state an older date than the package.
+
+## Drawing an AIP route
+Join `aip_route_points.csv` on `from`, `to`, `route_no` and draw the points by `seq`. `airway_from_previous` names the airway that
+leads to the point. Positions come from the AIP page named in the row. Each printed leg length is checked against the coordinates;
+the build stops when they differ by more than 0.3 NM, unless the source file
+explains why (one case: ENVAR-DADON, where the AIP prints 33.3 NM and its own coordinates give 32.8). A point or airway listed there is not flagged as unknown or legacy.
+For a `partial` route draw only the listed points: nothing joins the last one to the destination.
 
 ## Choosing a route in the app
 1. `aip_routes.csv`, or `faa_preferred_routes.csv` matching the level, aircraft type and hours in `conditions`.
@@ -36,7 +44,7 @@ This repository is public, so storing a table here is republishing it. "Personal
 | Country | What is published | Bulk import here |
 |---|---|---|
 | United States | Preferred routes, coded departure routes | Yes, public domain. Done |
-| Brazil | Preferred-route playbook on AISWEB; API with a key | Likely: the API page names a Creative Commons licence. Key needed, exact variant and fees unread |
+| Brazil | Route playbook, `dasa.decea.mil.br/playbook-publico`. Read 2026-12-22: no route in force for SBRJ-SBSP or SBGL-SBGR, either way, so none stored | Likely: the API page names a Creative Commons licence. Key needed, exact variant and fees unread |
 | France incl. overseas | Fixes, navaids, airways (already imported) | Yes, Licence Ouverte. No city-pair table read |
 | Thailand | Large city-pair table, ENR 1.10 | No: terms forbid extraction and republishing without permission |
 | Malaysia | Flight planning requirements list, ENR 1.8.6 | No: same kind of terms |
@@ -47,4 +55,5 @@ This repository is public, so storing a table here is republishing it. "Personal
 | UK and Ireland | Standard Route Document | No: the terms bar redistributing AIS products as published |
 | Canada | Preferred IFR routes in the Flight Supplement | No: paid, all rights reserved |
 | India, South Korea | No city-pair list found | No: prior approval needed |
-| Philippines, Japan, New Zealand | No usable list found | Terms not read |
+| Philippines | No official page found for the Manila side of VHHH-RPLL; only the Hong Kong part is stored | Terms not read |
+| Japan, New Zealand | No usable list found | Terms not read |

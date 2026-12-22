@@ -19,6 +19,8 @@ FAA = {
 }
 AIP_ID = "official_routes_aip"
 POINTS_ID = "aip_waypoints"
+ROUTE_POINTS_ID = "official_routes_aip_points"
+CDR_ID = "official_routes_faa_cdr"
 
 
 def entry(dataset_id: str, filename: str, coverage: str, declared: dict, root: Path) -> dict:
@@ -50,6 +52,7 @@ def register(manifest_path: Path = MANIFEST, root: Path = ROOT, today: date | No
                       "attribution": nasr["attribution"], "dataCycle": faa["effectiveDate"],
                       "effectiveDate": faa["effectiveDate"], "expiryDate": faa["expiryDate"],
                       "status": "present_reference_dataset" if current else "not_published_source_cycle_expired"})
+            e["optionalDownload"] = dataset_id == CDR_ID  # large, and alternatives only: fetch it when the user asks
             if current:
                 e["downloadUrl"] = RAW_MAIN + e["path"]
             caps[cap] = current
@@ -57,7 +60,9 @@ def register(manifest_path: Path = MANIFEST, root: Path = ROOT, today: date | No
     hand_made = [entry(AIP_ID, "aip_routes.csv", "City-pair routes read by hand in state AIPs; see source and conditions per row",
                        meta["aip"]["files"]["aip_routes.csv"], root),
                  entry(POINTS_ID, "aip_waypoints.csv", "The few waypoints those routes need that no open source gives us, "
-                       "with the coordinates the AIP prints", meta["aip"]["files"]["aip_waypoints.csv"], root)]
+                       "with the coordinates the AIP prints", meta["aip"]["files"]["aip_waypoints.csv"], root),
+                 entry(ROUTE_POINTS_ID, "aip_route_points.csv", "Every point of those routes in order, with official "
+                       "coordinates, source and date", meta["aip"]["files"]["aip_route_points.csv"], root)]
     for e in hand_made:
         e.update({"available": True, "downloadUrl": RAW_MAIN + e["path"], "sourceProvider": "State AIPs, compiled by hand",
                   "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
@@ -66,7 +71,7 @@ def register(manifest_path: Path = MANIFEST, root: Path = ROOT, today: date | No
                   "usage": "personal", "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
                   "attribution": "Read in the state AIPs named in each row. Planning information only.",
                   "dataCycle": "manual_updates", "effectiveDate": "", "expiryDate": "", "status": "personal_use_only"})
-    caps["officialRoutesAip"] = caps["aipWaypoints"] = True
+    caps["officialRoutesAip"] = caps["aipWaypoints"] = caps["officialRoutesAipPoints"] = True
     new += hand_made
     for e in new:
         at = next((i for i, d in enumerate(datasets) if d.get("id") == e["id"]), None)

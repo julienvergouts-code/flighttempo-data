@@ -68,6 +68,33 @@ class OfficialRouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.parse_aip({"routes": [{"from": "A", "to": "B", "coverage": "full", "sources": [], "checked": "x"}]}, self.ref)
 
+    def aip(self):
+        return tuple(json.loads(p.read_text(encoding="utf-8")) for p in (f.AIP_JSON, f.POINTS_JSON))
+
+    def test_every_aip_route_can_be_drawn_from_official_points(self):
+        routes, points = self.aip()
+        rows = f.route_points(routes, points)
+        hk = [r for r in rows if r["to"] == "RCTP"]
+        self.assertEqual([r["ident"] for r in hk], "DALOL DUMEP MEBKI CONGA ENVAR DADON EXTRA RENOT TONGA".split())
+        self.assertEqual([r["airway_from_previous"] for r in hk], [""] + ["V631"] * 4 + ["M750"] * 4)
+        committed = f.rows_of(f.OUT_DIR / f.ROUTE_POINTS_FILE)
+        self.assertEqual([[str(r[c]) for c in f.ROUTE_POINT_COLUMNS] for r in rows], [[r[c] for c in f.ROUTE_POINT_COLUMNS] for r in committed])
+        lines = f.rows_of(f.OUT_DIR / f.AIP_FILE)
+        self.assertEqual({(r["from"], r["to"], r["route_no"]) for r in rows}, {(r["from"], r["to"], r["route_no"]) for r in lines})
+        for r in lines:     # official coordinates: neither unknown nor 2012-only
+            self.assertEqual((r["unknown_elements"], r["legacy_only_elements"]), ("", ""))
+            self.assertEqual(r["coverage"], "partial" if r["to"] == "RPLL" else "full")
+
+    def test_misread_points_are_refused(self):
+        for change in (lambda r, p: next(x for x in p["points"] if x["ident"] == "EXTRA").update(coordinates="222501N 1181255E"),
+                       lambda r, p: p["points"].remove(next(x for x in p["points"] if x["ident"] == "RENOT")),
+                       lambda r, p: r["routes"][0]["legs"][1]["points"].pop(),
+                       lambda r, p: r["routes"][0]["legs"][1]["points"].pop(1)):
+            routes, points = self.aip()
+            change(routes, points)
+            with self.assertRaises(ValueError):
+                f.route_points(routes, points)
+
     def test_waypoints_are_converted_from_the_printed_coordinates(self):
         self.assertEqual(f.decimal("214436.90N 1145045.34E"), (21.743583, 114.845928))
         self.assertEqual(f.decimal("013000S 0453000W"), (-1.5, -45.5))
@@ -83,7 +110,7 @@ class OfficialRouteTests(unittest.TestCase):
         for r in f.rows_of(ROOT / "navigation" / "waypoints" / "flightgear_fixes.csv"):
             old.setdefault(r["ident"], []).append((float(r["latitude"]), float(r["longitude"])))
         by = {r["ident"]: r for r in rows}
-        for ident in ("CONGA", "ENVAR"):
+        for ident in ("CONGA", "ENVAR", "DADON", "EXTRA", "RENOT", "TONGA", "NOMAN", "SABNO"):
             self.assertTrue(any(abs(a - by[ident]["latitude"]) < 0.01 and abs(b - by[ident]["longitude"]) < 0.01 for a, b in old[ident]))
 
     def test_aip_entry_is_personal_use_only(self):
@@ -91,9 +118,18 @@ class OfficialRouteTests(unittest.TestCase):
             m = Path(d) / "m.json"
             m.write_text("{}")
             self.assertIn("official_routes_aip", reg.register(m))
+            optional = {x["id"]: x.get("optionalDownload") for x in json.loads(m.read_text())["datasets"]}
+            self.assertEqual((optional["official_routes_faa_cdr"], optional["official_routes_faa_preferred"]), (True, False))
             e = next(x for x in json.loads(m.read_text())["datasets"] if x["id"] == "official_routes_aip")
             self.assertIsNone(cr.redistribution_block_reason(e, personal_scope=True))
             self.assertEqual(cr.redistribution_block_reason(e, personal_scope=False), "commercial_reuse_not_confirmed")
+
+    def test_the_daily_manifest_rebuild_registers_every_dataset(self):
+        """update-navigation-data rebuilds the manifest; a dataset it does not register again disappears from the app."""
+        workflow = (ROOT / ".github" / "workflows" / "update-navigation-data.yml").read_text(encoding="utf-8")
+        missing = [p.name for p in (ROOT / "scripts").glob("register_*_manifest.py") if p.name not in workflow]
+        # The older OFMA VFR importer; its dataset is replaced by the OFMX one, which is registered.
+        self.assertEqual([m for m in missing if m != "register_ofma_vfr_points_manifest.py"], [])
 
 
 if __name__ == "__main__":

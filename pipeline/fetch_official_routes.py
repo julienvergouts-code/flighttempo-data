@@ -4,6 +4,7 @@
   faa_preferred_routes.csv        FAA NASR group PFR: preferred IFR routes, tower en route control (TEC), North American routes
   faa_coded_departure_routes.csv  FAA NASR group CDR: coded departure routes, the pre-agreed ALTERNATIVES ATC may assign
   aip_routes.csv                  hand-made, from state AIPs (source of truth: data/official_routes_aip.json)
+  aip_route_points.csv            every point of those routes in order, with its official coordinates, source and date
 
 Routes are copied as published and never completed by guessing. ``unknown_elements`` lists the parts of a route that are
 in none of our current datasets; ``legacy_only_elements`` those found only in the 2012 FlightGear set.
@@ -15,6 +16,7 @@ import csv
 import hashlib
 import json
 import logging
+import math
 import re
 import sys
 import tempfile
@@ -32,6 +34,10 @@ OUT_DIR = ROOT / "navigation" / "official_routes"
 AIP_JSON = ROOT / "data" / "official_routes_aip.json"
 POINTS_JSON = ROOT / "data" / "aip_waypoints.json"
 POINTS_FILE = "aip_waypoints.csv"
+ROUTE_POINTS_FILE = "aip_route_points.csv"
+ROUTE_POINT_COLUMNS = ["from", "to", "route_no", "seq", "ident", "latitude", "longitude", "airway_from_previous",
+                       "distance_from_previous_nm", "printed_distance_nm", "printed_coordinates", "source", "edition", "source_link"]
+MAX_LEG_ERROR_NM = 0.3  # printed against computed leg length: catches a misread coordinate
 log = logging.getLogger("official_routes")
 
 COLUMNS = ["from", "to", "from_id", "to_id", "route", "route_type", "route_no", "min_fl", "max_fl", "conditions", "coverage",
@@ -182,19 +188,76 @@ def parse_cdr(rows: list[dict], ref: Reference, link: str, effective: str) -> li
     return sorted(out, key=lambda x: (x["from"], x["to"], x["route_no"]))
 
 
-def parse_aip(data: dict, ref: Reference) -> list[dict]:
+def aip_order(data: dict) -> list[tuple[int, dict]]:
+    """[(route_no, route)]: numbered per city pair in the order of the source file, so files can be joined."""
+    seen: dict = {}
     out = []
     for r in data["routes"]:
+        pair = (r["from"], r["to"])
+        seen[pair] = seen.get(pair, 0) + 1
+        out.append((seen[pair], r))
+    return sorted(out, key=lambda x: (x[1]["from"], x[1]["to"], x[0]))
+
+
+def nautical_miles(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """WGS-84 mid-latitude distance; good to well under 0.1 NM on legs of this length."""
+    lat = math.radians((a[0] + b[0]) / 2)
+    dlat = (b[0] - a[0]) * (111132.954 - 559.822 * math.cos(2 * lat) + 1.175 * math.cos(4 * lat))
+    dlon = (b[1] - a[1]) * (111412.84 * math.cos(lat) - 93.5 * math.cos(3 * lat))
+    return math.hypot(dlat, dlon) / 1852
+
+
+def route_points(data: dict, points: dict) -> list[dict]:
+    """Every point of every AIP route. Raises when the legs do not add up to the route or a point has no official position."""
+    known = {p["ident"]: p for p in points["points"]}
+    out = []
+    for number, r in aip_order(data):
+        name = f"{r['from']}-{r['to']} {r['route']}"
+        legs = r["legs"]
+        if " ".join([legs[0]["points"][0]] + [f"{x['airway']} {x['points'][-1]}" for x in legs]) != r["route"] \
+                or any(a["points"][-1] != b["points"][0] for a, b in zip(legs, legs[1:])):
+            raise ValueError(f"{name}: the legs do not follow the route")
+        rows, before = [], None
+        for leg in legs:
+            printed = leg.get("distancesNm")
+            if printed and len(printed) != len(leg["points"]) - 1:
+                raise ValueError(f"{name}: {leg['airway']} needs one distance per leg")
+            for i, ident in enumerate(leg["points"]):
+                if ident not in known:
+                    raise ValueError(f"{name}: {ident} has no official coordinates")
+                if rows and i == 0:
+                    continue  # the point shared with the previous airway
+                p = known[ident]
+                here = decimal(p["coordinates"])
+                nm = nautical_miles(before, here) if before else None
+                if printed and nm is not None and abs(nm - printed[i - 1]) > MAX_LEG_ERROR_NM \
+                        and ident not in leg.get("distanceMismatch", {}):
+                    raise ValueError(f"{name}: {ident} is {nm:.1f} NM from the previous point, the AIP prints {printed[i - 1]}")
+                rows.append({"from": r["from"], "to": r["to"], "route_no": str(number), "seq": str(len(rows) + 1), "ident": ident,
+                             "latitude": here[0], "longitude": here[1], "airway_from_previous": leg["airway"] if before else "",
+                             "distance_from_previous_nm": f"{nm:.1f}" if before else "",
+                             "printed_distance_nm": str(printed[i - 1]) if printed and before else "", "printed_coordinates": p["coordinates"],
+                             "source": p["source"], "edition": p["edition"], "source_link": p["url"]})
+                before = here
+        out += rows
+    return out
+
+
+def parse_aip(data: dict, ref: Reference) -> list[dict]:
+    out = []
+    for number, r in aip_order(data):
         if r["coverage"] not in ("full", "partial") or not r["sources"] or not r["checked"]:
             raise ValueError(f"incomplete AIP route {r.get('from')}-{r.get('to')}")
-        unknown, legacy = ref.check(r["route"])
+        # An airway whose every point is listed with official coordinates is no longer unknown (route_points checks them).
+        listed = {leg["airway"] for leg in r["legs"]}
+        unknown, legacy = ([t for t in found if t not in listed] for found in ref.check(r["route"]))
         out.append({"from": r["from"], "to": r["to"], "from_id": r["from"], "to_id": r["to"], "route": r["route"],
-                    "route_type": "AIP", "route_no": "1", "min_fl": str(r.get("minFl") or ""), "max_fl": str(r.get("maxFl") or ""),
+                    "route_type": "AIP", "route_no": str(number), "min_fl": str(r.get("minFl") or ""), "max_fl": str(r.get("maxFl") or ""),
                     "conditions": "; ".join(r.get("conditions", []) + [f"checked {r['checked']}"]), "coverage": r["coverage"],
                     "unknown_elements": " ".join(unknown), "legacy_only_elements": " ".join(legacy),
                     "source": "; ".join(s["title"] for s in r["sources"]), "source_link": " ".join(s["url"] for s in r["sources"]),
                     "effective_date": r["effectiveDate"], "licence": AIP_LICENCE})
-    return sorted(out, key=lambda x: (x["from"], x["to"], x["route"]))
+    return out
 
 
 DMS = re.compile(r"^(\d{2})(\d{2})(\d{2}(?:\.\d+)?)([NS]) (\d{3})(\d{2})(\d{2}(?:\.\d+)?)([EW])$")
@@ -225,10 +288,9 @@ def parse_points(data: dict) -> list[dict]:
     return sorted(out, key=lambda p: p["ident"])
 
 
-def write_points(out: Path) -> dict:
-    rows = parse_points(json.loads(POINTS_JSON.read_text(encoding="utf-8")))
-    data = nasr.csv_bytes(nasr.FIX_COLUMNS, rows)
-    path = out / POINTS_FILE
+def write_points(out: Path, name: str, columns: list[str], rows: list[dict]) -> dict:
+    data = nasr.csv_bytes(columns, rows)
+    path = out / name
     if not path.is_file() or path.read_bytes() != data:
         nasr.atomic_write(path, data)
     return {"recordCount": len(rows), "sizeBytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
@@ -288,13 +350,16 @@ def main(argv=None) -> int:
     ap.add_argument("--aip-only", action="store_true", help="rebuild only the hand-made AIP file (no network)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    points = write_points(a.out)  # first: the routes are checked against them
+    routes, waypoints = (json.loads(p.read_text(encoding="utf-8")) for p in (AIP_JSON, POINTS_JSON))
+    ordered = route_points(routes, waypoints)  # raises before anything is written
+    points = write_points(a.out, POINTS_FILE, nasr.FIX_COLUMNS, parse_points(waypoints))  # first: routes are checked against them
     ref = Reference()
     meta_path = a.out / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
     before = json.dumps(meta, sort_keys=True)
-    aip = write_csv(a.out / AIP_FILE, parse_aip(json.loads(AIP_JSON.read_text(encoding="utf-8")), ref))
-    meta["aip"] = {"files": {AIP_FILE: aip, POINTS_FILE: points}}
+    aip = write_csv(a.out / AIP_FILE, parse_aip(routes, ref))
+    meta["aip"] = {"files": {AIP_FILE: aip, POINTS_FILE: points,
+                             ROUTE_POINTS_FILE: write_points(a.out, ROUTE_POINTS_FILE, ROUTE_POINT_COLUMNS, ordered)}}
     if not a.aip_only:
         first = nasr.cycle_effective_on_or_before(datetime.now(timezone.utc).date())
         error = None
