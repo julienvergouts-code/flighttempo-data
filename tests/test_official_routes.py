@@ -41,6 +41,11 @@ class OfficialRouteTests(unittest.TestCase):
         self.assertEqual((r["from"], r["from_id"], r["coverage"]), ("", "ZZZ", "partial"))     # never guessed
         self.assertIn("altitude 5000", r["conditions"])
 
+    def test_ids_are_matched_only_to_one_real_airport(self):
+        codes = f.airport_codes()
+        self.assertEqual([f.to_icao(codes, c, i) for c, i in (("US", "JFK"), ("CA", "CYYZ"), ("PR", "TJSJ"), ("US", "ZNY"), ("US", "WHALE"))],
+                         ["KJFK", "CYYZ", "TJSJ", "", ""])
+
     def test_coded_departure_route_is_marked_as_an_alternative(self):
         row = {"RCode": "ABECLTHV", "Orig": "KABE", "Dest": "KCLT", "Route String": "KABE LRP J64 NOWHR KCLT", "CoordReq": "Y",
                "Play": "", "NavEqp": "1"}

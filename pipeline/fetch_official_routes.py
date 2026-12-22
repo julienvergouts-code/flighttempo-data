@@ -37,6 +37,7 @@ COLUMNS = ["from", "to", "from_id", "to_id", "route", "route_type", "route_no", 
 FAA_FILES = {"PFR": "faa_preferred_routes.csv", "CDR": "faa_coded_departure_routes.csv"}
 AIP_FILE = "aip_routes.csv"
 MIN_ROWS = {"PFR": 9000, "CDR": 25000}
+ICAO_CODES = "icao"
 FAA_LICENCE = "US_PUBLIC_DOMAIN"
 AIP_LICENCE = "STATE_AIP_PERSONAL_USE_ONLY"
 PFR_TYPES = {"H": "HIGH", "L": "LOW", "TEC": "TOWER_EN_ROUTE", "NAR": "NORTH_AMERICAN_ROUTE"}  # other codes stay as published
@@ -92,14 +93,23 @@ class Reference:
 def airport_codes(path: Path = ROOT / "navigation" / "airports" / "ourairports_airports.csv") -> dict:
     """{(country, FAA or IATA id): ICAO}; ambiguous ids are left out rather than guessed."""
     found: dict = {}
+    published = set()
     for r in rows_of(path):
         icao = (r.get("source_icao_code") or "").upper()
         if len(icao) != 4 or not icao.isalpha() or r.get("source_type") in ("closed", "heliport"):
             continue
+        published.add(icao)
         country = "US" if r["country"] in ("PR", "VI", "GU", "AS", "MP") else r["country"]
         for key in {(r.get("source_local_code") or "").upper(), (r.get("source_iata_code") or "").upper()} - {""}:
             found.setdefault((country, key), set()).add(icao)
-    return {k: next(iter(v)) for k, v in found.items() if len(v) == 1}
+    codes = {k: next(iter(v)) for k, v in found.items() if len(v) == 1}
+    codes[ICAO_CODES] = published  # ids that are already ICAO codes
+    return codes
+
+
+def to_icao(codes: dict, country: str, ident: str) -> str:
+    ident = ident.strip().upper()
+    return ident if ident in codes.get(ICAO_CODES, ()) else codes.get((country, ident), "")
 
 
 def altitude_limits(text: str) -> tuple[str, str]:
@@ -128,8 +138,8 @@ def parse_pfr(rows: list[dict], codes: dict, ref: Reference, link: str, effectiv
         unknown, legacy = ref.check(route)
         # A North American route covers the part between an inland point and the coast, not the whole flight.
         partial = r["PFR_TYPE_CODE"] == "NAR"
-        out.append({"from": codes.get((r["ORIGIN_COUNTRY_CODE"], r["ORIGIN_ID"].upper()), ""),
-                    "to": codes.get((r["DSTN_COUNTRY_CODE"], r["DSTN_ID"].upper()), ""),
+        out.append({"from": to_icao(codes, r["ORIGIN_COUNTRY_CODE"], r["ORIGIN_ID"]),
+                    "to": to_icao(codes, r["DSTN_COUNTRY_CODE"], r["DSTN_ID"]),
                     "from_id": r["ORIGIN_ID"], "to_id": r["DSTN_ID"], "route": route,
                     "route_type": PFR_TYPES.get(r["PFR_TYPE_CODE"], r["PFR_TYPE_CODE"]), "route_no": r["ROUTE_NO"],
                     "min_fl": low, "max_fl": high, "conditions": "; ".join(conditions),
