@@ -30,6 +30,8 @@ from fetch_faa_nasr_ifr import http  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "navigation" / "official_routes"
 AIP_JSON = ROOT / "data" / "official_routes_aip.json"
+POINTS_JSON = ROOT / "data" / "aip_waypoints.json"
+POINTS_FILE = "aip_waypoints.csv"
 log = logging.getLogger("official_routes")
 
 COLUMNS = ["from", "to", "from_id", "to_id", "route", "route_type", "route_no", "min_fl", "max_fl", "conditions", "coverage",
@@ -70,6 +72,9 @@ class Reference:
                 with path.open(encoding="utf-8-sig") as f:
                     lines = [x for x in f if not x.startswith("#")]
                 self.procedures |= {r["procedure_id"].strip().upper() for r in csv.DictReader(lines) if r.get("procedure_id")}
+        path = nav / "official_routes" / POINTS_FILE
+        if path.is_file():
+            self.points |= {r["ident"].upper() for r in rows_of(path)}
         path = nav / "waypoints" / "flightgear_fixes.csv"
         if path.is_file():
             self.legacy_points = {r["ident"].upper() for r in rows_of(path)}
@@ -192,6 +197,43 @@ def parse_aip(data: dict, ref: Reference) -> list[dict]:
     return sorted(out, key=lambda x: (x["from"], x["to"], x["route"]))
 
 
+DMS = re.compile(r"^(\d{2})(\d{2})(\d{2}(?:\.\d+)?)([NS]) (\d{3})(\d{2})(\d{2}(?:\.\d+)?)([EW])$")
+
+
+def decimal(printed: str) -> tuple[float, float]:
+    m = DMS.match(printed)
+    if not m or int(m[2]) > 59 or float(m[3]) >= 60 or int(m[6]) > 59 or float(m[7]) >= 60:
+        raise ValueError(f"not an AIP coordinate: {printed!r}")
+    lat = int(m[1]) + int(m[2]) / 60 + float(m[3]) / 3600
+    lon = int(m[5]) + int(m[6]) / 60 + float(m[7]) / 3600
+    if lat > 90 or lon > 180:
+        raise ValueError(f"out of range: {printed!r}")
+    return round(-lat if m[4] == "S" else lat, 6), round(-lon if m[8] == "W" else lon, 6)
+
+
+def parse_points(data: dict) -> list[dict]:
+    """Hand-made AIP waypoints, in the column layout of the other fix files."""
+    out = []
+    for p in data["points"]:
+        if not re.fullmatch(r"[A-Z]{5}", p["ident"]) or not p["url"].startswith("https://") or not p["edition"]:
+            raise ValueError(f"incomplete waypoint {p}")
+        lat, lon = decimal(p["coordinates"])
+        out.append({"ident": p["ident"], "latitude": lat, "longitude": lon, "state_code": "", "icao_region_code": "",
+                    "fix_use": p["usedBy"], "source": f"{p['source']}_{p['edition']}", "cycle_effective": p["edition"]})
+    if len({(p["ident"], p["latitude"], p["longitude"]) for p in out}) != len(out):
+        raise ValueError("duplicate waypoint")
+    return sorted(out, key=lambda p: p["ident"])
+
+
+def write_points(out: Path) -> dict:
+    rows = parse_points(json.loads(POINTS_JSON.read_text(encoding="utf-8")))
+    data = nasr.csv_bytes(nasr.FIX_COLUMNS, rows)
+    path = out / POINTS_FILE
+    if not path.is_file() or path.read_bytes() != data:
+        nasr.atomic_write(path, data)
+    return {"recordCount": len(rows), "sizeBytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
 def zip_rows(path: Path, member: str) -> list[dict]:
     with zipfile.ZipFile(path) as z:
         name = next(n for n in z.namelist() if n.rsplit("/", 1)[-1].upper() == member.upper())
@@ -246,12 +288,13 @@ def main(argv=None) -> int:
     ap.add_argument("--aip-only", action="store_true", help="rebuild only the hand-made AIP file (no network)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    points = write_points(a.out)  # first: the routes are checked against them
     ref = Reference()
     meta_path = a.out / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
     before = json.dumps(meta, sort_keys=True)
     aip = write_csv(a.out / AIP_FILE, parse_aip(json.loads(AIP_JSON.read_text(encoding="utf-8")), ref))
-    meta["aip"] = {"files": {AIP_FILE: aip}}
+    meta["aip"] = {"files": {AIP_FILE: aip, POINTS_FILE: points}}
     if not a.aip_only:
         first = nasr.cycle_effective_on_or_before(datetime.now(timezone.utc).date())
         error = None

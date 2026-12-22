@@ -9,13 +9,14 @@ Tables and sources:
   airports    airports/airports.csv (OurAirports + runways + airportsdata time zones)
   runways     navigation/runways/runways_parsed.csv (OurAirports)
   waypoints   FAA NASR fixes, SIA France, SIA overseas (is_verified_airac = 1)
+              + a few waypoints read by hand in state AIPs (1; personal mode only)
               + FlightGear 2012 fixes not near a verified fix of the same name (0; personal mode only)
   navaids     OurAirports worldwide, with FAA NASR, SIA France, SIA overseas and OFMA replacing the station they
               describe (same ident within 5 km) and adding the ones OurAirports lacks
   airways     FAA NASR, SIA France, SIA overseas route segments
   procedures  FAA CIFP SIDs and STARs (current cycle) and approaches (the last cycle published, see docs)
 
-Mode: "personal" may include personal-use-only sources (FlightGear 2012 fixes); "commercial" leaves them out.
+Mode: "personal" may include personal-use-only sources (FlightGear 2012 fixes, hand-read AIP waypoints); "commercial" leaves them out.
 """
 from __future__ import annotations
 
@@ -185,6 +186,8 @@ def runways(root: Path) -> list[tuple]:
 AIRAC_FIX_FILES = (("navigation/faa_nasr/fixes.csv", "FAA_NASR"), ("navigation/sia_france/fixes.csv", "SIA_FRANCE"),
                    ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"))
 
+AIP_WAYPOINTS = "navigation/official_routes/aip_waypoints.csv"
+
 
 class Grid:
     """Points by 1-degree cell, for 'same name nearby' checks."""
@@ -221,6 +224,14 @@ def waypoints(root: Path, mode: str) -> tuple[list[tuple], dict]:
                         spatial_cell(lat, lon)))
             counts[label] += 1
     if mode == "personal":
+        path = root / AIP_WAYPOINTS  # hand-made from state AIPs, before the 2012 set so the current position wins
+        for r in rows(path) if path.is_file() else ():
+            lat, lon, ident = num(r["latitude"]), num(r["longitude"]), text(r["ident"])
+            if any(True for _ in grid.near(ident, lat, lon, 1.0)):
+                continue
+            grid.add(ident, lat, lon)
+            out.append((ident, ident, lat, lon, text(r.get("icao_region_code")), text(r["source"]), 1, spatial_cell(lat, lon)))
+            counts["STATE_AIP"] += 1
         path = root / "navigation" / "waypoints" / "flightgear_fixes.csv"
         for r in rows(path):
             lat, lon = num(r["latitude"]), num(r["longitude"])
@@ -369,7 +380,7 @@ def input_files(root: Path, mode: str) -> list[Path]:
     rels = ["airports/airports.csv", "navigation/runways/runways_parsed.csv", "navigation/navaids/navaids.csv"]
     rels += [r for r, _ in AIRAC_FIX_FILES + AIRAC_NAVAID_FILES + AIRWAY_FILES + PROCEDURE_FILES]
     if mode == "personal":
-        rels.append("navigation/waypoints/flightgear_fixes.csv")
+        rels += [r for r in (AIP_WAYPOINTS,) if (root / r).is_file()] + ["navigation/waypoints/flightgear_fixes.csv"]
     return [root / r for r in rels]
 
 

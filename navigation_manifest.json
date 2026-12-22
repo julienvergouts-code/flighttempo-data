@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-22T17:30:19.841352+00:00",
+  "generatedAtUtc": "2026-12-22T17:34:12.068824+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -189,7 +189,8 @@
     "transitionAltitudes": true,
     "officialRoutesAip": true,
     "officialRoutesFaaPreferred": true,
-    "officialRoutesFaaCdr": true
+    "officialRoutesFaaCdr": true,
+    "aipWaypoints": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -963,34 +964,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "323b5cde2269da39a7ca13fb33b7edd0aaefed96d4df42572c4d5abc0a9b03c6",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -2012,6 +1985,136 @@
       "operationallyAvailable": false,
       "status": "personal_use_only",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
+    },
+    {
+      "id": "official_routes_faa_preferred",
+      "path": "navigation/official_routes/faa_preferred_routes.csv",
+      "recordCount": 12631,
+      "sizeBytes": 3141855,
+      "sha256": "df1c97cd074527f2c5ad1c2cea6ebb1927bac844d86f14f67f0759a5ece460f8",
+      "cityPairs": 7680,
+      "routesWithUnknownElements": 142,
+      "coverage": "FAA preferred IFR routes, tower en route control and North American routes, by city pair",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "sourceProvider": "FAA Aeronautical Information Services / NASR",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "license": "US Government public-domain data",
+      "licenseStatus": "public_domain",
+      "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_preferred_routes.csv"
+    },
+    {
+      "id": "official_routes_faa_cdr",
+      "path": "navigation/official_routes/faa_coded_departure_routes.csv",
+      "recordCount": 41916,
+      "sizeBytes": 13913456,
+      "sha256": "d51cd31eda2e5cb235e7f4048fbc86b25002630e6637aab64cf90272688247a3",
+      "cityPairs": 9749,
+      "routesWithUnknownElements": 2935,
+      "coverage": "FAA coded departure routes: alternatives ATC may assign, not default routes",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "sourceProvider": "FAA Aeronautical Information Services / NASR",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "license": "US Government public-domain data",
+      "licenseStatus": "public_domain",
+      "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_coded_departure_routes.csv"
+    },
+    {
+      "id": "official_routes_aip",
+      "path": "navigation/official_routes/aip_routes.csv",
+      "recordCount": 1,
+      "sizeBytes": 782,
+      "sha256": "f907460d1b9d2c3bb497176df86bdf8d9c563d89894a451165d3454934751e83",
+      "cityPairs": 1,
+      "routesWithUnknownElements": 0,
+      "coverage": "City-pair routes read by hand in state AIPs; see source and conditions per row",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/aip_routes.csv",
+      "sourceProvider": "State AIPs, compiled by hand",
+      "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
+      "license": "Facts read in state AIPs; commercial reuse has not been reviewed",
+      "licenseStatus": "state_aip_facts_personal_use_only",
+      "commercialUseAllowed": false,
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
+      "attribution": "Read in the state AIPs named in each row. Planning information only.",
+      "dataCycle": "manual_updates",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "status": "personal_use_only"
+    },
+    {
+      "id": "aip_waypoints",
+      "path": "navigation/official_routes/aip_waypoints.csv",
+      "recordCount": 5,
+      "sizeBytes": 469,
+      "sha256": "a5f943cf96112ef939db4bf5ad4c06a74a4e4a44767a30c95babceb7dfa9fea2",
+      "coverage": "The few waypoints those routes need that no open source gives us, with the coordinates the AIP prints",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/aip_waypoints.csv",
+      "sourceProvider": "State AIPs, compiled by hand",
+      "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
+      "license": "Facts read in state AIPs; commercial reuse has not been reviewed",
+      "licenseStatus": "state_aip_facts_personal_use_only",
+      "commercialUseAllowed": false,
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
+      "attribution": "Read in the state AIPs named in each row. Planning information only.",
+      "dataCycle": "manual_updates",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "status": "personal_use_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4738,
+      "sizeBytes": 453373,
+      "sha256": "54255b53ded3c7b0c44ee48889db04c0876ddaa02c26e516e9faf5736e389f12",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2612",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2558,21 +2661,15 @@
         "official_routes_faa_preferred",
         "official_routes_faa_cdr"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "official_routes_faa_preferred",
-          "reason": "not_in_manifest"
-        },
-        {
-          "id": "official_routes_faa_cdr",
-          "reason": "not_in_manifest"
-        }
+      "availableDatasets": [
+        "official_routes_faa_preferred",
+        "official_routes_faa_cdr"
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 0,
+      "recordCount": 54547,
       "fallbackFor": [],
       "note": "US public domain. Coded departure routes are alternatives, never the default."
     },
@@ -2581,19 +2678,18 @@
       "label": "Official routes from state AIPs (personal use)",
       "group": "reference",
       "datasets": [
-        "official_routes_aip"
+        "official_routes_aip",
+        "aip_waypoints"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "official_routes_aip",
-          "reason": "not_in_manifest"
-        }
+      "availableDatasets": [
+        "official_routes_aip",
+        "aip_waypoints"
       ],
-      "userToggle": false,
-      "defaultOn": false,
-      "tier": "commercial_or_public",
-      "recordCount": 0,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "personal_use_only",
+      "recordCount": 6,
       "fallbackFor": [],
       "note": "Read by hand; show source and date. Personal use only: switch off before any paid release."
     },
@@ -2763,6 +2859,7 @@
         "navaids_openaip",
         "vfr_points_openaip",
         "terrain",
+        "official_routes_aip",
         "transition_altitudes",
         "sigmets_world"
       ],

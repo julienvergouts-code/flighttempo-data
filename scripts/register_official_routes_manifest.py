@@ -18,6 +18,7 @@ FAA = {
                                 "FAA coded departure routes: alternatives ATC may assign, not default routes"),
 }
 AIP_ID = "official_routes_aip"
+POINTS_ID = "aip_waypoints"
 
 
 def entry(dataset_id: str, filename: str, coverage: str, declared: dict, root: Path) -> dict:
@@ -26,8 +27,8 @@ def entry(dataset_id: str, filename: str, coverage: str, declared: dict, root: P
     if hashlib.sha256(raw).hexdigest() != declared["sha256"]:
         raise ValueError(f"{filename} does not match meta.json")
     return {"id": dataset_id, "path": path, "recordCount": declared["recordCount"], "sizeBytes": len(raw),
-            "sha256": declared["sha256"], "cityPairs": declared["cityPairs"],
-            "routesWithUnknownElements": declared["routesWithUnknownElements"], "coverage": coverage,
+            "sha256": declared["sha256"], **{k: declared[k] for k in ("cityPairs", "routesWithUnknownElements") if k in declared},
+            "coverage": coverage,
             "downloadPurpose": "planning_awareness_only", "operationallyAvailable": False,
             "provenanceVerification": "source_snapshot"}
 
@@ -53,17 +54,20 @@ def register(manifest_path: Path = MANIFEST, root: Path = ROOT, today: date | No
                 e["downloadUrl"] = RAW_MAIN + e["path"]
             caps[cap] = current
             new.append(e)
-    e = entry(AIP_ID, "aip_routes.csv", "City-pair routes read by hand in state AIPs; see source and conditions per row",
-              meta["aip"]["files"]["aip_routes.csv"], root)
-    e.update({"available": True, "downloadUrl": RAW_MAIN + e["path"], "sourceProvider": "State AIPs, compiled by hand",
-              "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
-              "license": "Facts read in state AIPs; commercial reuse has not been reviewed",
-              "licenseStatus": "state_aip_facts_personal_use_only", "commercialUseAllowed": False, "personalUseOnly": True,
-              "usage": "personal", "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
-              "attribution": "Routes read in the state AIPs named in each row. Planning information only.",
-              "dataCycle": "manual_updates", "effectiveDate": "", "expiryDate": "", "status": "personal_use_only"})
-    caps["officialRoutesAip"] = True
-    new.append(e)
+    hand_made = [entry(AIP_ID, "aip_routes.csv", "City-pair routes read by hand in state AIPs; see source and conditions per row",
+                       meta["aip"]["files"]["aip_routes.csv"], root),
+                 entry(POINTS_ID, "aip_waypoints.csv", "The few waypoints those routes need that no open source gives us, "
+                       "with the coordinates the AIP prints", meta["aip"]["files"]["aip_waypoints.csv"], root)]
+    for e in hand_made:
+        e.update({"available": True, "downloadUrl": RAW_MAIN + e["path"], "sourceProvider": "State AIPs, compiled by hand",
+                  "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
+                  "license": "Facts read in state AIPs; commercial reuse has not been reviewed",
+                  "licenseStatus": "state_aip_facts_personal_use_only", "commercialUseAllowed": False, "personalUseOnly": True,
+                  "usage": "personal", "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
+                  "attribution": "Read in the state AIPs named in each row. Planning information only.",
+                  "dataCycle": "manual_updates", "effectiveDate": "", "expiryDate": "", "status": "personal_use_only"})
+    caps["officialRoutesAip"] = caps["aipWaypoints"] = True
+    new += hand_made
     for e in new:
         at = next((i for i, d in enumerate(datasets) if d.get("id") == e["id"]), None)
         if at is None:

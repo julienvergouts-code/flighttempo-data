@@ -3,12 +3,17 @@
   "files": {
    "aip_routes.csv": {
     "recordCount": 1,
-    "sizeBytes": 793,
-    "sha256": "4229fa29a7785b61a9afed4deb2f903f1c37a7a37d4abd282140fc911c67bed6",
+    "sizeBytes": 782,
+    "sha256": "f907460d1b9d2c3bb497176df86bdf8d9c563d89894a451165d3454934751e83",
     "cityPairs": 1,
-    "routesWithUnknownElements": 1,
+    "routesWithUnknownElements": 0,
     "routesWithLegacyOnlyElements": 1,
     "routesWithoutIcaoPair": 0
+   },
+   "aip_waypoints.csv": {
+    "recordCount": 5,
+    "sizeBytes": 469,
+    "sha256": "a5f943cf96112ef939db4bf5ad4c06a74a4e4a44767a30c95babceb7dfa9fea2"
    }
   }
  },

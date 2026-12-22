@@ -23,10 +23,28 @@ Workflow `update-official-routes.yml` checks daily and changes the files when a 
 2. Otherwise an observed route (ADS-B), labelled as observed.
 3. Show the source and date, and "verify before use". An official route is not the filed plan of the day.
 
-## Sources checked on 2026-12-22 and not imported
-- **UK and Ireland Standard Route Document:** the NATS terms forbid selling, sublicensing or redistributing any AIS product in its
-  original published form, and nothing grants reuse in another form. Not stored; needs written permission (flight planning contact on
-  the NATS Digital Datasets page).
-- **Canada:** preferred IFR routes are in the Canada Flight Supplement, a paid product marked all rights reserved.
-- **Australia (ERSA GEN-FPR), Hong Kong (ENR 1.10):** published route tables exist, by direction or connecting airway rather than by city pair.
-- **Brazil:** preferred routes were in AIP ENR 1.15 in 2018; the current page was not read.
+## Missing waypoints
+
+A waypoint our open sources lack may be added to `data/aip_waypoints.json`, with the coordinates exactly as the AIP prints them,
+the page and its date. Never estimate a position, average ADS-B tracks, or copy from a chart product or simulator. Only the points
+a stored route needs. They also go into the navigation database in personal mode.
+
+## World sources, checked 2026-12-22
+
+This repository is public, so storing a table here is republishing it. "Personal use only" does not allow that.
+
+| Country | What is published | Bulk import here |
+|---|---|---|
+| United States | Preferred routes, coded departure routes | Yes, public domain. Done |
+| Brazil | Preferred-route playbook on AISWEB; API with a key | Likely: the API page names a Creative Commons licence. Key needed, exact variant and fees unread |
+| France incl. overseas | Fixes, navaids, airways (already imported) | Yes, Licence Ouverte. No city-pair table read |
+| Thailand | Large city-pair table, ENR 1.10 | No: terms forbid extraction and republishing without permission |
+| Malaysia | Flight planning requirements list, ENR 1.8.6 | No: same kind of terms |
+| Singapore | Departure routes by airway, AD 2 WSSS | No: one personal copy only |
+| Australia | Flight plan requirements, ERSA GEN-FPR | No: view on screen only; paid licence exists |
+| Hong Kong | Routes by connecting airway, ENR 1.10 | Not established. Only single facts, by hand, with source |
+| Taiwan | Entry point routes, ENR 1.8 and 1.10 | Terms not read. Only single facts, by hand, with source |
+| UK and Ireland | Standard Route Document | No: the terms bar redistributing AIS products as published |
+| Canada | Preferred IFR routes in the Flight Supplement | No: paid, all rights reserved |
+| India, South Korea | No city-pair list found | No: prior approval needed |
+| Philippines, Japan, New Zealand | No usable list found | Terms not read |
