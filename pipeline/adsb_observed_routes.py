@@ -392,8 +392,9 @@ def load_existing(out: Path) -> dict:
     pack = out / PACK_NAME
     if pack.is_file():
         body = json.loads(gzip.decompress(pack.read_bytes()))
-        return {"processedDates": list(body.get("processedDates", [])), "pairs": body.get("pairs", {})}
-    return {"processedDates": [], "pairs": {}}
+        return {"processedDates": list(body.get("processedDates", [])), "pairs": body.get("pairs", {}),
+                "dayCoverage": dict(body.get("dayCoverage", {}))}
+    return {"processedDates": [], "pairs": {}, "dayCoverage": {}}
 
 
 def pack_bytes(state: dict, pairs: dict | None = None, internal: bool = True) -> bytes:
@@ -401,6 +402,7 @@ def pack_bytes(state: dict, pairs: dict | None = None, internal: bool = True) ->
     strip = (lambda c: c) if internal else (lambda c: {k: v for k, v in c.items() if k not in ("stats", "centreN")})
     body = {"schema": 2, "source": "ADSB.lol globe_history", "license": "ODbL 1.0", "licenseUrl": LICENSE_URL,
             "attribution": ATTRIBUTION, "processedDates": sorted(set(state["processedDates"])),
+            "dayCoverage": dict(sorted(state.get("dayCoverage", {}).items())),
             "privacy": "No aircraft identifiers, callsigns or timestamps are stored; operators are counted by their "
                        "3-letter ICAO airline code only.",
             "pairs": {k: [strip(c) for c in sorted(v, key=lambda c: (-c["samples"], c["lastObserved"]))]
@@ -422,6 +424,9 @@ def build_index(state: dict, pack: bytes) -> dict:
         "airportPairs": len(state["pairs"]), "routeCount": len(clusters),
         "flightsCounted": sum(c["samples"] for c in clusters),
         "confidence": dict(tiers), "processedDates": sorted(set(state["processedDates"])),
+        "processedDatesMeaning": "Days already sampled, never read twice so no flight is counted twice. Not a claim that the "
+                                 "whole archive day was read: see dayCoverage (days before 2026-12-20 have no record).",
+        "dayCoverage": dict(sorted(state.get("dayCoverage", {}).items())),
         "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
         "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
         "corridor": {"centreline": "mean of every flight in the route, 32 points at equal fractions of the path",
@@ -496,6 +501,13 @@ def find_tar_header(raw, offset: int, scan_bytes: int = 8 * 1024 * 1024) -> int 
     return None
 
 
+def day_coverage(stops: list[str], members: int, flights: int) -> dict:
+    """How much of an archive day was read. Every day is a sample; ``partial`` means a slice missed its target
+    because time ran out or the archive could not be read there."""
+    return {"status": "partial" if any(s in ("time_limit", "read_error") for s in stops) else "sample_complete",
+            "sliceStops": dict(sorted(Counter(stops).items())), "members": members, "flights": flights}
+
+
 def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, max_members: int, budget_s: float,
                  slices: int = ARCHIVE_SLICES) -> dict:
     import requests
@@ -507,6 +519,7 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
     except RuntimeError as exc:
         return {"status": "no_archive", "detail": str(exc)}
     started, members, flights, rejected = time.monotonic(), 0, 0, Counter()
+    stops: list[str] = []
     with arch.HTTPRangeConcatReader(assets, session) as raw:
         for k in range(slices):
             # The archive is ordered by aircraft address, which follows the state of registration: reading only
@@ -517,15 +530,19 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
             deadline = time.monotonic() + (budget_s - (time.monotonic() - started)) / left
             start = find_tar_header(raw, raw.total_size * k // slices)
             if start is None:
+                stops.append("read_error")
                 continue
+            stop = None
             raw.seek(start)
             with tarfile.open(fileobj=raw, mode="r:") as tar:
                 while members < member_goal and flights < flight_goal and time.monotonic() < deadline:
                     try:
                         member = tar.next()
                     except tarfile.TarError:
+                        stop = "read_error"
                         break
                     if member is None:
+                        stop = "archive_end"
                         break
                     name = member.name.replace("\\", "/").rsplit("/", 1)[-1].lower()
                     if not member.isfile() or not name.startswith("trace_full_") or not 0 < member.size <= arch.MAX_TRACE_MEMBER_BYTES:
@@ -536,9 +553,14 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
                         rejected[reason] += 1
                         continue
                     flights += process_document(doc, index, state["pairs"], date, rejected)
+            stops.append(stop or ("flight_target" if flights >= flight_goal else
+                                  "member_target" if members >= member_goal else "time_limit"))
         requests_made = raw.range_requests
+    # The day stays in processedDates even when partial: reading it again would count its flights twice.
     state["processedDates"].append(date)
-    return {"status": "ok", "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
+    coverage = day_coverage(stops, members, flights)
+    state.setdefault("dayCoverage", {})[date] = coverage
+    return {"status": "ok", "coverage": coverage, "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
             "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made,
             "peakMemoryMb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
 

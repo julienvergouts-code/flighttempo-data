@@ -1,7 +1,7 @@
 # Live SIGMETs
 
 Source: NOAA/NWS Aviation Weather Center data API (`/api/data/airsigmet` and `/api/data/isigmet`).
-Workflow `update-sigmets.yml` runs every 30 minutes and replaces three assets on the rolling release
+Workflow `update-sigmets.yml` refreshes every 10 minutes while a run is alive (5.5 h per run, the next one queues behind it) and replaces three assets on the rolling release
 `weather-hazards-latest`: `sigmets_us.geojson`, `sigmets_international.geojson`, `sigmets_meta.json`.
 Nothing is committed to git; the manifest points at the descriptors in `weather/sigmets/`.
 
