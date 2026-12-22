@@ -187,7 +187,9 @@
     "cloudCoverEcmwf": true,
     "cloudLayersGfs": true,
     "transitionAltitudes": true,
-    "officialRoutesAip": true
+    "officialRoutesAip": true,
+    "officialRoutesFaaPreferred": true,
+    "officialRoutesFaaCdr": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2038,6 +2040,54 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "reference_dataset"
+    },
+    {
+      "id": "official_routes_faa_preferred",
+      "path": "navigation/official_routes/faa_preferred_routes.csv",
+      "recordCount": 12631,
+      "sizeBytes": 3141855,
+      "sha256": "df1c97cd074527f2c5ad1c2cea6ebb1927bac844d86f14f67f0759a5ece460f8",
+      "cityPairs": 7680,
+      "routesWithUnknownElements": 142,
+      "coverage": "FAA preferred IFR routes, tower en route control and North American routes, by city pair",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "sourceProvider": "FAA Aeronautical Information Services / NASR",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "license": "US Government public-domain data",
+      "licenseStatus": "public_domain",
+      "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_preferred_routes.csv"
+    },
+    {
+      "id": "official_routes_faa_cdr",
+      "path": "navigation/official_routes/faa_coded_departure_routes.csv",
+      "recordCount": 41916,
+      "sizeBytes": 13913456,
+      "sha256": "d51cd31eda2e5cb235e7f4048fbc86b25002630e6637aab64cf90272688247a3",
+      "cityPairs": 9749,
+      "routesWithUnknownElements": 2935,
+      "coverage": "FAA coded departure routes: alternatives ATC may assign, not default routes",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "sourceProvider": "FAA Aeronautical Information Services / NASR",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "license": "US Government public-domain data",
+      "licenseStatus": "public_domain",
+      "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_coded_departure_routes.csv"
     }
   ],
   "downloadContract": {
@@ -2584,21 +2634,15 @@
         "official_routes_faa_preferred",
         "official_routes_faa_cdr"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "official_routes_faa_preferred",
-          "reason": "not_in_manifest"
-        },
-        {
-          "id": "official_routes_faa_cdr",
-          "reason": "not_in_manifest"
-        }
+      "availableDatasets": [
+        "official_routes_faa_preferred",
+        "official_routes_faa_cdr"
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 0,
+      "recordCount": 54547,
       "fallbackFor": [],
       "note": "US public domain. Coded departure routes are alternatives, never the default."
     },

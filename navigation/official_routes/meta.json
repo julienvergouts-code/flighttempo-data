@@ -11,5 +11,30 @@
     "routesWithoutIcaoPair": 0
    }
   }
+ },
+ "faa": {
+  "files": {
+   "faa_preferred_routes.csv": {
+    "recordCount": 12631,
+    "sizeBytes": 3141855,
+    "sha256": "df1c97cd074527f2c5ad1c2cea6ebb1927bac844d86f14f67f0759a5ece460f8",
+    "cityPairs": 7680,
+    "routesWithUnknownElements": 142,
+    "routesWithLegacyOnlyElements": 0,
+    "routesWithoutIcaoPair": 2439
+   },
+   "faa_coded_departure_routes.csv": {
+    "recordCount": 41916,
+    "sizeBytes": 13913456,
+    "sha256": "d51cd31eda2e5cb235e7f4048fbc86b25002630e6637aab64cf90272688247a3",
+    "cityPairs": 9749,
+    "routesWithUnknownElements": 2935,
+    "routesWithLegacyOnlyElements": 1613,
+    "routesWithoutIcaoPair": 0
+   }
+  },
+  "effectiveDate": "2026-11-26",
+  "expiryDate": "2026-12-23",
+  "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26"
  }
 }
