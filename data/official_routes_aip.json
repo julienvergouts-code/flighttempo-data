@@ -1,0 +1,24 @@
+{
+ "note": "Hand-made list of city-pair routes from state AIPs. Add a route only after reading every page it relies on, and give the page and its date. coverage 'full' means the published pieces join from the SID end to the STAR start; otherwise 'partial'. Never fill a gap.",
+ "routes": [
+  {
+   "from": "VHHH",
+   "to": "RCTP",
+   "route": "DALOL V631 ENVAR M750 TONGA",
+   "minFl": 270,
+   "maxFl": null,
+   "conditions": [
+    "join via SID to DALOL, leave via STAR from TONGA",
+    "M750 between ENVAR and SANAS below FL290 needs ATC approval 2000-1300 UTC",
+    "Taipei page read in its March 2024 edition: recheck against the current one"
+   ],
+   "coverage": "full",
+   "effectiveDate": "2026-10-01",
+   "checked": "2026-12-22",
+   "sources": [
+    {"title": "Hong Kong AIP ENR 1.10 section 6.2 (1 Oct 2026)", "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-1.10-en-US.html"},
+    {"title": "Taipei FIR AIP ENR 1.8.6 (AMDT 01-24, 22 Mar 2024)", "url": "https://ais.caa.gov.tw/eaip/AIP%20AMDT%2001-24_2024_03_22/eAIP/RC-ENR%201.8-en-GB.html"}
+   ]
+  }
+ ]
+}

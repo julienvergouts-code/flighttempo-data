@@ -186,7 +186,8 @@
     "windsAloftEcmwf": true,
     "cloudCoverEcmwf": true,
     "cloudLayersGfs": true,
-    "transitionAltitudes": true
+    "transitionAltitudes": true,
+    "officialRoutesAip": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2009,6 +2010,34 @@
       "operationallyAvailable": false,
       "status": "personal_use_only",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
+    },
+    {
+      "id": "official_routes_aip",
+      "path": "navigation/official_routes/aip_routes.csv",
+      "recordCount": 1,
+      "sizeBytes": 793,
+      "sha256": "4229fa29a7785b61a9afed4deb2f903f1c37a7a37d4abd282140fc911c67bed6",
+      "cityPairs": 1,
+      "routesWithUnknownElements": 1,
+      "coverage": "City-pair routes read by hand in state AIPs; see source and conditions per row",
+      "downloadPurpose": "planning_awareness_only",
+      "operationallyAvailable": false,
+      "provenanceVerification": "source_snapshot",
+      "available": true,
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/aip_routes.csv",
+      "sourceProvider": "State AIPs, compiled by hand",
+      "sourceUrl": "https://github.com/julienvergouts-code/flighttempo-data/blob/main/docs/official_routes.md",
+      "license": "Facts read in state AIPs; commercial reuse has not been reviewed",
+      "licenseStatus": "state_aip_facts_personal_use_only",
+      "commercialUseAllowed": false,
+      "personalUseOnly": true,
+      "usage": "personal",
+      "usageScopeNote": "Switch off (usage scope) before any paid or public release.",
+      "attribution": "Routes read in the state AIPs named in each row. Planning information only.",
+      "dataCycle": "manual_updates",
+      "effectiveDate": "",
+      "expiryDate": "",
+      "status": "personal_use_only"
     }
   ],
   "downloadContract": {
@@ -2548,6 +2577,50 @@
       "note": ""
     },
     {
+      "id": "official_routes_faa",
+      "label": "Official routes, US (FAA preferred and coded departure routes)",
+      "group": "reference",
+      "datasets": [
+        "official_routes_faa_preferred",
+        "official_routes_faa_cdr"
+      ],
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "official_routes_faa_preferred",
+          "reason": "not_in_manifest"
+        },
+        {
+          "id": "official_routes_faa_cdr",
+          "reason": "not_in_manifest"
+        }
+      ],
+      "userToggle": false,
+      "defaultOn": false,
+      "tier": "commercial_or_public",
+      "recordCount": 0,
+      "fallbackFor": [],
+      "note": "US public domain. Coded departure routes are alternatives, never the default."
+    },
+    {
+      "id": "official_routes_aip",
+      "label": "Official routes from state AIPs (personal use)",
+      "group": "reference",
+      "datasets": [
+        "official_routes_aip"
+      ],
+      "availableDatasets": [
+        "official_routes_aip"
+      ],
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
+      "tier": "personal_use_only",
+      "recordCount": 1,
+      "fallbackFor": [],
+      "note": "Read by hand; show source and date. Personal use only: switch off before any paid release."
+    },
+    {
       "id": "transition_altitudes",
       "label": "Transition altitudes (planning, personal use)",
       "group": "reference",
@@ -2713,6 +2786,7 @@
         "navaids_openaip",
         "vfr_points_openaip",
         "terrain",
+        "official_routes_aip",
         "transition_altitudes",
         "sigmets_world"
       ],

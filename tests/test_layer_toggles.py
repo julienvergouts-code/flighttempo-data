@@ -46,7 +46,7 @@ class T(unittest.TestCase):
         # Datasets that appear in the manifest only after their first import or descriptor run.
         pending = ({x["id"] for x in pts.SPECS} | {ofma_nav.DATASET_ID, fra.DATASET_ID, "sia_overseas_airspace"}
                    | {spec[0] for spec in overseas.NAV_DATASETS})
-        ids = {d["id"] for d in manifest["datasets"]} | pending
+        ids = {d["id"] for d in manifest["datasets"]} | pending | {"official_routes_faa_preferred", "official_routes_faa_cdr"}  # arrive with the first run
         cfg = json.loads((ROOT / "data" / "layer_toggles.json").read_text())
         for layer in cfg["layers"]:
             for i in layer["datasets"]:
