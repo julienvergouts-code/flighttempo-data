@@ -123,7 +123,7 @@ def load_trace(raw, where: tuple[int, int]) -> dict | None:
     return doc if isinstance(doc, dict) else None
 
 
-def why_incomplete(points: list[dict], a: tuple[float, float], b: tuple[float, float]) -> str | None:
+def why_incomplete(points: list[dict], a: tuple[float, float], b: tuple[float, float], index, pair) -> str | None:
     """Why an aircraft seen near A then near B gave no complete A-B flight. None when it did not fly A-B directly."""
     def near(p, at):
         return m.dist_nm((p["lat"], p["lon"]), at) <= NEAR_NM and (p["ground"] or (p["alt"] is not None and p["alt"] <= LOW_FT))
@@ -148,6 +148,11 @@ def why_incomplete(points: list[dict], a: tuple[float, float], b: tuple[float, f
         return "no_ground_signal_at_origin"
     if not any(p["ground"] and near(p, b) for p in points[j:j + 400]):
         return "no_ground_signal_at_destination"
+    for flight in m.complete_flights(points):
+        if flight["air"][0]["t"] <= points[j]["t"] and flight["air"][-1]["t"] >= points[i]["t"]:
+            _, reason = m.flight_to_route(flight, index, frozenset({pair}))
+            if reason:
+                return reason
     return "failed_quality_checks"
 
 
@@ -178,7 +183,7 @@ def search(raw, index, pairs: dict, day: str, directed: list, target: int, coord
         flights += m.process_document(doc, index, pairs, day, rejected, relaxed)
     for a, b in wanted:
         found = max(0, flights_known(pairs, a, b) - before[(a, b)])
-        why = Counter(filter(None, (why_incomplete(docs_points[h], coords[a], coords[b])
+        why = Counter(filter(None, (why_incomplete(docs_points[h], coords[a], coords[b], index, (a, b))
                                     for h in candidates[(a, b)] if h in docs_points)))
         entry = {"status": "found" if found else "incomplete_track" if why else "not_flown_or_not_seen",
                  "completeFlights": found, "aircraftSeenAtOrigin": len(seen[a]),

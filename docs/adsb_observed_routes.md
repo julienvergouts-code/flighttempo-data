@@ -5,7 +5,7 @@ filed routes, clearances or proof that an airway was used.
 
 ## Method (simple, no navigation graph)
 
-`pipeline/adsb_observed_routes.py`, daily workflow `update-adsb-observed-routes.yml` (up to 20,000 flights from one archive day per run, 80-minute budget, read in 8 slices spread over the archive because it is ordered by aircraft address, i.e. by state of registration).
+`pipeline/adsb_observed_routes.py`, daily workflow `update-adsb-observed-routes.yml` (up to 20,000 flights from one archive day per run, 80-minute budget, read in 8 slices spread over the traces; the archive has 256 folders by the last two digits of the aircraft address, in no fixed order).
 
 1. Read airline-style traces (callsign of three letters plus a digit) from one ADSB.lol archive day, through HTTP range
    reads of the daily release (`pipeline/adsb_archive.py`). Nothing is stored except the result.
@@ -24,6 +24,15 @@ because that would count their flights twice. Days before 2026-12-20 have no suc
 Nothing from the 2012 FlightGear/X-Plane set (fixes, airways, the FTWG graph) is read, so this layer is separable from it.
 `tests/test_adsb_observed_routes.py` fails if the code starts mentioning those sources.
 
+## Priority city pairs
+
+`data/adsb_priority_pairs.json` lists pairs to look for before the general sample, in both directions, until a direction has
+5 complete flights. The archive also holds position snapshots of every aircraft, so one pass (about 70 seconds) shows which
+aircraft were low near A and later near B; only their traces are opened (`pipeline/adsb_priority.py`). Named pairs may be as
+short as 80 NM with a cruise from 10,000 ft. Results: `routes/observed/priority_report.json`, with
+`searchedWithoutCompleteTrack` and, per day, how many aircraft were seen at each end and why a track was incomplete. A gap is
+never filled in. Aircraft addresses are used in memory only.
+
 ## Regional packs (what the app downloads)
 
 `observed_routes.json.gz` (release asset) is the full working state (with internal `stats`). The app downloads only
@@ -41,6 +50,7 @@ Every flight that joins a route also updates the route's corridor:
 | `centreline` | running mean of every flight in the route, 32 points at equal fractions of the path (unit-vector mean, safe across the antimeridian) |
 | `halfWidthNm` | 90th percentile of the flights' offsets from the centreline, from the 3rd flight on (minimum 2 NM); `null` before |
 | `profile` | median `cruiseFt`, `tocNm` (distance flown from the origin to top of climb) and `todNm` (from top of descent to the destination) |
+| `stepClimbs` | typical step climbs, present only when at least 3 flights climbed to the same level at a similar place (within 10 % of the route): `fraction` of the route flown, `flightLevel`, `flights`; `stepClimbsFrom` is how many recent flights were checked. Otherwise use `profile.cruiseFt`. Counted from flights learnt after 2026-12-22 |
 | `operators` | flights per 3-letter ICAO airline code (no flight number, no aircraft) |
 | `stats` | the last 60 per-flight values behind those medians (internal) |
 

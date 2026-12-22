@@ -55,6 +55,9 @@ MAX_SAMPLES = 100000
 STAT_KEEP = 60            # per-flight values kept per route for the medians/percentiles
 MIN_FLIGHTS_FOR_WIDTH = 3
 MIN_HALF_WIDTH_NM = 2.0
+STEP_HOLD_S, STEP_MIN_FT, STEP_BAND_FT = 300, 1000, 200   # a level held 5 min, 1,000 ft or more above the previous one
+STEP_CRUISE_WINDOW_FT = 8000   # lower levels held in climb or descent are level-offs, not cruise
+STEP_PLACE_WINDOW, STEP_MIN_FLIGHTS = 0.10, 3   # flights agree when within 10 % of the route, same level
 ARCHIVE_SLICES = 8        # spread each day's reading over the traces (256 folders by the last two address digits)
 PRIORITY_TYPES = {"large_airport", "medium_airport"}
 PACK_NAME = "observed_routes.json.gz"  # full state (with internal stats); the app reads the regional packs
@@ -273,7 +276,10 @@ def flight_to_route(flight: dict, index: AirportIndex, relaxed=frozenset()):
     if path_length(latlon) > direct * MAX_DETOUR:
         return None, "detour_or_loop"
     path = [(round(a, 2), round(b, 2)) for a, b in resample(latlon, RESAMPLE_NM)]
-    return (origin, destination, path, vertical_profile(air), operator(air)), None
+    profile = vertical_profile(air)
+    if profile:
+        profile["steps"] = step_climbs(air)
+    return (origin, destination, path, profile, operator(air)), None
 
 
 def operator(air: list[dict]) -> str | None:
@@ -296,6 +302,59 @@ def vertical_profile(air: list[dict]) -> dict | None:
         along.append(along[-1] + dist_nm((a["lat"], a["lon"]), (b["lat"], b["lon"])))
     return {"cruiseFt": int(round(cruise_ft / 100.0) * 100), "tocNm": round(along[near[0]]),
             "todNm": round(along[-1] - along[near[-1]])}
+
+
+def step_climbs(air: list[dict]) -> list[list]:
+    """[[fraction of the route flown, flight level], ...]: each new, higher cruise level held for at least 5 minutes.
+
+    The first cruise level is not a step. Level-offs in the climb and descent, and climbs back to a level already
+    flown, are not counted."""
+    along, runs = [0.0], []   # runs: [level ft, start s, end s, NM flown at the start]
+    for a, b in zip(air, air[1:]):
+        along.append(along[-1] + dist_nm((a["lat"], a["lon"]), (b["lat"], b["lon"])))
+    if along[-1] <= 0:
+        return []
+    for p, d in zip(air, along):
+        if p["alt"] is None:
+            continue
+        level = int(round(p["alt"] / 1000.0)) * 1000
+        if abs(p["alt"] - level) > STEP_BAND_FT:
+            continue
+        if runs and runs[-1][0] == level and p["t"] - runs[-1][2] <= MAX_GAP_SECONDS:
+            runs[-1][2] = p["t"]
+        else:
+            runs.append([level, p["t"], p["t"], d])
+    held = [r for r in runs if r[2] - r[1] >= STEP_HOLD_S]
+    if not held:
+        return []
+    floor = max(r[0] for r in held) - STEP_CRUISE_WINDOW_FT
+    steps, highest = [], None
+    for level, _, _, d in held:
+        if level < floor:
+            continue
+        if highest is not None and level >= highest + STEP_MIN_FT:
+            steps.append([round(d / along[-1], 2), level // 100])
+        highest = max(highest or 0, level)
+    return steps
+
+
+def common_steps(per_flight: list[list]) -> list[dict]:
+    """Steps that at least 3 flights made to the same level at a similar place, in order along the route."""
+    by_level = defaultdict(list)
+    for steps in per_flight:
+        for fraction, level in steps:
+            by_level[level].append(fraction)
+    out = []
+    for level, places in by_level.items():
+        places.sort()
+        while len(places) >= STEP_MIN_FLIGHTS:
+            groups = [[q for q in places[i:] if q - p <= STEP_PLACE_WINDOW + 1e-9] for i, p in enumerate(places)]
+            best = max(groups, key=len)
+            if len(best) < STEP_MIN_FLIGHTS:
+                break
+            out.append({"fraction": _median(best), "flightLevel": level, "flights": len(best)})
+            places = [q for q in places if q < best[0] or q > best[-1]]
+    return sorted(out, key=lambda s: (s["fraction"], s["flightLevel"]))
 
 
 def _vec(p):
@@ -342,6 +401,14 @@ def update_corridor(c: dict, sig, profile: dict | None, op: str | None) -> None:
     if profile:
         for k in ("cruiseFt", "tocNm", "todNm"):
             _push(stats[k], profile[k])
+        if "steps" in profile:
+            _push(stats.setdefault("steps", []), profile["steps"])
+            found = common_steps(stats["steps"])
+            if found:
+                c["stepClimbs"], c["stepClimbsFrom"] = found, len(stats["steps"])
+            else:
+                c.pop("stepClimbs", None)
+                c.pop("stepClimbsFrom", None)
     if op:
         ops = c.setdefault("operators", {})
         ops[op] = ops.get(op, 0) + 1
@@ -435,6 +502,9 @@ def build_index(state: dict, pack: bytes) -> dict:
         "corridor": {"centreline": "mean of every flight in the route, 32 points at equal fractions of the path",
                      "halfWidthNm": "90th percentile of each flight's offset from the centreline (from 3 flights; min 2 NM)",
                      "profile": "median cruiseFt, tocNm (from origin) and todNm (to destination) along the flown path",
+                     "stepClimbs": "only when at least 3 flights climbed to the same level within 10 % of the route: "
+                                   "fraction of the route flown, flightLevel, flights; stepClimbsFrom = recent flights checked "
+                                   "(at most 60, counted from 2026-12-22 on)",
                      "operators": "flights per 3-letter ICAO airline code",
                      "stats": "last 60 per-flight values behind the medians (internal)"},
         "corridorReady": sum(1 for c in clusters if c.get("halfWidthNm") is not None),
