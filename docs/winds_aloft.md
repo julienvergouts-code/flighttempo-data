@@ -13,7 +13,7 @@ rolling release `winds-aloft-latest`, no git history growth. Manifest dataset `w
 
 | hPa | 850 | 700 | 600 | 500 | 400 | 300 | 250 | 200 | 150 |
 |---|---|---|---|---|---|---|---|---|---|
-| ISA pressure altitude | 4,781 ft | 9,882 ft | 13,801 ft | 18,289 ft | 23,574 ft | 30,065 ft | 33,999 ft | 38,662 ft | 44,647 ft |
+| ISA pressure altitude | 4,779 ft | 9,877 ft | 13,793 ft | 18,279 ft | 23,562 ft | 30,050 ft | 33,981 ft | 38,662 ft | 44,647 ft |
 
 ## Reading it in the app
 Take the number and order of levels from `meta.levels` (lowest altitude first), never hard-coded. FL140 (600 hPa) was added on
