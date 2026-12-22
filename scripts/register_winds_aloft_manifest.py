@@ -26,11 +26,12 @@ DESCRIPTOR = {
     "format": "meta.json + one gzip int8 file per forecast step (winds_fNNN.bin.gz); layout in meta.encoding/grid",
     "refreshMinutes": 720,
     "maxAgeMinutes": 1800,
-    "levels": "850, 700, 500, 400, 300, 250, 200, 150 hPa (about FL050, FL100, FL180, FL240, FL300, FL340, FL390, FL450)",
+    "levels": "850, 700, 600, 500, 400, 300, 250, 200, 150 hPa (about FL050, FL100, FL140, FL180, FL240, FL300, FL340, FL390, FL450)",
     "steps": "0 to 48 h every 6 h from the run time",
     "rules": [
         "Download meta.json, then each file it lists; accept a file only if its sha256 matches; keep the last good set.",
         "Value at a point: bilinear between the 4 surrounding 1-degree grid points (wrap longitude).",
+        "Take the number and order of levels from meta.levels (lowest altitude first); do not hard-code them: FL140 was added on 2026-12-22.",
         "Between levels: interpolate linearly in isaPressureAltitudeFt; between steps: linearly in time.",
         "u, v are the wind TO east/north in units of 2 kt: speed = 2*hypot(u, v) kt, direction FROM = "
         "(270 - atan2(v, u) in degrees) mod 360.",

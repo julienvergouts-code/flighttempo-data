@@ -11,12 +11,13 @@ rolling release `winds-aloft-latest`, no git history growth. Manifest dataset `w
   181 rows (+90 to -90) x 360 columns (from `grid.lon0`, 1 degree). u, v in units of 2 kt (wind TO east / north),
   t in degC. About 0.5 MB each.
 
-| hPa | 850 | 700 | 500 | 400 | 300 | 250 | 200 | 150 |
-|---|---|---|---|---|---|---|---|---|
-| ISA pressure altitude | 4,781 ft | 9,882 ft | 18,289 ft | 23,574 ft | 30,065 ft | 33,999 ft | 38,662 ft | 44,647 ft |
+| hPa | 850 | 700 | 600 | 500 | 400 | 300 | 250 | 200 | 150 |
+|---|---|---|---|---|---|---|---|---|---|
+| ISA pressure altitude | 4,779 ft | 9,877 ft | 13,793 ft | 18,279 ft | 23,562 ft | 30,050 ft | 33,981 ft | 38,662 ft | 44,647 ft |
 
 ## Reading it in the app
-Bilinear between grid points (wrap longitude), linear in pressure altitude between levels and in time between
+Take the number and order of levels from `meta.levels` (lowest altitude first), never hard-coded. FL140 (600 hPa) was added on
+2026-12-22, so files went from 8 to 9 levels. Bilinear between grid points (wrap longitude), linear in pressure altitude between levels and in time between
 steps. Speed = 2*hypot(u, v) kt; direction FROM = (270 - atan2(v, u) in degrees) mod 360. Stale after
 `maxAgeMinutes` (30 h); never extrapolate past the last step.
 
