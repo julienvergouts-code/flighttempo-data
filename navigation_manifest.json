@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-22T16:23:15.257680+00:00",
+  "generatedAtUtc": "2026-12-22T16:27:09.026772+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -2001,7 +2001,7 @@
       "available": true,
       "recordCount": 4738,
       "sizeBytes": 453373,
-      "sha256": "be08714466b3326a69d02eb4e30440331be53eb702e9e2753cad7d1fb024185c",
+      "sha256": "f2302dc242f6b9b3f3ae03ce9ff198e0bddc30a00197fdba5c70c35f871659cc",
       "sourceProvider": "OpenFlightMaps Association",
       "sourceUrl": "https://openflightmaps.org/",
       "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
