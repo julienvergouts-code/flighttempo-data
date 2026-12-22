@@ -44,6 +44,7 @@ EARTH_NM = 3440.065
 ANCHOR_RADIUS_NM = 8.0
 MIN_LEG_NM = 150.0
 MIN_CRUISE_FT = 20000
+PRIORITY_MIN_LEG_NM, PRIORITY_MIN_CRUISE_FT = 80.0, 10000  # for pairs asked for by name (EDDB-LKPR is 139 NM)
 MAX_DETOUR = 1.6          # path length / great-circle distance
 RESAMPLE_NM = 20.0
 SIGNATURE_POINTS = 32
@@ -54,7 +55,7 @@ MAX_SAMPLES = 100000
 STAT_KEEP = 60            # per-flight values kept per route for the medians/percentiles
 MIN_FLIGHTS_FOR_WIDTH = 3
 MIN_HALF_WIDTH_NM = 2.0
-ARCHIVE_SLICES = 8        # spread each day's reading over the whole archive (it is ordered by aircraft address)
+ARCHIVE_SLICES = 8        # spread each day's reading over the traces (256 folders by the last two address digits)
 PRIORITY_TYPES = {"large_airport", "medium_airport"}
 PACK_NAME = "observed_routes.json.gz"  # full state (with internal stats); the app reads the regional packs
 REGIONS = {  # by the first letter of the ORIGIN airport's ICAO code
@@ -253,7 +254,7 @@ def route_distance(sig_a, sig_b) -> float:
     return sum(dist_nm(a, b) for a, b in zip(sig_a, sig_b)) / len(sig_a)
 
 
-def flight_to_route(flight: dict, index: AirportIndex):
+def flight_to_route(flight: dict, index: AirportIndex, relaxed=frozenset()):
     """Return ((origin, destination, path), None) for a usable flight, else (None, reason)."""
     air = flight["air"]
     origin = anchor(flight["before"], index) or edge_anchor(air[:5], index)
@@ -264,9 +265,10 @@ def flight_to_route(flight: dict, index: AirportIndex):
         return None, "same_airport"
     latlon = [(p["lat"], p["lon"]) for p in air]
     direct = dist_nm(latlon[0], latlon[-1])
-    if direct < MIN_LEG_NM:
+    asked = (origin, destination) in relaxed
+    if direct < (PRIORITY_MIN_LEG_NM if asked else MIN_LEG_NM):
         return None, "short_leg"
-    if max((p["alt"] or 0) for p in air) < MIN_CRUISE_FT:
+    if max((p["alt"] or 0) for p in air) < (PRIORITY_MIN_CRUISE_FT if asked else MIN_CRUISE_FT):
         return None, "no_cruise"
     if path_length(latlon) > direct * MAX_DETOUR:
         return None, "detour_or_loop"
@@ -376,10 +378,11 @@ def confidence(samples: int) -> str:
     return "HIGH" if samples >= 5 else "MEDIUM" if samples >= 3 else "LOW"
 
 
-def process_document(doc: dict, index: AirportIndex, pairs: dict, day: str, rejected: Counter) -> int:
+def process_document(doc: dict, index: AirportIndex, pairs: dict, day: str, rejected: Counter,
+                     relaxed=frozenset()) -> int:
     added = 0
     for flight in complete_flights(read_points(doc)):
-        route, reason = flight_to_route(flight, index)
+        route, reason = flight_to_route(flight, index, relaxed)
         if route is None:
             rejected[reason] += 1
             continue
@@ -509,7 +512,7 @@ def day_coverage(stops: list[str], members: int, flights: int) -> dict:
 
 
 def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, max_members: int, budget_s: float,
-                 slices: int = ARCHIVE_SLICES) -> dict:
+                 slices: int = ARCHIVE_SLICES, priority: tuple | None = None) -> dict:
     import requests
     import adsb_archive as arch
     session = requests.Session()
@@ -521,14 +524,29 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
     started, members, flights, rejected = time.monotonic(), 0, 0, Counter()
     stops: list[str] = []
     with arch.HTTPRangeConcatReader(assets, session) as raw:
+        done, first, last, report = set(), 0, raw.total_size, None
+        if priority:
+            import adsb_priority
+            directed, target, coords = priority
+            before = sum(c["samples"] for v in state["pairs"].values() for c in v)
+            try:
+                report = adsb_priority.search(raw, index, state["pairs"], date, directed, target, coords, rejected)
+                done, flights = report["read"], report["flights"]
+                # Sample only the part of the archive that holds traces, not the snapshots.
+                first, last = report["facts"].get("tracesStart", first), report["facts"].get("tracesEnd", last)
+            except Exception as exc:  # the general sample must still run
+                if sum(c["samples"] for v in state["pairs"].values() for c in v) != before:
+                    raise  # flights were already added: going on would count them twice
+                print(f"::warning::priority search failed: {exc}")
+                report = {"results": {f"{a}-{b}": {"status": "search_failed"} for a, b in directed}, "facts": {},
+                          "flights": 0, "seconds": round(time.monotonic() - started), "detail": type(exc).__name__}
         for k in range(slices):
-            # The archive is ordered by aircraft address, which follows the state of registration: reading only
-            # its start would learn mostly one region. Each slice starts at an even fraction of the archive.
+            # Folders are in no useful order, so each slice starts at an even fraction of the traces.
             left = slices - k
             flight_goal = flights + (max_flights - flights) // left
             member_goal = members + (max_members - members) // left
             deadline = time.monotonic() + (budget_s - (time.monotonic() - started)) / left
-            start = find_tar_header(raw, raw.total_size * k // slices)
+            start = find_tar_header(raw, first + (last - first) * k // slices)
             if start is None:
                 stops.append("read_error")
                 continue
@@ -547,6 +565,8 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
                     name = member.name.replace("\\", "/").rsplit("/", 1)[-1].lower()
                     if not member.isfile() or not name.startswith("trace_full_") or not 0 < member.size <= arch.MAX_TRACE_MEMBER_BYTES:
                         continue
+                    if done and "~" not in name and int(name[11:17], 16) in done:
+                        continue  # already counted by the priority search
                     members += 1
                     doc, reason = arch.load_trace_member(tar, member)
                     if reason:
@@ -560,7 +580,9 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
     state["processedDates"].append(date)
     coverage = day_coverage(stops, members, flights)
     state.setdefault("dayCoverage", {})[date] = coverage
-    return {"status": "ok", "coverage": coverage, "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
+    if report:
+        report = {k: v for k, v in report.items() if k != "read"}
+    return {"status": "ok", "coverage": coverage, "priority": report, "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
             "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made,
             "peakMemoryMb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
 
@@ -574,14 +596,31 @@ def main() -> int:
     ap.add_argument("--budget-minutes", type=float, default=70)
     ap.add_argument("--slices", type=int, default=ARCHIVE_SLICES, help="spread the reading over this many archive slices")
     ap.add_argument("--force", action="store_true", help="count the day again even if already processed")
+    ap.add_argument("--no-priority", action="store_true", help="skip the priority city pairs")
+    ap.add_argument("--priority-dry-run", action="store_true", help="only search the priority pairs and print; save nothing")
     a = ap.parse_args()
     day = a.date or (datetime.now(timezone.utc) - timedelta(days=3)).date().isoformat()
     state = load_existing(a.out)
     if day in state["processedDates"] and not a.force:
         print(f"{day} already processed; nothing to do")
         return 0
-    index = AirportIndex(load_airports())
-    result = scan_archive(day, index, state, a.max_flights, a.max_members, a.budget_minutes * 60, a.slices)
+    airports = load_airports()
+    index = AirportIndex(airports)
+    priority = None
+    if not a.no_priority:
+        import adsb_priority
+        directed, target = adsb_priority.load_config()
+        priority = (directed, target, {x[0]: (x[1], x[2]) for x in airports})
+    result = scan_archive(day, index, state, a.max_flights, a.max_members, a.budget_minutes * 60,
+                          0 if a.priority_dry_run else a.slices, priority)
+    if a.priority_dry_run:
+        print(json.dumps(result["priority"], indent=1))
+        return 0
+    if result.get("priority"):
+        p = result["priority"]
+        report = adsb_priority.update_report(a.out / adsb_priority.REPORT_NAME, day, p["results"], state["pairs"], target,
+                                             p.get("detail", ""))
+        print("priority pairs searched but no complete track yet:", ", ".join(report["searchedWithoutCompleteTrack"]) or "none")
     print(json.dumps(result, indent=1))
     if result["status"] != "ok":
         print("archive not available for that day: skipped cleanly, nothing published")

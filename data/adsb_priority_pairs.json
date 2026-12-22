@@ -1,0 +1,5 @@
+{
+ "note": "City pairs the daily ADS-B run looks for before its general sample, in both directions, until a direction has targetFlights complete flights. Edit freely; ICAO codes.",
+ "targetFlights": 5,
+ "pairs": ["VHHH-RPLL", "OMDB-RJAA", "LFPG-ESGG", "ESGG-EFTU", "EFTU-LFPG", "EDDB-LKPR"]
+}
