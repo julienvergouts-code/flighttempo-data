@@ -68,6 +68,24 @@ class OfficialRouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.parse_aip({"routes": [{"from": "A", "to": "B", "coverage": "full", "sources": [], "checked": "x"}]}, self.ref)
 
+    def test_waypoints_are_converted_from_the_printed_coordinates(self):
+        self.assertEqual(f.decimal("214436.90N 1145045.34E"), (21.743583, 114.845928))
+        self.assertEqual(f.decimal("013000S 0453000W"), (-1.5, -45.5))
+        for bad in ("21.7436 114.8459", "216036.90N 1145045.34E", "", "214436.90N"):
+            with self.assertRaises(ValueError):
+                f.decimal(bad)
+
+    def test_committed_waypoints_match_the_source_file_and_agree_with_older_positions(self):
+        rows = f.parse_points(json.loads(f.POINTS_JSON.read_text(encoding="utf-8")))
+        committed = f.rows_of(f.OUT_DIR / f.POINTS_FILE)
+        self.assertEqual([(r["ident"], float(r["latitude"])) for r in committed], [(r["ident"], r["latitude"]) for r in rows])
+        old = {}
+        for r in f.rows_of(ROOT / "navigation" / "waypoints" / "flightgear_fixes.csv"):
+            old.setdefault(r["ident"], []).append((float(r["latitude"]), float(r["longitude"])))
+        by = {r["ident"]: r for r in rows}
+        for ident in ("CONGA", "ENVAR"):
+            self.assertTrue(any(abs(a - by[ident]["latitude"]) < 0.01 and abs(b - by[ident]["longitude"]) < 0.01 for a, b in old[ident]))
+
     def test_aip_entry_is_personal_use_only(self):
         with tempfile.TemporaryDirectory() as d:
             m = Path(d) / "m.json"

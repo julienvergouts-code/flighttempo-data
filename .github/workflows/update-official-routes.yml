@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['pipeline/fetch_official_routes.py', 'data/official_routes_aip.json', '.github/workflows/update-official-routes.yml']
+    paths: ['pipeline/fetch_official_routes.py', 'data/official_routes_aip.json', 'data/aip_waypoints.json', '.github/workflows/update-official-routes.yml']
 
 permissions:
   contents: write

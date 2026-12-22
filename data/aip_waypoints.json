@@ -1,0 +1,10 @@
+{
+ "note": "Waypoints missing from our open sources, added by hand. Copy the coordinates exactly as the AIP prints them (DDMMSS.ssN DDDMMSS.ssE) and name the page and its date. Never estimate a position, and never take one from a chart product or a flight simulator. Only the few points a stored route needs: not a way to copy an AIP table.",
+ "points": [
+  {"ident": "DALOL", "coordinates": "214436.90N 1145045.34E", "usedBy": "V621 V631 V642 V652", "source": "HK_AIP_ENR_4.4", "edition": "2026-11-26", "url": "https://www.ais.gov.hk/eaip_20261126/2026-11-26-000000/pdf/VH-amdt.pdf"},
+  {"ident": "DUMEP", "coordinates": "214436.30N 1151249.87E", "usedBy": "V621 V631", "source": "HK_AIP_ENR_4.4", "edition": "2026-04-16", "url": "https://www.ais.gov.hk/eaip_20260319/2026-04-16-000000/html/eAIP/VH-ENR-4.4-en-US.html"},
+  {"ident": "MEBKI", "coordinates": "214432.75N 1153454.24E", "usedBy": "V621 V631", "source": "HK_AIP_ENR_4.4", "edition": "2026-04-16", "url": "https://www.ais.gov.hk/eaip_20260319/2026-04-16-000000/html/eAIP/VH-ENR-4.4-en-US.html"},
+  {"ident": "CONGA", "coordinates": "214402.50N 1164705.90E", "usedBy": "V621 V631", "source": "HK_AIP_ENR_4.4", "edition": "2026-04-16", "url": "https://www.ais.gov.hk/eaip_20260319/2026-04-16-000000/html/eAIP/VH-ENR-4.4-en-US.html"},
+  {"ident": "ENVAR", "coordinates": "215930.00N 1173000.00E", "usedBy": "V631 M750", "source": "HK_AIP_ENR_4.4", "edition": "2026-04-16", "url": "https://www.ais.gov.hk/eaip_20260319/2026-04-16-000000/html/eAIP/VH-ENR-4.4-en-US.html"}
+ ]
+}
