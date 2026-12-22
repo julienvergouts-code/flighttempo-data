@@ -135,6 +135,37 @@ class CorridorTests(unittest.TestCase):
         self.assertEqual(prof["tocNm"], round(3 * m.dist_nm((50, 4.0), (50, 4.1))))
         self.assertEqual(prof["todNm"], round(3 * m.dist_nm((50, 4.0), (50, 4.1))))
 
+    def stepped(self, plan, dest_lon=40.0):
+        """plan: (minutes, altitude) legs flown eastwards at a point a minute."""
+        alts = [a for minutes, a in plan for _ in range(minutes)]
+        return [{"lat": 50.0, "lon": i * dest_lon / len(alts), "t": i * 60, "alt": a, "ground": False}
+                for i, a in enumerate(alts)]
+
+    def test_step_climbs_ignore_level_offs_and_short_holds(self):
+        air = self.stepped([(3, 12000), (8, 24000), (100, 33000), (3, 34000), (100, 35000), (30, 33000), (60, 35000),
+                            (90, 37000), (8, 20000), (2, 9000)])
+        steps = m.step_climbs(air)
+        self.assertEqual([fl for _, fl in steps], [350, 370])       # not FL240, not the 3 min at FL340, not FL350 twice
+        self.assertAlmostEqual(steps[0][0], 114 / 404, delta=0.02)
+        self.assertEqual(m.step_climbs(self.stepped([(5, 10000), (120, 36000), (5, 9000)])), [])
+        noisy = self.stepped([(60, 35075), (60, 37050)])
+        self.assertEqual([fl for _, fl in m.step_climbs(noisy)], [370])
+
+    def test_steps_are_published_only_when_three_flights_agree(self):
+        two = [[[0.30, 370]], [[0.34, 370]], [[0.70, 370]], []]
+        self.assertEqual(m.common_steps(two), [])
+        self.assertEqual(m.common_steps(two + [[[0.38, 370]], [[0.33, 390]]]),
+                         [{"fraction": 0.34, "flightLevel": 370, "flights": 3}])
+
+    def test_step_climbs_reach_the_route_and_leave_the_profile_alone(self):
+        c = {}
+        sig = [BRU] * 3
+        for f in (0.3, 0.32, 0.35):
+            m.update_corridor(c, sig, {"cruiseFt": 35000, "tocNm": 90, "todNm": 100, "steps": [[f, 370]]}, "BAW")
+            self.assertEqual(c["profile"], {"cruiseFt": 35000, "tocNm": 90, "todNm": 100})
+        self.assertEqual(c["stepClimbs"], [{"fraction": 0.32, "flightLevel": 370, "flights": 3}])
+        self.assertEqual(c["stepClimbsFrom"], 3)
+
     def test_airline_airport_wins_and_single_ground_vote(self):
         idx = m.AirportIndex([("EBBR", *BRU, True), ("EBZZ", BRU[0] + 0.02, BRU[1], False)])
         self.assertEqual(idx.nearest(BRU[0] + 0.02, BRU[1]), "EBBR")

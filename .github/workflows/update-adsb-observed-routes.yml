@@ -72,7 +72,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r pipeline/requirements.txt
       - name: Tests
-        run: python -m unittest tests.test_adsb_observed_routes tests.test_register_adsb_observed_manifest tests.test_personal_use_scope
+        run: python -m unittest tests.test_adsb_observed_routes tests.test_adsb_priority tests.test_register_adsb_observed_manifest tests.test_personal_use_scope
       - name: Load the working state from the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -118,7 +118,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add routes/observed/index.json navigation_manifest.json
+          git add routes/observed/index.json routes/observed/priority_report.json navigation_manifest.json
           if git diff --cached --quiet; then echo "No changes."; else
             git commit -m "chore(navdata): update ADS-B observed routes [skip ci]"
             mkdir -p "$RUNNER_TEMP/observed" && cp -r routes/observed/. "$RUNNER_TEMP/observed/"
@@ -132,7 +132,7 @@ jobs:
                 mkdir -p routes/observed && cp -r "$RUNNER_TEMP/observed/." routes/observed/
                 python scripts/register_adsb_observed_manifest.py
                 python scripts/enforce_app_manifest_rights.py
-                git add routes/observed/index.json navigation_manifest.json
+                git add routes/observed/index.json routes/observed/priority_report.json navigation_manifest.json
                 git commit -q -m "chore(navdata): update ADS-B observed routes [skip ci]" || break
               fi
             done
