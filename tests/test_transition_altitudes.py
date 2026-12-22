@@ -64,6 +64,25 @@ class TransitionAltitudeTests(unittest.TestCase):
                     self.assertNotIn(e["icao"], seen, e["icao"])
                     seen[e["icao"]] = r["id"]
 
+    def lookup(self, icao):
+        """The lookup documented in the file: exception by code, then longest prefix."""
+        for r in self.data["records"]:
+            for e in r.get("exceptions", []):
+                if e.get("icao") == icao:
+                    return e["taFt"]
+        hits = [(len(p), r["taFt"]) for r in self.data["records"] for p in r["icaoPrefixes"] if icao.startswith(p)]
+        return max(hits, key=lambda h: h[0])[1]
+
+    def test_copenhagen_airports_do_not_fall_back_to_the_danish_default(self):
+        self.assertEqual([self.lookup(i) for i in ("EKCH", "EKRK", "EKBI")], [5000, 5000, 3000])
+
+    def test_area_exceptions_without_a_code_explain_themselves(self):
+        # An area has no code to match, so the lookup skips it: say so, and list its airports by code.
+        for r in self.data["records"]:
+            for e in r.get("exceptions", []):
+                if "icao" not in e:
+                    self.assertTrue(e.get("notes"), (r["id"], e["where"]))
+
     def test_proprietary_chart_values_are_not_ingested(self):
         by_id = {r["id"]: r for r in self.data["records"]}
         for rid in ("XK", "UA"):
