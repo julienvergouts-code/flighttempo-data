@@ -1,5 +1,5 @@
 {
- "note": "Hand-made list of city-pair routes from state AIPs. Add a route only after reading every page it relies on, and give the page and its date. coverage 'full' means the published pieces join from the SID end to the STAR start; otherwise 'partial'. Never fill a gap.",
+ "note": "Hand-made list of city-pair routes from state AIPs. Add a route only after reading every page it relies on, and give the page and its date. coverage 'full' means the published pieces join from the SID end to the STAR start; otherwise 'partial'. Never fill a gap. legs lists every point of each airway part in the printed order, with the printed distances where the page gives them; each point needs an entry in aip_waypoints.json.",
  "routes": [
   {
    "from": "VHHH",
@@ -10,14 +10,102 @@
    "conditions": [
     "join via SID to DALOL, leave via STAR from TONGA",
     "M750 between ENVAR and SANAS below FL290 needs ATC approval 2000-1300 UTC",
-    "Taipei page read in its March 2024 edition: recheck against the current one"
+    "Taipei ENR 1.8.6 page dated 22 Mar 2024, still listed as current in the 1 Oct 2026 checklist"
    ],
    "coverage": "full",
    "effectiveDate": "2026-10-01",
    "checked": "2026-12-22",
    "sources": [
-    {"title": "Hong Kong AIP ENR 1.10 section 6.2 (1 Oct 2026)", "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-1.10-en-US.html"},
-    {"title": "Taipei FIR AIP ENR 1.8.6 (AMDT 01-24, 22 Mar 2024)", "url": "https://ais.caa.gov.tw/eaip/AIP%20AMDT%2001-24_2024_03_22/eAIP/RC-ENR%201.8-en-GB.html"}
+    {
+     "title": "Hong Kong AIP ENR 1.10 section 6.2 (1 Oct 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-1.10-en-US.html"
+    },
+    {
+     "title": "Taipei FIR AIP ENR 1.8.6 (AMDT 01-24, 22 Mar 2024)",
+     "url": "https://ais.caa.gov.tw/eaip/AIP%20AMDT%2001-24_2024_03_22/eAIP/RC-ENR%201.8-en-GB.html"
+    },
+    {
+     "title": "Hong Kong AIP ENR 3.1 V631 (1 Oct 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-3.1-en-US.html"
+    },
+    {
+     "title": "Taipei FIR AIP ENR 3.2 M750 (AMDT 04-26, 1 Oct 2026)",
+     "url": "https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2004-26_2026_10_01/eAIP/RC-ENR%203.2%20M750-zh-TW.html"
+    }
+   ],
+   "legs": [
+    {
+     "airway": "V631",
+     "points": ["DALOL", "DUMEP", "MEBKI", "CONGA", "ENVAR"]
+    },
+    {
+     "airway": "M750",
+     "points": ["ENVAR", "DADON", "EXTRA", "RENOT", "TONGA"],
+     "distancesNm": [33.3, 14.0, 19.3, 70.0],
+     "distanceMismatch": {"DADON": "The AIP prints 33.3 NM, its own coordinates give 32.8. Hong Kong and Taipei print the same ENVAR position."}
+    }
+   ]
+  },
+  {
+   "from": "VHHH",
+   "to": "RPLL",
+   "route": "DALOL V642 NOMAN",
+   "minFl": null,
+   "maxFl": null,
+   "conditions": [
+    "Hong Kong part only: no official Philippine page found for the part after NOMAN",
+    "the Hong Kong AIP publishes this exit by connecting route (A461 or M501), not by destination"
+   ],
+   "coverage": "partial",
+   "effectiveDate": "2026-10-01",
+   "checked": "2026-12-22",
+   "legs": [
+    {
+     "airway": "V642",
+     "points": ["DALOL", "XEMEK", "SKATE", "NOPER", "NOMAN"],
+     "distancesNm": [10.5, 10.5, 67.5, 60.0]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hong Kong AIP ENR 1.10 section 6.2 (1 Oct 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-1.10-en-US.html"
+    },
+    {
+     "title": "Hong Kong AIP ENR 3.1 (14 May 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20260319/2026-05-14-000000/html/eAIP/VH-ENR-3.1-en-US.html"
+    }
+   ]
+  },
+  {
+   "from": "VHHH",
+   "to": "RPLL",
+   "route": "DALOL V652 SABNO",
+   "minFl": null,
+   "maxFl": null,
+   "conditions": [
+    "Hong Kong part only: no official Philippine page found for the part after SABNO",
+    "the Hong Kong AIP publishes this exit by connecting route (A583), not by destination"
+   ],
+   "coverage": "partial",
+   "effectiveDate": "2026-10-01",
+   "checked": "2026-12-22",
+   "legs": [
+    {
+     "airway": "V652",
+     "points": ["DALOL", "XEMEK", "SKATE", "POVAM", "RUSBI", "UNTUL", "SABNO"],
+     "distancesNm": [10.5, 10.5, 20.5, 33.7, 33.7, 80.3]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hong Kong AIP ENR 1.10 section 6.2 (1 Oct 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20261001/2026-10-01-000000/html/eAIP/VH-ENR-1.10-en-US.html"
+    },
+    {
+     "title": "Hong Kong AIP ENR 3.1 (14 May 2026)",
+     "url": "https://www.ais.gov.hk/eaip_20260319/2026-05-14-000000/html/eAIP/VH-ENR-3.1-en-US.html"
+    }
    ]
   }
  ]
