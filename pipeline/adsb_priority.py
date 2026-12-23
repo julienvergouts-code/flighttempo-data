@@ -27,6 +27,7 @@ STREAM_BLOCK_BYTES = 8 * 1024 * 1024
 MARKER = 0x0E7F7C9D        # readsb heatmap: a row that starts a new time slice
 NEAR_NM, LOW_FT = 15.0, 6000
 KEEP_DAYS = 14
+HEATMAP_BLOCK_ROWS = 250_000
 
 
 def load_config(path: Path = CONFIG) -> tuple[list[tuple[str, str]], int]:
@@ -46,28 +47,31 @@ def read_heatmap(blob: bytes, airports: dict[str, tuple[float, float]], seen: di
     """Add to seen[airport][hex] = [first, last time low near it] from one snapshot file; returns positions read."""
     import numpy as np
     raw = gzip.decompress(blob) if blob[:2] == b"\x1f\x8b" else blob
-    rows = np.frombuffer(raw[:len(raw) // 16 * 16], dtype="<i4").reshape(-1, 4)
+    rows = np.frombuffer(raw, dtype="<i4", count=len(raw) // 16 * 4).reshape(-1, 4)  # a view, no copy
     marks = np.flatnonzero(rows[:, 0] == MARKER)
     if not len(marks):
         raise ValueError("no time slices in heatmap file")
     hi, lo = rows[marks, 1].astype(np.uint32).astype(np.float64), rows[marks, 2].astype(np.uint32).astype(np.float64)
     times = (hi * 4294967296.0 + lo) / 1000.0
-    rows = rows[marks[0]:]
-    slot = np.cumsum(rows[:, 0] == MARKER) - 1
-    alt = (rows[:, 3] & 0xFFFF).astype(np.uint16).astype(np.int16).astype(np.int32)
-    ok = (rows[:, 0] != MARKER) & (np.abs(rows[:, 1].astype(np.int64)) <= 90_000_000) & \
-        ((rows[:, 0] & (1 << 24)) == 0) & ((alt == -123) | (alt * 25 <= LOW_FT))
-    lat, lon, hexes, slot = rows[ok, 1] / 1e6, rows[ok, 2] / 1e6, rows[ok, 0] & 0xFFFFFF, slot[ok]
-    for icao, (la, lo_) in airports.items():
-        box = np.abs(lat - la) <= NEAR_NM / 60
-        dlon = (lon - lo_ + 180) % 360 - 180
-        box &= np.hypot((lat - la) * 60, dlon * 60 * np.cos(np.radians(la))) <= NEAR_NM
-        here = seen.setdefault(icao, {})
-        for h, s in zip(hexes[box].tolist(), slot[box].tolist()):
-            t = times[s]
-            old = here.get(h)
-            here[h] = [min(old[0], t), max(old[1], t)] if old else [t, t]
-    return int(ok.sum())
+    read = 0
+    for start in range(int(marks[0]), len(rows), HEATMAP_BLOCK_ROWS):  # in blocks: whole-file copies set the memory peak
+        block = rows[start:start + HEATMAP_BLOCK_ROWS]
+        slot = np.searchsorted(marks, np.arange(start, start + len(block)), side="right") - 1
+        alt = (block[:, 3] & 0xFFFF).astype(np.uint16).astype(np.int16).astype(np.int32)
+        ok = (block[:, 0] != MARKER) & (np.abs(block[:, 1].astype(np.int64)) <= 90_000_000) & \
+            ((block[:, 0] & (1 << 24)) == 0) & ((alt == -123) | (alt * 25 <= LOW_FT))
+        lat, lon, hexes, slot = block[ok, 1] / 1e6, block[ok, 2] / 1e6, block[ok, 0] & 0xFFFFFF, slot[ok]
+        read += int(ok.sum())
+        for icao, (la, lo_) in airports.items():
+            box = np.abs(lat - la) <= NEAR_NM / 60
+            dlon = (lon - lo_ + 180) % 360 - 180
+            box &= np.hypot((lat - la) * 60, dlon * 60 * np.cos(np.radians(la))) <= NEAR_NM
+            here = seen.setdefault(icao, {})
+            for h, s in zip(hexes[box].tolist(), slot[box].tolist()):
+                t = times[s]
+                old = here.get(h)
+                here[h] = [min(old[0], t), max(old[1], t)] if old else [t, t]
+    return read
 
 
 def index_archive(raw, airports: dict) -> tuple[dict, dict, dict]:
