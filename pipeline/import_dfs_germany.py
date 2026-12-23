@@ -37,6 +37,8 @@ DATASETS = {"waypoints": "ED Waypoints", "navaids": "ED Navaids", "routes": "ED 
 FIX_TYPES = {"ICAO", "DESIGNED", "TERMINAL"}
 NAVAID_TYPES = {"VORTAC": "VORTAC", "VOR_DME": "VOR/DME", "NDB_DME": "NDB/DME", "TACAN": "TACAN", "VOR": "VOR", "NDB": "NDB", "DME": "DME"}
 IDENT = re.compile(r"[A-Z0-9]{2,5}")
+# How a route names a point that is not in the German files, e.g. a border point of a neighbouring state.
+FOREIGN = re.compile(r"urn:aixm:(DesignatedPoint|Navaid)\(.*?aixm:designator=([A-Z0-9]+);.*?gml:pos=([\d.-]+) ([\d.-]+)\)")
 USAGE_COLUMNS = ["airway_id", "segment_seq", "from_ident", "to_ident", "lower_limit", "upper_limit", "status", "times",
                  "source", "cycle_effective"]
 MINIMUM = {"fixes.csv": 1500, "navaids.csv": 50, "airway_segments.csv": 1200, "airway_usage.csv": 1500}
@@ -147,7 +149,7 @@ def nm(a, b) -> float:
     return 2 * 3440.065 * math.asin(math.sqrt(h))
 
 
-def parse_fixes(points: dict, used: set, source: str, cycle: str) -> list[dict]:
+def parse_fixes(points: dict, used: set, border: dict, source: str, cycle: str) -> list[dict]:
     rows = {}
     for uid, ts in points.items():
         ident, kind, at = text(ts, "designator").upper(), text(ts, "type"), position(ts)
@@ -155,6 +157,10 @@ def parse_fixes(points: dict, used: set, source: str, cycle: str) -> list[dict]:
             continue
         rows[(ident, *at)] = {"ident": ident, "latitude": at[0], "longitude": at[1], "state_code": "DE", "icao_region_code": "ED",
                               "fix_use": "TERMINAL" if kind == "TERMINAL" else "", "source": source, "cycle_effective": cycle}
+    for uid, (ident, at, kind) in border.items():
+        if kind == "WP" and uid in used:
+            rows[(ident, *at)] = {"ident": ident, "latitude": at[0], "longitude": at[1], "state_code": "", "icao_region_code": "",
+                                  "fix_use": "", "source": source, "cycle_effective": cycle}
     return [rows[k] for k in sorted(rows)]
 
 
@@ -215,6 +221,17 @@ def usage(ts) -> list[dict]:
     return out
 
 
+def border_points(routes: dict, known: dict) -> dict:
+    """{uuid: (ident, position, kind)} for segment ends DFS describes only inside the route file."""
+    out = {}
+    for ts in routes["RouteSegment"].values():
+        for e in ts.iter():
+            uid = attr(e, "href").rsplit(":", 1)[-1]
+            if local(e.tag).startswith("pointChoice") and uid not in known and (m := FOREIGN.match(attr(e, "title"))):
+                out[uid] = (m[2], (round(float(m[3]), 6), round(float(m[4]), 6)), "WP" if m[1] == "DesignatedPoint" else "NAVAID")
+    return out
+
+
 def parse_airways(routes: dict, known: dict, source: str, cycle: str) -> tuple[list[dict], list[dict], Counter, set]:
     names, facts, used = {}, Counter(), set()
     for uid, ts in routes["Route"].items():
@@ -235,10 +252,9 @@ def parse_airways(routes: dict, known: dict, source: str, cycle: str) -> tuple[l
                 if drawn and nm(where, drawn) > MAX_CURVE_ERROR_NM:
                     facts["position_conflict"] += 1
                     break
-            else:  # point outside the German files: DFS prints its name and the segment's own end position
-                ident, where, kind = attr(point, "title").upper(), drawn, ""
-                facts["end_from_segment"] += 1
-            if not where or not IDENT.fullmatch(ident or ""):
+            else:
+                ident, where, kind = "", None, ""
+            if not where or not IDENT.fullmatch(ident):
                 facts["end_unknown"] += 1
                 break
             seg.update({short: uid, "from" if short == "a" else "to": ident, short + "at": where, short + "kind": kind})
@@ -275,8 +291,11 @@ def build(effective: date, xml: dict[str, bytes]) -> tuple[dict[str, tuple[list,
     points, navs = data["waypoints"]["DesignatedPoint"], data["navaids"]
     known = {u: (text(t, "designator").upper(), at, "WP") for u, t in points.items() if (at := position(t))}
     known.update({u: (text(t, "designator").upper(), at, "NAVAID") for u, t in navs["Navaid"].items() if (at := position(t))})
+    border = border_points(data["routes"], known)
+    known.update(border)
     segments, use, facts, used = parse_airways(data["routes"], known, source, cycle)
-    tables = {"fixes.csv": (nasr.FIX_COLUMNS, parse_fixes(points, used, source, cycle)),
+    facts["border_points"] = len(border)
+    tables = {"fixes.csv": (nasr.FIX_COLUMNS, parse_fixes(points, used, border, source, cycle)),
               "navaids.csv": (nasr.NAVAID_COLUMNS, parse_navaids(navs, source, cycle)),
               "airway_segments.csv": (nasr.SEGMENT_COLUMNS, segments), "airway_usage.csv": (USAGE_COLUMNS, use)}
     return tables, facts

@@ -54,7 +54,9 @@ NAVAIDS = doc(
             '<a:frequency uom="MHZ">114.2</a:frequency>'))
 ROUTE = feature("Route", "r1", "<a:designatorPrefix/><a:designatorSecondLetter>Z</a:designatorSecondLetter>"
                                "<a:designatorNumber>717</a:designatorNumber><a:locationDesignator>ED-EP</a:locationDesignator>")
-P1, P2, OUT = ("p1", "GUDOP", FIX), ("p2", "BEKBA", FIX), ("zz", "OUTER", FIX)
+P1, P2 = ("p1", "GUDOP", FIX), ("p2", "BEKBA", FIX)
+OUT = ("zz", "urn:aixm:DesignatedPoint(gml:timePosition=2026-11-26T00:00:00;aixm:type=ICAO;aixm:designator=OUTER;"
+             "location=urn:aixm:ElevatedPoint(gml:srsName=urn:ogc:def:crs:EPSG::4326;gml:pos=53.2 14.2))", FIX)
 SEGMENTS = (segment("s2", "r1", P2, OUT, "53.131878 13.675325 53.2 14.2", use("FORWARD", "OTHER:CDR1")),
             segment("s1", "r1", P1, P2, "53.029649 13.170849 53.131878 13.675325", use("FORWARD") + use("BACKWARD")))
 
@@ -66,7 +68,7 @@ def built(*segments):
 class DfsTests(unittest.TestCase):
     def test_tables(self):
         tables, facts = built(*SEGMENTS)
-        self.assertEqual([r["ident"] for r in tables["fixes.csv"][1]], ["BEKBA", "GUDOP"])  # no aerodrome (CC BY-NC) or unnamed point
+        self.assertEqual([r["ident"] for r in tables["fixes.csv"][1]], ["BEKBA", "GUDOP", "OUTER"])  # no aerodrome (CC BY-NC) or unnamed point
         nav = tables["navaids.csv"][1]
         self.assertEqual([(r["ident"], r["type"], r["frequency"], r["elevation_ft"], r["status"]) for r in nav],
                          [("SAS", "VOR/DME", "114.2 MHz", "313", "OPERATIONAL")])
@@ -76,7 +78,7 @@ class DfsTests(unittest.TestCase):
                           for r in tables["airway_usage.csv"][1]],
                          [("GUDOP", "BEKBA", "OPEN", "5000 ft", "FL245", "H24"), ("BEKBA", "GUDOP", "OPEN", "5000 ft", "FL245", "H24"),
                           ("BEKBA", "OUTER", "CDR1", "5000 ft", "FL245", "H24")])
-        self.assertEqual((facts["end_from_segment"], facts["rejected"]), (1, 0))
+        self.assertEqual((facts["border_points"], facts["rejected"]), (1, 0))
 
     def test_doubtful_segments_are_rejected(self):
         _, facts = built(segment("s", "r1", P1, P2, "50.0 13.170849 53.131878 13.675325"), segment("t", "r1", P1, ("q", "", FIX), "53.029649 13.170849 53.2 14.2"))

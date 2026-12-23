@@ -20,5 +20,6 @@ converted (`attribution`, `licenseUrl` and `alterations` in the manifest).
 **Use `airway_usage.csv` when building a route.** A row means the segment is usable from `from_ident` to `to_ident`. No row in that
 direction means it is not published for that direction. `CDR1` is a conditional route that can normally be planned; `COND` has a condition.
 
-`meta.json` counts rejected segments. Segment ends outside the German files use the name and position DFS prints in the segment itself.
+`meta.json` counts rejected segments. Border points of neighbouring states are
+not in the German waypoint file; their name and position come from the airway record, where DFS prints both (empty `state_code`).
 Also available under CC BY 4.0 and not imported yet: instrument procedures (DFS warns some are incomplete) and airspace.
