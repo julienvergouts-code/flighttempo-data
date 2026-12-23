@@ -39,7 +39,10 @@ never filled in. Aircraft addresses are used in memory only.
 `region_<REGION>.json.gz` release assets (manifest `regionPacks[].downloadUrl`), listed in `index.json` → `regions` with size and SHA-256. A route sits in
 the pack of its origin airport's region, by the first letter of the origin's ICAO code:
 EUR (E, L, B), NAM (K, C, P), CAR (M, T), SAM (S), AFR (D, F, G, H), MEA (O), SAS (V), EAS (R, Z), SEA_OC (W, Y, N, A),
-CIS (U). Regional packs carry the same fields without `stats`/`centreN`. Each run also logs `peakMemoryMb`.
+CIS (U). Regional packs carry the same fields without `stats`/`centreN`. Each run also logs `peakMemoryMb`, and
+`peakMemoryByStageMb` (highest so far when the state was loaded, after the priority search, and at the end).
+A failed import commits and publishes nothing. Measured on 2026-12-23: loading the saved state takes about 540 MB
+and grows with it; the priority search adds about 185 MB. The runner has 16 GB.
 
 ## Corridors (schema 2)
 
