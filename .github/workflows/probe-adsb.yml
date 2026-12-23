@@ -1,0 +1,14 @@
+name: Probe (temporary, read-only)
+on:
+  push:
+    branches: [probe/adsb-archive-order]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 pipeline/import_dfs_germany.py --out "$RUNNER_TEMP/dfs" > o.txt 2>&1 || true; sed 's/^/R /' o.txt
+      - run: tar -C "$RUNNER_TEMP" -cJf - dfs | base64 -w 3000 | sed 's/^/B64 /'
