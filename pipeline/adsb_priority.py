@@ -27,7 +27,6 @@ STREAM_BLOCK_BYTES = 8 * 1024 * 1024
 MARKER = 0x0E7F7C9D        # readsb heatmap: a row that starts a new time slice
 NEAR_NM, LOW_FT = 15.0, 6000
 KEEP_DAYS = 14
-HEATMAP_BLOCK_ROWS = 250_000
 
 
 def load_config(path: Path = CONFIG) -> tuple[list[tuple[str, str]], int]:
@@ -47,31 +46,28 @@ def read_heatmap(blob: bytes, airports: dict[str, tuple[float, float]], seen: di
     """Add to seen[airport][hex] = [first, last time low near it] from one snapshot file; returns positions read."""
     import numpy as np
     raw = gzip.decompress(blob) if blob[:2] == b"\x1f\x8b" else blob
-    rows = np.frombuffer(raw, dtype="<i4", count=len(raw) // 16 * 4).reshape(-1, 4)  # a view, no copy
+    rows = np.frombuffer(raw[:len(raw) // 16 * 16], dtype="<i4").reshape(-1, 4)
     marks = np.flatnonzero(rows[:, 0] == MARKER)
     if not len(marks):
         raise ValueError("no time slices in heatmap file")
     hi, lo = rows[marks, 1].astype(np.uint32).astype(np.float64), rows[marks, 2].astype(np.uint32).astype(np.float64)
     times = (hi * 4294967296.0 + lo) / 1000.0
-    read = 0
-    for start in range(int(marks[0]), len(rows), HEATMAP_BLOCK_ROWS):  # in blocks: whole-file copies set the memory peak
-        block = rows[start:start + HEATMAP_BLOCK_ROWS]
-        slot = np.searchsorted(marks, np.arange(start, start + len(block)), side="right") - 1
-        alt = (block[:, 3] & 0xFFFF).astype(np.uint16).astype(np.int16).astype(np.int32)
-        ok = (block[:, 0] != MARKER) & (np.abs(block[:, 1].astype(np.int64)) <= 90_000_000) & \
-            ((block[:, 0] & (1 << 24)) == 0) & ((alt == -123) | (alt * 25 <= LOW_FT))
-        lat, lon, hexes, slot = block[ok, 1] / 1e6, block[ok, 2] / 1e6, block[ok, 0] & 0xFFFFFF, slot[ok]
-        read += int(ok.sum())
-        for icao, (la, lo_) in airports.items():
-            box = np.abs(lat - la) <= NEAR_NM / 60
-            dlon = (lon - lo_ + 180) % 360 - 180
-            box &= np.hypot((lat - la) * 60, dlon * 60 * np.cos(np.radians(la))) <= NEAR_NM
-            here = seen.setdefault(icao, {})
-            for h, s in zip(hexes[box].tolist(), slot[box].tolist()):
-                t = times[s]
-                old = here.get(h)
-                here[h] = [min(old[0], t), max(old[1], t)] if old else [t, t]
-    return read
+    rows = rows[marks[0]:]
+    slot = np.cumsum(rows[:, 0] == MARKER) - 1
+    alt = (rows[:, 3] & 0xFFFF).astype(np.uint16).astype(np.int16).astype(np.int32)
+    ok = (rows[:, 0] != MARKER) & (np.abs(rows[:, 1].astype(np.int64)) <= 90_000_000) & \
+        ((rows[:, 0] & (1 << 24)) == 0) & ((alt == -123) | (alt * 25 <= LOW_FT))
+    lat, lon, hexes, slot = rows[ok, 1] / 1e6, rows[ok, 2] / 1e6, rows[ok, 0] & 0xFFFFFF, slot[ok]
+    for icao, (la, lo_) in airports.items():
+        box = np.abs(lat - la) <= NEAR_NM / 60
+        dlon = (lon - lo_ + 180) % 360 - 180
+        box &= np.hypot((lat - la) * 60, dlon * 60 * np.cos(np.radians(la))) <= NEAR_NM
+        here = seen.setdefault(icao, {})
+        for h, s in zip(hexes[box].tolist(), slot[box].tolist()):
+            t = times[s]
+            old = here.get(h)
+            here[h] = [min(old[0], t), max(old[1], t)] if old else [t, t]
+    return int(ok.sum())
 
 
 def index_archive(raw, airports: dict) -> tuple[dict, dict, dict]:
@@ -177,21 +173,18 @@ def search(raw, index, pairs: dict, day: str, directed: list, target: int, coord
         raise RuntimeError("no readable position snapshots in the archive")
     relaxed = frozenset(wanted)
     candidates = {(a, b): [h for h, t in seen[a].items() if h in seen[b] and t[0] < seen[b][h][1]] for a, b in wanted}
-    reasons = {d: Counter() for d in wanted}
-    read, flights, before = set(), 0, {d: flights_known(pairs, *d) for d in wanted}
+    docs_points, read, flights, before = {}, set(), 0, {d: flights_known(pairs, *d) for d in wanted}
     for h in sorted({h for hs in candidates.values() for h in hs}):
         doc = load_trace(raw, traces[h]) if h in traces else None
         if doc is None:
             continue
         read.add(h)
+        docs_points[h] = m.read_points(doc)
         flights += m.process_document(doc, index, pairs, day, rejected, relaxed)
-        points = m.read_points(doc)  # dropped after this aircraft: keeping every track until the end wastes memory
-        for d in wanted:
-            if h in candidates[d] and (reason := why_incomplete(points, coords[d[0]], coords[d[1]], index, d)):
-                reasons[d][reason] += 1
     for a, b in wanted:
         found = max(0, flights_known(pairs, a, b) - before[(a, b)])
-        why = reasons[(a, b)]
+        why = Counter(filter(None, (why_incomplete(docs_points[h], coords[a], coords[b], index, (a, b))
+                                    for h in candidates[(a, b)] if h in docs_points)))
         entry = {"status": "found" if found else "incomplete_track" if why else "not_flown_or_not_seen",
                  "completeFlights": found, "aircraftSeenAtOrigin": len(seen[a]),
                  "aircraftSeenAtDestination": len(seen[b]), "aircraftSeenAtBoth": len(candidates[(a, b)])}
