@@ -1,5 +1,6 @@
 {
   "feedsApp": false,
   "phase": "test",
-  "note": "ADS-B observed routes are still a test pipeline (owner decision 2026-11-24). Keep feedsApp false until the weekly runs have proven stable and the owner says it may feed the app."
+  "note": "ADS-B observed routes are still a test pipeline (owner decision 2026-11-24). Keep feedsApp false until the weekly runs have proven stable and the owner says it may feed the app.",
+  "openDatabaseDecision": "Owner decision 2026-12-23: the flown-route database stays public and open under ODbL, also if the app is sold. Legal check before the first paid release. feedsApp still needs its own explicit go-ahead."
 }

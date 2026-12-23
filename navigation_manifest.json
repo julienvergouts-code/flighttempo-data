@@ -44,7 +44,11 @@
     "siaOverseasFixes": 525,
     "siaOverseasNavaids": 48,
     "siaOverseasAirwaySegments": 231,
-    "siaOverseasAirspaces": 84
+    "siaOverseasAirspaces": 84,
+    "dfsGermanyFixes": 2525,
+    "dfsGermanyNavaids": 103,
+    "dfsGermanyAirwaySegments": 1802,
+    "dfsGermanyAirwayUsage": 4746
   },
   "dataSources": [
     {
@@ -191,7 +195,11 @@
     "officialRoutesFaaPreferred": true,
     "officialRoutesFaaCdr": true,
     "aipWaypoints": true,
-    "officialRoutesAipPoints": true
+    "officialRoutesAipPoints": true,
+    "dfsGermanyFixes": true,
+    "dfsGermanyNavaids": true,
+    "dfsGermanyAirwaySegments": true,
+    "dfsGermanyAirwayUsage": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2156,6 +2164,110 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "dfs_germany_fixes",
+      "recordCount": 2525,
+      "path": "navigation/dfs_germany/fixes.csv",
+      "available": true,
+      "sizeBytes": 162997,
+      "sha256": "c2eba30240264e562cfeee7426a01495d1d54645da6a6392010ac0e2120ff1f1",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: en-route and terminal waypoints",
+      "sourceTag": "DFS_AIXM_2026-11-26",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/fixes.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+    },
+    {
+      "id": "dfs_germany_navaids",
+      "recordCount": 103,
+      "path": "navigation/dfs_germany/navaids.csv",
+      "available": true,
+      "sizeBytes": 10739,
+      "sha256": "364d9c61fee8c599fbbe37d2281d431f2972a1bf272f3016151c8a1188637630",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: VOR, DME, NDB and TACAN",
+      "sourceTag": "DFS_AIXM_2026-11-26",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/navaids.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+    },
+    {
+      "id": "dfs_germany_airway_segments",
+      "recordCount": 1802,
+      "path": "navigation/dfs_germany/airway_segments.csv",
+      "available": true,
+      "sizeBytes": 203813,
+      "sha256": "a30c9ca74cea59113572f17dfb7dcd519796b23c0acad55c7020fcc75bd86176",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Airways more than half inside German airspace, plus some DFS adds",
+      "sourceTag": "DFS_AIXM_2026-11-26",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/airway_segments.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+    },
+    {
+      "id": "dfs_germany_airway_usage",
+      "recordCount": 4746,
+      "path": "navigation/dfs_germany/airway_usage.csv",
+      "available": true,
+      "sizeBytes": 444115,
+      "sha256": "eacd2a0da2ff59335250884d86b2523f8234f47f0e383ec80f74083b8330edcc",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Direction, levels, status (OPEN, CDR1, COND) and times of each German airway segment",
+      "sourceTag": "DFS_AIXM_2026-11-26",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-11-26",
+      "effectiveDate": "2026-11-26",
+      "expiryDate": "2026-12-23",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/airway_usage.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
     }
   ],
   "downloadContract": {
@@ -2321,12 +2433,13 @@
     },
     {
       "id": "navaids_current",
-      "label": "VOR / NDB / DME (current: FAA, France incl. overseas, OFMA Europe)",
+      "label": "VOR / NDB / DME (current: FAA, France incl. overseas, Germany, OFMA Europe)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_navaids",
         "sia_france_navaids",
         "sia_overseas_navaids",
+        "dfs_germany_navaids",
         "ofma_navaids",
         "ourairports_navaids"
       ],
@@ -2334,6 +2447,7 @@
         "faa_nasr_navaids",
         "sia_france_navaids",
         "sia_overseas_navaids",
+        "dfs_germany_navaids",
         "ofma_navaids",
         "ourairports_navaids"
       ],
@@ -2341,51 +2455,57 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 13728,
+      "recordCount": 13831,
       "fallbackFor": [],
       "note": ""
     },
     {
       "id": "fixes_current",
-      "label": "Waypoints (current: FAA, France incl. overseas)",
+      "label": "Waypoints (current: FAA, France incl. overseas, Germany)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_fixes",
         "sia_france_fixes",
-        "sia_overseas_fixes"
+        "sia_overseas_fixes",
+        "dfs_germany_fixes"
       ],
       "availableDatasets": [
         "faa_nasr_fixes",
         "sia_france_fixes",
-        "sia_overseas_fixes"
+        "sia_overseas_fixes",
+        "dfs_germany_fixes"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 71774,
+      "recordCount": 74299,
       "fallbackFor": [],
       "note": ""
     },
     {
       "id": "airways_current",
-      "label": "Airways (current: FAA, France incl. overseas)",
+      "label": "Airways (current: FAA, France incl. overseas, Germany)",
       "group": "navigation",
       "datasets": [
         "faa_nasr_airway_segments",
         "sia_france_airway_segments",
-        "sia_overseas_airway_segments"
+        "sia_overseas_airway_segments",
+        "dfs_germany_airway_segments",
+        "dfs_germany_airway_usage"
       ],
       "availableDatasets": [
         "faa_nasr_airway_segments",
         "sia_france_airway_segments",
-        "sia_overseas_airway_segments"
+        "sia_overseas_airway_segments",
+        "dfs_germany_airway_segments",
+        "dfs_germany_airway_usage"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 18667,
+      "recordCount": 25215,
       "fallbackFor": [],
       "note": ""
     },
@@ -2890,6 +3010,7 @@
       "faa_nasr_navaids",
       "sia_france_navaids",
       "sia_overseas_navaids",
+      "dfs_germany_navaids",
       "ofma_navaids",
       "ourairports_navaids",
       "flightgear_navaids"
@@ -2898,6 +3019,7 @@
       "faa_nasr_fixes",
       "sia_france_fixes",
       "sia_overseas_fixes",
+      "dfs_germany_fixes",
       "eurocontrol_fra_points",
       "flightgear_fixes"
     ],
@@ -2905,6 +3027,7 @@
       "faa_nasr_airway_segments",
       "sia_france_airway_segments",
       "sia_overseas_airway_segments",
+      "dfs_germany_airway_segments",
       "flightgear_airway_segments"
     ]
   },
