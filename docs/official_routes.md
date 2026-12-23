@@ -57,3 +57,18 @@ This repository is public, so storing a table here is republishing it. "Personal
 | India, South Korea | No city-pair list found | No: prior approval needed |
 | Philippines | No official page found for the Manila side of VHHH-RPLL; only the Hong Kong part is stored | Terms not read |
 | Japan, New Zealand | No usable list found | Terms not read |
+
+## Commercial resale, checked 2026-12-23
+
+Rule: free, and reuse in a paid product allowed.
+
+| Source | Result |
+|---|---|
+| FAA (routes, airways, fixes), SIA France and overseas (airways, fixes) | Allowed. Already in the repository |
+| DFS Germany data sets (airways, waypoints, procedures) | Two other projects report CC BY 4.0 since 2026-11-01. Not confirmed on the DFS site itself, not imported. Aerodrome data is excluded |
+| ADSB.lol flown routes | ODbL 1.0: commercial use allowed with attribution, but a published derived database must be offered under ODbL. Owner decision pending |
+| EUROCONTROL RAD | Not usable: the framework document it belongs to allows non-commercial use only |
+| Brazil, AISWEB | Not usable yet: "Creative Commons", variant not named. An older DECEA notice was non-commercial, no derivatives |
+| Norway | Not usable: written permission from Avinor needed |
+| Taiwan | The CAA website is under an open licence that allows commercial use. Whether that covers the eAIP is not confirmed |
+| FlightGear airways and the world corridor graph | GPL-3.0: kept for personal use only |
