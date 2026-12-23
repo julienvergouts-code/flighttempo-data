@@ -376,6 +376,8 @@ jobs:
         run: python3 scripts/register_ofma_navaids_manifest.py
       - name: Register SIA overseas datasets in navigation manifest
         run: python3 scripts/register_sia_overseas_manifest.py
+      - name: Register German DFS datasets in navigation manifest
+        run: python3 scripts/register_dfs_germany_manifest.py
       - name: Register EUROCONTROL FRA points descriptor in navigation manifest
         run: python3 scripts/register_eurocontrol_fra_manifest.py
       - name: Register official city-pair routes in navigation manifest

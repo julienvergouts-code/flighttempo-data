@@ -184,7 +184,7 @@ def runways(root: Path) -> list[tuple]:
 # --- waypoints ------------------------------------------------------------------------------------------------
 
 AIRAC_FIX_FILES = (("navigation/faa_nasr/fixes.csv", "FAA_NASR"), ("navigation/sia_france/fixes.csv", "SIA_FRANCE"),
-                   ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"))
+                   ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"), ("navigation/dfs_germany/fixes.csv", "DFS_GERMANY"))
 
 AIP_WAYPOINTS = "navigation/official_routes/aip_waypoints.csv"
 
@@ -263,7 +263,8 @@ def frequency_khz(value: str, kind: str) -> int | None:
 
 
 AIRAC_NAVAID_FILES = (("navigation/faa_nasr/navaids.csv", "FAA_NASR"), ("navigation/sia_france/navaids.csv", "SIA_FRANCE"),
-                      ("navigation/sia_overseas/navaids.csv", "SIA_OVERSEAS"), ("navigation/ofma/navaids.csv", "OFMA"))
+                      ("navigation/sia_overseas/navaids.csv", "SIA_OVERSEAS"),
+                      ("navigation/dfs_germany/navaids.csv", "DFS_GERMANY"), ("navigation/ofma/navaids.csv", "OFMA"))
 
 
 def navaids(root: Path) -> tuple[list[tuple], dict]:
@@ -313,14 +314,16 @@ def navaids(root: Path) -> tuple[list[tuple], dict]:
 # --- airways --------------------------------------------------------------------------------------------------
 
 AIRWAY_FILES = (("navigation/faa_nasr/airway_segments.csv", "FAA_NASR"), ("navigation/sia_france/airway_segments.csv", "SIA_FRANCE"),
-                ("navigation/sia_overseas/airway_segments.csv", "SIA_OVERSEAS"))
+                ("navigation/sia_overseas/airway_segments.csv", "SIA_OVERSEAS"),
+                ("navigation/dfs_germany/airway_segments.csv", "DFS_GERMANY"))
 
 
 def airway_limits(r: dict) -> tuple[int, int]:
     """Integer feet, never NULL. MEA when published; otherwise the airway's stratum."""
     family = text(r.get("airway_family")).upper()
     us = text(r.get("airway_location")) in {"C", "A", "H"}
-    high = family in HIGH_FAMILIES or text(r.get("airway_id")).upper().startswith("U")
+    # J and Q mean high level in the US only; elsewhere Q is an ordinary RNAV letter.
+    high = (us and family in HIGH_FAMILIES) or text(r.get("airway_id")).upper().startswith("U")
     mea = num(r.get("min_enroute_alt_ft"), int)
     if high:
         return max(mea or 0, 18000), 60000

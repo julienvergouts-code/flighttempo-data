@@ -65,8 +65,8 @@ Rule: free, and reuse in a paid product allowed.
 | Source | Result |
 |---|---|
 | FAA (routes, airways, fixes), SIA France and overseas (airways, fixes) | Allowed. Already in the repository |
-| DFS Germany data sets (airways, waypoints, procedures) | Two other projects report CC BY 4.0 since 2026-11-01. Not confirmed on the DFS site itself, not imported. Aerodrome data is excluded |
-| ADSB.lol flown routes | ODbL 1.0: commercial use allowed with attribution, but a published derived database must be offered under ODbL. Owner decision pending |
+| DFS Germany data sets (airways, waypoints, procedures) | Allowed: CC BY 4.0, read on the DFS site. Imported, see `docs/dfs_germany.md`. Aerodrome data is CC BY-NC and excluded |
+| ADSB.lol flown routes | ODbL 1.0: commercial use allowed with attribution, but a published derived database must be offered under ODbL. Owner decision 2026-12-23: this database stays public and open |
 | EUROCONTROL RAD | Not usable: the framework document it belongs to allows non-commercial use only |
 | Brazil, AISWEB | Not usable yet: "Creative Commons", variant not named. An older DECEA notice was non-commercial, no derivatives |
 | Norway | Not usable: written permission from Avinor needed |
