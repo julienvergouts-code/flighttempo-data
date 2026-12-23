@@ -39,13 +39,14 @@ class T(unittest.TestCase):
 
     def test_real_config_refers_to_known_datasets(self):
         manifest = json.loads((ROOT / "navigation_manifest.json").read_text())
+        import register_dfs_germany_manifest as dfs
         import register_eurocontrol_fra_manifest as fra
         import register_ofma_navaids_manifest as ofma_nav
         import register_openaip_points_manifest as pts
         import register_sia_overseas_manifest as overseas
         # Datasets that appear in the manifest only after their first import or descriptor run.
         pending = ({x["id"] for x in pts.SPECS} | {ofma_nav.DATASET_ID, fra.DATASET_ID, "sia_overseas_airspace"}
-                   | {spec[0] for spec in overseas.NAV_DATASETS})
+                   | {spec[0] for spec in overseas.NAV_DATASETS + dfs.NAV_DATASETS})
         ids = {d["id"] for d in manifest["datasets"]} | pending | {"official_routes_faa_preferred", "official_routes_faa_cdr"}  # arrive with the first run
         cfg = json.loads((ROOT / "data" / "layer_toggles.json").read_text())
         for layer in cfg["layers"]:

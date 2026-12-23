@@ -1,0 +1,53 @@
+name: Update German waypoints, navaids and airways (DFS)
+
+# DFS digital data sets, CC BY 4.0. One small metadata request a day; the three files are downloaded once per AIRAC cycle.
+on:
+  schedule:
+    - cron: '40 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pipeline/import_dfs_germany.py', '.github/workflows/update-dfs-germany.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dfs-germany
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - run: python -m unittest tests.test_dfs_germany -v
+      - name: Import the cycle in force
+        run: python pipeline/import_dfs_germany.py ${{ github.event_name != 'schedule' && '--force' || '' }}
+      - name: Register, gate and validate
+        run: |
+          python scripts/register_dfs_germany_manifest.py
+          python scripts/enforce_app_manifest_rights.py
+          python scripts/validate_navigation_csvs.py --manifest navigation_manifest.json
+      - name: Commit when something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r navigation/dfs_germany "$RUNNER_TEMP/dfs_germany"
+          for attempt in 1 2 3 4; do
+            git add navigation/dfs_germany
+            if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+            git add navigation_manifest.json
+            git commit -q -m "chore(navdata): update German DFS data [skip ci]"
+            git push origin HEAD:main && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p navigation/dfs_germany && cp -r "$RUNNER_TEMP/dfs_germany/." navigation/dfs_germany/
+            python scripts/register_dfs_germany_manifest.py
+            python scripts/enforce_app_manifest_rights.py
+          done
+          echo "::error::could not push after 4 attempts"; exit 1

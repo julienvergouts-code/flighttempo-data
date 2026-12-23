@@ -65,7 +65,7 @@ class Reference:
         nav = root / "navigation"
         self.points, self.airways, self.procedures = set(), set(), set()
         self.legacy_points, self.legacy_airways = set(), set()
-        for folder in ("faa_nasr", "sia_france", "sia_overseas", "ofma"):
+        for folder in ("faa_nasr", "sia_france", "sia_overseas", "dfs_germany", "ofma"):
             for name in ("fixes.csv", "navaids.csv", "airway_segments.csv"):
                 path = nav / folder / name
                 for row in rows_of(path) if path.is_file() else ():

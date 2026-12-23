@@ -83,6 +83,10 @@ CAPABILITY_FLAGS = {
     "sia_overseas_airway_segments": ("siaOverseasAirwaySegments",),
     "sia_overseas_airspace": ("siaOverseasAirspace",),
     "eurocontrol_fra_points": ("eurocontrolFraPoints",),
+    "dfs_germany_fixes": ("dfsGermanyFixes",),
+    "dfs_germany_navaids": ("dfsGermanyNavaids",),
+    "dfs_germany_airway_segments": ("dfsGermanyAirwaySegments",),
+    "dfs_germany_airway_usage": ("dfsGermanyAirwayUsage",),
 }
 
 

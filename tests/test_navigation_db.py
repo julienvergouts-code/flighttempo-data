@@ -26,6 +26,8 @@ class HelperTests(unittest.TestCase):
         self.assertIsNone(nd.frequency_khz("", "DME"))
 
     def test_airway_limits_never_null(self):
+        self.assertEqual(nd.airway_limits({"airway_id": "Q230", "airway_family": "Q", "airway_location": "ED-ED", "min_enroute_alt_ft": "5000"}),
+                         (5000, 60000))
         self.assertEqual(nd.airway_limits({"airway_family": "J", "airway_location": "C", "min_enroute_alt_ft": ""}),
                          (18000, 60000))
         self.assertEqual(nd.airway_limits({"airway_family": "V", "airway_location": "C", "min_enroute_alt_ft": "5000"}),
