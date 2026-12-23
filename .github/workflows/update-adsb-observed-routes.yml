@@ -109,12 +109,16 @@ jobs:
           print("counts did not shrink:", old["flightsCounted"], "->", new["flightsCounted"], "flights")
           PY
       - name: Register layer
+        if: steps.learn.outcome == 'success'
         run: python scripts/register_adsb_observed_manifest.py
       - name: Re-apply cycle and rights gate
+        if: steps.learn.outcome == 'success'
         run: python scripts/enforce_app_manifest_rights.py
       - name: Validate manifest datasets
+        if: steps.learn.outcome == 'success'
         run: python scripts/validate_navigation_csvs.py
       - name: Commit changes
+        if: steps.learn.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

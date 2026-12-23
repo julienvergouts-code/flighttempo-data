@@ -173,18 +173,21 @@ def search(raw, index, pairs: dict, day: str, directed: list, target: int, coord
         raise RuntimeError("no readable position snapshots in the archive")
     relaxed = frozenset(wanted)
     candidates = {(a, b): [h for h, t in seen[a].items() if h in seen[b] and t[0] < seen[b][h][1]] for a, b in wanted}
-    docs_points, read, flights, before = {}, set(), 0, {d: flights_known(pairs, *d) for d in wanted}
+    reasons = {d: Counter() for d in wanted}
+    read, flights, before = set(), 0, {d: flights_known(pairs, *d) for d in wanted}
     for h in sorted({h for hs in candidates.values() for h in hs}):
         doc = load_trace(raw, traces[h]) if h in traces else None
         if doc is None:
             continue
         read.add(h)
-        docs_points[h] = m.read_points(doc)
         flights += m.process_document(doc, index, pairs, day, rejected, relaxed)
+        points = m.read_points(doc)  # dropped after this aircraft: keeping every track until the end wastes memory
+        for d in wanted:
+            if h in candidates[d] and (reason := why_incomplete(points, coords[d[0]], coords[d[1]], index, d)):
+                reasons[d][reason] += 1
     for a, b in wanted:
         found = max(0, flights_known(pairs, a, b) - before[(a, b)])
-        why = Counter(filter(None, (why_incomplete(docs_points[h], coords[a], coords[b], index, (a, b))
-                                    for h in candidates[(a, b)] if h in docs_points)))
+        why = reasons[(a, b)]
         entry = {"status": "found" if found else "incomplete_track" if why else "not_flown_or_not_seen",
                  "completeFlights": found, "aircraftSeenAtOrigin": len(seen[a]),
                  "aircraftSeenAtDestination": len(seen[b]), "aircraftSeenAtBoth": len(candidates[(a, b)])}

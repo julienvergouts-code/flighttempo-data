@@ -113,5 +113,15 @@ class PriorityTests(unittest.TestCase):
         self.assertGreater(target, 0)
 
 
+class WorkflowGateTests(unittest.TestCase):
+    def test_a_failed_import_commits_and_publishes_nothing(self):
+        text = (Path(__file__).resolve().parents[1] / ".github/workflows/update-adsb-observed-routes.yml").read_text(encoding="utf-8")
+        after = text.split("        id: learn\n", 1)[1].split("      - name: ")[1:]
+        self.assertGreaterEqual(len(after), 7)
+        for step in after:
+            wanted = "failure" if step.startswith("Fail the run") else "success"
+            self.assertIn(f"if: steps.learn.outcome == '{wanted}'", step, step.splitlines()[0])
+
+
 if __name__ == "__main__":
     unittest.main()

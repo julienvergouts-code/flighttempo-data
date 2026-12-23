@@ -495,7 +495,7 @@ def build_index(state: dict, pack: bytes) -> dict:
         "flightsCounted": sum(c["samples"] for c in clusters),
         "confidence": dict(tiers), "processedDates": sorted(set(state["processedDates"])),
         "processedDatesMeaning": "Days already sampled, never read twice so no flight is counted twice. Not a claim that the "
-                                 "whole archive day was read: see dayCoverage (days before 2026-12-20 have no record).",
+                                 "whole archive day was read: see dayCoverage (days sampled before coverage was recorded have no entry there).",
         "dayCoverage": dict(sorted(state.get("dayCoverage", {}).items())),
         "confidenceRule": "LOW 1-2 flights, MEDIUM 3-4, HIGH 5 or more flights in the group.",
         "method": "Complete flights (ground to ground) from airline-style traces; paths grouped within 12 NM mean separation.",
@@ -574,6 +574,10 @@ def find_tar_header(raw, offset: int, scan_bytes: int = 8 * 1024 * 1024) -> int 
     return None
 
 
+def peak_memory_mb() -> int:
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+
+
 def day_coverage(stops: list[str], members: int, flights: int) -> dict:
     """How much of an archive day was read. Every day is a sample; ``partial`` means a slice missed its target
     because time ran out or the archive could not be read there."""
@@ -593,6 +597,7 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
         return {"status": "no_archive", "detail": str(exc)}
     started, members, flights, rejected = time.monotonic(), 0, 0, Counter()
     stops: list[str] = []
+    at_start = peak_memory_mb()
     with arch.HTTPRangeConcatReader(assets, session) as raw:
         done, first, last, report = set(), 0, raw.total_size, None
         if priority:
@@ -610,6 +615,7 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
                 print(f"::warning::priority search failed: {exc}")
                 report = {"results": {f"{a}-{b}": {"status": "search_failed"} for a, b in directed}, "facts": {},
                           "flights": 0, "seconds": round(time.monotonic() - started), "detail": type(exc).__name__}
+        after_priority = peak_memory_mb()
         for k in range(slices):
             # Folders are in no useful order, so each slice starts at an even fraction of the traces.
             left = slices - k
@@ -654,7 +660,8 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
         report = {k: v for k, v in report.items() if k != "read"}
     return {"status": "ok", "coverage": coverage, "priority": report, "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
             "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made,
-            "peakMemoryMb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)}
+            "peakMemoryMb": peak_memory_mb(),
+            "peakMemoryByStageMb": {"stateLoaded": at_start, "afterPrioritySearch": after_priority, "end": peak_memory_mb()}}
 
 
 def main() -> int:
