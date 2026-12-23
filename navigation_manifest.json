@@ -897,30 +897,6 @@
       "downloadPurpose": "reference_only"
     },
     {
-      "id": "easa_czibs",
-      "path": "airspace/advisories/easa_czibs.json",
-      "available": false,
-      "recordCount": 34,
-      "sizeBytes": 18566,
-      "sha256": "c39500a5ce5bed6bdb1eacf15652ad9ef5e7779239cd726623e3a53705f210ad",
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "license": "EASA source acknowledgement",
-      "operationallyAvailable": false,
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
-    },
-    {
-      "id": "easa_safety_directives",
-      "path": "airspace/advisories/easa_safety_directives.json",
-      "available": false,
-      "recordCount": 2,
-      "sizeBytes": 3941,
-      "sha256": "531d42feed30978bb7574c75f69782b8b19d32a34424ef67ddef8fe5e3a625d3",
-      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
-      "license": "EASA source acknowledgement",
-      "operationallyAvailable": false,
-      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
-    },
-    {
       "id": "route_policy",
       "path": "airspace/route_policy.json",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/route_policy.json",
@@ -2144,6 +2120,57 @@
       "effectiveDate": "",
       "expiryDate": "",
       "status": "personal_use_only"
+    },
+    {
+      "id": "easa_czibs",
+      "path": "airspace/advisories/easa_czibs.json",
+      "available": false,
+      "recordCount": 34,
+      "sizeBytes": 18566,
+      "sha256": "ae0340a32e2ef8a39107f4a37f27d7a2c57409c3639d32ee64a052a250c91e64",
+      "sourceProvider": "European Union Aviation Safety Agency (EASA)",
+      "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+      "license": "EASA website copyright notice: reproduction authorised provided source is acknowledged",
+      "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
+      "dataCycle": "not_applicable",
+      "downloadPurpose": "advisory_reference_only",
+      "operationallyAvailable": false,
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "easa_safety_directives",
+      "path": "airspace/advisories/easa_safety_directives.json",
+      "available": false,
+      "recordCount": 2,
+      "sizeBytes": 3941,
+      "sha256": "531d42feed30978bb7574c75f69782b8b19d32a34424ef67ddef8fe5e3a625d3",
+      "sourceProvider": "European Union Aviation Safety Agency (EASA)",
+      "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+      "license": "EASA website copyright notice: reproduction authorised provided source is acknowledged",
+      "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
+      "dataCycle": "not_applicable",
+      "downloadPurpose": "operator_scope_safety_directive_reference_only",
+      "operationallyAvailable": false,
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "airspace_filter",
+      "path": "airspace/airspace_filter.json",
+      "available": false,
+      "recordCount": 16,
+      "sizeBytes": 23737,
+      "sha256": "f24c4023f0e4cd7fe8ac51d436825e05e45b8fc03eacb81203756ea5a0345fd1",
+      "sourceProvider": "European Union Aviation Safety Agency (EASA)",
+      "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+      "license": "EASA website copyright notice: reproduction authorised provided source is acknowledged",
+      "licenseStatus": "reproduction_authorised_with_source_acknowledgement",
+      "dataCycle": "not_applicable",
+      "downloadPurpose": "route_preview_advisory_filter_only",
+      "operationallyAvailable": false,
+      "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
+      "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
     }
   ],
   "downloadContract": {
