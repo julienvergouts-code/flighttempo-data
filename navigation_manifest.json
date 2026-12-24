@@ -185,7 +185,7 @@
     "siaOverseasNavaids": false,
     "siaOverseasAirwaySegments": false,
     "siaOverseasAirspace": false,
-    "eurocontrolFraPoints": false,
+    "eurocontrolFraPoints": true,
     "sqliteNavigationDatabase": true,
     "windsAloftEcmwf": true,
     "cloudCoverEcmwf": true,
@@ -2097,17 +2097,17 @@
     {
       "id": "eurocontrol_fra_points",
       "path": "navigation/eurocontrol/fra_points_source.json",
-      "available": false,
+      "available": true,
       "descriptorOnly": true,
       "accessMode": "app_downloads_workbook_from_source",
-      "sizeBytes": 4473,
-      "sha256": "b9ac26b3a990113b8e6bb1e83ece166db741aa8b3a9a762a24a6512c6e581159",
-      "sourceRowCount": 10104,
+      "sizeBytes": 3496,
+      "sha256": "d54719e8b13a90dca348dea012514234b044bec504d37c2d8a14ae2906e6f55f",
+      "sourceRowCount": 10098,
       "sourceRowCountsByArea": {
-        "ECAC": 10104,
+        "ECAC": 10098,
         "MUAC": 260
       },
-      "sourceAirac": "2612",
+      "sourceAirac": "2613",
       "sourceProvider": "EUROCONTROL",
       "sourceUrl": "https://www.eurocontrol.int/publication/free-route-airspace-fra-points-list-ecac-area",
       "coverage": "Free Route Airspace significant points (entry, exit, intermediate, arrival/departure connecting) for the ECAC area and Maastricht UAC",
@@ -2118,14 +2118,14 @@
       "usage": "personal",
       "usageScopeNote": "Test-phase layer. The app downloads the workbook itself; switch off before any paid or public release.",
       "attribution": "Source: EUROCONTROL, Free Route Airspace (FRA) points list.",
-      "dataCycle": "2612",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "source_checksum_recorded_daily",
       "downloadPurpose": "planning_reference_only",
       "operationallyAvailable": false,
-      "status": "not_published_source_cycle_expired",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
+      "status": "personal_use_only",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
     },
     {
       "id": "official_routes_faa_preferred",
@@ -2525,17 +2525,14 @@
       "datasets": [
         "eurocontrol_fra_points"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "eurocontrol_fra_points",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        }
+      "availableDatasets": [
+        "eurocontrol_fra_points"
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "personal_use_only",
-      "recordCount": 0,
+      "recordCount": 10098,
       "fallbackFor": [
         "fixes_current"
       ],
@@ -3074,6 +3071,7 @@
   "masterSwitches": {
     "personalUseData": {
       "layers": [
+        "fra_points_eurocontrol",
         "navigation_legacy_2012",
         "corridor_graph_2012",
         "airspace_openaip",
