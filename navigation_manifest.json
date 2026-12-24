@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T16:56:40.868045+00:00",
+  "generatedAtUtc": "2026-12-24T17:09:44.531149+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -51,7 +51,8 @@
     "dfsGermanyAirwayUsage": 4746,
     "dfsGermanySids": 412,
     "dfsGermanyStars": 143,
-    "dfsGermanyAirspaces": 899
+    "dfsGermanyAirspaces": 899,
+    "faaAirspaces": 2533
   },
   "dataSources": [
     {
@@ -205,7 +206,8 @@
     "dfsGermanyAirwayUsage": true,
     "dfsGermanySids": true,
     "dfsGermanyStars": true,
-    "dfsGermanyAirspace": true
+    "dfsGermanyAirspace": true,
+    "faaAirspace": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2317,6 +2319,34 @@
       "effectiveDate": "",
       "expiryDate": "",
       "status": "personal_use_only"
+    },
+    {
+      "id": "faa_airspace",
+      "recordCount": 2533,
+      "regionCount": 1,
+      "regionBytes": 546720,
+      "path": "airspace/faa/index.json",
+      "available": true,
+      "sizeBytes": 1286,
+      "sha256": "8597a7637ccf20468bf9fb0669d5113703ae8412cbe5dd417e90614fa040d5d9",
+      "sourceProvider": "FAA",
+      "sourceUrl": "https://nfdc.faa.gov/webContent/28DaySub/28DaySubscription_Effective_2026-12-24.zip",
+      "coverage": "United States: class B, C and D, restricted, prohibited and warning areas, MOAs",
+      "sourceTag": "FAA_NASR_2026-12-24",
+      "license": "US Government Public Domain (FAA)",
+      "licenseStatus": "public_domain",
+      "attribution": "Source: FAA NASR. Converted and simplified by FlightTempo.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/faa/index.json",
+      "licenseUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from the FAA class airspace shapefile and special use AIXM; boundaries simplified to about 0.03 NM; class E, alert and national security areas left out; holes and exclusions not drawn."
     }
   ],
   "downloadContract": {
@@ -2686,25 +2716,27 @@
     },
     {
       "id": "airspace_verified",
-      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas, Germany)",
+      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas, Germany, US)",
       "group": "airspace",
       "datasets": [
         "ofma_airspace",
         "sia_france_airspace",
         "sia_overseas_airspace",
-        "dfs_germany_airspace"
+        "dfs_germany_airspace",
+        "faa_airspace"
       ],
       "availableDatasets": [
         "ofma_airspace",
         "sia_france_airspace",
         "sia_overseas_airspace",
-        "dfs_germany_airspace"
+        "dfs_germany_airspace",
+        "faa_airspace"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 37481,
+      "recordCount": 40014,
       "fallbackFor": [],
       "note": ""
     },
@@ -3054,6 +3086,7 @@
       "sia_france_airspace",
       "sia_overseas_airspace",
       "dfs_germany_airspace",
+      "faa_airspace",
       "ofma_airspace",
       "openaip_airspace"
     ],

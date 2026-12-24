@@ -378,6 +378,8 @@ jobs:
         run: python3 scripts/register_sia_overseas_manifest.py
       - name: Register German DFS datasets in navigation manifest
         run: python3 scripts/register_dfs_germany_manifest.py
+      - name: Register FAA airspace in navigation manifest
+        run: python3 scripts/register_faa_airspace_manifest.py
       - name: Register EUROCONTROL FRA points descriptor in navigation manifest
         run: python3 scripts/register_eurocontrol_fra_manifest.py
       - name: Register official city-pair routes in navigation manifest
@@ -483,7 +485,7 @@ jobs:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_tiles":
                       count = sum(region["tileCount"] for region in obj["regions"])
-                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace", "dfs_germany_airspace"}:
+                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace", "dfs_germany_airspace", "faa_airspace"}:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_world":
                       count = sum(block["tileCount"] for block in obj["blocks"])
