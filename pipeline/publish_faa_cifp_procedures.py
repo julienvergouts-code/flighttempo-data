@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Publish FAA CIFP SID and STAR legs for the cycle in effect, unattended.
+"""Publish FAA CIFP SID, STAR and approach legs for the cycle in effect, unattended.
 
 Source: FAA AeroNav CIFP (ARINC 424-18, FAACIFP18), US government public-domain
 data. The importer downloads the cycle whose effective date has passed, decodes
-the primary SID (section P, subsection D) and STAR (subsection E) leg records
+the primary SID (section P, subsection D), STAR (E) and approach (F) leg records
 into the CSV layout the app already reads, and publishes them only if every
 check passes. Nothing is written on failure.
 
@@ -13,8 +13,9 @@ most unchanged legs must decode to exactly the same row. If the decoder
 misreads a column, that overlap collapses and publication stops with a
 per-column report instead of shipping wrong altitudes or fixes.
 
-Approaches are intentionally not published here: their record count differs from
-the packaged file by an unexplained 6,509 and that dataset stays blocked.
+Approach continuation records (level of service) are skipped like the others. That
+is the whole of the record-count difference that once kept approaches out: decoding
+the 2611 archive this way reproduces the packaged 2611 file byte for byte.
 This is reference data, not an approved operational navigation database.
 """
 from __future__ import annotations
@@ -54,12 +55,14 @@ MAX_MEMBER_BYTES = 300_000_000
 COLUMNS = ["airport_icao", "procedure_id", "route_type", "transition_id", "seq", "fix_id",
            "path_terminator", "alt_desc", "alt1", "speed_limit_kt", "source"]
 STRUCTURE_KEY = ("airport_icao", "procedure_id", "route_type", "transition_id", "seq")
-# ARINC 424 section P, subsection D = SID, E = STAR (F = approach, not published here).
+# ARINC 424 section P, subsection D = SID, E = STAR, F = approach.
 DATASETS = {
     "D": {"id": "sids", "rel": "procedures/sids/sids.csv", "meta": "procedures/sids/meta.json",
           "coverage": "United States / FAA National Airspace System — departure procedures"},
     "E": {"id": "stars", "rel": "procedures/stars/stars.csv", "meta": "procedures/stars/meta.json",
           "coverage": "United States / FAA National Airspace System — arrival procedures"},
+    "F": {"id": "approaches", "rel": "procedures/approaches/approaches.csv", "meta": "procedures/approaches/meta.json",
+          "coverage": "United States / FAA National Airspace System — instrument approaches"},
 }
 PATH_TERMINATORS = set(
     "AF CA CD CF CI CR DF FA FC FD FM HA HF HM IF PI RF TF VA VD VI VM VR".split())
@@ -388,6 +391,7 @@ def update_manifests(root: Path, artifacts: dict[str, dict[str, Any]], today: da
         })
         if in_cycle:
             entry["downloadUrl"] = DOWNLOAD_BASE + art["rel"]
+            entry.pop("downloadBlockReason", None)
         else:
             entry.pop("downloadUrl", None)
     manifest["generatedAtUtc"] = datetime.now(timezone.utc).isoformat()

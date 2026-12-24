@@ -40,9 +40,11 @@ def synth_lines(n_airports=30, with_changes=False):
             for s in range(1, 9):
                 fix = "FIX%02d" % ((i + s) % 40)
                 lines.append(leg(ap, f"{kind}{i % 5}", "4", "RW18", s * 10, fix, "TF", "+", "05000", sub=sub))
+        for s in range(1, 9):
+            lines.append(leg(ap, "I18", "I", "", s * 10, "FIX%02d" % s, "TF", sub="F"))
     lines.append("HEADER" + " " * 126)
     lines.append(leg("K000", "DEP0", "4", "RW18", 10, "", "VA", cont="2"))  # continuation record
-    lines.append(leg("K000", "APP", "I", "I18", 10, "FIX01", "TF", sub="F"))  # approach, not published
+    lines.append(leg("K000", "I18", "I", "", 10, "", "TF", sub="F", cont="2"))  # approach level-of-service record
     return lines
 
 
@@ -59,7 +61,8 @@ class DecodeTests(unittest.TestCase):
             z = Path(td) / "c.zip"
             make_zip(z, synth_lines(2) + [leg("K000", "DEP0", "4", "RW18", 5, "", "VA", "+", "00650")])
             rows, stats = mod.decode_archive(z, "FAA_CIFP_2612")
-        self.assertEqual(stats["continuationRecordsSkipped"], 1)
+        self.assertEqual(stats["continuationRecordsSkipped"], 2)
+        self.assertEqual(len(rows["approaches"]), 16)
         self.assertEqual(len(rows["sids"]), 17)
         self.assertEqual(len(rows["stars"]), 16)
         first = rows["sids"][0]
@@ -131,7 +134,7 @@ class PublishTests(unittest.TestCase):
         self.root = Path(self.td.name)
         (self.root / "procedures").mkdir()
         (self.root / "navigation_manifest.json").write_text(json.dumps({"datasets": [
-            {"id": "sids"}, {"id": "stars"}]}), encoding="utf-8")
+            {"id": "sids"}, {"id": "stars"}, {"id": "approaches", "downloadBlockReason": "expired"}]}), encoding="utf-8")
         (self.root / "procedures/source-manifest.json").write_text(json.dumps({"datasets": {}}), encoding="utf-8")
         self.zip = self.root / "c.zip"
         make_zip(self.zip, synth_lines())
@@ -150,6 +153,8 @@ class PublishTests(unittest.TestCase):
         self.assertTrue(entry["available"])
         self.assertEqual(entry["expiryDate"], "2026-12-23")
         self.assertIn("downloadUrl", entry)
+        approaches = next(d for d in manifest["datasets"] if d["id"] == "approaches")
+        self.assertNotIn("downloadBlockReason", approaches)
         self.assertFalse(mod.publish(self.root, eff, self.zip, mod.archive_url(eff), date(2026, 11, 26)))
         rows = list(csv.reader(io.StringIO(sids.decode())))
         self.assertEqual(rows[1], mod.COLUMNS)

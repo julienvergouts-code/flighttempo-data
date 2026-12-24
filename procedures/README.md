@@ -7,22 +7,16 @@ This directory stores source-backed terminal procedure datasets and their proven
 The CSV files currently present in this directory are parsed from FAA CIFP:
 
 - **Provider:** FAA AeroNav
-- **Source:** [FAA CIFP cycle 2611](https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261029.zip)
-- **Cycle:** 2611
-- **Effective:** 29 October 2026
-- **Expiry:** 25 November 2026
+- **Source:** FAA CIFP, decoded by `pipeline/publish_faa_cifp_procedures.py` (daily; publishes each new cycle)
 - **Licence:** US Government Public Domain (FAA AeroNav)
-- **Geographic scope:** United States / FAA National Airspace System only
+- **Geographic scope:** the CIFP "USA" area only
 
-| Dataset | Records | Airports | Size |
-| --- | ---: | ---: | ---: |
-| SIDs | 33,349 | 480 | 1.65 MB |
-| STARs | 44,197 | 482 | 2.26 MB |
-| Instrument approaches | 114,966 | 2,839 | 5.61 MB |
+SIDs, STARs and instrument approaches (ILS, RNAV/RNP, VOR and the others) are primary ARINC 424 leg records. Cycle, dates,
+hashes and counts are in [source-manifest.json](source-manifest.json). A file past its expiry date is withheld from download.
 
-Pinned file hashes, source tags, source URL, effective/expiry dates and exact counts are in [source-manifest.json](source-manifest.json). Matching files are exposed for **development/test download only**: the standard `available` field permits the app to fetch/cache them, while `testDownloadAvailable: true`, `downloadPurpose: development_test_only` and `operationallyAvailable: false` explicitly keep them out of operational procedure selection. The `sids`, `stars`, `approaches`, `ilsApproaches` and `rnavApproaches` capability flags remain false.
-
-Treat cycle 2611 as expired after 25 November 2026 unless a newer, verified file replaces it. These FAA files must not be labelled as European or Asian coverage.
+Planning and drawing only, **not for navigation**: matching files are exposed with `downloadPurpose: development_test_only` and
+`operationallyAvailable: false`, and the procedure capability flags remain false. Legs that have no fix (headings, climbs to an
+altitude) cannot be drawn as an exact track. These FAA files must not be labelled as European or Asian coverage.
 
 ## Europe
 
