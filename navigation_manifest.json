@@ -3103,29 +3103,29 @@
     "schemaVersion": 1,
     "version": 20261224,
     "airacCycle": "2613",
-    "builtAtUtc": "2026-12-24T13:13:56Z",
+    "builtAtUtc": "2026-12-24T17:05:34Z",
     "rtreeEnabled": true,
     "file": "navigation/navigation.db",
     "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261224-personal.db.gz",
-    "sha256": "bbc683b4287b03f20c99fcc555391bba7ec2724ae0fdad00a18cd41a57fb459b",
-    "sizeBytes": 60620800,
-    "compressedSha256": "125af0d0b4530eda889715ba06bc83161c926c46acd63bdae7cbfabe14cd95c7",
-    "compressedSizeBytes": 23196959,
+    "sha256": "b3d70c3c754c4555096b4db110fce33c6e685b438f54d0e3faf3a4ae0b3681ea",
+    "sizeBytes": 60633088,
+    "compressedSha256": "f19aac55fedff76f6d4d632a7aaf58b1f5432f633ba532cde861d6c220da5ee0",
+    "compressedSizeBytes": 23197646,
     "licenseMode": "personal",
     "effectiveDate": "2026-12-24",
     "expiryDate": "2027-01-20",
     "procedureCycles": {
       "SID": "2613",
       "STAR": "2613",
-      "APPROACH": "2611"
+      "APPROACH": "2613"
     },
     "rows": {
       "airports": 33754,
       "runways": 48635,
       "waypoints": 145282,
-      "navaids": 11456,
+      "navaids": 11457,
       "airways": 20396,
-      "procedures": 192933
+      "procedures": 193113
     },
     "sources": {
       "waypoints": {
@@ -3142,7 +3142,7 @@
         "SIA_OVERSEAS": 46,
         "DFS_GERMANY": 103,
         "OFMA": 805,
-        "OURAIRPORTS": 8902
+        "OURAIRPORTS": 8903
       },
       "airways": {
         "FAA_NASR": 17105,
@@ -3151,7 +3151,7 @@
         "DFS_GERMANY": 1802
       }
     },
-    "inputsSha256": "1899b09ab79ff14253256b5a376aa3105d78777c7bcc6396216114c1cb4c6700",
+    "inputsSha256": "25b81c9b9222217b4ca554c3070ceaf5dd8aaab2b609c0d3a3fbfb47f78e9666",
     "note": "Personal-use build: includes FlightGear 2012 fixes (unverified, is_verified_airac = 0).",
     "operationalUse": false
   }
