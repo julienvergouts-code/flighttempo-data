@@ -85,6 +85,7 @@ CAPABILITY_FLAGS = {
     "eurocontrol_fra_points": ("eurocontrolFraPoints",),
     "dfs_germany_sid_star_legs": ("dfsGermanySids", "dfsGermanyStars"),
     "dfs_germany_airspace": ("dfsGermanyAirspace",),
+    "faa_airspace": ("faaAirspace",),
     "dfs_germany_fixes": ("dfsGermanyFixes",),
     "dfs_germany_navaids": ("dfsGermanyNavaids",),
     "dfs_germany_airway_segments": ("dfsGermanyAirwaySegments",),

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "license": "US Government Public Domain (FAA)",
+ "licenseUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+ "attribution": "Source: FAA NASR. Converted and simplified by FlightTempo.",
+ "alterations": "Converted from the FAA class airspace shapefile and special use AIXM; boundaries simplified to about 0.03 NM; class E, alert and national security areas left out; holes and exclusions not drawn.",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
+ "format": "FlightTempo FAA airspace packs",
+ "provider": "FAA",
+ "sourceUrl": "https://nfdc.faa.gov/webContent/28DaySub/28DaySubscription_Effective_2026-12-24.zip",
+ "commercialUseAllowed": true,
+ "operationalUse": false,
+ "sourceSha256": "241fd8163420b93688624cf46e866dbfc4b60bc6d5ed3e5587c7b864c1f5fb67",
+ "parseStats": {
+  "class_wanted": 1287,
+  "left_out_class": 4338,
+  "left_out_special": 51,
+  "special_rejected_gap": 5,
+  "special_wanted": 1191
+ },
+ "regions": [
+  {
+   "region": "US",
+   "file": "US.json.gz",
+   "featureCount": 2533,
+   "sizeBytes": 546720,
+   "sha256": "1a6d5a9258eeebc101d3d012e886d66a7592c5265c8ed010e899adcd9dfb111f",
+   "types": {
+    "CTR": 578,
+    "TMA": 709,
+    "OTHER": 522,
+    "R": 509,
+    "D": 202,
+    "P": 13
+   }
+  }
+ ]
+}
