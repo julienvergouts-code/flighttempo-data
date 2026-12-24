@@ -1,52 +1,56 @@
 {
  "schemaVersion": 1,
- "version": 20261219,
- "airacCycle": "2612",
- "builtAtUtc": "2026-12-19T11:55:52Z",
+ "version": 20261224,
+ "airacCycle": "2613",
+ "builtAtUtc": "2026-12-24T13:13:56Z",
  "rtreeEnabled": true,
  "file": "navigation/navigation.db",
- "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261219-personal.db.gz",
- "sha256": "587aa529e3e1de7f156d3d77735aa376cb72bb54cebdc113c8c40a7215ceafae",
- "sizeBytes": 60047360,
- "compressedSha256": "f9d1b4da8175bc99dc6c83f3839bb836dfad201462557d1b57de8163d71735d8",
- "compressedSizeBytes": 22947775,
+ "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261224-personal.db.gz",
+ "sha256": "bbc683b4287b03f20c99fcc555391bba7ec2724ae0fdad00a18cd41a57fb459b",
+ "sizeBytes": 60620800,
+ "compressedSha256": "125af0d0b4530eda889715ba06bc83161c926c46acd63bdae7cbfabe14cd95c7",
+ "compressedSizeBytes": 23196959,
  "licenseMode": "personal",
- "effectiveDate": "2026-11-26",
- "expiryDate": "2026-12-23",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
  "procedureCycles": {
-  "SID": "2612",
-  "STAR": "2612",
+  "SID": "2613",
+  "STAR": "2613",
   "APPROACH": "2611"
  },
  "rows": {
-  "airports": 33749,
-  "runways": 48633,
-  "waypoints": 143494,
-  "navaids": 11451,
-  "airways": 18667,
-  "procedures": 192512
+  "airports": 33754,
+  "runways": 48635,
+  "waypoints": 145282,
+  "navaids": 11456,
+  "airways": 20396,
+  "procedures": 192933
  },
  "sources": {
   "waypoints": {
-   "FAA_NASR": 69408,
-   "SIA_FRANCE": 1841,
+   "FAA_NASR": 69488,
+   "SIA_FRANCE": 1840,
    "SIA_OVERSEAS": 508,
-   "FLIGHTGEAR_2012": 71737
+   "DFS_GERMANY": 2515,
+   "STATE_AIP": 17,
+   "FLIGHTGEAR_2012": 70914
   },
   "navaids": {
-   "FAA_NASR": 1515,
-   "SIA_FRANCE": 93,
+   "FAA_NASR": 1508,
+   "SIA_FRANCE": 92,
    "SIA_OVERSEAS": 46,
-   "OFMA": 877,
-   "OURAIRPORTS": 8920
+   "DFS_GERMANY": 103,
+   "OFMA": 805,
+   "OURAIRPORTS": 8902
   },
   "airways": {
-   "FAA_NASR": 17178,
+   "FAA_NASR": 17105,
    "SIA_FRANCE": 1258,
-   "SIA_OVERSEAS": 231
+   "SIA_OVERSEAS": 231,
+   "DFS_GERMANY": 1802
   }
  },
- "inputsSha256": "ef87fef6b7867df62f452209d6735a1f42d4d8a72fef0f65ff9026addce65297",
+ "inputsSha256": "1899b09ab79ff14253256b5a376aa3105d78777c7bcc6396216114c1cb4c6700",
  "note": "Personal-use build: includes FlightGear 2012 fixes (unverified, is_verified_airac = 0).",
  "operationalUse": false
 }
