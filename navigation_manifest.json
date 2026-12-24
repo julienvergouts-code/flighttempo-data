@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T11:26:10.965725+00:00",
+  "generatedAtUtc": "2026-12-24T11:59:32Z",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -161,8 +161,8 @@
     "globalAirlineDirectory": true,
     "easaSafetyDirectives": false,
     "ofmaOfmxVfrReferencePoints": true,
-    "franceSids": false,
-    "franceStars": false,
+    "franceSids": true,
+    "franceStars": true,
     "faaNasrFixes": true,
     "faaNasrNavaids": true,
     "faaNasrAirwaySegments": true,
@@ -428,7 +428,7 @@
           "id": "FR_SIA_EAIP_DATA_PDFS",
           "jurisdiction": "FR",
           "provider": "Service de l'Information Aeronautique (SIA France)",
-          "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/pdf/FR-GEN-0.4-fr-FR.pdf",
+          "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/pdf/FR-GEN-0.4-fr-FR.pdf",
           "format": [
             "official eAIP GEN 0.4 index",
             "PDF DATA SID/STAR tables"
@@ -442,9 +442,9 @@
           "redistribution": "commercial_public_redistribution",
           "licenseStatus": "verified_exact_eAIP_product_linked_to_open_license",
           "attribution": "Service de l'Information Aeronautique (SIA France); include source and last update date; do not imply SIA endorsement.",
-          "cycle": "2026-11-26",
-          "effectiveDate": "2026-11-26",
-          "expiryDate": "2026-12-23",
+          "cycle": "2026-12-24",
+          "effectiveDate": "2026-12-24",
+          "expiryDate": "2027-01-20",
           "sourceStatus": "official_eAIP_DATA_procedure_source_commercial_reuse_confirmed",
           "dataStatus": "partial_current_cycle_imported",
           "recordCount": 8096,
@@ -1197,30 +1197,6 @@
       "commercialUseAllowed": false,
       "usageScopeNote": "Personal use only until the Copernicus commercial reading is confirmed.",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/terrain/world-index.json"
-    },
-    {
-      "id": "france_sia_sid_star_legs",
-      "path": "procedures/europe/france/sid_star_legs.csv",
-      "available": false,
-      "recordCount": 8096,
-      "sizeBytes": 7229909,
-      "sha256": "caac2784418a2ec66240e9fdabb6d6814a2882d06accbc7a4bff4d5d0c08c872",
-      "sourceProvider": "Service de l'Information Aeronautique (SIA France)",
-      "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/pdf/FR-GEN-0.4-fr-FR.pdf",
-      "coverage": "France reference coverage: parser extracted 243 of 382 indexed current-cycle DATA SID/STAR sheets.",
-      "license": "SIA Licence Ouverte / Open Licence",
-      "licenseUrl": "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html",
-      "licenseStatus": "verified_exact_eAIP_product_linked_to_open_license",
-      "commercialUseAllowed": true,
-      "attribution": "Service de l'Information Aeronautique (SIA France); include source and last update date; do not imply SIA endorsement.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
-      "provenanceVerification": "official_SIA_eAIP_GEN_0_4_index",
-      "downloadPurpose": "regional_reference_only",
-      "operationallyAvailable": false,
-      "status": "not_published_source_cycle_expired",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "openaip_airspace",
@@ -2282,6 +2258,30 @@
       "operationallyAvailable": false,
       "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
       "downloadBlockReason": "Commercial redistribution permission is not explicitly verified for this source."
+    },
+    {
+      "id": "france_sia_sid_star_legs",
+      "path": "procedures/europe/france/sid_star_legs.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/europe/france/sid_star_legs.csv",
+      "available": true,
+      "recordCount": 8096,
+      "sizeBytes": 7229909,
+      "sha256": "625a0a3220e7208bfbe51df03b43972b5b4741517677df4b301a7f35d44ba0d7",
+      "sourceProvider": "Service de l'Information Aeronautique (SIA France)",
+      "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/pdf/FR-GEN-0.4-fr-FR.pdf",
+      "coverage": "France reference coverage: parser extracted 243 of 382 indexed current-cycle DATA SID/STAR sheets.",
+      "license": "SIA Licence Ouverte / Open Licence",
+      "licenseUrl": "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html",
+      "licenseStatus": "verified_exact_eAIP_product_linked_to_open_license",
+      "commercialUseAllowed": true,
+      "attribution": "Service de l'Information Aeronautique (SIA France); include source and last update date; do not imply SIA endorsement.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "official_SIA_eAIP_GEN_0_4_index",
+      "downloadPurpose": "regional_reference_only",
+      "operationallyAvailable": false,
+      "status": "partial_current_cycle_regional_reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2619,18 +2619,14 @@
       ],
       "availableDatasets": [
         "sids",
-        "stars"
+        "stars",
+        "france_sia_sid_star_legs"
       ],
-      "unavailableDatasets": [
-        {
-          "id": "france_sia_sid_star_legs",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        }
-      ],
+      "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 77967,
+      "recordCount": 86063,
       "fallbackFor": [],
       "note": ""
     },
