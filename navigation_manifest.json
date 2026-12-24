@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T13:13:00.150833+00:00",
+  "generatedAtUtc": "2026-12-24T16:34:27.983592+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -26,7 +26,7 @@
     "airportReferenceOurAirportsMetadataMatches": 33754,
     "globalAirlineDirectory": 3851,
     "faaVfrReportingPoints": 682,
-    "ofmaOfmxVfrReferencePoints": 4738,
+    "ofmaOfmxVfrReferencePoints": 4739,
     "franceSiaSidStarLegs": 8096,
     "faaNasrFixes": 69488,
     "faaNasrNavaids": 1600,
@@ -48,7 +48,10 @@
     "dfsGermanyFixes": 2524,
     "dfsGermanyNavaids": 103,
     "dfsGermanyAirwaySegments": 1802,
-    "dfsGermanyAirwayUsage": 4746
+    "dfsGermanyAirwayUsage": 4746,
+    "dfsGermanySids": 412,
+    "dfsGermanyStars": 143,
+    "dfsGermanyAirspaces": 899
   },
   "dataSources": [
     {
@@ -199,7 +202,10 @@
     "dfsGermanyFixes": true,
     "dfsGermanyNavaids": true,
     "dfsGermanyAirwaySegments": true,
-    "dfsGermanyAirwayUsage": true
+    "dfsGermanyAirwayUsage": true,
+    "dfsGermanySids": true,
+    "dfsGermanyStars": true,
+    "dfsGermanyAirspace": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -949,34 +955,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4738,
-      "sizeBytes": 453373,
-      "sha256": "2213e5e755ea2711bf3555bf180171681f70f3abbd3b633740f2c3e2259dac7f",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2612",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -1776,8 +1754,8 @@
       "path": "navigation/ofma/navaids.csv",
       "available": true,
       "recordCount": 972,
-      "sizeBytes": 93762,
-      "sha256": "0a39cde185f5d2be5eeba0a4427ecd4e8064726662988a4e37d0bab49e948f5b",
+      "sizeBytes": 93789,
+      "sha256": "875ef9061cf96d83f202a74839dcf52b7f4a9fb6157a85e78b24b7c2946e654e",
       "sourceProvider": "OpenFlightMaps Association (OFMA)",
       "sourceUrl": "https://www.openflightmaps.org",
       "coverage": "VOR, DME, NDB and TACAN in the OFMA regions (much of Europe, plus South Africa and Namibia), incl. neighbouring navaids published in each regional package",
@@ -1794,9 +1772,9 @@
         "runway (ILS) DMEs dropped",
         "elevation converted to feet; coordinates to decimal degrees"
       ],
-      "dataCycle": "2612",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-30",
+      "dataCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-27",
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
@@ -2269,6 +2247,88 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "dfs_germany_sid_star_legs",
+      "recordCount": 3798,
+      "path": "procedures/europe/germany/sid_star_legs.csv",
+      "available": true,
+      "sizeBytes": 479075,
+      "sha256": "7036c862e8858b51919d424f2fbc6c43128a31ab53fb5a78f33157645a54e1b0",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: SIDs and STARs that DFS publishes with a route; incomplete, see meta.json",
+      "sourceTag": "DFS_AIXM_2026-12-24",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/europe/germany/sid_star_legs.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV with the position of each fix. SIDs and STARs only."
+    },
+    {
+      "id": "dfs_germany_airspace",
+      "recordCount": 899,
+      "regionCount": 1,
+      "regionBytes": 465871,
+      "path": "airspace/dfs_germany/index.json",
+      "available": true,
+      "sizeBytes": 1370,
+      "sha256": "6e0d423368c5ef78fc76b00cd46113a326a4c6aea8ecf1c7adcc6cc22bcd66e7",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: CTR, class C and D areas, restricted and danger areas, RMZ, TMZ, ATZ",
+      "sourceTag": "DFS_AIXM_2026-12-24",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/dfs_germany/index.json",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out. Where DFS does not publish the part across the border, only the German part is shown and the name says so."
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4739,
+      "sizeBytes": 453468,
+      "sha256": "9e542df9f8ea59698db0f3dfc9f027d9f372fa4e1c881a7c0f3c065278de3f32",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2613",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2576,23 +2636,25 @@
     },
     {
       "id": "procedures",
-      "label": "SIDs and STARs (FAA, France)",
+      "label": "SIDs and STARs (FAA, France, Germany)",
       "group": "procedures",
       "datasets": [
         "sids",
         "stars",
-        "france_sia_sid_star_legs"
+        "france_sia_sid_star_legs",
+        "dfs_germany_sid_star_legs"
       ],
       "availableDatasets": [
         "sids",
         "stars",
-        "france_sia_sid_star_legs"
+        "france_sia_sid_star_legs",
+        "dfs_germany_sid_star_legs"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 86063,
+      "recordCount": 89861,
       "fallbackFor": [],
       "note": ""
     },
@@ -2633,29 +2695,31 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 5420,
+      "recordCount": 5421,
       "fallbackFor": [],
       "note": ""
     },
     {
       "id": "airspace_verified",
-      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas)",
+      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas, Germany)",
       "group": "airspace",
       "datasets": [
         "ofma_airspace",
         "sia_france_airspace",
-        "sia_overseas_airspace"
+        "sia_overseas_airspace",
+        "dfs_germany_airspace"
       ],
       "availableDatasets": [
         "ofma_airspace",
         "sia_france_airspace",
-        "sia_overseas_airspace"
+        "sia_overseas_airspace",
+        "dfs_germany_airspace"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 36582,
+      "recordCount": 37481,
       "fallbackFor": [],
       "note": ""
     },
@@ -3004,6 +3068,7 @@
     "airspace": [
       "sia_france_airspace",
       "sia_overseas_airspace",
+      "dfs_germany_airspace",
       "ofma_airspace",
       "openaip_airspace"
     ],

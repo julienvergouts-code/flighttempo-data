@@ -483,7 +483,7 @@ jobs:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_tiles":
                       count = sum(region["tileCount"] for region in obj["regions"])
-                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace"}:
+                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace", "dfs_germany_airspace"}:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_world":
                       count = sum(block["tileCount"] for block in obj["blocks"])
