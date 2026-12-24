@@ -1,5 +1,7 @@
 # FlightTempo IFR database status
 
+> Snapshot of 2026-11-22, kept for history. Current cycles and rights per dataset: `navigation_manifest.json`. Since then US SIDs and STARs update automatically, German data was added, and personal-use-only sources are offered while the usage scope is `personal`.
+
 **Audit date:** 2026-11-22  
 **Coverage:** Regional and cycle-pinned reference data only. There is no complete worldwide IFR database.
 

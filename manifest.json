@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "julienvergouts-code/flighttempo-data",
   "generatedAtUtc": "2026-12-24T11:41:38.778042+00:00",
-  "purpose": "FlightTempo development and distribution of aviation datasets whose source-specific commercial reuse rights are verified; not an operational navigation database.",
+  "purpose": "Inventory of the repository, including blocked and personal-use-only sources. Not the app contract: the app reads navigation_manifest.json, where commercialUseAllowed and personalUseOnly state the rights of each dataset. Not an operational navigation database.",
   "rules": {
     "datasetMetaRequired": true,
     "requiredMetaFields": [
@@ -14,7 +14,7 @@
       "licenceStatus"
     ],
     "missingRegionalProcedures": "remain_missing_never_invent",
-    "openAipAttribution": "OpenAIP CC BY-NC 4.0 exports are excluded from the active database and removed from tracked data files.",
+    "openAipAttribution": "OpenAIP is CC BY-NC 4.0: offered to the app only while data/usage_scope.json says personal, and never for commercial use.",
     "airacNetStorage": "blocked_until_licence_clarified",
     "aerosors": "derivative_redistribution_not_confirmed; do not publish derived CSV exports or include them in app downloads without written permission"
   },
@@ -54,29 +54,29 @@
     },
     {
       "id": "faa-cifp-sids",
-      "path": "procedures/sids",
+      "path": "procedures/sids/sids.csv",
       "source": "FAA AeroNav CIFP",
-      "airacCycle": "2611",
-      "effectiveDate": "2026-10-29",
-      "expiryDate": "2026-11-25",
-      "sha256": "be974a777fe0da70bb143bedce4f05d5744c2c62ad382691937c4b35494bf3cf",
+      "airacCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "sha256": "f044ec740c7eb4823ad37ae0fb8eb2240656c55466b511fd0f314557353d2d7f",
       "licenceStatus": "US_government_public_domain_review_FAA_terms_and_error_notification",
       "coverage": "United States NAS only"
     },
     {
       "id": "faa-cifp-stars",
-      "path": "procedures/stars",
+      "path": "procedures/stars/stars.csv",
       "source": "FAA AeroNav CIFP",
-      "airacCycle": "2611",
-      "effectiveDate": "2026-10-29",
-      "expiryDate": "2026-11-25",
-      "sha256": "6bf123c683e442c1a07fbc46f4f11ad45045f8322a1b2506d65f6719055c0c06",
+      "airacCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
       "licenceStatus": "US_government_public_domain_review_FAA_terms_and_error_notification",
       "coverage": "United States NAS only"
     },
     {
       "id": "faa-cifp-approaches",
-      "path": "procedures/approaches",
+      "path": "procedures/approaches/approaches.csv",
       "source": "FAA AeroNav CIFP",
       "airacCycle": "2611",
       "effectiveDate": "2026-10-29",

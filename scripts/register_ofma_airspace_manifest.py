@@ -42,6 +42,7 @@ def register(today: date | None = None, out_dir: Path = OUT_DIR, manifest_path: 
         "sourceProvider": index["provider"], "sourceUrl": "https://openflightmaps.org/",
         "coverage": "OFMA regions only (not worldwide): " + ", ".join(r["region"] for r in index["regions"]) +
                     ". CTR, TMA, ATZ, RMZ, TMZ, danger/restricted/prohibited and similar areas as polygons.",
+        "regionsWaiting": [r["region"] for r in index.get("regionsWaiting", [])],  # new cycle not published by OFMA yet
         "license": index["license"], "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
         "licenseUrl": index["licenseUrl"], "attribution": index["attribution"],
         "commercialUseAllowed": True, "licenseConditions": index["licenseConditions"],

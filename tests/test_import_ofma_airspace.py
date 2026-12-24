@@ -221,6 +221,32 @@ class RunTests(unittest.TestCase):
             mod.run(self.config, today=date(2026, 11, 23), out_dir=self.out, fetcher=lambda s, a: b"<OFMX-Snapshot/>", force=True)
         self.assertEqual(before, (self.out / "LF.json.gz").read_bytes())
 
+    def test_a_late_region_does_not_switch_off_the_others(self):
+        lf = json.loads(self.config.read_text())["regions"][0]
+        self.config.write_text(json.dumps({"regions": [lf, {**lf, "region": "EB", "regionName": "Belgium", "regionCode": "EB",
+            "regionKey": "eb", "archiveKey": "eb", "sourcePage": "https://openflightmaps.org/downloads/eb/"}]}))
+        self.run_it()
+        late = lambda s, a: b"<OFMX-Snapshot/>" if s["region"] == "LF" else XML  # noqa: E731
+        with self.assertRaises(mod.AirspaceError):
+            mod.run(self.config, today=date(2026, 11, 26), out_dir=self.out, fetcher=late)
+        index = json.loads((self.out / "index.json").read_text())
+        self.assertEqual([r["region"] for r in index["regions"]], ["EB"])
+        self.assertEqual(index["regionsWaiting"], [{"region": "LF", "regionName": "France", "lastCycle": "2611"}])
+        manifest = self.root / "manifest.json"
+        manifest.write_text("{}")
+        entry = reg.register(date(2026, 11, 26), self.out, manifest)
+        self.assertEqual((entry["available"], entry["regionsWaiting"]), (True, ["LF"]))
+        mod.run(self.config, today=date(2026, 11, 27), out_dir=self.out, fetcher=lambda s, a: XML)  # the late file arrives
+        index = json.loads((self.out / "index.json").read_text())
+        self.assertEqual(([r["region"] for r in index["regions"]], index["regionsWaiting"]), (["EB", "LF"], []))
+
+    def test_no_region_of_the_new_cycle_leaves_the_index_alone(self):
+        self.run_it()
+        before = (self.out / "index.json").read_bytes()
+        with self.assertRaisesRegex(mod.AirspaceError, "no region has cycle"):
+            mod.run(self.config, today=date(2026, 11, 26), out_dir=self.out, fetcher=lambda s, a: b"<OFMX-Snapshot/>")
+        self.assertEqual(before, (self.out / "index.json").read_bytes())
+
     def test_registration_marks_availability_by_cycle_and_verifies_hashes(self):
         self.run_it()
         manifest = self.root / "manifest.json"
