@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T13:10:29.886598+00:00",
+  "generatedAtUtc": "2026-12-24T13:13:00.150833+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -31,7 +31,7 @@
     "faaNasrFixes": 69488,
     "faaNasrNavaids": 1600,
     "faaNasrAirwaySegments": 17105,
-    "ofmaAirspaceFeatures": 34810,
+    "ofmaAirspaceFeatures": 34770,
     "terrainTiles": 1982,
     "terrainWorldTiles": 19408,
     "openaipAirspaces": 25383,
@@ -166,7 +166,7 @@
     "faaNasrFixes": true,
     "faaNasrNavaids": true,
     "faaNasrAirwaySegments": true,
-    "ofmaAirspace": false,
+    "ofmaAirspace": true,
     "terrainTiles": true,
     "terrainWorld": true,
     "openaipAirspace": true,
@@ -1074,13 +1074,13 @@
     {
       "id": "ofma_airspace",
       "path": "airspace/ofma/index.json",
-      "available": false,
-      "recordCount": 34810,
-      "sizeBytes": 17455,
-      "sha256": "949d84eeff34392a49e1808efd0924f940bfc3a3cb14941ca9e5778d7d99e7f1",
+      "available": true,
+      "recordCount": 34770,
+      "sizeBytes": 17433,
+      "sha256": "dea33c774c5f0ccce8e850aab6e8a6a27ddd4113a835cf3f5ff796a2dc509d03",
       "packBaseUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/ofma/",
       "packCount": 21,
-      "packBytes": 10262122,
+      "packBytes": 10279100,
       "sourceProvider": "OpenFlightMaps Association (OFMA)",
       "sourceUrl": "https://openflightmaps.org/",
       "coverage": "OFMA regions only (not worldwide): EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ. CTR, TMA, ATZ, RMZ, TMZ, danger/restricted/prohibited and similar areas as polygons.",
@@ -1108,7 +1108,8 @@
       "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "not_published_source_cycle_expired"
+      "status": "reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/ofma/index.json"
     },
     {
       "id": "terrain_tiles",
@@ -2634,19 +2635,15 @@
         "sia_overseas_airspace"
       ],
       "availableDatasets": [
+        "ofma_airspace",
         "sia_france_airspace",
         "sia_overseas_airspace"
       ],
-      "unavailableDatasets": [
-        {
-          "id": "ofma_airspace",
-          "reason": "not_published_source_cycle_expired"
-        }
-      ],
+      "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 1812,
+      "recordCount": 36582,
       "fallbackFor": [],
       "note": ""
     },

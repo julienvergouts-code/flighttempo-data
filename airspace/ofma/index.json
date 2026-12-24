@@ -355,24 +355,24 @@
       "region": "LD",
       "regionName": "Croatia",
       "file": "LD.json.gz",
-      "cycle": "2612",
-      "featureCount": 2238,
+      "cycle": "2613",
+      "featureCount": 2219,
       "countsByType": {
         "TMA": 116,
-        "CTR": 98,
+        "CTR": 97,
         "R": 128,
         "D": 245,
         "P": 270,
         "TMZ": 5,
         "RAS": 1,
-        "TSA": 119,
-        "RMZ": 58,
-        "CTA": 81,
-        "ATZ": 56,
-        "DRA": 360,
+        "TSA": 115,
+        "RMZ": 59,
+        "CTA": 80,
+        "ATZ": 57,
+        "DRA": 350,
         "PARA": 28,
-        "SECTOR": 9,
-        "TRA": 245,
+        "SECTOR": 11,
+        "TRA": 239,
         "ULM": 65,
         "ACRO": 28,
         "NRA": 207,
@@ -381,8 +381,7 @@
         "HPGLDR": 68,
         "DRAFT": 1,
         "GLDR": 37,
-        "TIZ": 6,
-        "UTA": 1
+        "TIZ": 6
       },
       "bbox": [
         36.5,
@@ -390,35 +389,37 @@
         48.85614,
         22.91167
       ],
-      "sizeBytes": 720454,
-      "sha256": "e1d025acaaea011e9830bac97e2c43d8f8d376d4dc2b239ff9cbf724712780bf"
+      "sizeBytes": 714590,
+      "sha256": "537c8909f87138ea9f6fd6011ebae5352526b5732ca67a141458bdf4df0744e6"
     },
     {
       "region": "LF",
       "regionName": "France",
       "file": "LF.json.gz",
-      "cycle": "2612",
-      "featureCount": 2300,
+      "cycle": "2613",
+      "featureCount": 2332,
       "countsByType": {
-        "SECTOR": 118,
-        "UNKNOWN": 20,
+        "SECTOR": 120,
+        "UNKNOWN": 21,
         "DRAFT": 1,
         "CTR": 145,
         "NRA": 102,
-        "TMA": 526,
+        "TMA": 524,
         "TMZ": 50,
-        "R": 712,
-        "GLDR": 143,
-        "LFA": 3,
-        "HPGLDR": 46,
+        "R": 718,
+        "GLDR": 138,
+        "LFA": 12,
+        "HPGLDR": 47,
+        "D": 108,
         "ATZ": 6,
-        "RMZ": 31,
+        "RMZ": 33,
         "CTA": 99,
-        "P": 126,
-        "D": 116,
+        "P": 80,
+        "TSA": 19,
         "HPZ": 2,
         "TRA": 26,
         "HTZ": 10,
+        "PARA": 53,
         "CBA": 4,
         "D-OTHER": 14
       },
@@ -428,28 +429,27 @@
         55.06667,
         14.81306
       ],
-      "sizeBytes": 582489,
-      "sha256": "c39a6cd47696f0ea052b809ab60a0fa29864486743d8aa9e860f1b017c2667c5"
+      "sizeBytes": 613556,
+      "sha256": "2bb404936f51ca1926abab240beefed3db4a32c37faba40ecd3660ab21beb168"
     },
     {
       "region": "LG",
       "regionName": "Greece",
       "file": "LG.json.gz",
-      "cycle": "2612",
-      "featureCount": 394,
+      "cycle": "2613",
+      "featureCount": 372,
       "countsByType": {
-        "R": 46,
-        "D": 106,
-        "TSA": 20,
+        "R": 49,
+        "D": 103,
         "CTR": 38,
         "TRA": 37,
         "SECTOR": 3,
-        "TMA": 47,
-        "ATZ": 71,
+        "TMA": 48,
+        "ATZ": 69,
         "TMZ": 4,
-        "CTA": 8,
         "P": 13,
-        "HPGLDR": 1
+        "HPGLDR": 1,
+        "TSA": 7
       },
       "bbox": [
         33.5,
@@ -457,8 +457,8 @@
         44.21556,
         30.75
       ],
-      "sizeBytes": 130138,
-      "sha256": "ad96dd9eed63ffb75a8289c1ef026b410258e15836d313b8965339a2bc10cf52"
+      "sizeBytes": 128829,
+      "sha256": "d10d21893e543c55e399639edd61bd2a3c97dea7a7beceed5adaa5397f7de00c"
     },
     {
       "region": "LH",
@@ -620,7 +620,7 @@
       "region": "LM",
       "regionName": "Malta",
       "file": "LM.json.gz",
-      "cycle": "2612",
+      "cycle": "2613",
       "featureCount": 222,
       "countsByType": {
         "CTA": 5,
@@ -646,8 +646,8 @@
         44.38806,
         23.58333
       ],
-      "sizeBytes": 64694,
-      "sha256": "a860bb36a360ee095ef01f2394ab489cc7f38858a4f6c08dc43576fb8c16bd89"
+      "sizeBytes": 64701,
+      "sha256": "5422832ff1425f17c81e6647af7adbf4c339869c674b085cdec9801f57f256e4"
     },
     {
       "region": "LO",
@@ -696,27 +696,25 @@
       "region": "LR",
       "regionName": "Romania",
       "file": "LR.json.gz",
-      "cycle": "2612",
-      "featureCount": 839,
+      "cycle": "2613",
+      "featureCount": 808,
       "countsByType": {
         "TMA": 56,
         "CTR": 29,
         "D": 169,
         "R": 163,
         "HPGLDR": 26,
-        "ATZ": 26,
-        "CTA": 14,
-        "TRA": 221,
+        "ATZ": 27,
+        "CTA": 4,
+        "TRA": 225,
         "P": 9,
         "TIZ": 8,
-        "SECTOR": 20,
+        "SECTOR": 21,
         "NRA": 29,
         "GLDR": 27,
         "ACRO": 3,
-        "TSA": 27,
-        "VFR-SECTOR": 5,
-        "UNKNOWN": 1,
-        "TMZ": 6
+        "TMZ": 6,
+        "TSA": 6
       },
       "bbox": [
         41.34667,
@@ -724,8 +722,8 @@
         48.57417,
         30.75
       ],
-      "sizeBytes": 258173,
-      "sha256": "4b517287085c9878158c7785d8ff417379a4ec29b66dab5c6adf37cfaea4558d"
+      "sizeBytes": 251250,
+      "sha256": "db4d3dd69bfeddecadb0456e731a159e978325c272210234995728b0642546c8"
     },
     {
       "region": "LS",
@@ -805,5 +803,6 @@
       "sha256": "0f4955ab5c735acd50b95bfc3f05dd416d0eac053496f7cecbfd8febbcf01af1"
     }
   ],
-  "generatedAtUtc": "2026-12-24T07:22:51Z"
+  "regionsWaiting": [],
+  "generatedAtUtc": "2026-12-24T13:13:00Z"
 }
