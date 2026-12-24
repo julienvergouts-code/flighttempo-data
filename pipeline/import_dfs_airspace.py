@@ -69,12 +69,13 @@ def limit(volume, side: str) -> dict:
     if not raw.isdigit():
         raise Unreadable("limit")
     if value.get("uom") == "M" and ref == "SFC":
-        return {"ft": round(int(raw) * 3.28084), "ref": "GND"}
+        return {"ft": round(int(raw) * 3.28084), "ref": "AGL" if int(raw) else "GND"}
     if value.get("uom") == "FL":
         return {"ft": int(raw) * 100, "ref": "FL"}
     if value.get("uom") != "FT" or ref not in ("MSL", "SFC", "STD"):
         raise Unreadable("limit")
-    return {"ft": int(raw), "ref": {"SFC": "GND", "STD": "FL"}.get(ref, "MSL")}
+    ground = "AGL" if int(raw) else "GND"  # GND is the surface, AGL a height above it
+    return {"ft": int(raw), "ref": {"SFC": ground, "STD": "FL"}.get(ref, "MSL")}
 
 
 def pairs(segment) -> list[tuple[float, float]]:

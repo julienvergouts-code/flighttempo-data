@@ -165,6 +165,9 @@ def enforce(manifest_path: Path = MANIFEST, today: date | None = None) -> list[s
                 dataset["downloadUrl"] = RAW_MAIN + str(dataset.get("path", ""))
                 for flag in legacy_ids[dataset_id]:
                     manifest.setdefault("capabilities", {})[flag] = True
+            if dataset.get("available"):  # a dataset that passes the gate again must get its flags back
+                for flag in CAPABILITY_FLAGS.get(dataset_id, ()):
+                    manifest.setdefault("capabilities", {})[flag] = True
             continue
 
         dataset["available"] = False

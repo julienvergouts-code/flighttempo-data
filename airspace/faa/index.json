@@ -17,20 +17,21 @@
   "left_out_class": 4338,
   "left_out_special": 51,
   "special_rejected_gap": 5,
+  "special_repeats_dropped": 3,
   "special_wanted": 1191
  },
  "regions": [
   {
    "region": "US",
    "file": "US.json.gz",
-   "featureCount": 2533,
-   "sizeBytes": 546720,
-   "sha256": "1a6d5a9258eeebc101d3d012e886d66a7592c5265c8ed010e899adcd9dfb111f",
+   "featureCount": 2530,
+   "sizeBytes": 546686,
+   "sha256": "aec04030e3e89a1212019d03e55ec36cef1eae032dcd8a0383dcf3c3f2695956",
    "types": {
     "CTR": 578,
     "TMA": 709,
     "OTHER": 522,
-    "R": 509,
+    "R": 506,
     "D": 202,
     "P": 13
    }
