@@ -48,7 +48,10 @@
     "dfsGermanyFixes": 2524,
     "dfsGermanyNavaids": 103,
     "dfsGermanyAirwaySegments": 1802,
-    "dfsGermanyAirwayUsage": 4746
+    "dfsGermanyAirwayUsage": 4746,
+    "dfsGermanySids": 412,
+    "dfsGermanyStars": 143,
+    "dfsGermanyAirspaces": 884
   },
   "dataSources": [
     {
@@ -199,7 +202,10 @@
     "dfsGermanyFixes": true,
     "dfsGermanyNavaids": true,
     "dfsGermanyAirwaySegments": true,
-    "dfsGermanyAirwayUsage": true
+    "dfsGermanyAirwayUsage": true,
+    "dfsGermanySids": true,
+    "dfsGermanyStars": true,
+    "dfsGermanyAirspace": true
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -2269,6 +2275,60 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "dfs_germany_sid_star_legs",
+      "recordCount": 3798,
+      "path": "procedures/europe/germany/sid_star_legs.csv",
+      "available": true,
+      "sizeBytes": 479075,
+      "sha256": "7036c862e8858b51919d424f2fbc6c43128a31ab53fb5a78f33157645a54e1b0",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: SIDs and STARs that DFS publishes with a route; incomplete, see meta.json",
+      "sourceTag": "DFS_AIXM_2026-12-24",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/europe/germany/sid_star_legs.csv",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1 to CSV with the position of each fix. SIDs and STARs only."
+    },
+    {
+      "id": "dfs_germany_airspace",
+      "recordCount": 884,
+      "regionCount": 1,
+      "regionBytes": 458410,
+      "path": "airspace/dfs_germany/index.json",
+      "available": true,
+      "sizeBytes": 1289,
+      "sha256": "09cdce59760b3ae715d13996e6afe1f7b6ab2dd9b8d495ab3ca2c0097e016c1b",
+      "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
+      "sourceUrl": "https://aip.dfs.de/datasets/",
+      "coverage": "Germany: CTR, class C and D areas, restricted and danger areas, RMZ, TMZ, ATZ",
+      "sourceTag": "DFS_AIXM_2026-12-24",
+      "license": "CC BY 4.0",
+      "licenseStatus": "verified_open_license_commercial_reuse",
+      "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "present_reference_dataset",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/dfs_germany/index.json",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out."
     }
   ],
   "downloadContract": {
@@ -2576,23 +2636,25 @@
     },
     {
       "id": "procedures",
-      "label": "SIDs and STARs (FAA, France)",
+      "label": "SIDs and STARs (FAA, France, Germany)",
       "group": "procedures",
       "datasets": [
         "sids",
         "stars",
-        "france_sia_sid_star_legs"
+        "france_sia_sid_star_legs",
+        "dfs_germany_sid_star_legs"
       ],
       "availableDatasets": [
         "sids",
         "stars",
-        "france_sia_sid_star_legs"
+        "france_sia_sid_star_legs",
+        "dfs_germany_sid_star_legs"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 86063,
+      "recordCount": 89861,
       "fallbackFor": [],
       "note": ""
     },
@@ -2639,23 +2701,25 @@
     },
     {
       "id": "airspace_verified",
-      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas)",
+      "label": "Airspace: CTR, TMA, restricted (OFMA, France incl. overseas, Germany)",
       "group": "airspace",
       "datasets": [
         "ofma_airspace",
         "sia_france_airspace",
-        "sia_overseas_airspace"
+        "sia_overseas_airspace",
+        "dfs_germany_airspace"
       ],
       "availableDatasets": [
         "ofma_airspace",
         "sia_france_airspace",
-        "sia_overseas_airspace"
+        "sia_overseas_airspace",
+        "dfs_germany_airspace"
       ],
       "unavailableDatasets": [],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 36582,
+      "recordCount": 37466,
       "fallbackFor": [],
       "note": ""
     },
@@ -3004,6 +3068,7 @@
     "airspace": [
       "sia_france_airspace",
       "sia_overseas_airspace",
+      "dfs_germany_airspace",
       "ofma_airspace",
       "openaip_airspace"
     ],

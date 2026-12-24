@@ -106,7 +106,7 @@ class DfsTests(unittest.TestCase):
             meta = json.loads((reg.NAV_DIR / "meta.json").read_text(encoding="utf-8"))
             for day, live in ((meta["effectiveDate"], True), (meta["expiryDate"], True), ("2099-01-01", False)):
                 entries = reg.register(date.fromisoformat(day), manifest_path=m)
-                self.assertEqual([e["available"] for e in entries], [live] * 4)
+                self.assertEqual([e["available"] for e in entries], [live] * 6)
             self.assertTrue(all("DFS Deutsche Flugsicherung" in e["attribution"] and e["licenseUrl"] and e["commercialUseAllowed"] for e in entries))
             self.assertFalse(any("ADHP" in p.name for p in reg.NAV_DIR.iterdir()))
 

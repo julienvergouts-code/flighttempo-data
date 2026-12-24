@@ -68,7 +68,7 @@ def get(url: str) -> bytes:
     raise AssertionError
 
 
-def select(meta: dict, today: date) -> tuple[date, dict[str, tuple[str, str]]]:
+def select(meta: dict, today: date, datasets: dict[str, str] | None = None) -> tuple[date, dict[str, tuple[str, str]]]:
     """(effective date, {key: (url, sha512)}) of the newest AIRAC amendment already in force."""
     dated = [(datetime.strptime(a["AmdtNumeric"], "%Y%m%d").date(), a) for a in meta["Amdts"] if a["Amdt"] != 9999]
     current = [x for x in dated if x[0] <= today]
@@ -79,7 +79,7 @@ def select(meta: dict, today: date) -> tuple[date, dict[str, tuple[str, str]]]:
         raise DfsError(f"newest amendment {effective} has expired")
     files = {}
     items = [i for group in amdt["Metadata"]["datasets"] for i in group.get("items", [])]
-    for key, name in DATASETS.items():
+    for key, name in (datasets or DATASETS).items():
         releases = [r for i in items if i["name"] == name for r in i["releases"] if r["type"].startswith("AIXM")]
         if len(releases) != 1:
             raise DfsError(f"{name}: expected one AIXM release, found {len(releases)}")
