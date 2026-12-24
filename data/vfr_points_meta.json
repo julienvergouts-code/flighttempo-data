@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_utc": "2026-11-26T08:56:01Z",
-  "total_rows": 681,
+  "generated_utc": "2026-12-24T06:46:30Z",
+  "total_rows": 682,
   "rows_by_source": {
-    "FAA": 681,
+    "FAA": 682,
     "OFMA": 0
   },
   "source_status": {
