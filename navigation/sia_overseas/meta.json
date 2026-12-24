@@ -1,23 +1,23 @@
 {
  "source": "SIA eAIP overseas ENR (CAR-SAM-NAM, PAC-N, PAC-P, RUN)",
  "provider": "SIA / DGAC",
- "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/",
+ "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/",
  "license": "SIA Licence Ouverte (commercial reuse with attribution)",
  "licenseStatus": "verified_commercial_open_licence",
  "licenseVerification": {
-  "product": "eAIP AIRAC 12/26",
+  "product": "eAIP AIRAC 13/26",
   "productPrice": "EUR 0",
   "license": "SIA Licence Ouverte",
   "commercialUseAllowed": true,
   "verification": "live_SIA_catalogue_and_licence_terms"
  },
- "attribution": "Source : SIA / DGAC, eAIP CAR-SAM-NAM, PAC-N, PAC-P, RUN, Licence Ouverte. Donnees retraitees par FlightTempo (points sans nom renommes par leurs coordonnees, geometrie simplifiee). Edition SIA 12/26.",
+ "attribution": "Source : SIA / DGAC, eAIP CAR-SAM-NAM, PAC-N, PAC-P, RUN, Licence Ouverte. Donnees retraitees par FlightTempo (points sans nom renommes par leurs coordonnees, geometrie simplifiee). Edition SIA 13/26.",
  "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
- "cycle": "12/26",
- "effectiveDate": "2026-11-26",
- "expiryDate": "2026-12-23",
+ "cycle": "13/26",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
  "validityNote": "Overseas AIPs change only when amended; each SIA issue republishes them. The window is the current SIA issue's, so the data fails closed if this import stops running.",
- "generatedAtUtc": "2026-12-20T11:32:45+00:00",
+ "generatedAtUtc": "2026-12-24T12:37:39+00:00",
  "regions": [
   {
    "region": "CAR-SAM-NAM",
@@ -25,7 +25,7 @@
    "folderDate": "2026-10-01",
    "amendment": 10,
    "name": "Antilles, Guyane, Saint-Pierre-et-Miquelon",
-   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/",
    "counts": {
     "fixes": 160,
     "navaids": 7,
@@ -49,7 +49,7 @@
    "folderDate": "2026-10-29",
    "amendment": 11,
    "name": "Nouvelle-Caledonie, Wallis-et-Futuna",
-   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/PAC-N/AIRAC-2026-10-29/html/eAIP/",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-N/AIRAC-2026-10-29/html/eAIP/",
    "counts": {
     "fixes": 61,
     "navaids": 16,
@@ -73,7 +73,7 @@
    "folderDate": "2026-10-29",
    "amendment": 11,
    "name": "Polynesie francaise",
-   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/",
    "counts": {
     "fixes": 248,
     "navaids": 19,
@@ -97,7 +97,7 @@
    "folderDate": "2026-11-26",
    "amendment": 12,
    "name": "Reunion, Mayotte, Iles Eparses",
-   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/RUN/AIRAC-2026-11-26/html/eAIP/",
+   "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/",
    "counts": {
     "fixes": 56,
     "navaids": 6,

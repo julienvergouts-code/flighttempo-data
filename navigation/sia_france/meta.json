@@ -1,35 +1,35 @@
 {
  "source": "SIA France eAIP ENR",
- "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/html/eAIP/",
+ "sourceUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/",
  "provider": "SIA / DGAC",
  "license": "SIA Licence Ouverte (commercial reuse with attribution)",
  "licenseStatus": "verified_commercial_open_licence",
  "licenseVerification": {
-  "product": "eAIP AIRAC 12/26",
+  "product": "eAIP AIRAC 13/26",
   "productPrice": "EUR 0",
   "license": "SIA Licence Ouverte",
   "commercialUseAllowed": true,
   "verification": "live_SIA_catalogue_and_licence_terms"
  },
- "attribution": "Source : SIA / DGAC, eAIP France, Licence Ouverte. Donnees retraitees par FlightTempo (geometrie simplifiee). Date de derniere mise a jour : cycle AIRAC 12/26.",
- "cycle": "12/26",
- "effectiveDate": "2026-11-26",
- "expiryDate": "2026-12-23",
- "generatedAtUtc": "2026-12-20T11:32:30.132207+00:00",
+ "attribution": "Source : SIA / DGAC, eAIP France, Licence Ouverte. Donnees retraitees par FlightTempo (geometrie simplifiee). Date de derniere mise a jour : cycle AIRAC 13/26.",
+ "cycle": "13/26",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
+ "generatedAtUtc": "2026-12-24T12:37:09.679355+00:00",
  "files": {
   "fixes.csv": {
-   "recordCount": 1841,
-   "sha256": "4441cd3ba2667015ab6925262a019a3da4e80b77327bc9877a4e315e1317f6b6",
-   "sizeBytes": 120296
+   "recordCount": 1840,
+   "sha256": "171830b898b5791d04a9e27e98fbbc8134903b22c0ed3373cb08ef95446b3819",
+   "sizeBytes": 120233
   },
   "navaids.csv": {
-   "recordCount": 93,
-   "sha256": "12df58c597b363d37db06fa100b9a7ec2105db610cc68a1f2007577d787bf948",
-   "sizeBytes": 10511
+   "recordCount": 92,
+   "sha256": "e25344ad80afa87321610aed448cdc3f13e8139de8f37defb6d50b166f69471b",
+   "sizeBytes": 10403
   },
   "airway_segments.csv": {
    "recordCount": 1258,
-   "sha256": "ffca852af0b9298609418141a79dda8c366aaf1593689ebbbab56cb473f6ef22",
+   "sha256": "bc74c8d6ebe8f350473f5c84c940770eb82594a807d37330e75313ac26e9360a",
    "sizeBytes": 132021
   }
  }
