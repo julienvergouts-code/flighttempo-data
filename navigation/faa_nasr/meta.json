@@ -5,47 +5,47 @@
   "licenseStatus": "public_domain",
   "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
   "coverage": "United States National Airspace System (FIX, NAV and AWY groups, one cycle)",
-  "effectiveDate": "2026-11-26",
-  "expiryDate": "2026-12-23",
-  "dataCycle": "2026-11-26",
+  "effectiveDate": "2026-12-24",
+  "expiryDate": "2027-01-20",
+  "dataCycle": "2026-12-24",
   "operationalUse": "Reference only. Not an approved operational navigation database.",
   "files": {
     "fixes.csv": {
-      "sha256": "3f80c3ea832f6378ee3e6c581528d9546748e9cce517632a0714f78f1105c8fa",
-      "sizeBytes": 4156708,
-      "recordCount": 69408
+      "sha256": "dc0be44db1fbbc4371a3006e393ccad4ce5e1b1a887059a59ea6d4521ca75b08",
+      "sizeBytes": 4161538,
+      "recordCount": 69488
     },
     "navaids.csv": {
-      "sha256": "529b603fd40b6c13a56219a2a0f6ba30de52c6930aaf8e48b85110d89ca25c4a",
-      "sizeBytes": 161755,
-      "recordCount": 1607
+      "sha256": "b8ae1350346f4d7baf9da0bc37a091e9977c03ff20fa2654c87632b5eedf3384",
+      "sizeBytes": 161080,
+      "recordCount": 1600
     },
     "airway_segments.csv": {
-      "sha256": "b58899c5298e5f50c6b647cc28ae2c08e8019da943b8f0e5cabb228c8dc2897a",
-      "sizeBytes": 1912757,
-      "recordCount": 17178
+      "sha256": "66cc0d10afe64839734a07c8e66ef63f47bf86c4001fa0efede2e292a27fc024",
+      "sizeBytes": 1904582,
+      "recordCount": 17105
     }
   },
   "sourceArchives": {
     "awy": {
-      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_AWY_CSV.zip",
-      "sha256": "ebaf13c6c4572cc21b13b43252574def039b94c00359b6bf36a22208ac850036",
-      "sizeBytes": 1051713
+      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/24_Dec_2026_AWY_CSV.zip",
+      "sha256": "acd3167dd18b9cfe045fc61f19f83c787d2404f5af4379fefdec29a2654171e8",
+      "sizeBytes": 1047497
     },
     "fix": {
-      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_FIX_CSV.zip",
-      "sha256": "93389f4414716ed330c0e838ed1e403ca78c24e2ae96653ffa218ff83b005c54",
-      "sizeBytes": 3808444
+      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/24_Dec_2026_FIX_CSV.zip",
+      "sha256": "86337e2eae6603cd94dad9c1e5afdabda49980a1fb124f7762ee5c344c6c967e",
+      "sizeBytes": 3808577
     },
     "nav": {
-      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_NAV_CSV.zip",
-      "sha256": "83ea508100751172382104fc589f060512dfe3c72e4a976fdae8d6a39269089d",
-      "sizeBytes": 663915
+      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/24_Dec_2026_NAV_CSV.zip",
+      "sha256": "5497c81875e341db10b7eb611ecfe0398f299393917f2b9afb326e90ac92c842",
+      "sizeBytes": 660995
     }
   },
   "importStatistics": {
     "fixes": {
-      "vfr_reporting_points_skipped": 681,
+      "vfr_reporting_points_skipped": 682,
       "rejected": 0
     },
     "navaids": {
@@ -53,11 +53,11 @@
     },
     "airways": {
       "airways": 1552,
-      "candidate_segments": 17803,
-      "unresolved": 625,
+      "candidate_segments": 17727,
+      "unresolved": 622,
       "implausible_length": 0,
-      "gap_breaks": 185,
-      "sequence_checks": 17803,
+      "gap_breaks": 187,
+      "sequence_checks": 17727,
       "sequence_mismatches": 0,
       "unresolved_examples": [
         "J167:POTAT->U.S. CANADIAN BORDER-2",
@@ -113,5 +113,5 @@
       ]
     }
   },
-  "generatedAtUtc": "2026-11-26T08:47:24Z"
+  "generatedAtUtc": "2026-12-24T06:35:57Z"
 }

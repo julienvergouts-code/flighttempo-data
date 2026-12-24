@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-23T19:23:15.630405+00:00",
+  "generatedAtUtc": "2026-12-24T06:35:58.469686+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -28,9 +28,9 @@
     "faaVfrReportingPoints": 681,
     "ofmaOfmxVfrReferencePoints": 4738,
     "franceSiaSidStarLegs": 8096,
-    "faaNasrFixes": 69408,
-    "faaNasrNavaids": 1607,
-    "faaNasrAirwaySegments": 17178,
+    "faaNasrFixes": 69488,
+    "faaNasrNavaids": 1600,
+    "faaNasrAirwaySegments": 17105,
     "ofmaAirspaceFeatures": 34576,
     "terrainTiles": 1982,
     "terrainWorldTiles": 19408,
@@ -96,30 +96,30 @@
       "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "provider": "FAA Aeronautical Information Services",
       "license": "US Government public-domain data",
-      "downloadedAt": "2026-11-26T08:47:24Z",
-      "sizeBytes": 4156708,
-      "sha256": "3f80c3ea832f6378ee3e6c581528d9546748e9cce517632a0714f78f1105c8fa",
-      "recordCount": 69408
+      "downloadedAt": "2026-12-24T06:35:57Z",
+      "sizeBytes": 4161538,
+      "sha256": "dc0be44db1fbbc4371a3006e393ccad4ce5e1b1a887059a59ea6d4521ca75b08",
+      "recordCount": 69488
     },
     {
       "dataset": "faa_nasr_navaids",
       "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "provider": "FAA Aeronautical Information Services",
       "license": "US Government public-domain data",
-      "downloadedAt": "2026-11-26T08:47:24Z",
-      "sizeBytes": 161755,
-      "sha256": "529b603fd40b6c13a56219a2a0f6ba30de52c6930aaf8e48b85110d89ca25c4a",
-      "recordCount": 1607
+      "downloadedAt": "2026-12-24T06:35:57Z",
+      "sizeBytes": 161080,
+      "sha256": "b8ae1350346f4d7baf9da0bc37a091e9977c03ff20fa2654c87632b5eedf3384",
+      "recordCount": 1600
     },
     {
       "dataset": "faa_nasr_airway_segments",
       "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "provider": "FAA Aeronautical Information Services",
       "license": "US Government public-domain data",
-      "downloadedAt": "2026-11-26T08:47:24Z",
-      "sizeBytes": 1912757,
-      "sha256": "b58899c5298e5f50c6b647cc28ae2c08e8019da943b8f0e5cabb228c8dc2897a",
-      "recordCount": 17178
+      "downloadedAt": "2026-12-24T06:35:57Z",
+      "sizeBytes": 1904582,
+      "sha256": "66cc0d10afe64839734a07c8e66ef63f47bf86c4001fa0efede2e292a27fc024",
+      "recordCount": 17105
     }
   ],
   "capabilities": {
@@ -161,31 +161,31 @@
     "globalAirlineDirectory": true,
     "easaSafetyDirectives": false,
     "ofmaOfmxVfrReferencePoints": true,
-    "franceSids": true,
-    "franceStars": true,
+    "franceSids": false,
+    "franceStars": false,
     "faaNasrFixes": true,
     "faaNasrNavaids": true,
     "faaNasrAirwaySegments": true,
-    "ofmaAirspace": true,
+    "ofmaAirspace": false,
     "terrainTiles": true,
     "terrainWorld": true,
     "openaipAirspace": true,
     "adsbObservedRoutes": false,
-    "siaFranceFixes": true,
-    "siaFranceNavaids": true,
-    "siaFranceAirwaySegments": true,
-    "siaFranceAirspace": true,
+    "siaFranceFixes": false,
+    "siaFranceNavaids": false,
+    "siaFranceAirwaySegments": false,
+    "siaFranceAirspace": false,
     "openaipNavaids": true,
     "openaipReportingPoints": true,
     "airportTimeZones": true,
     "sigmetsUs": true,
     "sigmetsInternational": true,
     "ofmaNavaids": true,
-    "siaOverseasFixes": true,
-    "siaOverseasNavaids": true,
-    "siaOverseasAirwaySegments": true,
-    "siaOverseasAirspace": true,
-    "eurocontrolFraPoints": true,
+    "siaOverseasFixes": false,
+    "siaOverseasNavaids": false,
+    "siaOverseasAirwaySegments": false,
+    "siaOverseasAirspace": false,
+    "eurocontrolFraPoints": false,
     "sqliteNavigationDatabase": true,
     "windsAloftEcmwf": true,
     "cloudCoverEcmwf": true,
@@ -196,10 +196,10 @@
     "officialRoutesFaaCdr": true,
     "aipWaypoints": true,
     "officialRoutesAipPoints": true,
-    "dfsGermanyFixes": true,
-    "dfsGermanyNavaids": true,
-    "dfsGermanyAirwaySegments": true,
-    "dfsGermanyAirwayUsage": true
+    "dfsGermanyFixes": false,
+    "dfsGermanyNavaids": false,
+    "dfsGermanyAirwaySegments": false,
+    "dfsGermanyAirwayUsage": false
   },
   "procedureCoverageStatus": "FAA_US_NAS_CYCLE_PINNED; FRANCE_SIA_PARTIAL_CURRENT_SIDS_STARS; NO_COMPLETE_WORLDWIDE_IFR_PROCEDURES",
   "procedureOperationalUse": false,
@@ -755,8 +755,7 @@
     {
       "id": "sids",
       "path": "procedures/sids/sids.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/sids/sids.csv",
-      "available": true,
+      "available": false,
       "recordCount": 33349,
       "sizeBytes": 1646963,
       "sha256": "db9e88664cbb764b1d1a0b39b968fc388e6a94a2be03473513c3a1950546f1b6",
@@ -773,13 +772,13 @@
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "present_unverified_test_only"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "stars",
       "path": "procedures/stars/stars.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/stars/stars.csv",
-      "available": true,
+      "available": false,
       "recordCount": 44197,
       "sizeBytes": 2257773,
       "sha256": "6561215be509e4ab765213bd1e7ec6ab7559adbfad319da411087ac724e74309",
@@ -796,7 +795,8 @@
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "present_unverified_test_only"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "approaches",
@@ -955,8 +955,7 @@
     {
       "id": "faa_vfr_reporting_points",
       "path": "data/vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/vfr_points.csv",
-      "available": true,
+      "available": false,
       "recordCount": 681,
       "sizeBytes": 35570,
       "sha256": "6fbbfdbacf7a46bdeea5ddd2dd328c0574eccb8d93cda3530cfb2342438cf232",
@@ -972,7 +971,8 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "ofma_ofmx_vfr_reference_points",
@@ -1006,19 +1006,19 @@
       "id": "faa_nasr_fixes",
       "path": "navigation/faa_nasr/fixes.csv",
       "available": true,
-      "recordCount": 69408,
-      "sizeBytes": 4156708,
-      "sha256": "3f80c3ea832f6378ee3e6c581528d9546748e9cce517632a0714f78f1105c8fa",
+      "recordCount": 69488,
+      "sizeBytes": 4161538,
+      "sha256": "dc0be44db1fbbc4371a3006e393ccad4ce5e1b1a887059a59ea6d4521ca75b08",
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
       "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "coverage": "United States NASR named fixes and waypoints (VFR reporting points excluded)",
-      "sourceTag": "FAA_NASR_2026-11-26",
+      "sourceTag": "FAA_NASR_2026-12-24",
       "license": "US Government public-domain data",
       "licenseStatus": "public_domain",
       "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
@@ -1029,19 +1029,19 @@
       "id": "faa_nasr_navaids",
       "path": "navigation/faa_nasr/navaids.csv",
       "available": true,
-      "recordCount": 1607,
-      "sizeBytes": 161755,
-      "sha256": "529b603fd40b6c13a56219a2a0f6ba30de52c6930aaf8e48b85110d89ca25c4a",
+      "recordCount": 1600,
+      "sizeBytes": 161080,
+      "sha256": "b8ae1350346f4d7baf9da0bc37a091e9977c03ff20fa2654c87632b5eedf3384",
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
       "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "coverage": "United States NASR navaids (VOR, VORTAC, VOR/DME, NDB, TACAN, DME)",
-      "sourceTag": "FAA_NASR_2026-11-26",
+      "sourceTag": "FAA_NASR_2026-12-24",
       "license": "US Government public-domain data",
       "licenseStatus": "public_domain",
       "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
@@ -1052,19 +1052,19 @@
       "id": "faa_nasr_airway_segments",
       "path": "navigation/faa_nasr/airway_segments.csv",
       "available": true,
-      "recordCount": 17178,
-      "sizeBytes": 1912757,
-      "sha256": "b58899c5298e5f50c6b647cc28ae2c08e8019da943b8f0e5cabb228c8dc2897a",
+      "recordCount": 17105,
+      "sizeBytes": 1904582,
+      "sha256": "66cc0d10afe64839734a07c8e66ef63f47bf86c4001fa0efede2e292a27fc024",
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
       "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/",
       "coverage": "United States NASR airway segments with endpoint coordinates",
-      "sourceTag": "FAA_NASR_2026-11-26",
+      "sourceTag": "FAA_NASR_2026-12-24",
       "license": "US Government public-domain data",
       "licenseStatus": "public_domain",
       "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
@@ -1074,7 +1074,7 @@
     {
       "id": "ofma_airspace",
       "path": "airspace/ofma/index.json",
-      "available": true,
+      "available": false,
       "recordCount": 34576,
       "sizeBytes": 17478,
       "sha256": "e997387802a52493e50ca248e548be8d52ab6bdf3103f9ef0cbfdd9441c70d42",
@@ -1107,8 +1107,8 @@
       "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/ofma/index.json"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "terrain_tiles",
@@ -1226,8 +1226,7 @@
     {
       "id": "france_sia_sid_star_legs",
       "path": "procedures/europe/france/sid_star_legs.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/europe/france/sid_star_legs.csv",
-      "available": true,
+      "available": false,
       "recordCount": 8096,
       "sizeBytes": 7229909,
       "sha256": "caac2784418a2ec66240e9fdabb6d6814a2882d06accbc7a4bff4d5d0c08c872",
@@ -1245,7 +1244,8 @@
       "provenanceVerification": "official_SIA_eAIP_GEN_0_4_index",
       "downloadPurpose": "regional_reference_only",
       "operationallyAvailable": false,
-      "status": "partial_current_cycle_regional_reference_dataset"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "openaip_airspace",
@@ -1339,7 +1339,7 @@
       "id": "sia_france_fixes",
       "recordCount": 1841,
       "path": "navigation/sia_france/fixes.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 120296,
       "sha256": "4441cd3ba2667015ab6925262a019a3da4e80b77327bc9877a4e315e1317f6b6",
       "sourceProvider": "SIA / DGAC (France)",
@@ -1355,14 +1355,14 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_france/fixes.csv"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_france_navaids",
       "recordCount": 93,
       "path": "navigation/sia_france/navaids.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 10511,
       "sha256": "12df58c597b363d37db06fa100b9a7ec2105db610cc68a1f2007577d787bf948",
       "sourceProvider": "SIA / DGAC (France)",
@@ -1378,14 +1378,14 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_france/navaids.csv"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_france_airway_segments",
       "recordCount": 1258,
       "path": "navigation/sia_france/airway_segments.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 132021,
       "sha256": "ffca852af0b9298609418141a79dda8c366aaf1593689ebbbab56cb473f6ef22",
       "sourceProvider": "SIA / DGAC (France)",
@@ -1401,8 +1401,8 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_france/airway_segments.csv"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_france_airspace",
@@ -1410,7 +1410,7 @@
       "regionCount": 1,
       "regionBytes": 201713,
       "path": "airspace/sia/index.json",
-      "available": true,
+      "available": false,
       "sizeBytes": 1199,
       "sha256": "9917bafa82db28dccb337a3bd4aac5c36504a728403db483466ea0d328cc899e",
       "sourceProvider": "SIA / DGAC (France)",
@@ -1426,9 +1426,9 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/sia/index.json",
-      "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet."
+      "status": "not_published_source_cycle_expired",
+      "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "adsb_observed_routes",
@@ -1830,7 +1830,7 @@
       "id": "sia_overseas_fixes",
       "recordCount": 525,
       "path": "navigation/sia_overseas/fixes.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 38914,
       "sha256": "1b0cc484ad9dda024c6a23ae8db6a2e6fc1bac2f72eda6c81e80974d4a302622",
       "sourceProvider": "SIA / DGAC (France, overseas AIPs)",
@@ -1846,8 +1846,7 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_overseas/fixes.csv",
+      "status": "not_published_source_cycle_expired",
       "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
       "regions": [
         {
@@ -1870,13 +1869,14 @@
           "folderDate": "2026-11-26",
           "amendment": 12
         }
-      ]
+      ],
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_overseas_navaids",
       "recordCount": 48,
       "path": "navigation/sia_overseas/navaids.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 5531,
       "sha256": "621c5f5de5d9f622c1477e24704ab4934730427f9c7ecf6960b26cdaa9228db5",
       "sourceProvider": "SIA / DGAC (France, overseas AIPs)",
@@ -1892,8 +1892,7 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_overseas/navaids.csv",
+      "status": "not_published_source_cycle_expired",
       "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
       "regions": [
         {
@@ -1916,13 +1915,14 @@
           "folderDate": "2026-11-26",
           "amendment": 12
         }
-      ]
+      ],
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_overseas_airway_segments",
       "recordCount": 231,
       "path": "navigation/sia_overseas/airway_segments.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 29453,
       "sha256": "2a21f3c7bd5a6ab2a412c4789fd9e4c1cd530dfac5f1e8b5fe55f1e78b83f5db",
       "sourceProvider": "SIA / DGAC (France, overseas AIPs)",
@@ -1938,8 +1938,7 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/sia_overseas/airway_segments.csv",
+      "status": "not_published_source_cycle_expired",
       "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
       "regions": [
         {
@@ -1962,7 +1961,8 @@
           "folderDate": "2026-11-26",
           "amendment": 12
         }
-      ]
+      ],
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "sia_overseas_airspace",
@@ -1970,7 +1970,7 @@
       "regionCount": 4,
       "regionBytes": 13089,
       "path": "airspace/sia_overseas/index.json",
-      "available": true,
+      "available": false,
       "sizeBytes": 1813,
       "sha256": "7a43c0bfee29e54acad663f8ddda180496736185bcbf7f932ff3fed1aca27f1c",
       "sourceProvider": "SIA / DGAC (France, overseas AIPs)",
@@ -1986,15 +1986,15 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/sia_overseas/index.json",
-      "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name."
+      "status": "not_published_source_cycle_expired",
+      "alterations": "Coordinates converted from DMS, arcs/circles approximated by polylines, national-border segments joined by straight lines (flagged approx), vertical limits normalised to feet. Unnamed route points (published as symbols) renamed with their ICAO coordinate name.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "dfs_germany_fixes",
       "recordCount": 2525,
       "path": "navigation/dfs_germany/fixes.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 162997,
       "sha256": "c2eba30240264e562cfeee7426a01495d1d54645da6a6392010ac0e2120ff1f1",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
@@ -2010,17 +2010,17 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/fixes.csv",
+      "status": "not_published_source_cycle_expired",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
-      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "dfs_germany_navaids",
       "recordCount": 103,
       "path": "navigation/dfs_germany/navaids.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 10739,
       "sha256": "364d9c61fee8c599fbbe37d2281d431f2972a1bf272f3016151c8a1188637630",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
@@ -2036,17 +2036,17 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/navaids.csv",
+      "status": "not_published_source_cycle_expired",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
-      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "dfs_germany_airway_segments",
       "recordCount": 1802,
       "path": "navigation/dfs_germany/airway_segments.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 203813,
       "sha256": "a30c9ca74cea59113572f17dfb7dcd519796b23c0acad55c7020fcc75bd86176",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
@@ -2062,17 +2062,17 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/airway_segments.csv",
+      "status": "not_published_source_cycle_expired",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
-      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "dfs_germany_airway_usage",
       "recordCount": 4746,
       "path": "navigation/dfs_germany/airway_usage.csv",
-      "available": true,
+      "available": false,
       "sizeBytes": 444115,
       "sha256": "eacd2a0da2ff59335250884d86b2523f8234f47f0e383ec80f74083b8330edcc",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
@@ -2088,16 +2088,16 @@
       "provenanceVerification": "source_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "present_reference_dataset",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/dfs_germany/airway_usage.csv",
+      "status": "not_published_source_cycle_expired",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
-      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends."
+      "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends.",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "eurocontrol_fra_points",
       "path": "navigation/eurocontrol/fra_points_source.json",
-      "available": true,
+      "available": false,
       "descriptorOnly": true,
       "accessMode": "app_downloads_workbook_from_source",
       "sizeBytes": 4473,
@@ -2124,8 +2124,8 @@
       "provenanceVerification": "source_checksum_recorded_daily",
       "downloadPurpose": "planning_reference_only",
       "operationallyAvailable": false,
-      "status": "personal_use_only",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/eurocontrol/fra_points_source.json"
+      "status": "not_published_source_cycle_expired",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "official_routes_faa_preferred",
@@ -2139,7 +2139,7 @@
       "downloadPurpose": "planning_awareness_only",
       "operationallyAvailable": false,
       "provenanceVerification": "source_snapshot",
-      "available": true,
+      "available": false,
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
       "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
       "license": "US Government public-domain data",
@@ -2148,9 +2148,9 @@
       "dataCycle": "2026-11-26",
       "effectiveDate": "2026-11-26",
       "expiryDate": "2026-12-23",
-      "status": "present_reference_dataset",
+      "status": "not_published_source_cycle_expired",
       "optionalDownload": false,
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_preferred_routes.csv"
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "official_routes_faa_cdr",
@@ -2164,7 +2164,7 @@
       "downloadPurpose": "planning_awareness_only",
       "operationallyAvailable": false,
       "provenanceVerification": "source_snapshot",
-      "available": true,
+      "available": false,
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
       "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
       "license": "US Government public-domain data",
@@ -2173,9 +2173,9 @@
       "dataCycle": "2026-11-26",
       "effectiveDate": "2026-11-26",
       "expiryDate": "2026-12-23",
-      "status": "present_reference_dataset",
+      "status": "not_published_source_cycle_expired",
       "optionalDownload": true,
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_coded_departure_routes.csv"
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
     },
     {
       "id": "official_routes_aip",
@@ -2433,17 +2433,27 @@
       ],
       "availableDatasets": [
         "faa_nasr_navaids",
-        "sia_france_navaids",
-        "sia_overseas_navaids",
-        "dfs_germany_navaids",
         "ofma_navaids",
         "ourairports_navaids"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_france_navaids",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "sia_overseas_navaids",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "dfs_germany_navaids",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 13831,
+      "recordCount": 13580,
       "fallbackFor": [],
       "note": ""
     },
@@ -2458,16 +2468,26 @@
         "dfs_germany_fixes"
       ],
       "availableDatasets": [
-        "faa_nasr_fixes",
-        "sia_france_fixes",
-        "sia_overseas_fixes",
-        "dfs_germany_fixes"
+        "faa_nasr_fixes"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_france_fixes",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "sia_overseas_fixes",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "dfs_germany_fixes",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 74299,
+      "recordCount": 69488,
       "fallbackFor": [],
       "note": ""
     },
@@ -2483,17 +2503,30 @@
         "dfs_germany_airway_usage"
       ],
       "availableDatasets": [
-        "faa_nasr_airway_segments",
-        "sia_france_airway_segments",
-        "sia_overseas_airway_segments",
-        "dfs_germany_airway_segments",
-        "dfs_germany_airway_usage"
+        "faa_nasr_airway_segments"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sia_france_airway_segments",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "sia_overseas_airway_segments",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "dfs_germany_airway_segments",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "dfs_germany_airway_usage",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 25215,
+      "recordCount": 17105,
       "fallbackFor": [],
       "note": ""
     },
@@ -2504,14 +2537,17 @@
       "datasets": [
         "eurocontrol_fra_points"
       ],
-      "availableDatasets": [
-        "eurocontrol_fra_points"
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "eurocontrol_fra_points",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
       ],
-      "unavailableDatasets": [],
-      "userToggle": true,
-      "defaultOn": true,
+      "userToggle": false,
+      "defaultOn": false,
       "tier": "personal_use_only",
-      "recordCount": 10104,
+      "recordCount": 0,
       "fallbackFor": [
         "fixes_current"
       ],
@@ -2570,16 +2606,25 @@
         "stars",
         "france_sia_sid_star_legs"
       ],
-      "availableDatasets": [
-        "sids",
-        "stars",
-        "france_sia_sid_star_legs"
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "sids",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "stars",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "france_sia_sid_star_legs",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
       ],
-      "unavailableDatasets": [],
-      "userToggle": true,
-      "defaultOn": true,
+      "userToggle": false,
+      "defaultOn": false,
       "tier": "commercial_or_public",
-      "recordCount": 85642,
+      "recordCount": 0,
       "fallbackFor": [],
       "note": ""
     },
@@ -2613,14 +2658,18 @@
         "ofma_ofmx_vfr_reference_points"
       ],
       "availableDatasets": [
-        "faa_vfr_reporting_points",
         "ofma_ofmx_vfr_reference_points"
       ],
-      "unavailableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "faa_vfr_reporting_points",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
+      ],
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 5419,
+      "recordCount": 4738,
       "fallbackFor": [],
       "note": ""
     },
@@ -2633,16 +2682,25 @@
         "sia_france_airspace",
         "sia_overseas_airspace"
       ],
-      "availableDatasets": [
-        "ofma_airspace",
-        "sia_france_airspace",
-        "sia_overseas_airspace"
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "ofma_airspace",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "sia_france_airspace",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        },
+        {
+          "id": "sia_overseas_airspace",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
       ],
-      "unavailableDatasets": [],
-      "userToggle": true,
-      "defaultOn": true,
+      "userToggle": false,
+      "defaultOn": false,
       "tier": "commercial_or_public",
-      "recordCount": 36387,
+      "recordCount": 0,
       "fallbackFor": [],
       "note": ""
     },
@@ -2809,14 +2867,17 @@
       "datasets": [
         "official_routes_faa_preferred"
       ],
-      "availableDatasets": [
-        "official_routes_faa_preferred"
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "official_routes_faa_preferred",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
       ],
-      "unavailableDatasets": [],
-      "userToggle": true,
-      "defaultOn": true,
+      "userToggle": false,
+      "defaultOn": false,
       "tier": "commercial_or_public",
-      "recordCount": 12631,
+      "recordCount": 0,
       "fallbackFor": [],
       "note": "US public domain."
     },
@@ -2827,14 +2888,17 @@
       "datasets": [
         "official_routes_faa_cdr"
       ],
-      "availableDatasets": [
-        "official_routes_faa_cdr"
+      "availableDatasets": [],
+      "unavailableDatasets": [
+        {
+          "id": "official_routes_faa_cdr",
+          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
+        }
       ],
-      "unavailableDatasets": [],
-      "userToggle": true,
+      "userToggle": false,
       "defaultOn": false,
       "tier": "commercial_or_public",
-      "recordCount": 41916,
+      "recordCount": 0,
       "fallbackFor": [],
       "note": "Separate optional download. Alternatives ATC may assign, never the default route."
     },
@@ -3022,7 +3086,6 @@
   "masterSwitches": {
     "personalUseData": {
       "layers": [
-        "fra_points_eurocontrol",
         "navigation_legacy_2012",
         "corridor_graph_2012",
         "airspace_openaip",
