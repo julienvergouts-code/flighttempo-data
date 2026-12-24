@@ -2,22 +2,22 @@
  "schema": 1,
  "provider": "DFS Deutsche Flugsicherung GmbH",
  "sourceUrl": "https://aip.dfs.de/datasets/",
- "effectiveDate": "2026-11-26",
- "expiryDate": "2026-12-23",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
  "license": "CC BY 4.0",
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
  "licenseStatus": "verified_open_license_commercial_reuse",
  "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
  "alterations": "Converted from AIXM 5.1 to CSV. Left out: aerodrome points, ILS and marker facilities, unnamed points, and airway segments without a published position at both ends.",
  "sourceFiles": {
-  "waypoints": "ED_Waypoints_2026-10-29_2026-11-26_revision.xml",
-  "navaids": "ED_Navaids_2026-10-29_2026-11-26_revision.xml",
-  "routes": "ED_Routes_2026-10-29_2026-11-26_revision.xml"
+  "waypoints": "ED_Waypoints_2026-11-26_2026-12-24_revision.xml",
+  "navaids": "ED_Navaids_2026-11-26_2026-12-24_revision.xml",
+  "routes": "ED_Routes_2026-11-26_2026-12-24_revision.xml"
  },
  "sourceSha512": {
-  "waypoints": "b2f3593ab7e8ed67eefffb3a0aceb3d7c054e103b7844522de9508c63896a2e74731c6b412a2651acde2dc586cc848010fa3a240c2336a1b314bafa022c9feea",
-  "navaids": "a5a653d546e48b13665523eb5f247e9d79b9f880001c3d53eaf553d274e02ce2b11bfe9fb8c9b0a1b0ba96484643f7a14dacdd078e9d3663ea114925f1b5ab00",
-  "routes": "0794ba1d28a691729130a024aefd4b3af417f8b80be2efbe4a4651e2d1595b7ed3988c5cea632589f3d4a8d8bd0429b97ac451c3ac4d93bcedff3c8906e99d5f"
+  "waypoints": "635fa5e8e2b7a3516429c19284c332697bd4244d0ca858fa18f1de5a73975bfcbbf02d0a1f10d182d36cd6922a9616d69d78cc3f0e170056d74befca40a5ff37",
+  "navaids": "3932284da50c71af1badac41edaef0f48b74f0e61c4215ee548b566644f8faaef2fcc4f39c0825936660c7b03c6b22fd351852c7c1a969580b9748a9314f56ee",
+  "routes": "648efe272deca629535515d12063a22022d7a645efa51c2d71ead9ed43d90aa40975046c1e276ec60ecf68ed210ff605064307f4e397bdafbf57c79794a1c17f"
  },
  "facts": {
   "border_points": 38,
@@ -25,24 +25,24 @@
  },
  "files": {
   "fixes.csv": {
-   "recordCount": 2525,
-   "sizeBytes": 162997,
-   "sha256": "c2eba30240264e562cfeee7426a01495d1d54645da6a6392010ac0e2120ff1f1"
+   "recordCount": 2524,
+   "sizeBytes": 162934,
+   "sha256": "5cac353b776e9913d80036ce0787bf92e340a349c90f7108f0856f0039178571"
   },
   "navaids.csv": {
    "recordCount": 103,
-   "sizeBytes": 10739,
-   "sha256": "364d9c61fee8c599fbbe37d2281d431f2972a1bf272f3016151c8a1188637630"
+   "sizeBytes": 10738,
+   "sha256": "5604ae5cd2629487db1fa8ae18df6a8b9f0276a9c22f6cc04c10552926f9b2a4"
   },
   "airway_segments.csv": {
    "recordCount": 1802,
    "sizeBytes": 203813,
-   "sha256": "a30c9ca74cea59113572f17dfb7dcd519796b23c0acad55c7020fcc75bd86176"
+   "sha256": "69af605d4cc4ca620d5f09d5cb6bb6a96280417a2cba355773ee8591e813664c"
   },
   "airway_usage.csv": {
    "recordCount": 4746,
    "sizeBytes": 444115,
-   "sha256": "eacd2a0da2ff59335250884d86b2523f8234f47f0e383ec80f74083b8330edcc"
+   "sha256": "1765c330a2a5ee58391e0726ac5d7b3faee2a1bc1af08beac0bf2072a0ad87cc"
   }
  },
  "notice": "Planning practice only, not for operational use."
