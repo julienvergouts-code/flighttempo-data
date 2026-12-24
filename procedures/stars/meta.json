@@ -1,21 +1,21 @@
 {
   "source": "FAA AeroNav CIFP",
-  "airacCycle": "2612",
-  "effectiveDate": "2026-11-26",
-  "expiryDate": "2026-12-23",
-  "sha256": "6561215be509e4ab765213bd1e7ec6ab7559adbfad319da411087ac724e74309",
+  "airacCycle": "2613",
+  "effectiveDate": "2026-12-24",
+  "expiryDate": "2027-01-20",
+  "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
   "licenceStatus": "US_government_public_domain_review_FAA_terms_and_error_notification",
-  "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip",
+  "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
   "licenseName": "US Government work / public domain",
   "coverage": "United States NAS only; no European coverage",
-  "recordCount": 44197,
-  "sourceArchiveSha256": "9bf85e1d01882b215b0d4b0e3ed3c056034d24f453c8cbf9554aa84337ea8e64",
+  "recordCount": 44356,
+  "sourceArchiveSha256": "e1cddcee5fdcc0aef1aae0e8767b822afc187c00afe8af304c75f4a69537f763",
   "files": [
     {
       "path": "stars.csv",
-      "sha256": "6561215be509e4ab765213bd1e7ec6ab7559adbfad319da411087ac724e74309",
-      "sizeBytes": 2257773
+      "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
+      "sizeBytes": 2266453
     }
   ],
-  "notes": "FAA CIFP cycle 2612, decoded unattended from ARINC 424 (primary leg records). Not a worldwide procedure database; reference data only."
+  "notes": "FAA CIFP cycle 2613, decoded unattended from ARINC 424 (primary leg records). Not a worldwide procedure database; reference data only."
 }

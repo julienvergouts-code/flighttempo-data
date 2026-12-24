@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T06:46:30.765325+00:00",
+  "generatedAtUtc": "2026-12-24T06:50:16.797425+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -755,48 +755,50 @@
     {
       "id": "sids",
       "path": "procedures/sids/sids.csv",
-      "available": false,
-      "recordCount": 33349,
-      "sizeBytes": 1646963,
-      "sha256": "db9e88664cbb764b1d1a0b39b968fc388e6a94a2be03473513c3a1950546f1b6",
+      "available": true,
+      "recordCount": 33611,
+      "sizeBytes": 1660870,
+      "sha256": "f044ec740c7eb4823ad37ae0fb8eb2240656c55466b511fd0f314557353d2d7f",
       "sourceProvider": "FAA AeroNav",
-      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip",
+      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
       "coverage": "United States / FAA National Airspace System — departure procedures",
-      "sourceTag": "FAA_CIFP_2612",
+      "sourceTag": "FAA_CIFP_2613",
       "license": "US Government Public Domain (FAA AeroNav)",
       "licenseStatus": "public_domain",
-      "dataCycle": "2612",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "matched_repository_artifact",
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "not_published_source_cycle_expired",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
+      "status": "present_unverified_test_only",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates.",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/sids/sids.csv"
     },
     {
       "id": "stars",
       "path": "procedures/stars/stars.csv",
-      "available": false,
-      "recordCount": 44197,
-      "sizeBytes": 2257773,
-      "sha256": "6561215be509e4ab765213bd1e7ec6ab7559adbfad319da411087ac724e74309",
+      "available": true,
+      "recordCount": 44356,
+      "sizeBytes": 2266453,
+      "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
       "sourceProvider": "FAA AeroNav",
-      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261126.zip",
+      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
       "coverage": "United States / FAA National Airspace System — arrival procedures",
-      "sourceTag": "FAA_CIFP_2612",
+      "sourceTag": "FAA_CIFP_2613",
       "license": "US Government Public Domain (FAA AeroNav)",
       "licenseStatus": "public_domain",
-      "dataCycle": "2612",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
+      "dataCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
       "provenanceVerification": "matched_repository_artifact",
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "not_published_source_cycle_expired",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
+      "status": "present_unverified_test_only",
+      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates.",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/stars/stars.csv"
     },
     {
       "id": "approaches",
@@ -2591,25 +2593,20 @@
         "stars",
         "france_sia_sid_star_legs"
       ],
-      "availableDatasets": [],
+      "availableDatasets": [
+        "sids",
+        "stars"
+      ],
       "unavailableDatasets": [
-        {
-          "id": "sids",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        },
-        {
-          "id": "stars",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        },
         {
           "id": "france_sia_sid_star_legs",
           "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
         }
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 0,
+      "recordCount": 77967,
       "fallbackFor": [],
       "note": ""
     },
