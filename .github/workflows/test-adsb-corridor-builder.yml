@@ -10,6 +10,7 @@ on:
       - "scripts/register_adsb_observed_manifest.py"
       - "scripts/commercial_rights.py"
       - "tests/test_adsb_observed_routes.py"
+      - "tests/test_adsb_taxi.py"
       - "tests/test_register_adsb_observed_manifest.py"
       - ".github/workflows/test-adsb-corridor-builder.yml"
       - ".github/workflows/update-adsb-observed-routes.yml"
@@ -34,6 +35,6 @@ jobs:
       - name: Install pipeline dependencies
         run: python -m pip install -r pipeline/requirements.txt
       - name: Compile pipeline modules
-        run: python -m py_compile pipeline/adsb_archive.py pipeline/adsb_observed_routes.py scripts/register_adsb_observed_manifest.py
+        run: python -m py_compile pipeline/adsb_archive.py pipeline/adsb_observed_routes.py pipeline/adsb_taxi.py scripts/register_adsb_observed_manifest.py
       - name: Run ADS-B unit tests
-        run: python -m unittest tests.test_adsb_observed_routes tests.test_register_adsb_observed_manifest tests.test_personal_use_scope -v
+        run: python -m unittest tests.test_adsb_observed_routes tests.test_adsb_taxi tests.test_register_adsb_observed_manifest tests.test_personal_use_scope -v
