@@ -2131,52 +2131,52 @@
     {
       "id": "official_routes_faa_preferred",
       "path": "navigation/official_routes/faa_preferred_routes.csv",
-      "recordCount": 12631,
-      "sizeBytes": 3141855,
-      "sha256": "df1c97cd074527f2c5ad1c2cea6ebb1927bac844d86f14f67f0759a5ece460f8",
-      "cityPairs": 7680,
+      "recordCount": 12800,
+      "sizeBytes": 3195573,
+      "sha256": "b52747b8fdb7a35baf1163410f7dab4f6540eeb0791dbb5c83b3318881f5d09d",
+      "cityPairs": 7753,
       "routesWithUnknownElements": 142,
       "coverage": "FAA preferred IFR routes, tower en route control and North American routes, by city pair",
       "downloadPurpose": "planning_awareness_only",
       "operationallyAvailable": false,
       "provenanceVerification": "source_snapshot",
-      "available": false,
+      "available": true,
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
-      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-12-24",
       "license": "US Government public-domain data",
       "licenseStatus": "public_domain",
       "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
-      "status": "not_published_source_cycle_expired",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "status": "present_reference_dataset",
       "optionalDownload": false,
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_preferred_routes.csv"
     },
     {
       "id": "official_routes_faa_cdr",
       "path": "navigation/official_routes/faa_coded_departure_routes.csv",
-      "recordCount": 41916,
-      "sizeBytes": 13913456,
-      "sha256": "d51cd31eda2e5cb235e7f4048fbc86b25002630e6637aab64cf90272688247a3",
-      "cityPairs": 9749,
-      "routesWithUnknownElements": 2935,
+      "recordCount": 41938,
+      "sizeBytes": 13914581,
+      "sha256": "cf21dca6bba421fe976b3a1a1b1d5d68933b228a78f232eeec2d548338977462",
+      "cityPairs": 9734,
+      "routesWithUnknownElements": 2920,
       "coverage": "FAA coded departure routes: alternatives ATC may assign, not default routes",
       "downloadPurpose": "planning_awareness_only",
       "operationallyAvailable": false,
       "provenanceVerification": "source_snapshot",
-      "available": false,
+      "available": true,
       "sourceProvider": "FAA Aeronautical Information Services / NASR",
-      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-11-26",
+      "sourceUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/2026-12-24",
       "license": "US Government public-domain data",
       "licenseStatus": "public_domain",
       "attribution": "Federal Aviation Administration, Aeronautical Information Services, NASR.",
-      "dataCycle": "2026-11-26",
-      "effectiveDate": "2026-11-26",
-      "expiryDate": "2026-12-23",
-      "status": "not_published_source_cycle_expired",
+      "dataCycle": "2026-12-24",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "status": "present_reference_dataset",
       "optionalDownload": true,
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates."
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/official_routes/faa_coded_departure_routes.csv"
     },
     {
       "id": "official_routes_aip",
@@ -2844,17 +2844,14 @@
       "datasets": [
         "official_routes_faa_preferred"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "official_routes_faa_preferred",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        }
+      "availableDatasets": [
+        "official_routes_faa_preferred"
       ],
-      "userToggle": false,
-      "defaultOn": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
+      "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 0,
+      "recordCount": 12800,
       "fallbackFor": [],
       "note": "US public domain."
     },
@@ -2865,17 +2862,14 @@
       "datasets": [
         "official_routes_faa_cdr"
       ],
-      "availableDatasets": [],
-      "unavailableDatasets": [
-        {
-          "id": "official_routes_faa_cdr",
-          "reason": "The source cycle is not effective yet, has expired, or has invalid dates."
-        }
+      "availableDatasets": [
+        "official_routes_faa_cdr"
       ],
-      "userToggle": false,
+      "unavailableDatasets": [],
+      "userToggle": true,
       "defaultOn": false,
       "tier": "commercial_or_public",
-      "recordCount": 0,
+      "recordCount": 41938,
       "fallbackFor": [],
       "note": "Separate optional download. Alternatives ATC may assign, never the default route."
     },
