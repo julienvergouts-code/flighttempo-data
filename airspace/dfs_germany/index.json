@@ -3,7 +3,7 @@
  "license": "CC BY 4.0",
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "© DFS Deutsche Flugsicherung GmbH, licensed under CC BY 4.0. Converted and filtered by FlightTempo.",
- "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out.",
+ "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out. Where DFS does not publish the part across the border, only the German part is shown and the name says so.",
  "effectiveDate": "2026-12-24",
  "expiryDate": "2027-01-20",
  "format": "FlightTempo DFS Germany airspace packs",
@@ -15,26 +15,25 @@
   "airspace": "579c12d72e3284412c69e52af0fdef94cc92a5edcc873e100cc7e7ef0ad31f360de2abd3e80091ccb6c193946c0505f806404593388063e69f99fc16a32f9fcf"
  },
  "parseStats": {
+  "german_part_only": 5,
   "left_out_type": 1047,
   "published": 1682,
-  "rejected_limit": 10,
-  "rejected_reference": 5,
   "wanted": 635
  },
  "regions": [
   {
    "region": "DE",
    "file": "DE.json.gz",
-   "featureCount": 884,
-   "sizeBytes": 458410,
-   "sha256": "1c1e4cb3f5c708fee14bdf56c011985497d121901f021988ecefbe8959c9a07a",
+   "featureCount": 899,
+   "sizeBytes": 465871,
+   "sha256": "38de68832f8d0b73ea06640b4c76fdd97614aee04b4c44301580c65ebc26aa39",
    "types": {
     "R": 285,
-    "CTR": 75,
+    "CTR": 80,
     "TMA": 353,
     "TMZ": 108,
     "RMZ": 35,
-    "D": 22,
+    "D": 32,
     "ATZ": 6
    }
   }

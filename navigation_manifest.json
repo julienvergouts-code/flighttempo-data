@@ -51,7 +51,7 @@
     "dfsGermanyAirwayUsage": 4746,
     "dfsGermanySids": 412,
     "dfsGermanyStars": 143,
-    "dfsGermanyAirspaces": 884
+    "dfsGermanyAirspaces": 899
   },
   "dataSources": [
     {
@@ -2276,13 +2276,13 @@
     },
     {
       "id": "dfs_germany_airspace",
-      "recordCount": 884,
+      "recordCount": 899,
       "regionCount": 1,
-      "regionBytes": 458410,
+      "regionBytes": 465871,
       "path": "airspace/dfs_germany/index.json",
       "available": true,
-      "sizeBytes": 1289,
-      "sha256": "09cdce59760b3ae715d13996e6afe1f7b6ab2dd9b8d495ab3ca2c0097e016c1b",
+      "sizeBytes": 1370,
+      "sha256": "6e0d423368c5ef78fc76b00cd46113a326a4c6aea8ecf1c7adcc6cc22bcd66e7",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
       "sourceUrl": "https://aip.dfs.de/datasets/",
       "coverage": "Germany: CTR, class C and D areas, restricted and danger areas, RMZ, TMZ, ATZ",
@@ -2300,7 +2300,7 @@
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airspace/dfs_germany/index.json",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
-      "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out."
+      "alterations": "Converted from AIXM 5.1; arcs and circles approximated by polylines; unions split into parts; class E and G, sector, information and sporting areas left out. Where DFS does not publish the part across the border, only the German part is shown and the name says so."
     },
     {
       "id": "ofma_ofmx_vfr_reference_points",
@@ -2719,7 +2719,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 37466,
+      "recordCount": 37481,
       "fallbackFor": [],
       "note": ""
     },
