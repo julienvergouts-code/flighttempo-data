@@ -64,6 +64,16 @@ Airport matching: an airline airport (large/medium or with scheduled service) wi
 ground sample is accepted at an airline airport, and a flight whose ground samples are missing is anchored by its lowest
 airborne sample under 3,000 ft.
 
+## Taxi times (test phase)
+
+`pipeline/adsb_taxi.py`, collected from the general sample of the same daily run. Taxi-out is first movement after parking to
+lift-off; taxi-in is touchdown to the last movement before parking. An event counts only if both ends were seen with no silence
+over 3 minutes; a turnaround needs a 15 minute standstill to separate arrival from departure. Stored per airport and **local**
+hour as minute counts, with no aircraft, flight or date per event. The counts live in the working state on the release;
+`taxi_times.json` there gives count, median and 75th percentile where there are at least 5 events. Not in the manifest, so the
+app does not see it. Only days read after this was added are included. Figures can read short where ground reception is poor;
+check them against an independent source before use. Same ODbL terms as the routes.
+
 ## Licence check (ADSB.lol)
 
 What was read on 2026-11-24:

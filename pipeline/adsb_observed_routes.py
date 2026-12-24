@@ -37,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
+import adsb_taxi  # noqa: E402
 
 OUT_DIR = ROOT / "routes" / "observed"
 AIRPORTS_CSV = ROOT / "navigation" / "airports" / "ourairports_airports.csv"
@@ -156,12 +157,13 @@ def read_points(doc: dict) -> list[dict]:
         alt = row[3] if len(row) > 3 else None
         on_ground = alt == "ground" or bool(flags & 2)
         alt_ft = float(alt) if isinstance(alt, (int, float)) and not isinstance(alt, bool) else None
+        gs = row[4] if len(row) > 4 and isinstance(row[4], (int, float)) else None
         op = None
         if len(row) > 8 and isinstance(row[8], dict):
             cs = str(row[8].get("flight") or "").strip().upper()
             if len(cs) >= 4 and cs[:3].isalpha() and cs[3].isdigit():
                 op = cs[:3]  # operator only; the flight number is never kept
-        pts.append({"t": epoch + sec, "lat": lat, "lon": lon, "ground": on_ground, "alt": alt_ft, "op": op})
+        pts.append({"t": epoch + sec, "lat": lat, "lon": lon, "ground": on_ground, "alt": alt_ft, "gs": gs, "op": op})
     pts.sort(key=lambda p: p["t"])
     return pts
 
@@ -446,9 +448,12 @@ def confidence(samples: int) -> str:
 
 
 def process_document(doc: dict, index: AirportIndex, pairs: dict, day: str, rejected: Counter,
-                     relaxed=frozenset()) -> int:
+                     relaxed=frozenset(), taxi: dict | None = None, zones: dict | None = None) -> int:
     added = 0
-    for flight in complete_flights(read_points(doc)):
+    points = read_points(doc)
+    if taxi is not None:
+        adsb_taxi.add(taxi, adsb_taxi.events(points, index, zones or {}))
+    for flight in complete_flights(points):
         route, reason = flight_to_route(flight, index, relaxed)
         if route is None:
             rejected[reason] += 1
@@ -463,8 +468,9 @@ def load_existing(out: Path) -> dict:
     if pack.is_file():
         body = json.loads(gzip.decompress(pack.read_bytes()))
         return {"processedDates": list(body.get("processedDates", [])), "pairs": body.get("pairs", {}),
-                "dayCoverage": dict(body.get("dayCoverage", {}))}
-    return {"processedDates": [], "pairs": {}, "dayCoverage": {}}
+                "dayCoverage": dict(body.get("dayCoverage", {})), "taxi": body.get("taxi", {}),
+                "taxiDays": list(body.get("taxiDays", []))}
+    return {"processedDates": [], "pairs": {}, "dayCoverage": {}, "taxi": {}, "taxiDays": []}
 
 
 def pack_bytes(state: dict, pairs: dict | None = None, internal: bool = True) -> bytes:
@@ -477,6 +483,9 @@ def pack_bytes(state: dict, pairs: dict | None = None, internal: bool = True) ->
                        "3-letter ICAO airline code only.",
             "pairs": {k: [strip(c) for c in sorted(v, key=lambda c: (-c["samples"], c["lastObserved"]))]
                       for k, v in sorted(pairs.items())}}
+    if internal:  # the full working state only; the app's regional packs carry no taxi data
+        body["taxi"] = state.get("taxi", {})
+        body["taxiDays"] = sorted(set(state.get("taxiDays", [])))
     raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     buf = io.BytesIO()
     with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0, compresslevel=9) as gz:
@@ -551,6 +560,11 @@ def write_outputs(state: dict, out: Path) -> dict:
     atomic_write(out / PACK_NAME, pack)
     index = build_index(state, pack)
     index["regions"] = write_regions(state, out)
+    taxi = state.get("taxi", {})
+    table = adsb_taxi.table(taxi, state.get("taxiDays", []), ATTRIBUTION)
+    atomic_write(out / "taxi_times.json", (json.dumps(table, separators=(",", ":")) + "\n").encode("utf-8"))
+    index["taxi"] = {"eventsCounted": adsb_taxi.event_count(taxi), "airportsWithEnoughData": len(table["airports"]),
+                     "days": table["days"], "file": "taxi_times.json", "testPhase": True}
     index["regionRule"] = "A route is in the pack of its origin airport's region (first letter of its ICAO code)."
     atomic_write(out / "index.json", (json.dumps(index, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     return index
@@ -598,6 +612,8 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
     started, members, flights, rejected = time.monotonic(), 0, 0, Counter()
     stops: list[str] = []
     at_start = peak_memory_mb()
+    zones, taxi = adsb_taxi.load_zones(), state.setdefault("taxi", {})
+    taxi_before = adsb_taxi.event_count(taxi)
     with arch.HTTPRangeConcatReader(assets, session) as raw:
         done, first, last, report = set(), 0, raw.total_size, None
         if priority:
@@ -648,17 +664,19 @@ def scan_archive(date: str, index: AirportIndex, state: dict, max_flights: int, 
                     if reason:
                         rejected[reason] += 1
                         continue
-                    flights += process_document(doc, index, state["pairs"], date, rejected)
+                    flights += process_document(doc, index, state["pairs"], date, rejected, taxi=taxi, zones=zones)
             stops.append(stop or ("flight_target" if flights >= flight_goal else
                                   "member_target" if members >= member_goal else "time_limit"))
         requests_made = raw.range_requests
     # The day stays in processedDates even when partial: reading it again would count its flights twice.
     state["processedDates"].append(date)
+    state.setdefault("taxiDays", []).append(date)
+    taxi_added = adsb_taxi.event_count(taxi) - taxi_before
     coverage = day_coverage(stops, members, flights)
     state.setdefault("dayCoverage", {})[date] = coverage
     if report:
         report = {k: v for k, v in report.items() if k != "read"}
-    return {"status": "ok", "coverage": coverage, "priority": report, "release": release.get("tag_name"), "members": members, "flightsAdded": flights,
+    return {"status": "ok", "coverage": coverage, "priority": report, "release": release.get("tag_name"), "members": members, "flightsAdded": flights, "taxiEventsAdded": taxi_added,
             "rejected": dict(rejected), "seconds": round(time.monotonic() - started), "rangeRequests": requests_made,
             "peakMemoryMb": peak_memory_mb(),
             "peakMemoryByStageMb": {"stateLoaded": at_start, "afterPrioritySearch": after_priority, "end": peak_memory_mb()}}
