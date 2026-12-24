@@ -517,6 +517,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/sync_root_manifest.py
           git add \
             navigation/ \
             procedures/ \

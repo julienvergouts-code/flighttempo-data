@@ -454,6 +454,12 @@ def read_index(path: Path = INDEX) -> dict[str, Any]:
 
 
 def build_index(airac: str, effective: date, entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Only regions of this cycle are offered. A region whose new file is late is named in regionsWaiting, without a file,
+    so that it cannot switch off the regions that are up to date."""
+    waiting = [{"region": e["region"], "regionName": e["regionName"], "lastCycle": e["cycle"]} for e in entries if e["cycle"] != airac]
+    entries = [e for e in entries if e["cycle"] == airac]
+    if not entries:
+        raise AirspaceError(f"no region has cycle {airac} yet")
     return {
         "schema": 1, "format": "FlightTempo OFMA airspace packs", "cycle": airac,
         "effectiveDate": effective.isoformat(),
@@ -470,6 +476,7 @@ def build_index(airac: str, effective: date, entries: list[dict[str, Any]]) -> d
         "operationalUse": False,
         "notice": "Reference data only. Not certified, not for navigation or airspace-compliance decisions.",
         "regions": sorted(entries, key=lambda e: e["region"]),
+        "regionsWaiting": sorted(waiting, key=lambda e: e["region"]),
     }
 
 
@@ -493,6 +500,8 @@ def run(config: Path = CONFIG, today: date | None = None, only: list[str] | None
         log.info("Cycle %s already published for all selected regions; nothing to do.", airac)
         return 0
     entries: dict[str, dict[str, Any]] = dict(previous)
+    for late in read_index(out_dir / "index.json").get("regionsWaiting", []):
+        entries.setdefault(late["region"], {**late, "cycle": late["lastCycle"]})
     failures: list[str] = []
     for source in sources:
         region = source["region"]
@@ -527,7 +536,10 @@ def run(config: Path = CONFIG, today: date | None = None, only: list[str] | None
                     h.write(f"- OFMA airspace {region} FAILED: {exc}\n")
     if not entries:
         raise AirspaceError("no region produced a pack: " + "; ".join(failures))
-    index = build_index(airac, effective, list(entries.values()))
+    try:
+        index = build_index(airac, effective, list(entries.values()))
+    except AirspaceError as exc:
+        raise AirspaceError(f"{exc}: " + "; ".join(failures)) from exc
     old = read_index(out_dir / "index.json")
     if comparable(old) != comparable(index):
         index["generatedAtUtc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
