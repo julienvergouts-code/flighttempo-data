@@ -1,4 +1,4 @@
-name: Update FAA CIFP SIDs and STARs
+name: Update FAA CIFP SIDs, STARs and approaches
 on:
   schedule:
     - cron: '50 0 * * *'
@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - name: Run decoder tests
         run: python tests/test_publish_faa_cifp_procedures.py
-      - name: Publish SIDs and STARs for the cycle in effect
+      - name: Publish procedures for the cycle in effect
         run: |
           if [ -n "${{ inputs.cycle }}" ]; then
             python pipeline/publish_faa_cifp_procedures.py --cycle "${{ inputs.cycle }}"
@@ -43,7 +43,7 @@ jobs:
           python - <<'PY'
           import csv, subprocess, sys, io
           bad = []
-          for kind in ("sids", "stars"):
+          for kind in ("sids", "stars", "approaches"):
               path = f"procedures/{kind}/{kind}.csv"
               old = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, check=True).stdout
               new = open(path, encoding="utf-8").read()
@@ -70,11 +70,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add procedures/sids procedures/stars procedures/source-manifest.json navigation_manifest.json
+          git add procedures/sids procedures/stars procedures/approaches procedures/source-manifest.json navigation_manifest.json
           if git diff --cached --quiet; then
-            echo "No SID/STAR changes."
+            echo "No procedure changes."
           else
-            git commit -m "Update FAA CIFP SIDs and STARs"
+            git commit -m "Update FAA CIFP procedures"
             for attempt in 1 2 3; do
               git fetch -q origin main
               if git rebase origin/main; then
@@ -85,8 +85,8 @@ jobs:
                 git reset -q --hard origin/main
                 python pipeline/publish_faa_cifp_procedures.py
                 python scripts/enforce_app_manifest_rights.py
-                git add procedures/sids procedures/stars procedures/source-manifest.json navigation_manifest.json
-                git commit -q -m "Update FAA CIFP SIDs and STARs" || exit 0
+                git add procedures/sids procedures/stars procedures/approaches procedures/source-manifest.json navigation_manifest.json
+                git commit -q -m "Update FAA CIFP procedures" || exit 0
               fi
             done
             echo "Could not push after 3 attempts" >&2

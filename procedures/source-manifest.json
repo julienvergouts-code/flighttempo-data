@@ -12,7 +12,7 @@
       "dataCycle": "2613",
       "effectiveDate": "2026-12-24",
       "expiryDate": "2027-01-20",
-      "downloadedAt": "2026-12-24T06:50:16Z",
+      "downloadedAt": "2026-12-24T16:46:58Z",
       "coverage": "United States / FAA National Airspace System — departure procedures",
       "recordCount": 33611,
       "airportCount": 483,
@@ -29,7 +29,7 @@
       "dataCycle": "2613",
       "effectiveDate": "2026-12-24",
       "expiryDate": "2027-01-20",
-      "downloadedAt": "2026-12-24T06:50:16Z",
+      "downloadedAt": "2026-12-24T16:46:58Z",
       "coverage": "United States / FAA National Airspace System — arrival procedures",
       "recordCount": 44356,
       "airportCount": 481,
@@ -37,21 +37,21 @@
       "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540"
     },
     "approaches": {
-      "sourceTag": "FAA_CIFP_2611",
+      "sourceTag": "FAA_CIFP_2613",
       "provider": "FAA AeroNav",
-      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261029.zip",
+      "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
       "license": "US Government Public Domain (FAA AeroNav)",
       "licenseStatus": "public_domain",
       "redistributable": true,
-      "dataCycle": "2611",
-      "effectiveDate": "2026-10-29",
-      "expiryDate": "2026-11-25",
-      "downloadedAt": "2026-11-12T14:22:04Z",
+      "dataCycle": "2613",
+      "effectiveDate": "2026-12-24",
+      "expiryDate": "2027-01-20",
+      "downloadedAt": "2026-12-24T16:46:58Z",
       "coverage": "United States / FAA National Airspace System — instrument approaches",
-      "recordCount": 114966,
-      "airportCount": 2839,
-      "sizeBytes": 5608604,
-      "sha256": "ff7b9121e79b56ff616a77e285c9cba764575fd2c58335b3281124813362d3dd"
+      "recordCount": 115146,
+      "airportCount": 2840,
+      "sizeBytes": 5618290,
+      "sha256": "826dafb274793017c7aceef3f037ca3a6706b6aac4a773e17e11cc1b8f0f2f59"
     }
   }
 }

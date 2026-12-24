@@ -86,6 +86,7 @@ class CommercialRightsGateTests(unittest.TestCase):
                         "available": True,
                         "licenseStatus": "public_domain",
                         "status": "present_unverified_test_only",
+                        "dataCycle": "2611", "effectiveDate": "2026-10-01", "expiryDate": "2026-10-28",
                         "downloadUrl": "https://example.test/approaches.csv",
                     },
                     {

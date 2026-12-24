@@ -30,7 +30,7 @@ STALE_DATASET_IDS = {
     "flightgear_airway_segments",
     "world_corridor_graph",
 }
-INCOMPLETE_DATASET_IDS = {"approaches"}
+INCOMPLETE_DATASET_IDS: set[str] = set()
 STALE_CAPABILITY_FLAGS = (
     "flightgearNavaids", "legacyGlobalFixes", "legacyGlobalNavaids",
     "legacyGlobalAirways", "legacyGlobalIlsFacilities", "worldCorridorGraph",
