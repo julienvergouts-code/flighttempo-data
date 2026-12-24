@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T07:22:52.026323+00:00",
+  "generatedAtUtc": "2026-12-24T11:26:10.965725+00:00",
   "procedureAiracCycle": "mixed",
   "navaidTypeCounts": {
     "DME": 167,
@@ -16,14 +16,14 @@
     "airports": 33753,
     "runways": 48635,
     "navaids": 11008,
-    "ourairportsAirports": 86597,
+    "ourairportsAirports": 86598,
     "airlineProfiles": 2,
     "routeRules": 109,
-    "airportReferenceRecords": 33753,
-    "airportReferenceOurAirportsElevationMatches": 32247,
+    "airportReferenceRecords": 33754,
+    "airportReferenceOurAirportsElevationMatches": 32249,
     "airportReferenceRunwayMatches": 27121,
     "airportReferenceMultipleRunwayAirports": 4311,
-    "airportReferenceOurAirportsMetadataMatches": 33753,
+    "airportReferenceOurAirportsMetadataMatches": 33754,
     "globalAirlineDirectory": 3851,
     "faaVfrReportingPoints": 682,
     "ofmaOfmxVfrReferencePoints": 4738,
@@ -56,17 +56,17 @@
       "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-12-23T19:22:24.567542+00:00",
-      "sizeBytes": 12792508,
-      "sha256": "483b12afa32ba9aea47615fefef0f9250dfdc8a0bd5a53cd3d8256749b0e5204",
-      "recordCount": 86597
+      "downloadedAt": "2026-12-24T11:25:31.230832+00:00",
+      "sizeBytes": 12792648,
+      "sha256": "7826a6680bbd1b8a5199cf62df5fd5d6a7c3debac5d10cb7ee7c49d7d19cd73d",
+      "recordCount": 86598
     },
     {
       "dataset": "runways",
       "url": "https://davidmegginson.github.io/ourairports-data/runways.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-12-23T19:22:24.567542+00:00",
+      "downloadedAt": "2026-12-24T11:25:31.230832+00:00",
       "sizeBytes": 4093418,
       "sha256": "95fd8290f8ab0170ab63940bdb17a4a6c8dbffe12e9cf381a583cccc1541de68",
       "recordCount": 48635
@@ -76,7 +76,7 @@
       "url": "https://davidmegginson.github.io/ourairports-data/navaids.csv",
       "provider": "OurAirports",
       "license": "CC0 / Public Domain as stated by OurAirports",
-      "downloadedAt": "2026-12-23T19:22:24.567542+00:00",
+      "downloadedAt": "2026-12-24T11:25:31.230832+00:00",
       "sizeBytes": 1524931,
       "sha256": "d7292380662c33a95214945023ec0a5b13189599305fd18be739e167a97a9bd1",
       "recordCount": 11008
@@ -570,9 +570,9 @@
       "path": "airports/airports.csv",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/airports/airports.csv",
       "available": true,
-      "recordCount": 33753,
-      "sizeBytes": 8524217,
-      "sha256": "f19eed808c380d711da1c06a120b0a4636b66d87152fc7dba10c01e4f5a505fd",
+      "recordCount": 33754,
+      "sizeBytes": 8524396,
+      "sha256": "91c86ec54948402a0c9553379d1df206f3d73d2ada0e01c6e32bd0d12f62a7d0",
       "sourceProvider": "OurAirports (airports, runways) with airportsdata time zones",
       "sourceUrl": "https://ourairports.com/data/",
       "coverage": "Airports worldwide selected by a published rule; names, positions, elevations and runways from OurAirports, IANA time zones from airportsdata",
@@ -592,7 +592,7 @@
         "airportsdata_iata": 139,
         "country_single_zone": 4,
         "nearest_airport_same_country": 283,
-        "nearest_airport_same_region": 8335
+        "nearest_airport_same_region": 8336
       },
       "timeZoneSourceNote": "Column timeZoneSource: airportsdata = same ICAO code; airportsdata_iata = same IATA code within 25 km; nearest_airport_same_region = zone of the nearest code-matched airport in the same state/region within 400 km; nearest_airport_same_country = zone of the nearest listed airport in the same country within 400 km; country_single_zone = the country has one zone. Airports with no zone found are left out (10 this run)."
     },
@@ -601,9 +601,9 @@
       "path": "navigation/airports/ourairports_airports.csv",
       "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/airports/ourairports_airports.csv",
       "available": true,
-      "recordCount": 86597,
-      "sizeBytes": 15944268,
-      "sha256": "594378c5228ecb277213f811ceaa9f50b987c5c50a7fe3457f6dba42de02b1c0",
+      "recordCount": 86598,
+      "sizeBytes": 15944436,
+      "sha256": "b44eed6f9b5f3ad6e204a04bd107da09fd8c6bb692abafbcc966665064dfa680",
       "sourceProvider": "OurAirports",
       "sourceUrl": "",
       "coverage": "",
@@ -755,6 +755,7 @@
     {
       "id": "sids",
       "path": "procedures/sids/sids.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/sids/sids.csv",
       "available": true,
       "recordCount": 33611,
       "sizeBytes": 1660870,
@@ -772,13 +773,12 @@
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "present_unverified_test_only",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates.",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/sids/sids.csv"
+      "status": "present_unverified_test_only"
     },
     {
       "id": "stars",
       "path": "procedures/stars/stars.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/stars/stars.csv",
       "available": true,
       "recordCount": 44356,
       "sizeBytes": 2266453,
@@ -796,9 +796,7 @@
       "testDownloadAvailable": true,
       "downloadPurpose": "development_test_only",
       "operationallyAvailable": false,
-      "status": "present_unverified_test_only",
-      "downloadBlockReason": "The source cycle is not effective yet, has expired, or has invalid dates.",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/procedures/stars/stars.csv"
+      "status": "present_unverified_test_only"
     },
     {
       "id": "approaches",
@@ -948,7 +946,7 @@
       "available": false,
       "recordCount": 16,
       "sizeBytes": 59342,
-      "sha256": "617f6a1c1071dd614b56a418de5aec4ad644a2a6fde7b7e926426f5d9958810d",
+      "sha256": "f990cbd66be9d990276c4aaf73c1f3aa08b4b102460739d2977478f4868412f1",
       "status": "not_published_commercial_reuse_unconfirmed_or_restricted",
       "license": "FAA public reference; currentness unverified",
       "operationallyAvailable": false,
@@ -2341,9 +2339,9 @@
     "airportSource": "https://davidmegginson.github.io/ourairports-data/airports.csv",
     "runwaySource": "https://davidmegginson.github.io/ourairports-data/runways.csv",
     "license": "Public Domain / CC0 as stated by OurAirports",
-    "downloadedAtUtc": "2026-12-23T19:23:13.801795+00:00",
-    "matchedElevationRecords": 32247,
-    "matchedAirportMetadataRecords": 33753,
+    "downloadedAtUtc": "2026-12-24T11:26:09.468039+00:00",
+    "matchedElevationRecords": 32249,
+    "matchedAirportMetadataRecords": 33754,
     "matchedAirportsWithRunways": 27121,
     "matchedAirportsWithMultipleRunways": 4311,
     "airportMetadataFields": [
@@ -2416,7 +2414,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 163655,
+      "recordCount": 163656,
       "fallbackFor": [],
       "note": ""
     },
@@ -2927,7 +2925,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 33753,
+      "recordCount": 33754,
       "fallbackFor": [],
       "note": ""
     },

@@ -1,13 +1,13 @@
 {
-  "checkedAtUtc": "2026-12-23T19:23:14.535062+00:00",
+  "checkedAtUtc": "2026-12-24T11:26:10.150806+00:00",
   "source": "FAA AeroNav CIFP",
   "sourcePageUrl": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/download/",
   "updateFrequency": "28 days",
-  "status": "packaged_cycle_current_next_cycle_published",
+  "status": "packaged_cycle_current",
   "packagedCycle": {
-    "cycleToken": "261126",
-    "effectiveDate": "2026-11-26",
-    "expiryDate": "2026-12-23"
+    "cycleToken": "261224",
+    "effectiveDate": "2026-12-24",
+    "expiryDate": "2027-01-20"
   },
   "packagedCycleListedByFaa": true,
   "latestPublishedCycle": {
@@ -16,12 +16,7 @@
     "expiryDate": "2027-01-21",
     "downloadUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip"
   },
-  "nextFutureCycle": {
-    "cycleToken": "261224",
-    "effectiveDate": "2026-12-24",
-    "expiryDate": "2027-01-21",
-    "downloadUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip"
-  },
+  "nextFutureCycle": null,
   "latestPublishedDownloadUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
   "automaticImport": false,
   "automaticImportReason": "The repository has a validated staging-only archive audit and partial procedure-header extractor. Full ARINC 424 leg semantics, CSV conversion, and end-to-end equivalence checks are not implemented. No packaged procedure dataset may be replaced.",
