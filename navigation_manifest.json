@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-24T17:44:12.209305+00:00",
+  "generatedAtUtc": "2026-12-24T17:48:37.724201+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -52,7 +52,7 @@
     "dfsGermanySids": 412,
     "dfsGermanyStars": 143,
     "dfsGermanyAirspaces": 899,
-    "faaAirspaces": 2533
+    "faaAirspaces": 2530
   },
   "dataSources": [
     {
@@ -139,11 +139,11 @@
     "ilsFacilities": false,
     "independentWaypoints": true,
     "publishedAirways": true,
-    "sids": false,
-    "stars": false,
-    "ilsApproaches": false,
-    "rnavApproaches": false,
-    "approaches": false,
+    "sids": true,
+    "stars": true,
+    "ilsApproaches": true,
+    "rnavApproaches": true,
+    "approaches": true,
     "ourairportsAirports": true,
     "flightgearNavaids": true,
     "legacyGlobalFixes": true,
@@ -981,34 +981,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4739,
-      "sizeBytes": 453468,
-      "sha256": "82794c3a6453fa475e69df672baff3306e49685e210cfcdf4fab4844acf7f157",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2613",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -2133,11 +2105,11 @@
       "id": "dfs_germany_airspace",
       "recordCount": 899,
       "regionCount": 1,
-      "regionBytes": 465871,
+      "regionBytes": 465891,
       "path": "airspace/dfs_germany/index.json",
       "available": true,
       "sizeBytes": 1370,
-      "sha256": "6e0d423368c5ef78fc76b00cd46113a326a4c6aea8ecf1c7adcc6cc22bcd66e7",
+      "sha256": "2f1bb571dccf0c32a42f3fcd97108b0905e86713f43dc626a11e46d4c3a26b99",
       "sourceProvider": "DFS Deutsche Flugsicherung GmbH",
       "sourceUrl": "https://aip.dfs.de/datasets/",
       "coverage": "Germany: CTR, class C and D areas, restricted and danger areas, RMZ, TMZ, ATZ",
@@ -2159,13 +2131,13 @@
     },
     {
       "id": "faa_airspace",
-      "recordCount": 2533,
+      "recordCount": 2530,
       "regionCount": 1,
-      "regionBytes": 546720,
+      "regionBytes": 546686,
       "path": "airspace/faa/index.json",
       "available": true,
-      "sizeBytes": 1286,
-      "sha256": "8597a7637ccf20468bf9fb0669d5113703ae8412cbe5dd417e90614fa040d5d9",
+      "sizeBytes": 1318,
+      "sha256": "b1e9c35b4f15da2356e9175d00f17fa4c489b26fbedceb1bd7d45f4fda21a936",
       "sourceProvider": "FAA",
       "sourceUrl": "https://nfdc.faa.gov/webContent/28DaySub/28DaySubscription_Effective_2026-12-24.zip",
       "coverage": "United States: class B, C and D, restricted, prohibited and warning areas, MOAs",
@@ -2347,6 +2319,34 @@
       "effectiveDate": "",
       "expiryDate": "",
       "status": "personal_use_only"
+    },
+    {
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
+      "available": true,
+      "recordCount": 4739,
+      "sizeBytes": 453468,
+      "sha256": "c4d4919e1c4988f5cd1f72fef805f2a0823b65479f3207a9addd7ed36db84130",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2613",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
@@ -2736,7 +2736,7 @@
       "userToggle": true,
       "defaultOn": true,
       "tier": "commercial_or_public",
-      "recordCount": 40014,
+      "recordCount": 40011,
       "fallbackFor": [],
       "note": ""
     },

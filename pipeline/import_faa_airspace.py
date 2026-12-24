@@ -156,7 +156,8 @@ def class_limit(row: dict, side: str) -> dict:
     value, unit, code = row.get(f"{side}_VAL", ""), row.get(f"{side}_UOM", ""), row.get(f"{side}_CODE", "")
     if not value.isdigit() or unit != "FT" or code not in ("MSL", "SFC"):
         raise Unreadable("limit")
-    return {"ft": int(value), "ref": "GND" if code == "SFC" else "MSL"}
+    ground = "AGL" if int(value) else "GND"  # GND is the surface, AGL a height above it
+    return {"ft": int(value), "ref": ground if code == "SFC" else "MSL"}
 
 
 def class_airspace(rows: list[dict], shapes) -> tuple[list[dict], Counter]:
@@ -266,11 +267,13 @@ def special_limit(volume, side: str) -> dict:
         return {"ft": int(raw) * 100, "ref": "FL"}
     if value.get("uom") != "FT" or ref not in ("MSL", "SFC", "STD"):
         raise Unreadable("limit")
-    return {"ft": int(raw), "ref": {"SFC": "GND", "STD": "FL"}.get(ref, "MSL")}
+    ground = "AGL" if int(raw) else "GND"
+    return {"ft": int(raw), "ref": {"SFC": ground, "STD": "FL"}.get(ref, "MSL")}
 
 
 def special_airspace(documents) -> tuple[list[dict], Counter]:
     features, facts = [], Counter()
+    seen, numbers = set(), Counter()  # the source repeats some airspaces; publish each shape once, under a unique id
     for document in documents:
         for ts in (x for x in ET.fromstring(document).iter() if local(x.tag) == "AirspaceTimeSlice"):
             name = next(((x.text or "").strip() for x in ts if local(x.tag) == "name"), "")
@@ -296,7 +299,15 @@ def special_airspace(documents) -> tuple[list[dict], Counter]:
             except Unreadable as exc:
                 facts[f"special_rejected_{exc}"] += 1
                 continue
-            features.extend(own)
+            for part in own:
+                shape = json.dumps([part[k] for k in ("name", "lower", "upper", "rings")])
+                if shape in seen:
+                    facts["special_repeats_dropped"] += 1
+                    continue
+                seen.add(shape)
+                part["id"] = f"faa-s{uid}-{numbers[uid]}"
+                numbers[uid] += 1
+                features.append(part)
     return features, facts
 
 

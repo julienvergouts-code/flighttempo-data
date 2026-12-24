@@ -59,6 +59,18 @@ class Special(unittest.TestCase):
         features, facts = air.special_airspace([document("R-1 X", component(line + circle()))])
         self.assertEqual((features, facts["special_rejected_gap"]), ([], 1))
 
+    def test_repeated_source_airspace_is_published_once_under_unique_ids(self):
+        two = document("R-2 X", component(circle()), component(circle("3")))
+        swapped = document("R-2 X", component(circle("3")), component(circle()))
+        features, facts = air.special_airspace([two, swapped, document("R-2 X", component(circle("7")))])
+        self.assertEqual(len({f["id"] for f in features}), 3)
+        self.assertEqual((len(features), facts["special_repeats_dropped"]), (3, 2))
+
+    def test_height_above_ground_is_agl(self):
+        raised = component(circle()).replace('uom="FT">GND', 'uom="FT">500')
+        features, _ = air.special_airspace([document("R-3 X", raised)])
+        self.assertEqual(features[0]["lower"], {"ft": 500, "ref": "AGL"})
+
 
 class Classes(unittest.TestCase):
     def test_class_d_with_hole(self):

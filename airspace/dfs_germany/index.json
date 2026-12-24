@@ -25,8 +25,8 @@
    "region": "DE",
    "file": "DE.json.gz",
    "featureCount": 899,
-   "sizeBytes": 465871,
-   "sha256": "38de68832f8d0b73ea06640b4c76fdd97614aee04b4c44301580c65ebc26aa39",
+   "sizeBytes": 465891,
+   "sha256": "1207b98c748e9221d29e228b9ef706a75c8e7a7b04c620c8c37080946b7323a5",
    "types": {
     "R": 285,
     "CTR": 80,
