@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status_values": [
     "not_investigated",
     "source_found_unverified",
@@ -18,13 +18,71 @@
     "commercial_product"
   ],
   "dataset_fields": [
-    "airways",
-    "fixes",
+    "aerodromes",
+    "runways_landing_areas",
+    "aerodrome_frequencies_services",
+    "aerodrome_charts_diagrams",
+    "airways_ats_routes",
+    "fixes_waypoints",
     "navaids",
     "sids",
     "stars",
-    "approaches"
+    "instrument_approaches",
+    "holdings",
+    "fir_uir_boundaries",
+    "controlled_airspace",
+    "special_use_airspace",
+    "vfr_reporting_points",
+    "vfr_routes_corridors",
+    "vfr_local_procedures",
+    "terrain_elevation",
+    "obstacles",
+    "aerodrome_obstacles",
+    "transition_altitudes_levels",
+    "altimeter_setting_regions",
+    "aip_gen_enr_ad",
+    "aip_supplements_aic",
+    "notam_dynamic_changes"
   ],
+  "domains": {
+    "aerodromes": [
+      "aerodromes",
+      "runways_landing_areas",
+      "aerodrome_frequencies_services",
+      "aerodrome_charts_diagrams",
+      "aerodrome_obstacles"
+    ],
+    "ifr": [
+      "airways_ats_routes",
+      "fixes_waypoints",
+      "navaids",
+      "sids",
+      "stars",
+      "instrument_approaches",
+      "holdings"
+    ],
+    "airspace": [
+      "fir_uir_boundaries",
+      "controlled_airspace",
+      "special_use_airspace"
+    ],
+    "vfr": [
+      "vfr_reporting_points",
+      "vfr_routes_corridors",
+      "vfr_local_procedures"
+    ],
+    "terrain_obstacles": [
+      "terrain_elevation",
+      "obstacles"
+    ],
+    "flight_planning_reference": [
+      "transition_altitudes_levels",
+      "altimeter_setting_regions",
+      "aip_gen_enr_ad",
+      "aip_supplements_aic",
+      "notam_dynamic_changes"
+    ]
+  },
   "required_source_evidence": [
     "provider",
     "source_url",
@@ -39,9 +97,11 @@
   ],
   "rules": [
     "AIP portal discovery does not prove a dataset is downloadable.",
-    "A downloadable dataset does not prove commercial redistribution rights.",
+    "A downloadable dataset does not prove commercial reuse or redistribution rights.",
     "Do not import any source unless commercial reuse and redistribution are verified for the intended use.",
     "Do not promote stale legacy records to current published IFR data.",
-    "Observed traffic and VFR geometry must never be labelled as published IFR routes or procedures."
+    "Observed traffic and VFR geometry must never be labelled as published IFR routes or procedures.",
+    "Track temporary NOTAM changes separately from the static AIP/AIRAC baseline.",
+    "Record actual geographic coverage; do not assume one national portal covers all territories or FIR responsibilities."
   ]
 }
