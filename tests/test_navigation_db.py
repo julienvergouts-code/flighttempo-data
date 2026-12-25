@@ -103,7 +103,12 @@ class BuildTests(unittest.TestCase):
             ).fetchall()
 
         star_runway = legs("KBOS", "STAR", "ROBUC3", "6", "RW04R")
+        star_common = legs("KBOS", "STAR", "ROBUC3", "5", "")
+        self.assertTrue(star_common, "ROBUC3 common STAR segment missing")
+        self.assertEqual(star_common[0][1], "ROBUC")
+        self.assertEqual(star_common[-1][1], "JOODY")
         self.assertTrue(star_runway, "ROBUC3 RW04R STAR runway transition missing")
+        self.assertEqual(star_runway[0][1], "JOODY")
         self.assertEqual(star_runway[-1][1], "GOSHI")
         self.assertEqual(star_runway[-1][2], "FM")
 
