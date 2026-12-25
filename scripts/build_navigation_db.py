@@ -348,6 +348,10 @@ def airways(root: Path) -> tuple[list[tuple], dict]:
 
 PROCEDURE_FILES = (("procedures/sids/sids.csv", "SID"), ("procedures/stars/stars.csv", "STAR"),
                    ("procedures/approaches/approaches.csv", "APPROACH"))
+REGIONAL_PROCEDURE_FILES = (
+    ("procedures/europe/france/sid_star_legs.csv", "SIA_FRANCE"),
+    ("procedures/europe/germany/sid_star_legs.csv", "DFS_GERMANY"),
+)
 
 
 def procedures(root: Path) -> tuple[list[tuple], dict]:
@@ -360,6 +364,43 @@ def procedures(root: Path) -> tuple[list[tuple], dict]:
                         text(r["transition_id"]), num(r["seq"], int) or 0, text(r["fix_id"]),
                         text(r["path_terminator"]), text(r["alt_desc"]), text(r["alt1"]),
                         num(r.get("speed_limit_kt"), int), text(r.get("source"))))
+    for rel, provider in REGIONAL_PROCEDURE_FILES:
+        path = root / rel
+        if not path.is_file():
+            raise BuildError(f"missing regional procedure dataset: {rel}")
+        meta_path = path.with_name("meta.json")
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+        cycles[provider] = text(meta.get("effectiveDate") or meta.get("airacEffectiveDate"))
+        for r in rows(path):
+            if provider == "SIA_FRANCE":
+                airport = text(r.get("airport_icao"))
+                kind = text(r.get("procedure_type")).upper()
+                proc_id = text(r.get("procedure_identifier"))
+                transition = "|".join(x for x in (text(r.get("procedure_selector")), Path(text(r.get("source_file"))).stem) if x) or "DEFAULT"
+                seq = num(r.get("leg_number"), int) or 0
+                fix = text(r.get("waypoint_ident"))
+                route_type = "SIA"
+                alt_desc = text(r.get("minimum_altitude_raw"))
+                alt1 = text(r.get("maximum_altitude_raw"))
+                speed = num(r.get("maximum_ias_kt"), int)
+                source = "SIA_FRANCE_" + text(r.get("airac_effective_date"))
+            else:
+                airport = text(r.get("airport_icao"))
+                kind = text(r.get("procedure_type")).upper()
+                proc_id = text(r.get("procedure_id"))
+                transition = text(r.get("transition_id")) or "DEFAULT"
+                seq = num(r.get("seq"), int) or 0
+                fix = text(r.get("fix_ident"))
+                route_type = text(r.get("transition_type"))
+                alt_desc = text(r.get("altitude_interpretation"))
+                alt1 = text(r.get("lower_alt_ft"))
+                speed = num(r.get("speed_limit_kt"), int)
+                source = text(r.get("source"))
+            if not airport or kind not in {"SID", "STAR"} or not proc_id:
+                continue
+            out.append((airport, kind, proc_id, route_type, transition, seq,
+                        "" if fix in {"-", ""} else fix, text(r.get("path_terminator")),
+                        alt_desc, alt1, speed, source))
     return out, cycles
 
 
@@ -382,6 +423,7 @@ def airac_cycle(root: Path) -> str:
 def input_files(root: Path, mode: str) -> list[Path]:
     rels = ["airports/airports.csv", "navigation/runways/runways_parsed.csv", "navigation/navaids/navaids.csv"]
     rels += [r for r, _ in AIRAC_FIX_FILES + AIRAC_NAVAID_FILES + AIRWAY_FILES + PROCEDURE_FILES]
+    rels += [r for r, _ in REGIONAL_PROCEDURE_FILES]
     if mode == "personal":
         rels += [r for r in (AIP_WAYPOINTS,) if (root / r).is_file()] + ["navigation/waypoints/flightgear_fixes.csv"]
     return [root / r for r in rels]
