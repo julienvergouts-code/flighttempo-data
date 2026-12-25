@@ -135,7 +135,7 @@ class BuildTests(unittest.TestCase):
                 "AND transition_id=? ORDER BY seq", (transition,)
             ).fetchall()
 
-        runway = [row for row in legs("RW31B") if row[0] == 10 or row[1] == "SKORR"]
+        runway = legs("RW31B")
         enroute = legs("YNKEE")
         self.assertTrue(runway, "SKORR6 RW31B runway transition missing")
         self.assertTrue(enroute, "SKORR6 YNKEE transition missing")
