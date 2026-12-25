@@ -1,0 +1,2578 @@
+{
+  "schema_version": 1,
+  "coverage_policy": "All jurisdiction/dataset combinations begin not_investigated. Never infer not_published from missing data.",
+  "datasets": [
+    "airways",
+    "fixes",
+    "navaids",
+    "sids",
+    "stars",
+    "approaches"
+  ],
+  "default_status": "not_investigated",
+  "coverage": [
+    {
+      "jurisdiction": "AD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AQ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "AZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BB",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BJ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BQ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "BZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CV",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CX",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "CZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DJ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "DZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "EC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "EE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "EG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "EH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ER",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ES",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ET",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FJ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "FR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GB",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GQ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "GY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "HU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ID",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IQ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "IT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "JE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "JM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "JO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "JP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "KZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LB",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LV",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "LY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ME",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ML",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MQ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MV",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MX",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "MZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "NZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "OM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "PY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "QA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "RE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "RO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "RS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "RU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SB",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ST",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SV",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SX",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "SZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TD",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TH",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TJ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TL",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TO",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TR",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TV",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "TZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "UA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "UM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "US",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "UY",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "UZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VC",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VG",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VI",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VN",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "VU",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "WF",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "WS",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "XK",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "XP",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "YE",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "YT",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ZA",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ZM",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ZW",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    },
+    {
+      "jurisdiction": "ZZ",
+      "datasets": {
+        "airways": "not_investigated",
+        "fixes": "not_investigated",
+        "navaids": "not_investigated",
+        "sids": "not_investigated",
+        "stars": "not_investigated",
+        "approaches": "not_investigated"
+      }
+    }
+  ]
+}
