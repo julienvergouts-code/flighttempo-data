@@ -102,6 +102,35 @@
     "Do not promote stale legacy records to current published IFR data.",
     "Observed traffic and VFR geometry must never be labelled as published IFR routes or procedures.",
     "Track temporary NOTAM changes separately from the static AIP/AIRAC baseline.",
-    "Record actual geographic coverage; do not assume one national portal covers all territories or FIR responsibilities."
-  ]
+    "Record actual geographic coverage; do not assume one national portal covers all territories or FIR responsibilities.",
+    "Free access alone is insufficient: commercial use and the required redistribution/derivative rights must be expressly permitted.",
+    "Do not use non-commercial-only datasets in the shared FlightTempo product, even for research imports that may later be published.",
+    "Do not use paid subscriptions, paid APIs or licences requiring fees; use only free-to-access commercially permitted sources.",
+    "Conditional commercial licences are eligible only after all obligations are documented and shown compatible with FlightTempo."
+  ],
+  "source_eligibility": {
+    "required": true,
+    "access_cost": "free_without_subscription_or_paid_api_tier",
+    "commercial_use": "expressly_permitted",
+    "redistribution": "expressly_permitted_for_flighttempo_distribution",
+    "derivative_database": "must_be_permitted",
+    "acceptable_conditions": [
+      "attribution",
+      "copyright_and_licence_notices",
+      "source_link",
+      "change_reporting",
+      "correction_feedback",
+      "share_alike_only_if_compatible_with_flighttempo_distribution"
+    ],
+    "blocked_conditions": [
+      "non_commercial_only",
+      "paid_subscription",
+      "paid_api_or_per_query_fee",
+      "commercial_licence_fee",
+      "redistribution_prohibited",
+      "terms_missing_or_ambiguous",
+      "permission_pending"
+    ],
+    "default_decision": "blocked_until_verified"
+  }
 }
