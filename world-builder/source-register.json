@@ -71,6 +71,87 @@
       "limitations": [
         "Global dataset exists but is not a free open-data source; excluded from free-by-default ingestion."
       ]
+    },
+    {
+      "id": "openflightmaps-ofma",
+      "provider": "OpenFlightMaps Association",
+      "url": "https://openflightmaps.org/",
+      "scope": "regional; verify region coverage individually",
+      "datasets": [
+        "VFR aeronautical data",
+        "airspace",
+        "aerodrome data; exact categories vary by region"
+      ],
+      "format": [
+        "OFMX/AIXM-derived exports",
+        "CUP",
+        "OpenAir; availability varies by region"
+      ],
+      "update_cycle": "region-dependent",
+      "licence_status": "conditional",
+      "commercial_reuse": "expressly_permitted_without_licence_fee_under_OFMA_GUL_subject_to_conditions",
+      "redistribution": "permitted_subject_to_GUL_conditions",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "Not certified; OFMA says it must not be used as primary navigation source.",
+        "Regional coverage and export availability vary.",
+        "Attribution and source correction/change-reporting obligations apply; implement before use.",
+        "Review current General Users License and any format/product-specific rights before each import."
+      ]
+    },
+    {
+      "id": "openaip",
+      "provider": "OpenAIP",
+      "url": "https://www.openaip.net/",
+      "scope": "international; coverage varies",
+      "datasets": [
+        "airports",
+        "airspace",
+        "navaids",
+        "waypoints; verify exact product"
+      ],
+      "format": [
+        "API/export; verify current terms"
+      ],
+      "update_cycle": "not_confirmed",
+      "licence_status": "noncommercial_only",
+      "commercial_reuse": "prohibited_under_CC_BY_NC_4_0",
+      "redistribution": "not_allowed_for_commercial_flighttempo_product",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "Explicitly excluded from FlightTempo commercial product despite being free to access."
+      ]
+    },
+    {
+      "id": "faa-public-data",
+      "provider": "Federal Aviation Administration",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/",
+      "scope": "United States NAS",
+      "datasets": [
+        "airways",
+        "fixes",
+        "navaids",
+        "SIDs",
+        "STARs",
+        "instrument approaches",
+        "airspace",
+        "obstacles",
+        "airport data"
+      ],
+      "format": [
+        "CIFP",
+        "NASR",
+        "CSV",
+        "GIS; dataset-dependent"
+      ],
+      "update_cycle": "AIRAC / 28-day cycle and dataset-specific",
+      "licence_status": "public_domain_or_US_government_open_data_verify_per_dataset",
+      "commercial_reuse": "free_commercial_reuse_where_US_government_public_domain_status_is_confirmed",
+      "redistribution": "verify_per_dataset_and_embedded_third_party_content",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "United States coverage only; inspect individual dataset notices and third-party components. Existing repository FAA pipelines remain separately governed."
+      ]
     }
   ]
 }
