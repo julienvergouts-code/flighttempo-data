@@ -93,6 +93,49 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("FLIGHTGEAR_2012", counts)
 
 
+    def test_boston_robuc3_arrival_connects_to_ils_04r_final_and_runway(self):
+        def legs(airport, kind, procedure, route_type, transition):
+            return self.con.execute(
+                "SELECT seq, fix_id, path_terminator FROM procedures "
+                "WHERE airport_icao=? AND proc_type=? AND procedure_id=? "
+                "AND route_type=? AND transition_id=? ORDER BY seq",
+                (airport, kind, procedure, route_type, transition)
+            ).fetchall()
+
+        star_runway = legs("KBOS", "STAR", "ROBUC3", "6", "RW04R")
+        self.assertTrue(star_runway, "ROBUC3 RW04R STAR runway transition missing")
+        self.assertEqual(star_runway[-1][1], "GOSHI")
+        self.assertEqual(star_runway[-1][2], "FM")
+
+        approach_transition = legs("KBOS", "APPROACH", "I04R", "A", "GOSHI")
+        self.assertTrue(approach_transition, "I04R GOSHI approach transition missing")
+        self.assertEqual(approach_transition[0][1], "GOSHI")
+        self.assertEqual(approach_transition[-1][1], "WINNI")
+
+        final_segment = legs("KBOS", "APPROACH", "I04R", "I", "")
+        self.assertTrue(final_segment, "I04R final approach segment missing")
+        self.assertEqual(final_segment[0][1], "WINNI")
+        self.assertEqual(final_segment[-1][1], "RW04R")
+        self.assertEqual(final_segment[-1][2], "CF")
+
+    def test_jfk_skorr6_sid_transition_connects_at_skorr(self):
+        def legs(transition):
+            return self.con.execute(
+                "SELECT seq, fix_id, path_terminator FROM procedures "
+                "WHERE airport_icao='KJFK' AND proc_type='SID' "
+                "AND procedure_id='SKORR6' AND route_type='6' "
+                "AND transition_id=? ORDER BY seq", (transition,)
+            ).fetchall()
+
+        runway = legs("RW31B")
+        enroute = legs("YNKEE")
+        self.assertTrue(runway, "SKORR6 RW31B runway transition missing")
+        self.assertTrue(enroute, "SKORR6 YNKEE transition missing")
+        self.assertEqual(runway[-1][1], "SKORR")
+        self.assertEqual(enroute[0][1], "SKORR")
+        self.assertEqual(enroute[-1][1], "YNKEE")
+
+
 class PublishTests(unittest.TestCase):
     report = {"airacCycle": "2612", "mode": "personal", "inputsSha256": "a", "version": 20261212}
 
