@@ -1,4 +1,4 @@
-#version,20261224
+#version,20261225
 #columns,iata,icao,timeZone,name,latitude,longitude,elevationFt,runwayPair,runwayHeadingDeg,allRunwayPairs,allRunwayHeadingsDeg,allRunwayLengthsFt,runwayCount,ourairportsId,airportType,continent,isoCountry,isoRegion,municipality,scheduledService,gpsCode,localCode,homeLink,wikipediaLink,keywords,allRunwaySourceIds,allRunwayWidthsFt,allRunwaySurfaces,allRunwayLighted,allRunwayLELatitudes,allRunwayLELongitudes,allRunwayLEElevationsFt,allRunwayLEDisplacedThresholdsFt,allRunwayLEHeadingsDegT,allRunwayHELatitudes,allRunwayHELongitudes,allRunwayHEElevationsFt,allRunwayHEDisplacedThresholdsFt,allRunwayHEHeadingsDegT,timeZoneSource
 ,00AA,America/Chicago,Aero B Ranch Airport,38.7040,-101.4739,3435,,-1,,-1,,0,323361,small_airport,NA,US,US-KS,Leoti,no,00AA,00AA,,,,,,,,,,,,,,,,,,airportsdata
 ,00AK,America/Anchorage,Lowell Field,59.9477,-151.6925,450,N/S,-1,N/S,,2500,1,6524,small_airport,NA,US,US-AK,Anchor Point,no,00AK,00AK,,,,255155,40,GRVL,0,,,,,,,,,,,airportsdata
@@ -1410,7 +1410,7 @@ ELW,1Z9,America/Anchorage,Ellamar Seaplane Base,60.8938,-146.7040,0,NW/SE,-1,NW/
 ,23CO,America/Denver,High Mesa Airport,38.8439,-103.9900,6000,15/33,-1,15/33,,4000,1,8934,small_airport,NA,US,US-CO,Rush,no,23CO,23CO,,,,256497,40,GRVL,0,,,,,,,,,,,airportsdata
 ,23D,America/Chicago,Karlstad Municipal Airport,48.5774,-96.5413,1025,17/35,-1,17/35,,2606,1,8936,small_airport,NA,US,US-MN,Karlstad,no,23D,23D,,,,254804,159,TURF-G,1,48.581168,-96.541467,1025,,,48.574034,-96.541069,1024,,,nearest_airport_same_region
 ,23DE,America/New_York,Full Throttle Farm Airport,39.3126,-75.7290,81,14/32,-1,14/32,,3000,1,45342,small_airport,NA,US,US-DE,Clayton,no,23DE,23DE,,,,264171,50,ASPH,0,,,,,,,,,,265,airportsdata
-,23FL,America/New_York,Gyro Town Usa STOLport,27.6844,-82.2442,65,09/27,-1,09/27,,2188,1,8939,small_airport,NA,US,US-FL,Wimauma,no,23FL,23FL,,,,256045,100,TURF,0,,,,,,,,,,,airportsdata
+,23FL,America/New_York,Gyro Town USA Airport,27.6840,-82.2333,65,09/27,-1,09/27,,2188,1,8939,small_airport,NA,US,US-FL,Wimauma,no,23FL,23FL,,,STOLport,256045,100,TURF,0,,,,,,,,,,,airportsdata
 ,23GE,America/New_York,Lt Landing Airport,32.3831,-83.1000,286,14/32,-1,14/32,,2000,1,45371,small_airport,NA,US,US-GA,Dublin,no,23GE,23GE,,,,264172,90,TURF,0,,,,450,,,,,800,,airportsdata
 ,23ID,America/Boise,Southfork Airport,43.6483,-114.9047,5612,,-1,,-1,,0,322350,small_airport,NA,US,US-ID,Feathervlle,no,23ID,23ID,,,,,,,,,,,,,,,,,,airportsdata
 ,23IS,America/Chicago,Clark Airport,40.3257,-90.8276,570,E/W,-1,E/W,,1600,1,8944,small_airport,NA,US,US-IL,Plymouth,no,23IS,23IS,,,,255153,70,TURF,0,,,,,,,,,,,nearest_airport_same_region
@@ -6393,7 +6393,7 @@ LNC,AYLT,Pacific/Port_Moresby,Lengbati Airport,-6.3846,147.3686,5750,07/25,-1,07
 LMI,AYLU,Pacific/Port_Moresby,Lumi Airport,-3.4768,142.0413,1750,,-1,,-1,,0,42762,small_airport,OC,PG,PG-SAN,Lumi,no,AYLU,LUMI,,,,,,,,,,,,,,,,,,airportsdata
 LSJ,AYLX,Pacific/Port_Moresby,Long Island Airport,-5.3604,147.0177,116,04/22,-1,04/22,,2015,1,313946,small_airport,OC,PG,PG-MPM,Long Island,no,AYLX,LIS,,,,313947,98,GRS,0,,,,,,,,,,,nearest_airport_same_region
 ,AYLY,Pacific/Port_Moresby,Myola Airstrip,-9.1516,147.7623,6735,,-1,,-1,,0,535852,small_airport,OC,PG,PG-NPP,Myola,no,AYLY,MYA,,,,,,,,,,,,,,,,,,nearest_airport_same_region
-,AYLZ,Pacific/Port_Moresby,Slai Airstrip,-4.0322,143.1831,77,10/28,-1,10/28,,2044,1,312120,small_airport,OC,PG,PG-ESW,Slai,no,AYLZ,SLAI,,,,312121,147,Grassed black silt clay,0,,,,,,,,,,,nearest_airport_same_region
+,AYLZ,Pacific/Port_Moresby,Slai Airstrip,-4.0326,143.1852,77,10/28,-1,10/28,,2044,1,312120,small_airport,OC,PG,PG-ESW,Slai,no,AYLZ,SLAI,,,,312121,147,Grassed black silt clay,0,,,,,,,,,,,nearest_airport_same_region
 AYM,AYM,Asia/Dubai,Yas Island Seaplane Base,24.4670,54.6103,0,,-1,,-1,,0,317271,seaplane_base,AS,AE,AE-AZ,Abu Dhabi,no,,,,,,,,,,,,,,,,,,,,airportsdata_iata
 MRM,AYMA,Pacific/Port_Moresby,Manari Airport,-9.1908,147.6219,2630,,-1,,-1,,0,314134,small_airport,OC,PG,PG-CPM,Manari,no,AYMA,MRI,,,Manare,,,,,,,,,,,,,,,nearest_airport_same_region
 OBM,AYMB,Pacific/Port_Moresby,Morobe Airport,-7.7400,147.5900,8,17/35,-1,17/35,,1998,1,312797,small_airport,OC,PG,PG-MPL,Morobe,no,AYMB,MBE,,,,312798,,,0,,,,,,,,,,,nearest_airport_same_region
@@ -6430,6 +6430,7 @@ MFO,AYNG,Pacific/Port_Moresby,Manguna Airport,-5.5778,151.7923,187,,-1,,-1,,0,30
 ,AYNH,Pacific/Port_Moresby,Nahu Airstrip,-5.8427,146.1126,6520,,-1,,-1,,0,356252,small_airport,OC,PG,PG-MPM,Gumbarami,no,AYNH,NAHU,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 NUG,AYNI,Pacific/Bougainville,Nuguria Airstrip,-3.4075,154.7383,30,12/30,-1,12/30,,2799,1,308517,small_airport,OC,PG,PG-NSB,Nuguria Island,no,AYNI,NGA,,,,311835,,,0,,,,,,,,,,,nearest_airport_same_region
 NDI,AYNJ,Pacific/Port_Moresby,Namudi Airport,-9.4738,148.3294,1044,06/24,-1,06/24,,2953,1,306967,small_airport,OC,PG,PG-NPP,Namudi,no,AYNJ,NAM,,,,313305,,,0,,,,,,,,,,,nearest_airport_same_region
+,AYNK,Pacific/Port_Moresby,Nomaneneng Airstrip,-6.4163,147.3248,1697,,-1,,-1,,0,613717,small_airport,OC,PG,PG-MPL,Nomaneneng,no,AYNK,NON,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 NOO,AYNL,Pacific/Port_Moresby,Naoro Airport,-9.2545,147.6214,2372,14A/32D,-1,14A/32D,,1476,1,308248,small_airport,OC,PG,PG-CPM,Naoro Vilage,no,AYNL,NAO,,,,557043,,GRS,0,,,,,,,,,,,nearest_airport_same_region
 KSB,AYNM,Pacific/Port_Moresby,Kasonombe Airport,-6.3819,146.9859,5800,12/30,-1,12/30,,1499,1,311620,small_airport,OC,PG,PG-MPL,Kasonombe,no,AYNM,KNB,,,,311621,98,Grassed brown silt clay,0,,,,,,,,,,,nearest_airport_same_region
 KDP,AYNN,Pacific/Port_Moresby,Kandep Airport,-5.8406,143.5072,7710,09/27,-1,09/27,,2800,1,307562,small_airport,OC,PG,PG-EPW,Kandep,no,AYNN,KDP,,,,327503,,,0,,,,,,,,,,,nearest_airport_same_region
@@ -6507,6 +6508,7 @@ RKU,AYRK,Pacific/Port_Moresby,Kairuku Airport,-8.8170,146.5244,45,15/33,-1,15/33
 MWI,AYRM,Pacific/Port_Moresby,Maramuni Airport,-5.1300,143.4829,5160,,-1,,-1,,0,313207,small_airport,OC,PG,PG-EPW,Maramuni,no,AYRM,MAR,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AYRN,Pacific/Port_Moresby,Norambi Airstrip.,-6.9125,145.6731,5100,,-1,,-1,,0,313206,small_airport,OC,PG,PG-EHG,Norambi,no,AYRN,NMB,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 KOR,AYRO,Pacific/Port_Moresby,Kakoro(Koroko) Airstrip,-7.8347,146.5335,230,01/19,-1,01/19,,1640,1,307559,small_airport,OC,PG,PG-GPK,Kakoro,no,AYRO,KKO,,,,311608,98,Grassed red clay,0,,,,,,,,,,,nearest_airport_same_region
+,AYRQ,Pacific/Port_Moresby,Rum Airstrip,-5.3782,143.9995,3847,,-1,,-1,,0,613718,small_airport,OC,PG,PG-EPW,Rum,no,AYRQ,RUM,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AYRR,Pacific/Port_Moresby,Tiri Airstrip,-6.6815,144.1842,4545,08/26,-1,08/26,,1969,1,312297,small_airport,OC,PG,PG-SHM,Tiri,no,AYRR,TIRI,,,,312298,98,Grassed silt clay,0,,,,,,,,,,,nearest_airport_same_region
 ,AYRT,Pacific/Port_Moresby,Kirinbit Airstrip,-4.2839,143.1512,60,16/34,-1,16/34,,2014,1,311699,small_airport,OC,PG,PG-ESW,Kirinbit,no,AYRT,KBT,,,Kilimbit,311700,98,Grassed black silt clay,0,,,,,,,,,,,nearest_airport_same_region
 ,AYRU,Pacific/Port_Moresby,Noru Airstrip,-6.5991,144.6435,3690,,-1,,-1,,0,613706,small_airport,OC,PG,PG-CPK,Noru,no,AYRU,NORU,,,,,,,,,,,,,,,,,,nearest_airport_same_region
@@ -6620,7 +6622,7 @@ WUG,AYWU,Pacific/Port_Moresby,Wau Airport,-7.3456,146.7186,3600,,-1,,-1,,0,30729
 ,AYWW,Pacific/Port_Moresby,Owena Airstrip,-6.6962,145.8094,5500,,-1,,-1,,0,308518,small_airport,OC,PG,PG-EHG,Owenia,no,AYWW,OWN,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AYWX,Pacific/Port_Moresby,Wario Airstrip,-4.4087,142.2270,85,,-1,,-1,,0,535818,small_airport,OC,PG,PG-ESW,,no,AYWX,,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AYWY,Pacific/Port_Moresby,Waro Airstrip,-6.5368,143.1979,1458,10A/28D,-1,10A/28D,,2198,1,535816,small_airport,OC,PG,PG-SHM,Iorogobayu,no,AYWY,WARO,,,,535817,,GRS,0,,,,,,,,,,,nearest_airport_same_region
-WLU,AYWZ,Pacific/Port_Moresby,Walluanda Airport,-6.4752,143.9872,6050,,-1,,-1,,0,307113,small_airport,OC,PG,PG-SHM,Puri,no,AYWZ,,,,"AYPU, Puri Airport",,,,,,,,,,,,,,,airportsdata
+,AYWZ,Pacific/Port_Moresby,Walluanda Airport,-6.4752,143.9872,6050,,-1,,-1,,0,307113,small_airport,OC,PG,PG-SHM,Puri,no,AYWZ,,,,"AYPU, Puri Airport, WLU",,,,,,,,,,,,,,,airportsdata
 ,AYXA,Pacific/Port_Moresby,Wiawia Airstrip,-7.1637,145.6337,2000,08A/26D,-1,08A/26D,,1804,1,556496,small_airport,OC,PG,PG-GPK,Wiawia,no,AYXA,WIA,,,,556497,,GRS,0,,,,,,,,,,,nearest_airport_same_region
 ,AYXB,Pacific/Port_Moresby,Buluwo Airstrip,-3.6753,142.0151,600,16/34,-1,16/34,,2448,1,311077,small_airport,OC,PG,PG-SAN,Buluwo,no,AYXB,BWO,,,,311078,98,Grassed red clay,0,,,,,,,,,,,nearest_airport_same_region
 YVD,AYXE,Pacific/Port_Moresby,Yeva Airport,-7.5480,146.1880,4510,,-1,,-1,,0,311042,small_airport,OC,PG,PG-MPL,Yeva,no,AYXE,YEVA,,,,,,,,,,,,,,,,,,nearest_airport_same_region
@@ -6654,6 +6656,7 @@ KSX,AYYR,Pacific/Port_Moresby,Yasuru Airport,-6.6015,146.1813,1520,,-1,,-1,,0,31
 ,AYYU,Pacific/Port_Moresby,Mui Airstrip,-4.7912,144.3113,132,11/29,-1,11/29,,1995,1,313175,small_airport,OC,PG,PG-MPM,Mui,no,AYYU,MUI,,,,313176,,,0,,,,,,,,,,,nearest_airport_same_region
 ,AYYV,Pacific/Port_Moresby,Yawa Airstrip,-4.1003,142.1351,120,14/32,-1,14/32,,1969,1,312480,small_airport,OC,PG,PG-ESW,Yawa,no,AYYV,YAWA,,,,312481,98,Grassed brown silt clay,0,,,,,,,,,,,nearest_airport_same_region
 ,AYYW,Pacific/Port_Moresby,Yawan Airstrip,-6.1339,146.8438,4870,15/33,-1,15/33,,1188,1,312486,small_airport,OC,PG,PG-MPL,Yawan,no,AYYW,YWN,,,,312487,,,0,,,,,,,,,,,nearest_airport_same_region
+,AYYX,Pacific/Port_Moresby,Yalum Airstrip,-5.2723,143.2818,5755,,-1,,-1,,0,613719,small_airport,OC,PG,PG-EPW,Yalum,no,AYYX,YAL,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ,AYYZ,Pacific/Port_Moresby,Yambaitok,-4.9953,143.9614,637,21/03,213,21/03,213,1500,1,354428,small_airport,OC,PG,PG-ESW,Yambaitok,no,AYYZ,YTK,,,,354429,100,Grassed brown clay,0,,,591,,213,,,706,,32,nearest_airport_same_region
 ZEN,AYZA,Pacific/Port_Moresby,Zenag Airport,-6.9522,146.6163,3200,15/33,-1,15/33,,1598,1,307352,small_airport,OC,PG,PG-MPL,Zenag,no,AYZA,ZEN,,,"Zenang,",311793,98,Grassed brown silt clay,0,,,,,,,,,,,nearest_airport_same_region
 ,AYZB,Pacific/Port_Moresby,Sibilanga Airstrip,-3.4458,142.5010,2330,,-1,,-1,,0,312053,small_airport,OC,PG,PG-SAN,Sibilanga Mission,no,AYZB,SIB,,,,,,,,,,,,,,,,,,nearest_airport_same_region
@@ -11942,7 +11945,7 @@ ETE,HAMM,Africa/Addis_Ababa,Metema Airport,12.9330,36.1670,2650,,-1,,-1,,0,31568
 NDM,HAMN,Africa/Addis_Ababa,Mendi Airport,9.7670,35.1000,5500,,-1,,-1,,0,32017,small_airport,AF,ET,ET-OR,Mendi,no,HAMN,,,,,,,,,,,,,,,,,,,airportsdata
 MUJ,HAMR,Africa/Addis_Ababa,Mui River Airport,5.8646,35.7485,1834,,-1,,-1,,0,313177,small_airport,AF,ET,ET-SW,Omo National Park,no,HAMR,,,https://en.wikipedia.org/wiki/Mui_Airport,,,,,,,,,,,,,,,,nearest_airport_same_region
 MTF,HAMT,Africa/Addis_Ababa,Mizan Teferi Airport,6.9571,35.5547,4396,,-1,,-1,,0,31960,small_airport,AF,ET,ET-SW,Mizan Teferi,yes,HAMT,,,https://en.wikipedia.org/wiki/Mizan_Teferi_Airport,,,,,,,,,,,,,,,,airportsdata
-EGL,HANG,Africa/Addis_Ababa,Negele Airport,5.2897,39.7023,5230,,-1,,-1,,0,312841,small_airport,AF,ET,ET-OR,Negele Borana,no,HANG,,,https://en.wikipedia.org/wiki/Neghelle_Airport,Neghelle,,,,,,,,,,,,,,,nearest_airport_same_region
+EGL,HANG,Africa/Addis_Ababa,Negele Borena Geda Airport,5.2897,39.7023,5230,,-1,,-1,,0,312841,medium_airport,AF,ET,ET-OR,Negele Borana,no,HANG,,,https://en.wikipedia.org/wiki/Negele Borena Geda_Airport,"Negele Borena, Negele Borena Geda- Airport",,,,,,,,,,,,,,,nearest_airport_same_region
 NEJ,HANJ,Africa/Addis_Ababa,Nejjo Airport,9.5500,35.4670,6150,,-1,,-1,,0,32021,small_airport,AF,ET,ET-OR,Nejo,no,HANJ,,,https://en.wikipedia.org/wiki/Nejjo_Airport,,,,,,,,,,,,,,,,airportsdata
 NEK,HANK,Africa/Addis_Ababa,Nekemte Airport,9.0343,36.6132,6500,,-1,,-1,,0,32022,small_airport,AF,ET,ET-OR,Nekemte,no,HANK,,,https://en.wikipedia.org/wiki/Nekemte_Airport,,,,,,,,,,,,,,,,airportsdata
 PWI,HAPW,Africa/Addis_Ababa,Beles Airport,11.3126,36.4164,3695,,-1,,-1,,0,316689,small_airport,AF,ET,ET-BE,Pawe,no,HAPW,,,,Pawi,,,,,,,,,,,,,,,nearest_airport_same_region
@@ -21204,8 +21207,12 @@ SMP,PG-0100,Pacific/Port_Moresby,Stockholm Landing Strip,-4.3500,151.5500,10,,-1
 BRH,PG-0107,Pacific/Port_Moresby,Brahman Airstrip,-5.7410,145.3785,440,,-1,,-1,,0,511591,small_airport,OC,PG,PG-MPM,Brahman Mission,no,,,,"https://en.wikipedia.org/wiki/Brahman,_Papua_New_Guinea",Braham,,,,,,,,,,,,,,,nearest_airport_same_region
 BIJ,PG-0108,Pacific/Port_Moresby,Biliau Airport,-5.5775,146.3340,981,,-1,,-1,,0,529447,small_airport,OC,PG,PG-MPM,,no,,,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 BIZ,PG-0115,Pacific/Port_Moresby,Bimin Airport,-5.2894,142.0140,6543,,-1,,-1,,0,301807,small_airport,OC,PG,PG-SAN,Bimin,no,,BMN,,,,,,,,,,,,,,,,,,nearest_airport_same_region
+KTK,PG-0129,Pacific/Bougainville,Kunua Airport [CLOSED],-5.7828,154.7400,60,,-1,,-1,,0,312959,small_airport,OC,PG,PG-NSB,Kunua,no,,,,,"Kanua, Konua",,,,,,,,,,,,,,,nearest_airport_same_region
 KSG,PG-0135,Pacific/Port_Moresby,Kisengam Airport [CLOSED],-6.3620,146.7100,3700,,-1,,-1,,0,313226,small_airport,OC,PG,PG-MPL,Kisenden,no,,,,,"Kisengang, Kesengen",,,,,,,,,,,,,,,nearest_airport_same_region
+USO,PG-0154,Pacific/Port_Moresby,Usino Airport [CLOSED],-5.5276,145.3710,430,,-1,,-1,,0,316934,small_airport,OC,PG,PG-MPM,Usino,no,,,,,Usini,,,,,,,,,,,,,,,nearest_airport_same_region
+GRH,PG-0155,Pacific/Port_Moresby,Garuahi Airport [CLOSED],-10.2251,150.4877,50,,-1,,-1,,0,319725,small_airport,OC,PG,PG-MBA,Garuahi,no,,,,,Taupota Mission,,,,,,,,,,,,,,,nearest_airport_same_region
 ABW,PG-0156,Pacific/Port_Moresby,Abau Airport [CLOSED],-10.1956,148.7389,10,,-1,,-1,,0,321987,small_airport,OC,PG,PG-CPM,Abau,no,,,,https://en.wikipedia.org/wiki/Abau_Airport,,,,,,,,,,,,,,,,nearest_airport_same_region
+LHP,PG-0157,Pacific/Bougainville,Lehu Airport [CLOSED],-6.5275,155.7124,1770,9/27,-1,9/27,,1444,1,325366,small_airport,OC,PG,PG-NSB,Lehu,no,,LEHU,,,"LHP, LEHU",325367,,GRS,0,,,,,,,,,,,nearest_airport_same_region
 PAW,PG-0161,Pacific/Port_Moresby,Pambwa Airstrip,-11.4030,154.0117,18,,-1,,-1,,0,604688,small_airport,OC,PG,PG-MBA,Pambwa Station,no,,,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 ULE,PG-ULE,Pacific/Port_Moresby,Sule Airport,-4.9747,151.2970,100,,-1,,-1,,0,32536,small_airport,OC,PG,PG-WBK,Sule,no,,,,,,,,,,,,,,,,,,,,nearest_airport_same_region
 PGE,PGE,Pacific/Port_Moresby,Yegepa Airport,-7.1344,146.1564,4179,,-1,,-1,,0,307353,small_airport,OC,PG,PG-MPL,,no,,YEG,,,,,,,,,,,,,,,,,,nearest_airport_same_region
