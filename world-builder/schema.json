@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status_values": [
+    "not_investigated",
+    "source_found_unverified",
+    "verified_available",
+    "restricted",
+    "not_published",
+    "unknown"
+  ],
+  "licence_values": [
+    "public_domain",
+    "verified_commercial",
+    "conditional",
+    "noncommercial_only",
+    "prohibited",
+    "unknown",
+    "commercial_product"
+  ],
+  "dataset_fields": [
+    "airways",
+    "fixes",
+    "navaids",
+    "sids",
+    "stars",
+    "approaches"
+  ],
+  "required_source_evidence": [
+    "provider",
+    "source_url",
+    "dataset_scope",
+    "format",
+    "update_cycle",
+    "licence_status",
+    "commercial_reuse",
+    "redistribution",
+    "evidence_checked",
+    "limitations"
+  ],
+  "rules": [
+    "AIP portal discovery does not prove a dataset is downloadable.",
+    "A downloadable dataset does not prove commercial redistribution rights.",
+    "Do not import any source unless commercial reuse and redistribution are verified for the intended use.",
+    "Do not promote stale legacy records to current published IFR data.",
+    "Observed traffic and VFR geometry must never be labelled as published IFR routes or procedures."
+  ]
+}
