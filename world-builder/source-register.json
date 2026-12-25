@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "ourairports-global",
+      "provider": "OurAirports",
+      "url": "https://ourairports.com/data/",
+      "scope": "global",
+      "datasets": [
+        "airports",
+        "runways",
+        "airport_frequencies",
+        "navaids",
+        "countries"
+      ],
+      "format": [
+        "CSV"
+      ],
+      "update_cycle": "daily",
+      "licence_status": "public_domain",
+      "commercial_reuse": "permitted_per_provider_statement",
+      "redistribution": "permitted_per_provider_statement",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "No global airways, en-route fixes, SIDs or STARs in the published data files.",
+        "Navaid completeness/currentness is not guaranteed; do not treat as authoritative operational data."
+      ]
+    },
+    {
+      "id": "eurocontrol-ais-online",
+      "provider": "EUROCONTROL",
+      "url": "https://www.eurocontrol.int/articles/ais-online",
+      "scope": "global_directory",
+      "datasets": [
+        "AIS provider discovery"
+      ],
+      "format": [
+        "HTML directory"
+      ],
+      "update_cycle": "not_stated",
+      "licence_status": "unknown",
+      "commercial_reuse": "not_assessed",
+      "redistribution": "not_assessed",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "Directory says entries may be incomplete or inaccurate.",
+        "Discovery index only; each national source must be inspected individually."
+      ]
+    },
+    {
+      "id": "icao-aeronautical-geospatial",
+      "provider": "ICAO",
+      "url": "https://www.icao.int/aeronautical-geospatial-data-services",
+      "scope": "global",
+      "datasets": [
+        "airways",
+        "waypoints",
+        "navaids",
+        "airports",
+        "runways"
+      ],
+      "format": [
+        "CSV",
+        "JSON"
+      ],
+      "update_cycle": "AIRAC",
+      "licence_status": "commercial_product",
+      "commercial_reuse": "requires_purchase_and_terms_review",
+      "redistribution": "not_assumed",
+      "evidence_checked": "2026-12-25",
+      "limitations": [
+        "Global dataset exists but is not a free open-data source; excluded from free-by-default ingestion."
+      ]
+    }
+  ]
+}
