@@ -70,6 +70,8 @@ class BuildTests(unittest.TestCase):
         self.assertLessEqual(types, nd.NAVAID_TYPES)
         kinds = {t for (t,) in self.con.execute("SELECT DISTINCT proc_type FROM procedures")}
         self.assertEqual(kinds, {"SID", "STAR", "APPROACH"})
+        self.assertGreater(self.con.execute("SELECT COUNT(*) FROM procedures WHERE source LIKE 'SIA_FRANCE_%'").fetchone()[0], 0)
+        self.assertGreater(self.con.execute("SELECT COUNT(*) FROM procedures WHERE source LIKE 'DFS_AIXM_%'").fetchone()[0], 0)
 
     def test_airac_navaid_replaces_the_ourairports_station(self):
         rows = self.con.execute("SELECT name, frequency_khz, associated_airport FROM navaids "
