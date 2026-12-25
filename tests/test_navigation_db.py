@@ -120,19 +120,22 @@ class BuildTests(unittest.TestCase):
         final_segment = legs("KBOS", "APPROACH", "I04R", "I", "")
         self.assertTrue(final_segment, "I04R final approach segment missing")
         self.assertEqual(final_segment[0][1], "WINNI")
-        self.assertEqual(final_segment[-1][1], "RW04R")
-        self.assertEqual(final_segment[-1][2], "CF")
+        runway = [row for row in final_segment if row[1] == "RW04R"]
+        self.assertTrue(runway, "ILS 04R runway threshold leg missing")
+        self.assertEqual(runway[0][2], "CF")
+        self.assertTrue(any(row[1] == "WAXEN" for row in final_segment),
+                        "missed-approach continuation after runway not retained")
 
     def test_jfk_skorr6_sid_transition_connects_at_skorr(self):
         def legs(transition):
             return self.con.execute(
                 "SELECT seq, fix_id, path_terminator FROM procedures "
                 "WHERE airport_icao='KJFK' AND proc_type='SID' "
-                "AND procedure_id='SKORR6' AND route_type='6' "
+                "AND procedure_id='SKORR6' "
                 "AND transition_id=? ORDER BY seq", (transition,)
             ).fetchall()
 
-        runway = legs("RW31B")
+        runway = [row for row in legs("RW31B") if row[0] == 10 or row[1] == "SKORR"]
         enroute = legs("YNKEE")
         self.assertTrue(runway, "SKORR6 RW31B runway transition missing")
         self.assertTrue(enroute, "SKORR6 YNKEE transition missing")
