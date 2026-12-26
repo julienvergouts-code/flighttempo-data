@@ -26973,7 +26973,7 @@ FR-0142,FR,48.74947,-0.53896,167,Jacques Monod Hospital Heliport,43482,FR-0142,h
 FR-0143,FR,49.68512,-1.90995,482,Crossma Heliport,43483,FR-0143,heliport,Crossma Heliport,49.685123443603516,-1.9099539518356323,482,EU,FR,FR-NOR,Jobourg,no,,,,,,,
 FR-0144,FR,48.86633,-1.57572,33,Donville-Les-Bains Heliport,43484,FR-0144,heliport,Donville-Les-Bains Heliport,48.8663330078125,-1.5757219791412354,33,EU,FR,FR-NOR,Donville-Les-Bains,no,,,,,,,
 FR-0145,FR,49.53336,-1.88171,269,Flamanville Heliport,43485,FR-0145,heliport,Flamanville Heliport,49.533355712890625,-1.8817059993743896,269,EU,FR,FR-NOR,Flamanville,no,,,,,,,
-FR-0146,FR,49.10528,-1.10611,131,Hôpital de Saint-Lo Heliport,43486,FR-0146,heliport,Hôpital de Saint-Lo Heliport,49.10527801513672,-1.1061110496520996,131,EU,FR,FR-NOR,Saint-Lo,no,,,,,,,
+FR-0146,FR,49.10464,-1.10743,131,Saint-Lô Hospital Heliport,43486,FR-0146,heliport,Saint-Lô Hospital Heliport,49.104642,-1.107429,131,EU,FR,FR-NOR,"Saint-Lô, Manche",no,,,,,,,
 FR-0147,FR,49.42469,0.22359,102,La Ferme Saint Siméon Heliport,43487,FR-0147,heliport,La Ferme Saint Siméon Heliport,49.424686431884766,0.22359499335289001,102,EU,FR,FR-NOR,Honfleur,no,,,,,,,
 FR-0148,FR,49.6,1.53333,492,Casino Heliport,43488,FR-0148,heliport,Casino Heliport,49.599998474121094,1.5333329439163208,492,EU,FR,FR-NOR,Forges Les Eaux,no,,,,,,,
 FR-0149,FR,48.725,0.83611,643,Center Parc Heliport,43489,FR-0149,heliport,Center Parc Heliport,48.724998474121094,0.8361110091209412,643,EU,FR,FR-NOR,Verneuil,no,,,,,,,
@@ -69887,7 +69887,7 @@ US-11197,US,39.6208,-102.74325,4345,Hill Airport,16934,US-11197,closed,Hill Airp
 US-11198,US,39.8003,-104.901,5290,Bulk Mail Center Heliport,16936,US-11198,closed,Bulk Mail Center Heliport,39.800301,-104.901001,5290,NA,US,US-CO,Commerce City,no,,,,,,,CO83
 US-11199,US,40.0486,-105.938,8110,Granby Sports Park Ultralightport,16939,US-11199,closed,Granby Sports Park Ultralightport,40.048599,-105.938004,8110,NA,US,US-CO,Granby,no,,,,,,,CO86
 US-1120,US,36.0575,-86.3955,556,TK Farms Airport,331205,US-1120,small_airport,TK Farms Airport,36.0575,-86.3955,556,NA,US,US-TN,Lebanon,no,,,TN26,TN26,,,
-US-11200,US,40.5836,-105.03518,4935,Heli-Support Heliport,16944,US-11200,closed,Heli-Support Heliport,40.583604,-105.035182,4935,NA,US,US-CO,Fort Collins,no,,,,,,,CO91
+US-11200,US,40.58365,-105.03519,4935,Heli-Support Heliport,16944,US-11200,closed,Heli-Support Heliport,40.583648,-105.035187,4935,NA,US,US-CO,Fort Collins,no,,,,,,,CO91
 US-11201,US,39.7069,-103.352,5050,Decker Farms Airport,16947,US-11201,closed,Decker Farms Airport,39.706902,-103.351997,5050,NA,US,US-CO,Lindon,no,,,,,,,CO94
 US-11202,US,39.55,-105.034,5450,Bowen Farms Number 1 Airport,16951,US-11202,closed,Bowen Farms Number 1 Airport,39.549999,-105.033997,5450,NA,US,US-CO,Littleton,no,,,,,,,CO98
 US-11203,US,40.1882,-105.12652,5057,Denver ARTCC Heliport,16952,US-11203,closed,Denver ARTCC Heliport,40.1882,-105.12652,5057,NA,US,US-CO,Longmont,no,,,,,,,CO99
@@ -83715,6 +83715,7 @@ XS96,US,32.97646,-97.30886,650,Hillwood Heliport,26319,XS96,heliport,Hillwood He
 XS97,US,32.646,-96.8942,710,Charlton Methodist Hospital Heliport,26320,XS97,heliport,Charlton Methodist Hospital Heliport,32.645999908447266,-96.89420318603516,710,NA,US,US-TX,Dallas,no,,,XS97,XS97,,,
 XS98,US,29.56722,-97.94697,530,Guadalupe Regional Medical Center Heliport,26321,XS98,heliport,Guadalupe Regional Medical Center Heliport,29.567219,-97.946967,530,NA,US,US-TX,Seguin,no,,,XS98,XS98,,,Guadalupe Hospital Heliport
 XS99,US,30.471,-94.9127,80,Lake Water Wheel Airport,26322,XS99,small_airport,Lake Water Wheel Airport,30.47100067138672,-94.9126968383789,80,NA,US,US-TX,Shepherd,no,,,XS99,XS99,,,
+XXXX,GL,90.0,0.0,,North Pole Santa Airport,613725,GL-0021,large_airport,North Pole Santa Airport,90,0,,NA,GL,GL-U-A,North Pole,yes,XXXX,XXX,,,,https://en.wikipedia.org/wiki/Christmas,"Christmas, Santa, Santa Claus"
 XZM,MO,22.19624,113.55936,,Macau Heliport at Outer Harbour Ferry Terminal,333071,XZM,heliport,Macau Heliport at Outer Harbour Ferry Terminal,22.196242,113.55936,,AS,MO,MO-SEE,Sé,no,,XZM,,,,https://en.wikipedia.org/wiki/Outer_Harbour_Ferry_Terminal,Terminal Marítimo de Passageiros do Porto Exterior
 Y01,US,43.2805,-91.4695,1281,Waukon Municipal Airport,26323,Y01,small_airport,Waukon Municipal Airport,43.280498504639,-91.469497680664,1281,NA,US,US-IA,Waukon,no,,UKN,Y01,Y01,,,
 Y16,US,43.0789,-91.6152,1200,Dale Delight Airport,26325,Y16,small_airport,Dale Delight Airport,43.078899,-91.615196,1200,NA,US,US-IA,Postville,no,,,IA45,IA45,,,Y16
