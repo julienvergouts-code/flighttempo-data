@@ -253,8 +253,8 @@ Two points where the repository differs from this list:
 | Source | Finding | Verdict | Evidence |
 |---|---|---|---|
 | Netherlands, LVNL | GEN 3.1 of eAIP AIRAC AMDT 10-2026: "No electronic data sets are available." This replaces the handoff `GO` above | `OPEN` | R |
-| Luxembourg, data.public.lu | INSPIRE air transport network data sets under CC0, updated 2026-11-09: ground components with navaids; a second set listing airspace, designated points, SID, STAR and approaches. The publisher warns updates may lag the AIP | `GO*` | R (ground set), E (procedure set) |
-| South Africa, ATNS "RSA DATA" KMZ | Airspace, routes, aerodromes, navaids, AIRAC cycle. "may be freely copied, manipulated, adapted or combined"; commercial use not named; not for automated guidance or precision use. File and date not opened | `GO*` | R (page) |
+| Luxembourg, data.public.lu | INSPIRE CC0, updated 2026-12-10: 77 designated points (57 not already held), 6 navaids without frequencies, SID/STAR as unlinked two-point lines with no fix sequence or terminator. No update cycle stated. Not imported | `GO*`, fails cadence | R (files) |
+| South Africa, ATNS "RSA DATA" KMZ | File dated 2026-12-23: 400 waypoints, 101 navaids (VOR 50, ILS 49, NDB 2), 219 route entries, 348 airspaces. No SID or STAR. Page: "may be freely copied, manipulated, adapted or combined"; neither commercial use nor redistribution is named; site terms read cover charges only. Not imported | `ASK` | R (page, file, terms) |
 | Latvia, LGS | AIXM 5.1 AIP data set (routes, waypoints, navaids, airspace), AIRAC; registered users on request; no reuse grant read | `ASK` | R |
 | Slovakia, Hungary, Lithuania | Only obstacle and terrain data sets seen | no navdata | E |
 
