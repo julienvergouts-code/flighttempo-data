@@ -300,3 +300,11 @@ Rights: US Government public-domain source; commercial use and redistribution ar
 ### Caribbean coverage rule
 
 The Caribbean is not one uniform source or licence area. Keep FAA and French SIA coverage in their existing pipelines. Keep TTCAA, DC-ANSP and CIAA as separate source-register entries with their own rights and update cadence. No regional "Caribbean IFR" dataset may be assembled by scraping or combining AIPs unless every contributing authority explicitly permits the intended commercial redistribution.
+
+
+### French overseas procedure coverage — explicit boundary
+
+The current France procedure metadata is for the `FRANCE` eAIP folder and reports 8,096 SID/STAR legs across 43 airports. The overseas importer is a separate ENR importer and does not parse AD 2 SID/STAR procedure tables. Therefore:
+- PAC-P and CAR-SAM-NAM fixes, navaids, ATS route segments and selected airspace are already imported.
+- Do not claim Tahiti or French Antilles SID/STAR coverage from those ENR datasets.
+- A future overseas procedure extension must explicitly parse the relevant overseas AD 2 procedure data, record document-level coverage/skips, and keep the same SIA Licence Ouverte evidence and AIRAC validity gates.
