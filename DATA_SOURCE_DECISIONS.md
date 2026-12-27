@@ -308,3 +308,47 @@ The current France procedure metadata is for the `FRANCE` eAIP folder and report
 - PAC-P and CAR-SAM-NAM fixes, navaids, ATS route segments and selected airspace are already imported.
 - Do not claim Tahiti or French Antilles SID/STAR coverage from those ENR datasets.
 - A future overseas procedure extension must explicitly parse the relevant overseas AD 2 procedure data, record document-level coverage/skips, and keep the same SIA Licence Ouverte evidence and AIRAC validity gates.
+
+
+## Closed discovery sweep — remaining global IFR/VFR navigation sources
+
+**Decision:** close the broad free-global-navdata discovery sweep. Do not spend further engineering time searching for a worldwide open feed unless a new candidate arrives with direct, explicit commercial redistribution terms and machine-readable aeronautical content.
+
+The following candidates were assessed as not eligible for the current free commercial-redistribution pipeline:
+
+| Country / region | Authority | Register status | Reason / boundary |
+|---|---|---|---|
+| Canada | NAV CANADA | `rejected-paid` | Electronic navigation data packs (navaids, airways, aerodromes and related data) are subscription/licence products. Do not redistribute without an appropriate commercial agreement. |
+| Iceland | Isavia | `rejected-non-commercial` | Public eAIP/charts support pilot reference, but no open-licensed machine-readable fixes/SID/STAR feed with commercial redistribution permission has been identified. |
+| Greenland | Naviair (Denmark) | `rejected-non-commercial` | Published through the Denmark/Greenland/Faroe Islands eAIP structure; no open commercial-redistribution navigation-data feed identified. |
+| Russia | CAI / State ATM Corp | `rejected-paid` / restricted | ARNAD electronic database and RNAV coding material are registered-user/restricted products; no open redistribution permission identified. |
+| China | CAAC | `rejected-non-commercial` | No open-licensed IFR/VFR navigation dataset permitting commercial redistribution identified. Public portals found are not a qualifying fix/procedure feed. |
+| Morocco | ONDA / SIA-Maroc | `rejected-paid` | eAIP and VFR guide access uses subscription/renewal; no open-licensed machine-readable commercial-redistribution feed identified. |
+| Egypt | NANSC | `rejected-non-commercial` | AIP/AIRAC material is copyrighted / All Rights Reserved; no commercial redistribution permission identified. |
+| UAE | GCAA / Bayanat | `rejected-low-value` | Open-data portal material identified is statistics, traffic and organization information, not fixes, navaids, airways or coded procedures. |
+
+These classifications describe the sources reviewed and the current evidence; they are not legal opinions on every possible use of each authority's publications. A new written licence or a new dataset with explicit redistribution terms can reopen an individual entry.
+
+### Discovery scope now closed
+
+The current free-source strategy is limited to verified, source-specific coverage rather than a claimed global IFR database:
+
+- **United States and US territories:** FAA public-domain NASR/CIFP and related eligible products.
+- **France and French overseas territories:** SIA Licence Ouverte, including metropolitan France and the existing overseas ENR pipeline (CAR-SAM-NAM, PAC-N, PAC-P and RUN). Overseas SID/STAR coverage is not established by the ENR importer.
+- **Netherlands:** LVNL Geoportaal remains a high-priority candidate, but each layer's exact licence and redistribution permission must be evidenced before import.
+- **Luxembourg:** ANA remains a small-area CC0 candidate; verify the exact current dataset and coverage before treating it as integrated.
+- **Germany:** existing DFS datasets remain under the previously documented commercial-rights hold until the CC BY 4.0 versus commercial-app licensing conflict is resolved.
+- **OpenFlightMaps:** VFR reference geometry only, under its General Users' Licence conditions; not an IFR SID/STAR source.
+- **Other regions:** use only when a new source passes all four gates: machine-readable aeronautical records, explicit commercial redistribution permission, a published update/cycle cadence, and auditable provenance.
+
+Do not describe the resulting dataset as worldwide/current/complete. The repository must continue to distinguish current official regional coverage from legacy 2012 simulator-derived navigation references, personal-use-only datasets, and observed traffic.
+
+### Reopen criteria
+
+Reopen discovery for an individual country/source only when the candidate provides:
+1. Actual aeronautical records (fixes, navaids, airways, airspace or coded procedures) in a machine-readable format.
+2. Direct licence text or written permission explicitly allowing commercial redistribution / app bundling / serving to users.
+3. A documented update cadence or AIRAC currency.
+4. Sufficient provenance and coverage metadata to validate and maintain it.
+
+Until those criteria are met, mark the candidate with the appropriate rejection status and stop researching adjacent portals that only publish general GIS, airport statistics, PDFs or non-redistributable AIPs.
