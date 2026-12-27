@@ -352,3 +352,55 @@ Reopen discovery for an individual country/source only when the candidate provid
 4. Sufficient provenance and coverage metadata to validate and maintain it.
 
 Until those criteria are met, mark the candidate with the appropriate rejection status and stop researching adjacent portals that only publish general GIS, airport statistics, PDFs or non-redistributable AIPs.
+
+
+## VFR chart, offline-cache and basemap strategy
+
+This is a separate VFR presentation/cache workstream from the closed global IFR source hunt. Offline availability is a delivery mode, not a licence exception: a source must permit the underlying data or rendered tiles to be reproduced, stored and served in the intended commercial app.
+
+### Candidate sources and current rights assessment
+
+| Source | Intended role | Current assessment | Implementation boundary |
+|---|---|---|---|
+| OpenFlightMaps (OFMA) | European VFR aeronautical overlay / database | verified for commercial use and reproduction under the OFMA General Users' License (GUL), subject to its conditions | The GUL expressly grants commercial use, extraction/re-utilisation, derivative and collective databases, temporary/permanent reproductions and distribution. Offline storage of OFMA-derived content is supported in principle by the reproduction/distribution grant, but must preserve the GUL conditions and must not assume the GUL clears independent third-party rights in individual contents or separate basemap/plate-package components. |
+| FAA VFR raster charts (Sectionals, TACs, etc.) | US VFR chart overlay | verified FAA chart product; public-domain treatment applies to US Government-produced chart content, subject to checking each included third-party component | Prefer official GeoTIFF/ZIP chart downloads and package/cache those files locally. Keep chart edition/effective dates and source metadata. Raster chart availability is not a global vector VFR database. |
+| LVNL Geoportaal | Netherlands VFR points, areas and airspace layers | terms-unverified for commercial redistribution/offline packaging | Public availability and downloadable WFS/OGC services are confirmed, but the reviewed portal page does not itself establish CC BY 4.0 or grant commercial redistribution. Do not mark as cleared until exact layer metadata/licence text confirms it. |
+| OpenFreeMap | Global vector basemap beneath aeronautical overlays | verified for commercial app use and user-triggered offline area downloads under current public-service ToS | Each user-initiated offline download must be at most 3,000 tiles and 50 MB, use at most 4 parallel requests (or MapLibre Native default offline download), and identify the app with a unique User-Agent. Larger areas/long routes must be split into separate user-started downloads within those limits or separately agreed with the provider. Keep required attribution: OpenFreeMap © OpenMapTiles Data from OpenStreetMap. |
+| OpenStreetMap standard tile service (tile.openstreetmap.org) | Not selected as FlightTempo offline basemap | rejected for bulk/offline app tile caching under the standard tile usage policy | Do not use public OSM tile servers as a bulk download/offline tile source. This does not prohibit using OSM data under its own licence through an appropriate tile provider or self-hosted pipeline. |
+| OpenAIP free tier | Optional user-supplied VFR data only | rejected-non-commercial for bundled commercial use; BYO-key is a separate user-account integration, not a licence workaround | Do not bundle, proxy, mirror or centrally cache free-tier OpenAIP data. A user-supplied key does not automatically grant FlightTempo rights to cache or redistribute; any local caching must comply with the user's own applicable OpenAIP terms and key entitlement. |
+| Copernicus DEM / GEBCO | Terrain/elevation underlay | Separate open-data terrain workstream; not VFR aeronautical data | Verify the exact product licence, attribution and redistribution terms for each selected product/version. Use elevation for terrain shading/glide context, not as a substitute for aeronautical source data. |
+
+### OFMA GUL conditions to implement
+
+The official OFMA FAQ confirms that its database is not sourced from OpenStreetMap, that commercial app use is permitted subject to the GUL, and that it is complementary information rather than a primary navigation source. The GUL itself:
+- grants commercial use and rights to extract/re-utilise, create derivative/collective databases, reproduce temporarily or permanently, and distribute/make available;
+- requires attribution and compliance with its data-alteration reporting provisions;
+- requires a suitable mechanism to facilitate user-originated corrections when users can alter OFMA-derived data (for example a prominent direct contribution link/interface, or another OFMA-agreed mechanism);
+- does not automatically clear separate rights that may apply to individual contents, fonts, or third-party components.
+
+Product requirements:
+1. Show OFMA attribution in map/data credits.
+2. Add a visible Report map error / Contribute correction action on OFMA map views, linking directly to the relevant OFMA contributor interface where possible.
+3. Preserve source, region, AIRAC/effective date, import timestamp and licence metadata in every regional pack.
+4. Keep OFMA as supplementary VFR reference data; do not present it as certified or primary navigation data.
+5. For offline packages, retain attribution and licence notice with the package and show the applicable data cycle/age.
+
+### OpenFreeMap offline-cache rules
+
+The public OpenFreeMap Terms of Service (last updated 2026-12-19) expressly permit user offline downloads within the limits above. The app should enforce those limits per user-started download, not silently prefetch a large route corridor in the background. Store tiles on the user's device; stop/back off on provider errors or rate limiting. If FlightTempo needs larger regional packs or centrally hosted tile delivery, use a separately licensed/self-hosted deployment rather than stretching the public-instance allowance.
+
+### VFR architecture recommendation
+
+- Aeronautical overlay: OFMA regional data/tiles for Europe, FAA official VFR GeoTIFF chart packages for the US, and LVNL only after its individual layers' redistribution licence is verified.
+- Global basemap: OpenFreeMap vector tiles, with explicit user-started offline downloads constrained by its ToS; alternatively self-host an appropriately licensed OSM-derived dataset.
+- Terrain: Copernicus DEM / GEBCO in a separate terrain pipeline with product-level licence and provenance.
+- OpenAIP: no centrally bundled or cached free-tier content; optional user-authorized integration only if the relevant OpenAIP account terms expressly permit that use.
+- Cache policy: every cached object records source, licence, edition/AIRAC, retrieval time, expiry/refresh policy and attribution. A cache must never outlive a licence or be treated as permission to redistribute.
+
+### Evidence reviewed
+
+- OFMA official licence and FAQ: https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf ; https://openflightmaps.org/faq/
+- FAA VFR Raster Charts: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/
+- LVNL Geoportaal: https://geoportaal.lvnl.nl/ ; AIS publications / VFR chart viewer: https://www.lvnl.nl/diensten/aip/
+- OpenFreeMap Terms of Service: https://openfreemap.org/tos/ ; FAQ: https://openfreemap.org/
+- OpenStreetMap tile usage policy: https://operations.osmfoundation.org/policies/tiles/
