@@ -146,3 +146,54 @@ Recommended data_class values:
 - simulator_local_weather
 
 No weather or traffic layer should silently upgrade the status of a navigation dataset.
+
+
+## Candidate: FAA Digital Obstacle File (DOF / DDOF)
+
+**Status:** `verified` as a public-domain source; parser implementation is a separate engineering spike and is not yet a production dataset.
+
+- Provider: FAA Aeronautical Information Services, Obstacle Data Team.
+- Data class: `obstacle_reference` (man-made obstacle points); keep separate from fixes, navaids, airways, procedures and airport surfaces.
+- Formats: fixed-width ASCII `.DAT`; FAA also publishes a daily CSV package for DDOF. The 56-day ZIP contains `DOF.DAT`, `CHG.DAT` and 57 state/territory/region files.
+- Cadence: 56-day DOF plus daily DDOF and daily change file. The 56-day product is the initial cycle-pinned integration target; daily feed is a later refresh option.
+- Coverage: United States and territories, with limited coverage in Canada, Mexico, Bahamas, Caribbean and Pacific areas. Do not label it global.
+- Datum/heights: WGS 84; AGL and AMSL heights in feet.
+- Identifier: OAS number is composed of a two-character state/country code, hyphen, and six-character obstacle number.
+- Verification: current FAA DOF readme (21 May 2026) defines `O` as verified and `U` as unverified. Retain both with an explicit boolean/status field; do not silently discard U records. Default verified-only display/filter; unverified records must remain visibly marked and excluded from any verified-only layer.
+- FAA documentation discrepancy: an older FAA FAQ says `V` for verified, while the current May 2026 DOF readme and its fixed-width field definition specify `O`. Treat `O`/`U` as the current DOF.DAT contract; unknown values must be preserved as unknown and reported, not coerced.
+- Rights: FAA FAQ states the DOF is public domain and has no use restrictions, but says the data may not be changed. Record `commercial_use_allowed=true` and `commercial_redistribution_allowed=true` for the public-domain source, while separately recording `source_data_modification_allowed=false` pending a more specific written interpretation. Preserve the source record and raw package; any normalization/indexing must be a derived representation with reversible source provenance, not an edit to the source files.
+- Official references:
+  - Product and cadence: https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dof/
+  - Daily DOF / CSV / daily change: https://www.faa.gov/air_traffic/flight_info/aeronav/Digital_Products/DailyDOF/
+  - Current DOF format readme (21 May 2026): https://www.faa.gov/AIR_TRAFFIC/FLIGHT_INFO/AERONAV/DIGITAL_PRODUCTS/dof/media/DOF_README_05-21-2026.pdf
+  - Public-domain / no-change FAQ: https://www.faa.gov/air_traffic/flight_info/aeronav/obst_data/doffaqs/
+
+## Candidate: ENAIRE AIP Digital Data Sets (AIXM 5)
+
+**Status:** `terms-unverified` for commercial redistribution; do not import or bundle until the dataset-specific terms are confirmed.
+
+- Provider: ENAIRE AIS, Spain.
+- Machine-readable products: AIXM 5 datasets for Airspace, En-route, public/restricted/temporary Aerodrome/Heliport and obstacle products; terrain is GeoTIFF.
+- Currency: ENAIRE states the datasets page provides data in force; AIRAC amendment data is listed separately. Capture the exact dataset edition/effective date from its metadata/checklist on each retrieval.
+- Known technical limitations from ENAIRE's own limitations page:
+  - AIXM 5 files have been validated since AIRAC 03/20; earlier amendments may contain format errors.
+  - Some originator-supplied values exceed AIXM maximum field lengths (VerticalStructure name, Airspace designator/name, AirportHeliport name).
+  - Airspace, En-route and Aerodrome AIXM datasets are generated from the same database as the AIP, but ENAIRE advises caution due to the format's relative novelty.
+  - If AIXM conflicts with AIP PDF/HTML, the AIP PDF/HTML prevails.
+  - AIXM airspace geometry is informative/generalised; the AIP PDF/HTML geometry is normative.
+- Rights gate: public availability and AIXM downloadability do not establish commercial redistribution permission. `commercial_use_allowed` and `commercial_redistribution_allowed` remain `null` until the applicable terms or written permission explicitly settle each right. Do not write an importer before that gate passes.
+- Official references:
+  - Dataset catalogue: https://aip.enaire.es/aip/DatosDigitales-en.html
+  - Use and limitations: https://aip.enaire.es/aip/contenido_Datasets/LE_AIP_DS_Limitaciones.html
+
+## Source register rights fields
+
+For every candidate dataset, record these independently (never infer one from the other):
+
+- `commercial_use_allowed`: whether commercial use/consumption is permitted.
+- `commercial_redistribution_allowed`: whether redistribution, bundling, caching or serving the data to app users is permitted.
+- `source_data_modification_allowed`: whether the source terms permit changing the source data itself; keep separate from transformations required for parsing/indexing.
+- `licence_evidence_url`: direct URL to the exact terms/product licence, not merely a portal landing page.
+- `licence_reviewed_at`: date the terms were checked.
+- `status`: one of `verified`, `rejected-paid`, `rejected-non-commercial`, `terms-unverified`, `false_positive`.
+- Unknown rights must be `null`, not `false` and not assumed from free access. Do not publish a dataset while required rights remain unknown.
