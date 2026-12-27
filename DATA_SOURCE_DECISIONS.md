@@ -146,3 +146,104 @@ Recommended data_class values:
 - simulator_local_weather
 
 No weather or traffic layer should silently upgrade the status of a navigation dataset.
+
+## Navdata source sweep, 2026-12-27
+
+Timeboxed sweep. No data was imported and no published dataset changed.
+
+**Four gates:** (1) machine-readable navdata, (2) explicit permission for commercial redistribution, (3) AIRAC or other stated update cadence, (4) official provenance.
+
+**Verdicts:** `GO` passes all four. `GO*` passes with the stated caveat. `ASK` needs written confirmation. `NO` terms or content rule it out. `OPEN` not established.
+
+**Evidence:** `R` official page or file read on this date. `E` official text seen only as a search excerpt. `H` recorded from a research handoff, not re-checked. "Not found" means a short search found nothing, not that nothing exists.
+
+### Ready or nearly ready
+
+| Source | Content | Gate 2 wording | Cadence | Verdict | Evidence |
+|---|---|---|---|---|---|
+| US FAA CIFP outside area code `USA` | SID, STAR, approaches for Alaska, Hawaii, Guam and Northern Marianas, other US Pacific, Puerto Rico, American Samoa | US government public domain | AIRAC | `GO`, parser change needed (below) | R |
+| Sweden, LFV Digital AIM WFS (`daim.lfv.se/geoserver/wfs`) | Waypoints, designated points, VOR, DME, NDB, RNAV routes, CTR, TMA, restricted and danger areas, VFR holdings, CTR entry/exit points. No SID or STAR layer seen | Service metadata: all services CC BY 4.0 | Cadence not stated in the text read | `GO` | R |
+| Spain, ENAIRE AIP data sets (AIXM 5) | En-route, airspace, aerodromes, obstacles. No procedure data set listed | Legal notice authorises access, use, reuse and redistribution of AIS data with no prior permission; refers to third-party products built on it. The word "commercial" is not used. Attribution, AIRAC cycle and a "modified" notice required; must not be presented as official | AIRAC | `GO*` | R (terms, index). Data files not opened: the site answered 403 to a scripted download |
+| Netherlands, LVNL | Per handoff | CC BY 4.0 | Not recorded | `GO` | H |
+| Luxembourg, ANA | Per handoff | CC0 | Not recorded | `GO` | H |
+| France overseas, SIA | Already imported (`navigation/sia_overseas`): fixes, navaids, airway segments, airspace for Antilles, Guiana, Saint-Pierre-et-Miquelon, Réunion, New Caledonia and Pacific, French Polynesia. No overseas SID or STAR imported | Licence Ouverte, commercial reuse with attribution | AIRAC, cycle of 2026-12-24 in the repository | `GO` | R (repository metadata) |
+| South Korea, data.go.kr (MOLIT Air Traffic Center) | CSV/API: fixes (734 rows), navaids (80), airway segments (298), airspace (453). No SID or STAR data set found | Data set pages: free, "no restriction on scope of use". The Korean AIP separately requires permission for profit use, so this covers only these data sets, never the AIP | Yearly; last dated 2025-08, next due 2026-08 passed | `GO*`, stale: never label current AIRAC | R (fix set: E) |
+
+The Korean aeronautical map WMS/WFS on the same portal is non-commercial, no derivatives (`NO`, E).
+
+### US Pacific and Alaska: filtered out by our own parser
+
+`pipeline/publish_faa_cifp_procedures.py` keeps only `line[1:4] == "USA"`. The FAA file of 2026-12-24 also holds (distinct airport and procedure pairs, primary records):
+
+| Area code | SID | STAR | Approach | Airports seen |
+|---|---|---|---|---|
+| CAN (mostly Alaska) | 68 | 19 | 395 | 151, including PANC; also 2 `CY` and 1 `CZ` Canadian airports |
+| PAC | 29 | 17 | 98 | 22, including PHNL, PHOG, PGUM, PGSN, PTRO |
+| LAM | 12 | 5 | 20 | 8, including TJSJ |
+| SPA | 0 | 0 | 5 | NSTU |
+
+`PAC` also has 1 `PM` airport. A fix should filter on the airport, not only the area code, and decide on the Canadian airports.
+
+### Ask before using
+
+| Source | Why it is not cleared | Evidence |
+|---|---|---|
+| Kazakhstan, Kazaeronavigatsia | AIP data set and instrument procedure data sets in AIXM 5.1, free, by email request to `aip@ans.kz`. Marked "intended for aeronautical purposes"; no commercial redistribution grant | R |
+| Taiwan | ANWS website data is under the Open Government Data License (commercial allowed). The eAIP is on the CAA site, and no statement that the licence covers it was found | R, E |
+| Brazil, DECEA AISWEB and GeoAISWEB | Current API terms: non-exclusive, revocable licence to access, consult and use; attribution required; silent on commercial redistribution. An older policy charged for commercial API use. No licence seen for the WFS layers | R, E |
+| Finland, Fintraffic ANS | Data free for refining; resale of AIS products "as such" needs an agreement. The INSPIRE air traffic network set is CC BY 4.0 but barred from flight planning | E |
+| Austria, Austro Control | eAIP and spatial data portal: commercial use needs written consent. GEN 3.2 puts AIP charts under CC BY 4.0. A third-party project says AIP content is CC BY 4.0 by Austro Control's confirmation; not verified | R, E |
+| Indonesia, AirNav | New e-AIP with an AIP data set (December 2026); terms not read | E |
+
+### No usable source
+
+| Country | Result | Evidence |
+|---|---|---|
+| United Kingdom | NATS AIXM data sets: "Commercial restrictions: Not for resale" | E |
+| Poland | AIXM data set for subscribers; no redistribution or commercial use without written permission | E |
+| Portugal | No reproduction without written permission | E |
+| Ireland | Only obstacle data listed in GEN 3.1.6 | E |
+| Norway | Written permission from Avinor needed (checked 2026-12-23); drone-zone data under NLOD is not navdata. AIXM download only planned or on request | E |
+| Switzerland | FOCA open data found covers charts, obstacles and drone zones; skyguide gives AIXM on request. No open fixes or procedures found | E |
+| Belgium | No open data set found | E |
+| Italy | No open data set found | E |
+| Czechia | GEN 3.1.6 lists obstacle and terrain sets only; obstacles on request | E |
+| Mexico, Chile | No open machine-readable navdata found | E |
+| Colombia | AIP data set page offers obstacles and sunrise tables as XLSX; licence not read | E |
+| Argentina | Spreadsheets on the ANAC data catalogue page not opened; AIP is PDF | E |
+| Japan | AIS Japan terms not read | E |
+| India | AAI copyright, prior approval needed (see `procedures/asia/README.md`) | E |
+| Malaysia | Digital data sets may not go to third parties without consent | E |
+
+### Middle East, Asia and Pacific: extra pass (VFR, IFR, navaids, STAR)
+
+| Country | Result | Evidence |
+|---|---|---|
+| Qatar, Jordan, Sri Lanka, Mongolia | All rights reserved or no redistribution without written permission: `NO` | E |
+| Israel | No redistribution or publication without consent: `NO` | E |
+| Hong Kong, Thailand | No redistribution without written authorisation: `NO` | E |
+| Nepal | Copyright applied to AIS products: `NO` | E |
+| Saudi Arabia, Oman | Open data licences allow reuse (Oman: CC BY 4.0 on the national portal), but only traffic statistics were found, no navdata | E |
+| Bahrain | Free AIP with VFR reporting point chart; copyright, no open licence found | E |
+| Kuwait, Türkiye, Iran, Iraq, Lebanon, Vietnam, Pakistan, Bangladesh, Macau, Papua New Guinea | `OPEN`: terms not read or source not found | E |
+
+**VFR outside Europe:** no official, commercially reusable VFR data set was found for the Middle East or Asia. The OpenFlightMaps regions seen are mostly European (plus South Africa). OpenAIP covers these areas but is non-commercial.
+
+### Closed, not re-investigated (all `H`)
+
+- **Paid or commercially restricted:** EUROCONTROL FRA, DFS Germany WFS, Airservices Australia GA data, NAV CANADA, Eastern Caribbean (T&TCAA), Morocco (ONDA), Russia (CAI), PreFlight NZ free tier, flight-simulator, Navigraph, VATSIM and OpenAIP free-tier sources.
+- **No open commercial navdata:** New Zealand, Fiji, Philippines, Iceland, Greenland, China, Egypt, United Arab Emirates, Dutch Caribbean, Cayman Islands.
+- **Not navdata:** Singapore SLA cadastral airspace, Geoscience Australia aviation facilities.
+
+Two points where the repository differs from this list:
+
+- OpenAIP layers and EUROCONTROL FRA points are still published in the app manifest, marked personal use only. They must be removed before any commercial release.
+- The imported German data is the DFS AIXM download from `aip.dfs.de` (CC BY 4.0, see `docs/dfs_germany.md`), not the rejected DFS WFS. It stays.
+
+### Order of work suggested
+
+1. FAA Pacific, Alaska and Caribbean procedures (parser filter).
+2. Sweden LFV import.
+3. Spain ENAIRE import, after opening the data files.
+4. Netherlands and Luxembourg, after recording the licence pages and formats.
+5. South Korea, only with a visible "yearly snapshot" label.
