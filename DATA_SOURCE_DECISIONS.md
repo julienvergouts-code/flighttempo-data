@@ -227,3 +227,76 @@ For every candidate dataset, record these independently (never infer one from th
 
 - **LVNL Geoportaal (Netherlands):** retain as a high-priority candidate for IFR/VFR fixes and routes. The reported CC BY 4.0 status and each individual layer's redistribution permission must be supported by direct dataset metadata/licence evidence before import. Do not treat portal-level access as proof for every layer.
 - **Luxembourg ANA Transport Networks – AIR:** retain as a supplementary country-level candidate. The reported CC0 status and the exact content of the GeoPackage/KMZ must be verified against the current metadata; do not infer worldwide coverage from this source. Treat ELLX fixes/procedure records as a local patch, not a global procedures feed.
+
+
+## Caribbean and French Pacific coverage audit
+
+### French overseas territories — existing SIA pipeline, no new source required
+
+**Status:** `verified` under the SIA Licence Ouverte for the current overseas ENR reference datasets; commercial reuse with attribution is recorded in the existing source metadata.
+
+The existing `scripts/import_sia_overseas_enr.py` / `update-sia-france-enr.yml` pipeline already processes the French SIA overseas eAIPs, including:
+
+- `PAC-P`: French Polynesia (NT prefix / Tahiti FIR area).
+- `CAR-SAM-NAM`: Guadeloupe, Martinique, Saint-Barthélemy, Saint-Martin, French Guiana and Saint-Pierre-et-Miquelon.
+
+Current repository evidence (AIRAC 13/26; metadata generated 2026-12-26):
+- PAC-P: 248 fixes, 19 navaids, 102 airway segments, 9 airspace features.
+- CAR-SAM-NAM: 160 fixes, 7 navaids, 80 airway segments, 47 airspace features.
+
+These records are already included in the shared `sia_overseas_*` datasets. Do not create duplicate country-specific imports. The SIA overseas importer documentation describes ENR 4.4 points, ENR 4.1 navaids, ENR 3.2 routes and selected ENR airspace tables. This confirms fixes/navaids/routes/airspace, **not** overseas SID/STAR procedure coverage. Do not claim overseas SIDs/STARs are imported until a separate procedure-table audit proves it.
+
+Licence evidence and current source metadata:
+- SIA eAIP explanatory note: https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_30_OCT_2025/notice.pdf
+- SIA open data / Licence Ouverte: https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html
+- Existing importer: `scripts/import_sia_overseas_enr.py`
+- Existing metadata: `navigation/sia_overseas/meta.json`
+- Existing documentation: `docs/sia_overseas.md`
+
+### US Caribbean — existing FAA coverage
+
+Puerto Rico and the US Virgin Islands fall within the US FAA NASR/CIFP source footprint. Keep them within the existing FAA datasets; do not create a separate Caribbean source. Validate actual record/procedure presence by ICAO location and current cycle rather than assuming every airport or procedure is represented.
+
+Rights: US Government public-domain source; commercial use and redistribution are permitted under the existing FAA source classification.
+
+### Eastern Caribbean — Trinidad and Tobago CAA / Piarco AIS
+
+**Status:** `rejected-paid` for the FlightTempo free-source pipeline.
+
+- The Eastern Caribbean AIP is distributed by TTCAA through an annual subscription/acquisition process. The official 2026 acquisition page states that it is free to specified State civil aviation bodies with exchange arrangements; other subscribers select a purchase option.
+- TTCAA's published subscription price is USD 100 for one year, with amendments issued three times per year (plus a stated USD 25 wire-transfer cost for wire payments in the referenced AIC).
+- No open commercial redistribution licence for a bundled FlightTempo dataset was identified. A paid eAIP subscription is not permission to redistribute its content.
+- Rights for the current unlicensed pipeline: `commercial_use_allowed=false`, `commercial_redistribution_allowed=false`. Reassess only if TTCAA grants written commercial redistribution permission.
+- Evidence:
+  - Official acquisition form / 2026 subscription: https://caa.gov.tt/eaip-acquisition-form/
+  - TTCAA subscription price and terms (AIC A 02/22): https://caa.gov.tt/wp-content/uploads/2022/09/AIC-A-02_22.pdf
+
+### Dutch Caribbean — DC-ANSP / Curaçao FIR and Sint Maarten TMA
+
+**Status:** `rejected-non-commercial` for redistribution in a FlightTempo app without written permission.
+
+- Correction to the initial source assessment: DC-ANSP now publishes both an electronic AIP and structured AIXM digital AIP datasets for Curaçao, Aruba, Sint Maarten, Bonaire, St. Eustatius and Saba. The digital AIP is system-readable and AIRAC-cycle published; it is not merely PDF-only.
+- DC-ANSP's Digital AIP page states that all publications are its property and may not be reproduced or distributed in print or electronic form without written permission, except data supplied specifically to be entered into and executed on a computer system for the visitor's exclusive use.
+- That narrow personal/visitor-use exception does not authorize redistribution or bundling in FlightTempo.
+- Rights for the current unlicensed app pipeline: `commercial_use_allowed=false`, `commercial_redistribution_allowed=false`. Do not download/import the AIXM data into shared or app-distributed datasets without express written permission.
+- Evidence:
+  - Digital AIP datasets and copyright: https://aim.dc-ansp.org/publications/digital-aip/
+  - DC-ANSP eAIP: https://aim.dc-ansp.org/publications/electronic-aip/
+  - AIM area of responsibility: https://aim.dc-ansp.org/about-aim/
+
+### Cayman Islands — CIAA / Cayman AIP
+
+**Status:** `rejected-non-commercial` for commercial app redistribution on the currently published terms.
+
+- CIAA publishes its AIP, amendments and digital obstacle/OLS files for MWCR and MWCB.
+- CIAA describes the AIP as being for use in international and domestic operations, whether commercial or private. This describes flight-operational use; it does not grant permission to reproduce or redistribute the content in a commercial software product.
+- The available digital datasets are obstacle/OLS products, not a verified open machine-readable IFR fixes/SID/STAR feed.
+- Do not infer redistribution rights from the fact that the AIP is accessible or that commercial flights may use it.
+- Rights for FlightTempo redistribution remain `commercial_use_allowed=false` and `commercial_redistribution_allowed=false` absent written permission covering app distribution.
+- Evidence:
+  - CIAA Aeronautical Information Services and digital data: https://www.caymanairports.com/aeronautical-information-services
+  - CIAA published AIP: https://www.caymanairports.com/upimages/ckeditor/1681720136_GeneralSectionMay182023.pdf
+
+### Caribbean coverage rule
+
+The Caribbean is not one uniform source or licence area. Keep FAA and French SIA coverage in their existing pipelines. Keep TTCAA, DC-ANSP and CIAA as separate source-register entries with their own rights and update cadence. No regional "Caribbean IFR" dataset may be assembled by scraping or combining AIPs unless every contributing authority explicitly permits the intended commercial redistribution.
