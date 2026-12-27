@@ -21,7 +21,7 @@ from datetime import date, datetime
 from html.parser import HTMLParser
 import unicodedata
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -158,6 +158,36 @@ def discover_documents(index_text: str) -> list[dict]:
     return sorted(found.values(), key=lambda item: (item["airport"], item["kind"], item["filename"]))
 
 
+# Overseas eAIPs of the same free SIA product. Each has its own folder date; their GEN 0.4 is not used:
+# the DATA sheets are read from the links on each aerodrome page.
+OVERSEAS_REGIONS = ("CAR-SAM-NAM", "PAC-N", "PAC-P", "RUN")
+_OVERSEAS_INIT = re.compile(r"init\(\s*'[^']*'\s*,\s*'(\d{4})'\s*,\s*'(\d{2})'\s*,\s*'(\d{2})'")
+
+
+def discover_overseas_documents(issue_root: str, getter) -> list[dict]:
+    """SID/STAR DATA sheets linked from the overseas aerodrome pages."""
+    found = {}
+    for region in OVERSEAS_REGIONS:
+        home = getter(f"{issue_root}/{region}/home.html")
+        init = _OVERSEAS_INIT.search(home)
+        if not init:
+            raise ValueError(f"{region}: current folder not announced in home.html")
+        base = f"{issue_root}/{region}/AIRAC-{'-'.join(init.groups())}/html/eAIP"
+        menu = getter(f"{base}/FR-menu-fr-FR.html")
+        airports = sorted(set(re.findall(r"FR-AD-2\.([A-Z]{4})", menu)))
+        if not airports:
+            raise ValueError(f"{region}: no aerodrome pages in the menu")
+        for airport in airports:
+            page = getter(f"{base}/FR-AD-2.{airport}-fr-FR.html")
+            pattern = rf"AD_2_{airport}_DATA_(SID|STAR)_[A-Za-z0-9_-]+\.pdf"
+            for match in re.finditer(pattern, page):
+                found[match.group(0)] = {
+                    "airport": airport, "kind": match.group(1), "filename": match.group(0),
+                    "chartsBaseUrl": f"{base}/Cartes",
+                }
+    return sorted(found.values(), key=lambda item: (item["airport"], item["kind"], item["filename"]))
+
+
 def validate_parse_coverage(documents: list[dict], parser_sources: list[dict]) -> dict:
     """Require each indexed sheet to be accounted for and both procedures parsed."""
     expected = {item["filename"]: item["kind"] for item in documents}
@@ -217,8 +247,15 @@ def extract_index_text(raw_pdf: bytes) -> str:
 
 def download_documents(documents: list[dict], charts_base_url: str, directory: Path) -> list[dict]:
     def one(document: dict) -> dict:
-        url = f"{charts_base_url}/{document['airport']}/{document['filename']}"
-        raw = fetch(url, MAX_PDF_BYTES)
+        url = f"{document.get('chartsBaseUrl', charts_base_url)}/{document['airport']}/{document['filename']}"
+        try:
+            raw = fetch(url, MAX_PDF_BYTES)
+        except HTTPError as exc:
+            # Some overseas aerodrome pages link sheets SIA never published.
+            if exc.code == 404 and "chartsBaseUrl" in document:
+                print(f"Overseas sheet linked but not published, skipped: {url}", file=sys.stderr)
+                return None
+            raise
         if not raw.startswith(b"%PDF-"):
             raise ValueError(f"official SIA link did not return a PDF: {url}")
         path = directory / document["filename"]
@@ -229,7 +266,8 @@ def download_documents(documents: list[dict], charts_base_url: str, directory: P
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(one, document) for document in documents]
         for future in concurrent.futures.as_completed(futures):
-            downloaded.append(future.result())
+            if (result := future.result()) is not None:
+                downloaded.append(result)
     return sorted(downloaded, key=lambda item: (item["airport"], item["kind"], item["filename"]))
 
 
@@ -267,7 +305,7 @@ def register_manifest(csv_path: Path, meta: dict) -> dict:
         "sourceProvider": "Service de l'Information Aeronautique (SIA France)",
         "sourceUrl": meta["indexUrl"],
         "coverage": (
-            f"France reference coverage: parser extracted "
+            f"France (metropolitan and overseas) reference coverage: parser extracted "
             f"{meta.get('parsedDocumentCount', 0)} of {meta.get('indexedDocumentCount', 0)} "
             "indexed current-cycle DATA SID/STAR sheets."
         ),
@@ -430,16 +468,36 @@ def run(dry_run: bool = False) -> dict:
     if not all(counts_by_kind.values()):
         raise ValueError(f"Current SIA index must contain both SIDs and STARs: {counts_by_kind}")
 
+    # An overseas failure must not hold back metropolitan France; it is recorded in the metadata.
+    overseas, overseas_error = [], None
+    try:
+        overseas = discover_overseas_documents(
+            base.rsplit("/FRANCE/", 1)[0],
+            lambda url: fetch(url, MAX_INDEX_BYTES).decode("utf-8", errors="replace"),
+        )
+    except (OSError, ValueError, URLError) as exc:
+        overseas_error = str(exc)
+        print(f"Overseas SID/STAR discovery failed: {exc}", file=sys.stderr)
+    documents = documents + overseas
+    counts_by_kind = {kind: sum(doc["kind"] == kind for doc in documents) for kind in ("SID", "STAR")}
+
     with tempfile.TemporaryDirectory(prefix="flighttempo-sia-") as temp:
         temp_dir = Path(temp)
         sources = download_documents(documents, charts_base_url, temp_dir)
+        have = {item["filename"] for item in sources}
+        missing_documents = sorted(d["filename"] for d in documents if d["filename"] not in have)
+        documents = [d for d in documents if d["filename"] in have]
+        counts_by_kind = {kind: sum(doc["kind"] == kind for doc in documents) for kind in ("SID", "STAR")}
         output_csv = temp_dir / "sid_star_legs.csv"
         output_meta = temp_dir / "meta.json"
+        url_map = temp_dir / "source_urls.json"
+        url_map.write_text(json.dumps({item["filename"]: item["url"] for item in sources}), encoding="utf-8")
         command = [
             sys.executable, str(ROOT / "scripts/import_sia_eaip_procedures.py"),
             "--pdf-dir", str(temp_dir),
             "--airac-effective-date", issue["effectiveDate"],
             "--source-base-url", charts_base_url,
+            "--source-url-map", str(url_map),
             "--output", str(output_csv),
             "--manifest", str(output_meta),
         ]
@@ -475,6 +533,10 @@ def run(dry_run: bool = False) -> dict:
             "indexedDocumentCount": len(documents),
             "procedureTypeDocumentCounts": counts_by_kind,
             "operationallyAvailable": False,
+            "overseasDocumentCount": len(overseas),
+            "overseasAirports": sorted({item["airport"] for item in overseas}),
+            "overseasError": overseas_error,
+            "linkedButUnpublishedDocuments": missing_documents,
         })
         if dry_run:
             raw = output_csv.read_bytes()
