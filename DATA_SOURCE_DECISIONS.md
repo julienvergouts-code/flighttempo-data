@@ -247,3 +247,14 @@ Two points where the repository differs from this list:
 3. Spain ENAIRE import, after opening the data files.
 4. Netherlands and Luxembourg, after recording the licence pages and formats.
 5. South Korea, only with a visible "yearly snapshot" label.
+
+### Second pass, same day
+
+| Source | Finding | Verdict | Evidence |
+|---|---|---|---|
+| Netherlands, LVNL | GEN 3.1 of eAIP AIRAC AMDT 10-2026: "No electronic data sets are available." This replaces the handoff `GO` above | `OPEN` | R |
+| Luxembourg, data.public.lu | INSPIRE air transport network data sets under CC0, updated 2026-11-09: ground components with navaids; a second set listing airspace, designated points, SID, STAR and approaches. The publisher warns updates may lag the AIP | `GO*` | R (ground set), E (procedure set) |
+| South Africa, ATNS "RSA DATA" KMZ | Airspace, routes, aerodromes, navaids, AIRAC cycle. "may be freely copied, manipulated, adapted or combined"; commercial use not named; not for automated guidance or precision use. File and date not opened | `GO*` | R (page) |
+| Latvia, LGS | AIXM 5.1 AIP data set (routes, waypoints, navaids, airspace), AIRAC; registered users on request; no reuse grant read | `ASK` | R |
+| Slovakia, Hungary, Lithuania | Only obstacle and terrain data sets seen | no navdata | E |
+
