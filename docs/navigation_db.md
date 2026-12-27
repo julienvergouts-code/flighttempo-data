@@ -29,7 +29,7 @@ inputs changed and the published build is 7+ days old (so the app does not downl
 | waypoints | 143,494 | 114,984 | FAA NASR 69,408 · SIA France 1,841 · SIA overseas 508 (verified) + FlightGear 2012 71,737 (unverified, personal build only, dropped where a verified fix of the same name is within 20 km) |
 | navaids | 11,451 | 11,008 | OurAirports worldwide 8,920, replaced or completed by FAA NASR 1,515 · OFMA 877 · SIA France 93 · overseas 46 (same ident within 5 km = same station; usage type and airport kept from OurAirports) |
 | airways | 18,667 | 15,716 | FAA NASR 17,178 · SIA France 1,258 · overseas 231 |
-| procedures | 192,512 | 192,512 | FAA CIFP SIDs and STARs (2612) and approaches (2611, see below) |
+| procedures | built from all included sources | FAA CIFP, SIA France and DFS Germany SID/STAR legs; FAA approaches |
 
 `airways.min_alt_ft/max_alt_ft`: MEA where published; otherwise 18,000 ft for J/Q/U* airways and 1,200 ft (US) or
 2,000 ft elsewhere; max 60,000 ft, or 17,999 ft for US low airways.
@@ -42,3 +42,8 @@ They are what the built-in database already holds.
 The app does not filter by licence. `data/usage_scope.json` decides the build: `personal` includes FlightGear 2012
 fixes; `commercial` leaves them out. A personal build is never registered while the scope is not personal.
 Not an approved operational navigation database: planning reference only.
+
+
+## Regional procedure integration
+
+French SIA and German DFS SID/STAR leg records are now included in the same `procedures` table consumed by the Android SQLite reader. Their provider and cycle are retained in each row's `source` value (`SIA_FRANCE_YYYY-MM-DD` / `DFS_AIXM_YYYY-MM-DD`). French procedure selectors and source-file identity are carried in `transition_id`; DFS transition type and transition identifier are retained in `route_type` and `transition_id`. Their detailed source-specific fields remain available in the regional source CSVs for future schema expansion. The build input fingerprint includes both regional procedure files, so a change to either is considered by the daily SQLite publication workflow.
