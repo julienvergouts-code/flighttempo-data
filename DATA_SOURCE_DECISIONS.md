@@ -162,7 +162,7 @@ Timeboxed sweep. No data was imported and no published dataset changed.
 | Source | Content | Gate 2 wording | Cadence | Verdict | Evidence |
 |---|---|---|---|---|---|
 | US FAA CIFP outside area code `USA` | SID, STAR, approaches for Alaska, Hawaii, Guam and Northern Marianas, other US Pacific, Puerto Rico, American Samoa | US government public domain | AIRAC | `GO`, parser change needed (below) | R |
-| Sweden, LFV Digital AIM WFS (`daim.lfv.se/geoserver/wfs`) | Waypoints, designated points, VOR, DME, NDB, RNAV routes, CTR, TMA, restricted and danger areas, VFR holdings, CTR entry/exit points. No SID or STAR layer seen | Service metadata: all services CC BY 4.0 | Cadence not stated in the text read | `GO` | R |
+| Sweden, LFV Digital AIM WFS (`daim.lfv.se/geoserver/wfs`) | Waypoints, designated points, VOR, DME, NDB, RNAV routes, CTR, TMA, restricted and danger areas, VFR holdings, CTR entry/exit points. No SID or STAR layer seen | Service metadata: all services CC BY 4.0 | Not stated in the official text read; third parties report every AIRAC | `GO*` | R (licence, layers), E (cadence) |
 | Spain, ENAIRE AIP data sets (AIXM 5) | En-route, airspace, aerodromes, obstacles. No procedure data set listed | Legal notice authorises access, use, reuse and redistribution of AIS data with no prior permission; refers to third-party products built on it. The word "commercial" is not used. Attribution, AIRAC cycle and a "modified" notice required; must not be presented as official | AIRAC | `GO*` | R (terms, index). Data files not opened: the site answered 403 to a scripted download |
 | Netherlands, LVNL | Per handoff | CC BY 4.0 | Not recorded | `GO` | H |
 | Luxembourg, ANA | Per handoff | CC0 | Not recorded | `GO` | H |
