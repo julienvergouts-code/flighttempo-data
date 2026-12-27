@@ -197,3 +197,33 @@ For every candidate dataset, record these independently (never infer one from th
 - `licence_reviewed_at`: date the terms were checked.
 - `status`: one of `verified`, `rejected-paid`, `rejected-non-commercial`, `terms-unverified`, `false_positive`.
 - Unknown rights must be `null`, not `false` and not assumed from free access. Do not publish a dataset while required rights remain unknown.
+
+
+## Candidate: EUROCONTROL Free Route Airspace (FRA) Points List
+
+**Status:** `rejected-non-commercial` for FlightTempo commercial-app redistribution unless EUROCONTROL grants express written permission.
+
+- Product: monthly ECAC FRA points list, distributed as an XLSX reference list.
+- Free download does not mean open redistribution. EUROCONTROL's general Terms of Use state: “You may not, except with our express written permission, distribute or commercially exploit the content of this website.”
+- For FlightTempo, do not bundle, mirror, cache for app distribution, or serve the FRA points list to commercial-app users without written EUROCONTROL clearance that explicitly covers redistribution in the app.
+- Register rights: `commercial_use_allowed=false` and `commercial_redistribution_allowed=false` for the current unlicensed use case. If EUROCONTROL later grants written permission, retain the evidence and revise both fields independently to match the actual scope of the permission.
+- The list remains useful for personal/operational reference and research, but it is not an eligible source for the commercial redistribution pipeline under the currently identified terms.
+- Evidence:
+  - EUROCONTROL Terms of Use: https://www.eurocontrol.int/terms-use
+  - FRA points list / route availability material: https://www.eurocontrol.int/publication/free-route-airspace-fra-points-list
+
+## DFS Germany — commercial redistribution hold
+
+**Status:** `terms-unverified` for commercial-app redistribution pending product-specific written clearance.
+
+- Existing repository documentation currently records selected DFS AIXM 5.1 datasets (Routes, Navaids, Waypoints, Service, Airspace, MVA, Obstacles and Instrument Flight Procedure) as CC BY 4.0, while excluding several aerodrome/ground datasets under CC BY-NC 4.0.
+- A separate reported DFS Geodata condition says commercial apps/digital products/publications must obtain a licence through R. Eisenschmidt GmbH. These statements may refer to different product families, distribution channels or terms; the current repository evidence does not resolve that conflict.
+- Do not infer commercial redistribution permission from the existing CC BY 4.0 note alone. Until the exact source product and applicable terms are reconciled in writing, set both `commercial_use_allowed` and `commercial_redistribution_allowed` to `null` for the disputed datasets and block them from any commercial build.
+- Existing records are not deleted or silently reclassified as non-commercial; preserve the current personal-scope handling while the rights audit is open.
+- Clearance contact reported for the commercial product route: copyright@eisenschmidt.aero. Obtain written confirmation identifying the exact DFS datasets, intended paid-app use, caching, redistribution, derived formats and attribution obligations.
+- Existing evidence to reconcile: https://aip.dfs.de/datasets and the current repository's `docs/dfs_germany.md`.
+
+## LVNL and Luxembourg source tracking
+
+- **LVNL Geoportaal (Netherlands):** retain as a high-priority candidate for IFR/VFR fixes and routes. The reported CC BY 4.0 status and each individual layer's redistribution permission must be supported by direct dataset metadata/licence evidence before import. Do not treat portal-level access as proof for every layer.
+- **Luxembourg ANA Transport Networks – AIR:** retain as a supplementary country-level candidate. The reported CC0 status and the exact content of the GeoPackage/KMZ must be verified against the current metadata; do not infer worldwide coverage from this source. Treat ELLX fixes/procedure records as a local patch, not a global procedures feed.
