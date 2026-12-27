@@ -72,7 +72,7 @@ Keep the source record immutable and add parsed/indexed fields separately:
 ```json
 {
   "source": "FAA",
-  "dataset": "FAA_DO F",
+  "dataset": "FAA_DOF",
   "data_class": "obstacle_reference",
   "oas_number": "raw source identifier",
   "latitude_deg": 0.0,
