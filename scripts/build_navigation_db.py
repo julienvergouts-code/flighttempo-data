@@ -254,6 +254,11 @@ def waypoints(root: Path, mode: str) -> tuple[list[tuple], dict]:
 
 def add_terminal_fixes(points: list[tuple], stations: list[tuple], fixes: list[tuple]) -> int:
     """Append procedure fixes that no waypoint or navaid of that name already covers."""
+    # an unverified (2012) point of that name next to a current fix gives way to the current position
+    current = Grid()
+    for ident, lat, lon, _ in fixes:
+        current.add(ident, lat, lon)
+    points[:] = [p for p in points if p[6] == 1 or not any(True for _ in current.near(p[0], p[2], p[3], 20.0))]
     grid, added = Grid(), 0
     for p in points:
         grid.add(p[0], p[2], p[3])
