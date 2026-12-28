@@ -18,6 +18,8 @@ ENR_DIRS = ("navigation/sia_france", "navigation/sia_overseas")
 
 _ANGLE = r"(\d{{1,3}})\s*°\s*(\d{{2}})\s*['’′]\s*(\d{{2}}(?:[.,]\d+)?)\s*(?:''|\"|”|″|’’)?\s*([{0}])"
 _POSITION = re.compile(_ANGLE.format("NS") + r"\s*" + _ANGLE.format("EW"))
+_MARKER = re.compile(r"^(?:\(cid:\d+\)|[^A-Za-z0-9(])+\s*")  # change arrows before the name
+_SEE_AERODROME = re.compile(r"^([A-Z0-9]{2,7})\b.*?\bREF\s+AD\s*2\s+([A-Z]{4})\b")
 _IDENT = re.compile(r"^([A-Z0-9]{2,7})\b")
 _SPACED = re.compile(r"^([A-Z]{2}) (\d{3})\b")  # "PB 253" is PB253
 _ENROUTE = re.compile(r"^\S+(\s+\S+){0,3}?\s+REF\s+(AIP\s+)?ENR\b", re.IGNORECASE)
@@ -38,7 +40,7 @@ def parse_sheet_text(text: str) -> tuple[dict[str, set], set]:
     """({ident: {(lat, lon)}}, {idents the sheet refers to the en-route section for})."""
     positions, references = defaultdict(set), set()
     for line in text.splitlines():
-        line = normalise(line)
+        line = normalise(_MARKER.sub("", line.strip()))
         ident = _IDENT.match(line)
         if not ident:
             continue
@@ -51,10 +53,21 @@ def parse_sheet_text(text: str) -> tuple[dict[str, set], set]:
     return dict(positions), references
 
 
-def read_sheet(path: Path) -> tuple[dict[str, set], set]:
+def aerodrome_references(text: str) -> dict[str, str]:
+    """{ident: aerodrome} for "BOV REF AD2 LFOB.19": the position is in that aerodrome's sheets."""
+    out = {}
+    for line in text.splitlines():
+        found = _SEE_AERODROME.match(normalise(_MARKER.sub("", line.strip())))
+        if found:
+            out[found.group(1)] = found.group(2)
+    return out
+
+
+def read_sheet(path: Path) -> tuple[dict[str, set], set, dict[str, str]]:
     import pdfplumber
     with pdfplumber.open(path) as pdf:
-        return parse_sheet_text("\n".join(page.extract_text() or "" for page in pdf.pages))
+        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+    return (*parse_sheet_text(text), aerodrome_references(text))
 
 
 def enr_points(root: Path = ROOT) -> dict[str, set]:
@@ -76,8 +89,11 @@ def link(csv_path: Path, sheets: dict[str, list[tuple[dict, set]]], enroute: dic
         reader = csv.DictReader(handle)
         fields, rows = reader.fieldnames, list(reader)
     positions, references = defaultdict(set), defaultdict(set)
+    elsewhere = {}
     for airport, results in sheets.items():
-        for found, refs in results:
+        for found, refs, *other in results:
+            for ident, target in (other[0] if other else {}).items():
+                elsewhere[airport, ident] = target
             for ident, places in found.items():
                 positions[airport, ident] |= places
             references[airport] |= refs
@@ -87,6 +103,11 @@ def link(csv_path: Path, sheets: dict[str, list[tuple[dict, set]]], enroute: dic
         if ident in ("", "-") or re.fullmatch(r"RW\d\d[LRC]?", ident):
             continue
         places, how = positions.get((airport, ident), set()), "linked_sia_aerodrome_data_sheet"
+        if not places and (airport, ident) in elsewhere:
+            # the other aerodrome's sheet may itself only point to the en-route section
+            target = elsewhere[airport, ident]
+            places = positions.get((target, ident)) or (enroute.get(ident, set()) if ident in references[target] else set())
+            how = "linked_sia_referenced_aerodrome_sheet"
         if not places and ident in references[airport]:
             places, how = enroute.get(ident, set()), "linked_sia_enroute_reference"
         # two different published positions for one name: do not choose between them

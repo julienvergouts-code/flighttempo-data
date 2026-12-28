@@ -14,6 +14,8 @@ INKUD REF ENR 4.4 X
 BTA IAF REF Enr 4.1 X X
 PB 253 48°55'04.2'' N 002°15'43.4'' E X X
 PABRU X X
+→ PM506 48°27'29.7"N 002°58'27.5"E X X
+(cid:314) VANAD REF ENR 4.4 X X
 FG09L 49°00'32.9'' N 002°14'31.9'' E X X"""
 
 
@@ -22,8 +24,11 @@ class FixSheetTests(unittest.TestCase):
         positions, references = mod.parse_sheet_text(SHEET)
         self.assertEqual(positions["PG081"], {(49.003611, 2.702028)})
         self.assertIn("FG09L", positions)
-        self.assertEqual(references, {"INKUD", "BTA", "PABRU"})
+        self.assertEqual(references, {"INKUD", "BTA", "PABRU", "VANAD"}
+        )
         self.assertIn("PB253", positions)
+        self.assertIn("PM506", positions)
+        self.assertEqual(mod.aerodrome_references("BOV REF AD2 LFOB.19 X X"), {"BOV": "LFOB"})
 
     def test_links_only_through_the_own_aerodrome(self):
         fields = ["airport_icao", "waypoint_ident", "fix_latitude", "fix_longitude", "fix_resolution"]
