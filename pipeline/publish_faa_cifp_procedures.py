@@ -49,6 +49,9 @@ DOWNLOAD_BASE = "https://raw.githubusercontent.com/julienvergouts-code/flighttem
 
 RECORD_WIDTH = 132
 MEMBER = "FAACIFP18"
+# Customer area codes (columns 2-4) the FAA files US airports under: the lower 48, Alaska (CAN),
+# Hawaii and the western Pacific (PAC), American Samoa (SPA), Puerto Rico and the Virgin Islands (LAM).
+AREA_CODES = frozenset({"USA", "CAN", "PAC", "SPA", "LAM"})
 MAX_ARCHIVE_BYTES = 150_000_000
 MAX_MEMBER_BYTES = 300_000_000
 
@@ -58,11 +61,11 @@ STRUCTURE_KEY = ("airport_icao", "procedure_id", "route_type", "transition_id", 
 # ARINC 424 section P, subsection D = SID, E = STAR, F = approach.
 DATASETS = {
     "D": {"id": "sids", "rel": "procedures/sids/sids.csv", "meta": "procedures/sids/meta.json",
-          "coverage": "United States / FAA National Airspace System — departure procedures"},
+          "coverage": "United States and territories / FAA — departure procedures"},
     "E": {"id": "stars", "rel": "procedures/stars/stars.csv", "meta": "procedures/stars/meta.json",
-          "coverage": "United States / FAA National Airspace System — arrival procedures"},
+          "coverage": "United States and territories / FAA — arrival procedures"},
     "F": {"id": "approaches", "rel": "procedures/approaches/approaches.csv", "meta": "procedures/approaches/meta.json",
-          "coverage": "United States / FAA National Airspace System — instrument approaches"},
+          "coverage": "United States and territories / FAA — instrument approaches"},
 }
 PATH_TERMINATORS = set(
     "AF CA CD CF CI CR DF FA FC FD FM HA HF HM IF PI RF TF VA VD VI VM VR".split())
@@ -116,7 +119,9 @@ def decode_line(line: str, number: int, source_tag: str) -> tuple[str, dict[str,
     """
     if len(line) != RECORD_WIDTH:
         raise CifpError(f"Line {number}: expected {RECORD_WIDTH} columns, got {len(line)}")
-    if line[0] != "S" or line[1:4] != "USA" or line[4] != "P":
+    if line[0] != "S" or line[1:4] not in AREA_CODES or line[4] != "P":
+        return None
+    if line[1:4] == "CAN" and line[6] == "C":  # Canadian airports (CY, CZ): not US procedures
         return None
     subsection = line[12]
     if subsection not in DATASETS:
@@ -336,7 +341,7 @@ def build_artifacts(root: Path, effective: date, rows_by_dataset: dict[str, list
             "sha256": digest,
             "licenceStatus": "US_government_public_domain_review_FAA_terms_and_error_notification",
             "sourceUrl": url, "licenseName": "US Government work / public domain",
-            "coverage": "United States NAS only; no European coverage",
+            "coverage": "United States including Alaska, Hawaii and US territories",
             "recordCount": len(rows), "sourceArchiveSha256": archive_sha,
             "files": [{"path": Path(meta["rel"]).name, "sha256": digest, "sizeBytes": len(raw)}],
             "notes": f"FAA CIFP cycle {cycle}, decoded unattended from ARINC 424 (primary leg records). "

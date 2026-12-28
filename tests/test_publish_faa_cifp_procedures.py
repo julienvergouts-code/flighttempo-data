@@ -15,12 +15,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import publish_faa_cifp_procedures as mod  # noqa: E402
 
 
-def leg(airport, proc, rtype, trans, seq, fix, pt, desc="", alt="", spd="", sub="D", cont="0"):
+def leg(airport, proc, rtype, trans, seq, fix, pt, desc="", alt="", spd="", sub="D", cont="0", area="USA"):
     line = [" "] * 132
 
     def put(a, b, text):
         line[a:b] = list(text.ljust(b - a)[: b - a])
-    put(0, 1, "S"); put(1, 4, "USA"); put(4, 5, "P"); put(6, 10, airport); put(10, 12, "K1")
+    put(0, 1, "S"); put(1, 4, area); put(4, 5, "P"); put(6, 10, airport); put(10, 12, "K1")
     put(12, 13, sub); put(13, 19, proc); put(19, 20, rtype); put(20, 25, trans)
     put(26, 29, f"{seq:03d}"); put(29, 34, fix); put(38, 39, cont); put(47, 49, pt)
     put(82, 83, desc); put(84, 89, alt); put(99, 102, spd)
@@ -69,6 +69,14 @@ class DecodeTests(unittest.TestCase):
         self.assertEqual((first["seq"], first["path_terminator"], first["alt1"], first["alt_desc"]),
                          ("5", "VA", "00650", "+"))
         self.assertEqual(first["source"], "FAA_CIFP_2612")
+
+    def test_us_areas_outside_the_lower_48_but_not_canada(self):
+        cases = (("PANC", "CAN"), ("PHNL", "PAC"), ("NSTU", "SPA"), ("TJSJ", "LAM"), ("CYXX", "CAN"), ("EGLL", "EUR"), ("C83", "USA"))
+        with tempfile.TemporaryDirectory() as td:
+            z = Path(td) / "c.zip"
+            make_zip(z, [leg(ap, "DEP1", "4", "RW18", 10, "ABCDE", "TF", area=area) for ap, area in cases])
+            rows, _ = mod.decode_archive(z, "x")
+        self.assertEqual([r["airport_icao"] for r in rows["sids"]], ["C83", "NSTU", "PANC", "PHNL", "TJSJ"])
 
     def test_wrong_width_fails(self):
         with tempfile.TemporaryDirectory() as td:
