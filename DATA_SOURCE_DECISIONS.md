@@ -281,7 +281,7 @@ Same four gates and evidence letters as above. Nothing was imported. "Not found"
 
 | Source | Finding | Verdict | Evidence |
 |---|---|---|---|
-| Indonesia, AirNav (`pia.airnavindonesia.co.id`) | e-AIP and AIP data set launched 14 December 2026 (press coverage); home page readable, no reuse terms seen; data set not opened | `OPEN`, check next | R (home page), E (launch) |
+| Indonesia, AirNav (`pia.airnavindonesia.co.id`) | e-AIP and AIP data set launched 14 December 2026. Public pages (home, about, services, registration) state no reuse terms, only a footer copyright; access needs a registered account (the form asks for licence number and company). No account was created; data set not opened | `ASK`, terms unseen | R (pages), E (launch) |
 | Japan, AIS Japan | Site footer shows ministry copyright; policy page not read | `OPEN` | R (footer) |
 | Vietnam, VNAIC | Home page shows news and a login; no data set or terms seen | `OPEN` | R |
 | Pakistan | Page tried returned an error | `OPEN` | R |
