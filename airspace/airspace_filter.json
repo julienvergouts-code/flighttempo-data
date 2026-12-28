@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-27T11:15:37.674842+00:00",
+  "generatedAtUtc": "2026-12-28T13:23:12.914742+00:00",
   "source": "EASA CZIB JSON export",
   "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs/export-json?_format=json&page=",
   "policy": {
@@ -11,6 +11,14 @@
     "advisoryFirsRequireVerifiedGeometry": true
   },
   "activeAdvisories": [
+    {
+      "sourceId": "144756",
+      "name": "Airspace of Cuba",
+      "country": "Cuba",
+      "validUntil": "2027-01-04",
+      "explicitFirCodes": [],
+      "status": "active"
+    },
     {
       "sourceId": "20599",
       "name": "Airspace of Syria",
@@ -149,6 +157,7 @@
     }
   ],
   "unmappedAdvisories": [
+    "144756",
     "20599",
     "143861",
     "143862",
