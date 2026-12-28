@@ -8,6 +8,9 @@ on:
     paths:
       - "scripts/import_lfv_sweden.py"
       - "scripts/register_lfv_sweden_manifest.py"
+      - "scripts/import_lfv_airspace.py"
+      - "scripts/register_lfv_airspace_manifest.py"
+      - "tests/test_lfv_airspace.py"
       - "tests/test_lfv_sweden.py"
       - ".github/workflows/update-lfv-sweden.yml"
 
@@ -27,9 +30,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test the importer
-        run: python -m unittest discover -s tests -p 'test_lfv_sweden.py' -v
+        run: python -m unittest discover -s tests -p 'test_lfv_*.py' -v
       - name: Import current LFV data
         run: python scripts/import_lfv_sweden.py
+      - name: Import current LFV airspace
+        run: python scripts/import_lfv_airspace.py
+      - name: Register the airspace
+        run: python scripts/register_lfv_airspace_manifest.py
       - name: Register the datasets
         run: python scripts/register_lfv_sweden_manifest.py
       - name: Enforce commercial redistribution rights and cycle window
@@ -42,11 +49,11 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add navigation/lfv_sweden navigation_manifest.json
+          git add navigation/lfv_sweden airspace/lfv_sweden navigation_manifest.json
           if git diff --cached --quiet; then
             echo "No LFV Sweden changes."
             exit 0
           fi
-          git commit -m "chore(navdata): update Sweden LFV fixes, navaids and airways [skip ci]"
+          git commit -m "chore(navdata): update Sweden LFV fixes, navaids, airways and airspace [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main

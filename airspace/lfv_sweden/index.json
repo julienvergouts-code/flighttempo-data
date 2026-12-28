@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "license": "CC BY 4.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Source: LFV (Luftfartsverket) Digital AIM, CC BY 4.0. Converted by FlightTempo.",
+ "alterations": "Converted from WFS; boundaries simplified; holes not drawn.",
+ "effectiveDate": "2026-12-24",
+ "expiryDate": "2027-01-20",
+ "format": "FlightTempo LFV Sweden airspace packs",
+ "provider": "LFV (Luftfartsverket)",
+ "sourceUrl": "https://daim.lfv.se/geoserver/wfs",
+ "commercialUseAllowed": true,
+ "operationalUse": false,
+ "rejectedAreas": 0,
+ "regions": [
+  {
+   "region": "SE",
+   "file": "SE.json.gz",
+   "featureCount": 377,
+   "sizeBytes": 31241,
+   "sha256": "cf07acc3f380ee1f9f1fa1eb73c37abf4d1c7e56d165f81a262af46c9fd14bf0"
+  }
+ ]
+}

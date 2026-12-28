@@ -19,7 +19,7 @@ import sia_fix_sheets  # noqa: E402
 
 FRANCE_LEGS = "procedures/europe/france/sid_star_legs.csv"
 GERMANY_LEGS = "procedures/europe/germany/sid_star_legs.csv"
-AIRSPACE_LAYERS = ("faa", "sia", "sia_overseas", "dfs_germany", "ofma")
+AIRSPACE_LAYERS = ("faa", "sia", "sia_overseas", "dfs_germany", "lfv_sweden", "ofma")
 VFR_LAYERS = (("faa_vfr", "data/vfr_points.csv", "FAA", "US Government Public Domain (FAA)", "Source: FAA"),
               ("ofma_vfr", "data/ofma_ofmx_vfr_points.csv", "open flightmaps", "OFMA General Users License",
                "Contains information from the open flightmaps database, see www.openflightmaps.org"))

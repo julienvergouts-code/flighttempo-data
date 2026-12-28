@@ -382,6 +382,8 @@ jobs:
         run: python3 scripts/register_luxembourg_inspire_manifest.py
       - name: Register South Korea snapshot datasets in navigation manifest
         run: python3 scripts/register_korea_molit_manifest.py
+      - name: Register Sweden LFV airspace
+        run: python3 scripts/register_lfv_airspace_manifest.py
       - name: Register Sweden LFV datasets in navigation manifest
         run: python3 scripts/register_lfv_sweden_manifest.py
       - name: Register German DFS datasets in navigation manifest
@@ -493,7 +495,7 @@ jobs:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_tiles":
                       count = sum(region["tileCount"] for region in obj["regions"])
-                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace", "dfs_germany_airspace", "faa_airspace"}:
+                  elif dataset.get("id") in {"openaip_airspace", "sia_france_airspace", "sia_overseas_airspace", "dfs_germany_airspace", "faa_airspace", "lfv_sweden_airspace"}:
                       count = sum(region["featureCount"] for region in obj["regions"])
                   elif dataset.get("id") == "terrain_world":
                       count = sum(block["tileCount"] for block in obj["blocks"])

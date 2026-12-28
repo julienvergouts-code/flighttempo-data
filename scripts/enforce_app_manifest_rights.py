@@ -95,6 +95,7 @@ CAPABILITY_FLAGS = {
     "dfs_germany_sid_star_legs": ("dfsGermanySids", "dfsGermanyStars"),
     "dfs_germany_airspace": ("dfsGermanyAirspace",),
     "faa_airspace": ("faaAirspace",),
+    "lfv_sweden_airspace": ("lfvSwedenAirspace",),
     "dfs_germany_fixes": ("dfsGermanyFixes",),
     "dfs_germany_navaids": ("dfsGermanyNavaids",),
     "dfs_germany_airway_segments": ("dfsGermanyAirwaySegments",),
