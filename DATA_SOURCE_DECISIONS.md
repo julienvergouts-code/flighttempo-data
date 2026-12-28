@@ -265,7 +265,7 @@ Same four gates and evidence letters as above. Nothing was imported. "Not found"
 
 | Source | Finding | Verdict | Evidence |
 |---|---|---|---|
-| Georgia, Sakaeronavigatsia (`ais.airnav.ge`) | Free AIXM AIP data set, AIRAC (24 DEC 2026 listed). Terms of use page grants no reuse; site footer "All Rights Reserved". Data file not opened | `ASK` | R (pages) |
+| Georgia, Sakaeronavigatsia (`ais.airnav.ge`) | Free AIXM AIP data set, AIRAC (24 DEC 2026): 83 designated points, 2 VOR, 12 DME, 3 NDB, 43 route segments, 110 airspaces. File metadata: "For aviation use only", "subject of copyright (ref ICAO Annex 15, 2.4)", classification "restricted". Terms page grants no reuse | `ASK`, not usable without written permission | R (file, pages) |
 | Dominican Republic, IDAC | AIS copyright policy forbids reproduction or commercial use without written permission | `NO` | R |
 | Argentina, ANAC data catalogue | The spreadsheets are data-field definitions (catalogue template), not route or point data | no navdata | R |
 | Bolivia DGAC, Colombia Aerocivil catalogue pages | Same kind of catalogue spreadsheets listed; files not opened | no navdata | E |
