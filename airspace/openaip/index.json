@@ -652,8 +652,8 @@
    "region": "IE",
    "file": "IE.json.gz",
    "featureCount": 81,
-   "sizeBytes": 45979,
-   "sha256": "91e75d4ad91943044158cbea1f9a0b3a4ce973429dd8a497d4e6dd4cd12484e8",
+   "sizeBytes": 45269,
+   "sha256": "4f0a86c7b7a69b8ce9f23471d7a0f293a47b45b8b5f242f248dffbc46bb83c7d",
    "types": {
     "R": 11,
     "D": 8,
@@ -1562,19 +1562,19 @@
   {
    "region": "US",
    "file": "US.json.gz",
-   "featureCount": 7972,
-   "sizeBytes": 6113729,
-   "sha256": "5305a8ebb70e46ecf9ead68d8a8ad77a2b094ef31b72b0c815eb84d53511fd5a",
+   "featureCount": 7622,
+   "sizeBytes": 5869440,
+   "sha256": "40c8fc72392c680cb09cc7b5956fd6ca17ac9f6d6a3dea6e191aa95e1b9c0e60",
    "types": {
-    "CTA": 4501,
-    "SPORT": 682,
-    "CTR": 1422,
-    "WARNING": 215,
+    "CTA": 4340,
+    "CTR": 1287,
     "MTA": 597,
-    "R": 487,
-    "P": 7,
+    "SPORT": 626,
+    "WARNING": 215,
+    "R": 489,
     "ALERT": 48,
-    "PROTECTED": 13
+    "PROTECTED": 13,
+    "P": 7
    }
   },
   {
