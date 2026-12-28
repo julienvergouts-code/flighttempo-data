@@ -258,3 +258,21 @@ Two points where the repository differs from this list:
 | Latvia, LGS | AIXM 5.1 AIP data set (routes, waypoints, navaids, airspace), AIRAC; registered users on request; no reuse grant read | `ASK` | R |
 | Slovakia, Hungary, Lithuania | Only obstacle and terrain data sets seen | no navdata | E |
 
+
+## Navdata source sweep, 2026-12-28 (regions not covered before)
+
+Same four gates and evidence letters as above. Nothing was imported. "Not found" means a short search found nothing.
+
+| Source | Finding | Verdict | Evidence |
+|---|---|---|---|
+| Georgia, Sakaeronavigatsia (`ais.airnav.ge`) | Free AIXM AIP data set, AIRAC (24 DEC 2026 listed). Terms of use page grants no reuse; site footer "All Rights Reserved". Data file not opened | `ASK` | R (pages) |
+| Dominican Republic, IDAC | AIS copyright policy forbids reproduction or commercial use without written permission | `NO` | R |
+| Argentina, ANAC data catalogue | The spreadsheets are data-field definitions (catalogue template), not route or point data | no navdata | R |
+| Bolivia DGAC, Colombia Aerocivil catalogue pages | Same kind of catalogue spreadsheets listed; files not opened | no navdata | E |
+| Albania, Albcontrol | eAIP free to read; only obstacle data sets offered | no navdata | E |
+| Croatia | AIM portal for registered subscribers; data sets "under way" | `OPEN` | E |
+| Greece | GEN 3.1.6 reported as NIL | no navdata | E |
+| Bulgaria, Romania, Slovenia | Third-party report of request-only or restricted reuse | `OPEN` | E |
+| Central America (COCESNA), Panama, Cuba | AIP free to read; no data set or reuse grant found | `OPEN` | E |
+| Kenya, Uganda | AIP sold by subscription or on a portal; no open data found | `OPEN` | E |
+| Tanzania, Zimbabwe, Namibia, Ecuador, Peru, Uruguay, Paraguay, North Macedonia, Bosnia and Herzegovina, Armenia, Azerbaijan, Uzbekistan, Kyrgyzstan, Serbia, Moldova, Cyprus, Malta, Estonia, Denmark | No openly licensed navdata found; several have a free eAIP | `OPEN` | E |
