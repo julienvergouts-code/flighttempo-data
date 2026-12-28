@@ -276,3 +276,14 @@ Same four gates and evidence letters as above. Nothing was imported. "Not found"
 | Central America (COCESNA), Panama, Cuba | AIP free to read; no data set or reuse grant found | `OPEN` | E |
 | Kenya, Uganda | AIP sold by subscription or on a portal; no open data found | `OPEN` | E |
 | Tanzania, Zimbabwe, Namibia, Ecuador, Peru, Uruguay, Paraguay, North Macedonia, Bosnia and Herzegovina, Armenia, Azerbaijan, Uzbekistan, Kyrgyzstan, Serbia, Moldova, Cyprus, Malta, Estonia, Denmark | No openly licensed navdata found; several have a free eAIP | `OPEN` | E |
+
+### Rest of Asia, same day
+
+| Source | Finding | Verdict | Evidence |
+|---|---|---|---|
+| Indonesia, AirNav (`pia.airnavindonesia.co.id`) | e-AIP and AIP data set launched 14 December 2026 (press coverage); home page readable, no reuse terms seen; data set not opened | `OPEN`, check next | R (home page), E (launch) |
+| Japan, AIS Japan | Site footer shows ministry copyright; policy page not read | `OPEN` | R (footer) |
+| Vietnam, VNAIC | Home page shows news and a login; no data set or terms seen | `OPEN` | R |
+| Pakistan | Page tried returned an error | `OPEN` | R |
+| Cambodia, Laos, Myanmar, Brunei, Maldives, Bhutan, Tajikistan, Turkmenistan, Bangladesh | No open data set or terms found | `OPEN` | E |
+| Afghanistan, North Korea, Timor-Leste | Not searched | `OPEN` | - |
