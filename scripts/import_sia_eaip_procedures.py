@@ -296,6 +296,8 @@ def read_files(args) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     all_rows: list[dict[str, str]] = []
     source_records: list[dict[str, str]] = []
     pdf_paths = sorted(args.pdf_dir.glob("*.pdf"))
+    map_path = getattr(args, "source_url_map", None)
+    url_map = json.loads(map_path.read_text(encoding="utf-8")) if map_path else {}
     for path in pdf_paths:
         identity = parse_doc_identity(path)
         if identity is None:
@@ -304,7 +306,7 @@ def read_files(args) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
         tables, text = pdf_tables(path)
         doc_date = parse_aip_date(text)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        source_url = source_url_for(args.source_base_url, airport, path.name)
+        source_url = url_map.get(path.name) or source_url_for(args.source_base_url, airport, path.name)
         rows_for_file = []
         for table in tables:
             rows_for_file.extend(parse_table_rows(
@@ -354,6 +356,7 @@ def main() -> int:
         default="",
         help="Official AIP Cartes base URL before /{ICAO}/{filename}",
     )
+    parser.add_argument("--source-url-map", type=Path, help="JSON {PDF filename: official URL}; overrides the base URL")
     args = parser.parse_args()
 
     if not args.pdf_dir.is_dir():

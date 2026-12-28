@@ -2,6 +2,7 @@ import unittest
 from datetime import date
 
 from scripts.fetch_sia_eaip_procedure_data import (
+    discover_overseas_documents,
     discover_documents,
     issue_base_url,
     parse_catalog_issues,
@@ -117,6 +118,23 @@ class SiaCurrentProcedureFeedTests(unittest.TestCase):
             verify_sia_commercial_reuse(
                 free_product, terms.replace("commerciales ou non", "non-commercial"), issue
             )
+
+
+
+class OverseasDiscoveryTests(unittest.TestCase):
+    def test_reads_data_sheets_from_aerodrome_pages_with_their_own_base(self):
+        def getter(url):
+            if url.endswith("home.html"):
+                return "init('X','2026','10','01','10')"
+            if url.endswith("FR-menu-fr-FR.html"):
+                return 'href="FR-AD-2.TFFR-fr-FR.html"' if "CAR-SAM-NAM" in url else 'href="FR-AD-2.NWWW-fr-FR.html"'
+            if "TFFR" in url:
+                return "Cartes/TFFR/AD_2_TFFR_DATA_SID_RWY12_RNAV_CODE_01.pdf AD_2_TFFR_DATA_RWY12_RNP_CODE.pdf"
+            return "no data sheets"
+
+        found = discover_overseas_documents("https://sia/eAIP_X", getter)
+        self.assertEqual([d["filename"] for d in found], ["AD_2_TFFR_DATA_SID_RWY12_RNAV_CODE_01.pdf"])
+        self.assertEqual(found[0]["chartsBaseUrl"], "https://sia/eAIP_X/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes")
 
 
 if __name__ == "__main__":
