@@ -38,6 +38,14 @@ Approaches: the FAA CIFP approach decoder is not trusted yet (its record count d
 the approach legs are the last packaged cycle, marked `source = FAA_CIFP_2611` and in `metadata.procedure_cycles`.
 They are what the built-in database already holds.
 
+## Extra layers
+French (SIA) and German (DFS) SID/STARs are rows of `procedures`, told apart by `source`. An altitude window keeps
+its floor, because the table holds one altitude. The reader of the current app therefore sees them without a change.
+
+New tables, which an app build must learn to read: `airspace` (rings as zlib-compressed JSON `[[[lat, lon], ...]]`,
+bounding box, limits), `vfr_points`, and `layers` (provider, licence, attribution and row count per layer; show the
+attribution in the app). openAIP (non-commercial) is left out.
+
 ## Licence modes
 The app does not filter by licence. `data/usage_scope.json` decides the build: `personal` includes FlightGear 2012
 fixes; `commercial` leaves them out. A personal build is never registered while the scope is not personal.

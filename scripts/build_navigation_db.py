@@ -14,7 +14,9 @@ Tables and sources:
   navaids     OurAirports worldwide, with FAA NASR, SIA France, SIA overseas and OFMA replacing the station they
               describe (same ident within 5 km) and adding the ones OurAirports lacks
   airways     FAA NASR, SIA France, SIA overseas route segments
-  procedures  FAA CIFP SIDs and STARs (current cycle) and approaches (the last cycle published, see docs)
+  procedures  FAA CIFP SIDs and STARs (current cycle) and approaches (the last cycle published, see docs),
+              SIA France and DFS Germany SIDs and STARs
+  layers, airspace, vfr_points  see navdb_layers.py
 
 Mode: "personal" may include personal-use-only sources (FlightGear 2012 fixes, hand-read AIP waypoints); "commercial" leaves them out.
 """
@@ -35,6 +37,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import navdb_layers  # noqa: E402
 csv.field_size_limit(10**8)
 SCHEMA_VERSION = 1
 # Coverage of the database built into the app (AIRAC 2611): a published database must not have fewer rows.
@@ -248,6 +252,27 @@ def waypoints(root: Path, mode: str) -> tuple[list[tuple], dict]:
     return out, dict(counts)
 
 
+def add_terminal_fixes(points: list[tuple], stations: list[tuple], fixes: list[tuple]) -> int:
+    """Append procedure fixes that no waypoint or navaid of that name already covers."""
+    # an unverified (2012) point of that name next to a current fix gives way to the current position
+    current = Grid()
+    for ident, lat, lon, _ in fixes:
+        current.add(ident, lat, lon)
+    points[:] = [p for p in points if p[6] == 1 or not any(True for _ in current.near(p[0], p[2], p[3], 20.0))]
+    grid, added = Grid(), 0
+    for p in points:
+        grid.add(p[0], p[2], p[3])
+    for n in stations:
+        grid.add(n[0], n[4], n[5])
+    for ident, lat, lon, source in fixes:
+        if any(True for _ in grid.near(ident, lat, lon, 2.0)):
+            continue
+        grid.add(ident, lat, lon)
+        points.append((ident, ident, lat, lon, "ED", source, 1, spatial_cell(lat, lon)))
+        added += 1
+    return added
+
+
 # --- navaids --------------------------------------------------------------------------------------------------
 
 FREQ = re.compile(r"(\d+(?:\.\d+)?)\s*(MHz|kHz)?", re.I)
@@ -387,7 +412,7 @@ def input_files(root: Path, mode: str) -> list[Path]:
     rels += [r for r, _ in AIRAC_FIX_FILES + AIRAC_NAVAID_FILES + AIRWAY_FILES + PROCEDURE_FILES]
     if mode == "personal":
         rels += [r for r in (AIP_WAYPOINTS,) if (root / r).is_file()] + ["navigation/waypoints/flightgear_fixes.csv"]
-    return [root / r for r in rels]
+    return [root / r for r in rels] + navdb_layers.input_files(root)
 
 
 def inputs_sha256(root: Path, mode: str) -> str:
@@ -408,10 +433,17 @@ def build(root: Path, out_dir: Path, mode: str, version: int | None = None, buil
     tables = {"airports": airports(root), "runways": runways(root)}
     tables["waypoints"], wp_counts = waypoints(root, mode)
     tables["navaids"], nav_counts = navaids(root)
+    terminal = add_terminal_fixes(tables["waypoints"], tables["navaids"], navdb_layers.germany_fixes(root))
+    wp_counts["DFS_GERMANY_PROCEDURES"] = terminal
     tables["airways"], awy_counts = airways(root)
     tables["procedures"], proc_cycles = procedures(root)
+    faa_procedures = len(tables["procedures"])
+    extra = navdb_layers.extra_layers(root)
+    tables["procedures"] += extra["procedures"]
     counts = {k: len(v) for k, v in tables.items()}
-    short = {k: (counts[k], BUILT_IN_ROWS[k]) for k in counts if counts[k] < BUILT_IN_ROWS[k]}
+    # coverage is judged on the FAA legs alone: other states' legs must not hide a shrunken US import
+    base = dict(counts, procedures=faa_procedures)
+    short = {k: (base[k], BUILT_IN_ROWS[k]) for k in base if base[k] < BUILT_IN_ROWS[k]}
     if enforce_coverage and short:
         raise BuildError(f"smaller than the database built into the app: {short}")
 
@@ -442,6 +474,13 @@ def build(root: Path, out_dir: Path, mode: str, version: int | None = None, buil
     }
     for table, data in tables.items():
         con.executemany(f"INSERT INTO {table} ({names[table]}) VALUES ({','.join('?' * cols[table])})", data)
+    con.executescript(navdb_layers.LAYER_SCHEMA)
+    for table in ("layers", "airspace", "vfr_points"):
+        data = extra[table]
+        if data:
+            columns = [c[1] for c in con.execute(f"PRAGMA table_info({table})") if c[1] != "id"]
+            con.executemany(f"INSERT INTO {table} ({','.join(columns)}) VALUES ({','.join('?' * len(columns))})", data)
+            counts[table] = len(data)
     if rtree:
         for table, lat_col in (("airports", 4), ("waypoints", 2), ("navaids", 4)):
             con.execute(f"INSERT INTO {table}_rtree SELECT id, latitude, latitude, longitude, longitude FROM {table}")
@@ -465,7 +504,8 @@ def build(root: Path, out_dir: Path, mode: str, version: int | None = None, buil
     gz_raw = gz.read_bytes()
     report = {"inputsSha256": inputs_sha256(root, mode), "airacCycle": cycle, "version": version, "builtAtUtc": built_at, "rtreeEnabled": rtree, "mode": mode,
               "rows": counts, "builtInRows": BUILT_IN_ROWS, "waypointSources": wp_counts, "navaidSources": nav_counts,
-              "airwaySources": awy_counts, "procedureCycles": proc_cycles,
+              "airwaySources": awy_counts, "layers": {r[0]: r[6] for r in extra["layers"]},
+              "procedureCycles": proc_cycles,
               "sha256": hashlib.sha256(raw).hexdigest(), "sizeBytes": len(raw),
               "compressedSha256": hashlib.sha256(gz_raw).hexdigest(), "compressedSizeBytes": len(gz_raw)}
     verify(db, report)

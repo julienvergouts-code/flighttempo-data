@@ -16,6 +16,7 @@ on:
   pull_request:
     paths:
       - "scripts/build_navigation_db.py"
+      - "scripts/navdb_layers.py"
       - "scripts/publish_navigation_db.py"
       - "scripts/register_navigation_db_manifest.py"
       - "tests/test_navigation_db.py"
