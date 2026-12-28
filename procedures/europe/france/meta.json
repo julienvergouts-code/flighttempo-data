@@ -7,13 +7,103 @@
   "status": "parsed_not_independently_validated",
   "operationallyAvailable": false,
   "procedureCapabilitiesEnabled": false,
-  "recordCount": 8096,
-  "airportCount": 43,
+  "recordCount": 8906,
+  "airportCount": 50,
   "procedureTypeCounts": {
-    "SID": 4684,
-    "STAR": 3412
+    "SID": 5210,
+    "STAR": 3696
   },
   "sourceDocuments": [
+    {
+      "source_file": "AD_2_FMEE_DATA_SID_RWY12_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 62,
+      "sha256": "dea51b82b33a93e6ac4161a57b3e1ff3a2e0c23a182ad999dc2b9422c9811f42",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_SID_RWY12_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEE_DATA_SID_RWY14_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 62,
+      "sha256": "ae4d4dc570de8834a6bee3045f0ccb55cf38014831008b025ff9667e0c5743eb",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_SID_RWY14_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEE_DATA_SID_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 49,
+      "sha256": "c1583a5e66cc0324be69ef20e7f50c109a3b048161ded2ef56a7a4203acb722c",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_SID_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEE_DATA_SID_RWY32_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 49,
+      "sha256": "13d80ad4371de8ad36ce0e570d952da65d5b69d75dfdf3e0806b373448ca46ae",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_SID_RWY32_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEE_DATA_STAR_RWY12-14_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 24,
+      "sha256": "02bfe053a0fb503ad5841307528f6092caba2a6868cac202ea361fbfc813a27e",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_STAR_RWY12-14_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEE_DATA_STAR_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEE",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 35,
+      "sha256": "6788c559d515d1caf2a0b1cee9e1f410d05d84d8559ddb08bdb1536594c0b258",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_STAR_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEP_DATA_SID_RWY15_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEP",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 43,
+      "sha256": "934748f39b66c20fa233c66b0b3113f9cc492310a114837111f9390e4f454385",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEP/AD_2_FMEP_DATA_SID_RWY15_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEP_DATA_SID_RWY33_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEP",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 46,
+      "sha256": "8b74dd760efdaff1a6aaef537e9cd586fd7424a9af9464106cb13a8a6181f40d",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEP/AD_2_FMEP_DATA_SID_RWY33_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_FMEP_DATA_STAR_RWY15_RNAV_CODE_01.pdf",
+      "airport_icao": "FMEP",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 16,
+      "sha256": "521b9b22af7ad63caa13495930184add59e2d0c35373d4ace74957fdb54fc951",
+      "document_date": "2026-01-22",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEP/AD_2_FMEP_DATA_STAR_RWY15_RNAV_CODE_01.pdf"
+    },
     {
       "source_file": "AD_2_LFAQ_DATA_SID_RWY08-26_RNAV_CODE_01.pdf",
       "airport_icao": "LFAQ",
@@ -3833,6 +3923,366 @@
       "sha256": "bc328773112c730622c133452d54f20c0b24321b61747a54a7b7419d3ee64a9e",
       "document_date": "2026-11-26",
       "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFTZ/AD_2_LFTZ_DATA_STAR_WEST_RWY_ALL_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVM_DATA_SID_RWY12_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVM",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "bc189a196ae17f2d35e27665f472e5f358f82a003d53716d6a25d759895baf6e",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVM/AD_2_LFVM_DATA_SID_RWY12_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVM_DATA_SID_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVM",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "5e544238206d4114eacdc36572801ac5e98136681102695fd15df9e00bbf75d7",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVM/AD_2_LFVM_DATA_SID_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVP_DATA_SID_RWY08_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVP",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 18,
+      "sha256": "365d3a569febad78e5cca2482a712fefd7e7e0508b3e6f80190db3a89996ddcc",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVP/AD_2_LFVP_DATA_SID_RWY08_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVP_DATA_SID_RWY26_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVP",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 13,
+      "sha256": "f07f990156ec577f3a3d4600d514c2553d23b2737714ff92e488bb515b7b531a",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVP/AD_2_LFVP_DATA_SID_RWY26_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVP_DATA_STAR_RWY08_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVP",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 9,
+      "sha256": "9d63a430a311734c6eac0755fa34fa2febc84f88b3d41f67c1991ca4ba40d710",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVP/AD_2_LFVP_DATA_STAR_RWY08_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_LFVP_DATA_STAR_RWY26_RNAV_CODE_01.pdf",
+      "airport_icao": "LFVP",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 6,
+      "sha256": "a95ca2614c0207c26d8b92afb975e16692c4c22fa417cd18ed1b9576adbd79f1",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVP/AD_2_LFVP_DATA_STAR_RWY26_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTAA_DATA_SID_RWY04_RNAV_CODE_01.pdf",
+      "airport_icao": "NTAA",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 19,
+      "sha256": "053da49b6cedcdb2c71b8daee319f8fb8f05d2ed7c37c914aa96a8f7a5d7c364",
+      "document_date": "2025-07-10",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTAA/AD_2_NTAA_DATA_SID_RWY04_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTAA_DATA_SID_RWY22_RNAV_CODE_01.pdf",
+      "airport_icao": "NTAA",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 18,
+      "sha256": "3dea8da7ea5d7ec0b82ca1b0ecf67e9f31a8ca3e2983c8170ea7e0acfde230ce",
+      "document_date": "2025-07-10",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTAA/AD_2_NTAA_DATA_SID_RWY22_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTAA_DATA_STAR_RWY04_RNAV_CODE_01.pdf",
+      "airport_icao": "NTAA",
+      "procedure_type": "STAR",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "b7430dd8c0310a5c94eb02e18d6cdbb905a920c0ee37498715ab2c81b51d5335",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTAA/AD_2_NTAA_DATA_STAR_RWY04_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTAA_DATA_STAR_RWY22_RNAV_CODE_01.pdf",
+      "airport_icao": "NTAA",
+      "procedure_type": "STAR",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "78fdfdb630a6d04b4bf39cda44b3e182c6931f5b22be139752daf1b4a0934f88",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTAA/AD_2_NTAA_DATA_STAR_RWY22_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTMN_DATA_SID_RWY20_RNAV_CODE_01.pdf",
+      "airport_icao": "NTMN",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "6d5b685cb1739bf52eaae3d27da021d3c28369893eef93777c91889a5bfb9264",
+      "document_date": "2026-05-14",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTMN/AD_2_NTMN_DATA_SID_RWY20_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTMN_DATA_SID_RWY20_RNP_CODE_01.pdf",
+      "airport_icao": "NTMN",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "cde1ef199357051f9431d85e4f3e7c8e5f2f6ffe297756a4fb3f34388ac11ba1",
+      "document_date": "2026-09-03",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTMN/AD_2_NTMN_DATA_SID_RWY20_RNP_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTB_DATA_SID_RWY11_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTB",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "70f90fc24253b1ddc396adb8402fd2db22f9f5d4d19a276930bf232e751ff100",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTB/AD_2_NTTB_DATA_SID_RWY11_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTB_DATA_SID_RWY29_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTB",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "8979c4c43138e0ecb29654574728b004292048f8f4fb86a6c5190c1dbbc8d038",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTB/AD_2_NTTB_DATA_SID_RWY29_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTE_DATA_SID_RWY06_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTE",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "4a7fd084ecb9e3ae4c52a382cae474bc9489030b3e9b4602bdc82b1e5f34b0bd",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTE/AD_2_NTTE_DATA_SID_RWY06_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTE_DATA_SID_RWY24_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTE",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "2f4988185980d25e68487b08e07025ebc7222b92e076cbb145f970e772b435ad",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTE/AD_2_NTTE_DATA_SID_RWY24_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTH_DATA_SID_RWY07_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTH",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "1932d3ad8822fd5f59f4bb81f42270928d2f086bb27b1c09a2340fc90f7e9c4d",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTH/AD_2_NTTH_DATA_SID_RWY07_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTH_DATA_SID_RWY25_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTH",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "9d062c9c027c3af920ecc8be98c794659c845d8b3846034dcdf6d07e07ca3975",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTH/AD_2_NTTH_DATA_SID_RWY25_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTM_DATA_SID_RWY12_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTM",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "ae2bd3ad07f14948e4da2cf6792d7027200b472e2091886289762dbbef38f534",
+      "document_date": "2025-09-04",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTM/AD_2_NTTM_DATA_SID_RWY12_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTM_DATA_SID_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTM",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "4708b580d2877819a8bc09ccf14c01e4fcc9b2c0775f56e28e27c3e76a56037c",
+      "document_date": "2025-09-04",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTM/AD_2_NTTM_DATA_SID_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTP_DATA_SID_RWY08_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTP",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "6243b5f56c8e3513854cd913a8aff18ff127dd09c1974a3372a507a90ae0241c",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTP/AD_2_NTTP_DATA_SID_RWY08_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTP_DATA_SID_RWY26_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTP",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "436c558a1c3a9c17dc2d3b44dfc97fcb4053d66e31fdac11cc77fda727e3dfd6",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTP/AD_2_NTTP_DATA_SID_RWY26_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTR_DATA_SID_RWY07_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTR",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "9b1707d6cb1cd5dfd5808791fcf924419ea0325ae9078ff7ceaafd49e79fa0ce",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTR/AD_2_NTTR_DATA_SID_RWY07_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_NTTR_DATA_SID_RWY25_RNAV_CODE_01.pdf",
+      "airport_icao": "NTTR",
+      "procedure_type": "SID",
+      "status": "no_recognised_leg_table",
+      "record_count": 0,
+      "sha256": "638e52ed7896f6328cf18a0f40b32a1c527c4c3bcade2c6f0d6537d8a5a83fc9",
+      "document_date": "",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTR/AD_2_NTTR_DATA_SID_RWY25_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_SOCA_DATA_SID_RWY08_RNAV_CODE_01.pdf",
+      "airport_icao": "SOCA",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 26,
+      "sha256": "65d65323491feeaa19f835309e44843965ee73889c6e35e1b57a2a20dcb74e3a",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/SOCA/AD_2_SOCA_DATA_SID_RWY08_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_SOCA_DATA_STAR_RWY08_RNAV_CODE_01.pdf",
+      "airport_icao": "SOCA",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 35,
+      "sha256": "5b839b15de7dbbab45a7d3119fc6bd50a8b0a809aa1fdabc516d8d1f75eb9de1",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/SOCA/AD_2_SOCA_DATA_STAR_RWY08_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFF_DATA_SID_RWY10_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFF",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 24,
+      "sha256": "15afef7d199545fb9668ab6a2c107833ac3f4eb245f31c5a5ff14855c83afefc",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFF/AD_2_TFFF_DATA_SID_RWY10_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFF_DATA_SID_RWY28_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFF",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 30,
+      "sha256": "c847c65ecfbb435eb8cae85100c88439bafbfe7bea29d2a0c9f2a601f577e101",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFF/AD_2_TFFF_DATA_SID_RWY28_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFF_DATA_STAR_RWY10_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFF",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 43,
+      "sha256": "83215a7814a33ba6770f8e977c4ecfc26893c954e8f8a149d7b8096c924ee1ec",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFF/AD_2_TFFF_DATA_STAR_RWY10_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFF_DATA_STAR_RWY28_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFF",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 39,
+      "sha256": "1c6dcee1ebf7585b70c4696d7d32027327eccd48577febf4a7aa1323c312fb92",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFF/AD_2_TFFF_DATA_STAR_RWY28_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_SID_RWY12_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 34,
+      "sha256": "f91da6c1247032ea8480a983747b2d48321053414c236a6e833fa472e0cd1097",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_SID_RWY12_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_SID_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "SID",
+      "status": "parsed_not_independently_validated",
+      "record_count": 33,
+      "sha256": "015676ef8beb1e47cad1db66859dec8abd023ff6ae3bd4576c0223b16f19e7e9",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_SID_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_STAR_RWY12_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 27,
+      "sha256": "d3c581169edc957a5ddd6d92e970d848ea0249b49448cdccde4329bd11db9c3b",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_STAR_RWY12_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_STAR_RWY12_RNAV_CODE_02.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 20,
+      "sha256": "9011b810d4b83fe495ba9e021f6b9baf20553f6110f48d95cb613b419907cc20",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_STAR_RWY12_RNAV_CODE_02.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_STAR_RWY30_RNAV_CODE_01.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 15,
+      "sha256": "be8aba58aa36c37d3c6a5e3483ae9dda3477eec36d8d3c468f9012c37b1638a6",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_STAR_RWY30_RNAV_CODE_01.pdf"
+    },
+    {
+      "source_file": "AD_2_TFFR_DATA_STAR_RWY30_RNAV_CODE_02.pdf",
+      "airport_icao": "TFFR",
+      "procedure_type": "STAR",
+      "status": "parsed_not_independently_validated",
+      "record_count": 15,
+      "sha256": "4c0290933599bc543eb73c3e7061138c3722f1e87c88ed89817c3791f2de8a3c",
+      "document_date": "2026-08-06",
+      "source_url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_STAR_RWY30_RNAV_CODE_02.pdf"
     }
   ],
   "notes": [
@@ -3845,13 +4295,736 @@
     "Commercial reuse is permitted under the SIA Open Licence with source/date attribution; do not imply SIA endorsement.",
     "This dataset is not an operational navigation source."
   ],
-  "indexedDocumentCount": 382,
-  "parsedDocumentCount": 243,
-  "skippedDocumentCount": 139,
-  "documentCoverageRatio": 0.6361,
+  "waypointLinking": {
+    "legCounts": {
+      "linked_sia_aerodrome_data_sheet": 2561,
+      "linked_sia_enroute_reference": 5562,
+      "linked_sia_referenced_aerodrome_sheet": 6,
+      "unresolved": 283
+    },
+    "unresolvedWaypoints": {
+      "LFAQ": [
+        "ABY",
+        "IKUZE",
+        "WAYPOINT IDENTIFICATION"
+      ],
+      "LFBO": [
+        "BO850",
+        "BO852",
+        "TOU"
+      ],
+      "LFBP": [
+        "AGN"
+      ],
+      "LFLL": [
+        "BOBSI"
+      ],
+      "LFLP": [
+        "LSE"
+      ],
+      "LFLS": [
+        "AMKEN",
+        "AMVAR",
+        "ARBON",
+        "BELEP",
+        "BELUS",
+        "DANBO",
+        "GOFOG",
+        "GOMET",
+        "GOVNA",
+        "KUDUP",
+        "LESPI",
+        "LS661",
+        "LS662",
+        "LS721",
+        "LS722",
+        "LS901",
+        "LS902",
+        "LTP",
+        "MAXUS",
+        "MEBAK",
+        "MEZIN",
+        "MILPA",
+        "MOKIP",
+        "MTL",
+        "OSMAS",
+        "PINED",
+        "PIRUV",
+        "REPSI",
+        "RIPTU",
+        "RISOR",
+        "ROLIR",
+        "ROMAM"
+      ],
+      "LFMD": [
+        "BASIP",
+        "GAPDO",
+        "USANO"
+      ],
+      "LFML": [
+        "ALM",
+        "ML316"
+      ],
+      "LFMN": [
+        "22L : MN222 22R : MN221",
+        "ABILI",
+        "GAPDO",
+        "USANO",
+        "VEDIK"
+      ],
+      "LFMT": [
+        "NG"
+      ],
+      "LFMV": [
+        "NG"
+      ],
+      "LFOB": [
+        "BOV",
+        "ELCOB",
+        "MLN",
+        "PEXIM"
+      ],
+      "LFOK": [
+        "OOKBUK"
+      ],
+      "LFOP": [
+        "OKURUZ"
+      ],
+      "LFOT": [
+        "WAYPOINT IDENTIFICATION"
+      ],
+      "LFPB": [
+        "BOV"
+      ],
+      "LFPG": [
+        "BOV"
+      ],
+      "LFPM": [
+        "‐"
+      ],
+      "LFPN": [
+        "BOV",
+        "GORET",
+        "HOL"
+      ],
+      "LFPO": [
+        "BOV",
+        "GORET",
+        "PO772"
+      ],
+      "LFPV": [
+        "BOV",
+        "GORET",
+        "PN250"
+      ],
+      "LFQQ": [
+        "CIV"
+      ],
+      "LFRN": [
+        "ATNIS",
+        "GODAN",
+        "LABUL",
+        "TABIL",
+        "VAKSI"
+      ],
+      "LFRS": [
+        "MT"
+      ],
+      "LFST": [
+        "LHR",
+        "LUPEN",
+        "STR"
+      ],
+      "LFTH": [
+        "MEDUS"
+      ],
+      "LFTZ": [
+        "GAPDO",
+        "USANO"
+      ],
+      "TFFF": [
+        "DOM"
+      ],
+      "TFFR": [
+        "DOM",
+        "GORET"
+      ]
+    },
+    "sheets": [
+      {
+        "filename": "AD_2_FMEE_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_01.pdf",
+        "sha256": "e54a220c85323d911854e08394facdaa6f58d424926e327c000b5ae7eb47ae28"
+      },
+      {
+        "filename": "AD_2_FMEE_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEE/AD_2_FMEE_DATA_02.pdf",
+        "sha256": "824f00b5f1fe06fe3062a31c1af3ca511f4f07587e5577559a8e9508e95e4d83"
+      },
+      {
+        "filename": "AD_2_FMEP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/RUN/AIRAC-2026-11-26/html/eAIP/Cartes/FMEP/AD_2_FMEP_DATA_01.pdf",
+        "sha256": "ac467f211e8cc8cd9c1d03601a227331630f31f932cae1e0c25019c663e367d9"
+      },
+      {
+        "filename": "AD_2_LFAQ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFAQ/AD_2_LFAQ_DATA_01.pdf",
+        "sha256": "9ea774ba678b5e2932a466e6623fed89b23fe000267f82f8952f1d022e347963"
+      },
+      {
+        "filename": "AD_2_LFBA_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBA/AD_2_LFBA_DATA_01.pdf",
+        "sha256": "627f7f270ebb0031d3edb464b1e91fda4f42f512662c52e7852f452b187ca535"
+      },
+      {
+        "filename": "AD_2_LFBD_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBD/AD_2_LFBD_DATA_01.pdf",
+        "sha256": "306d6f9f1bb67726cca80b5aac4a4f8826885553c8631a44b76f234022a7137d"
+      },
+      {
+        "filename": "AD_2_LFBD_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBD/AD_2_LFBD_DATA_02.pdf",
+        "sha256": "6fdbb09dd9f2b1201e79b08c8df7421477b00ca813d243129ddf9c1ee8de659e"
+      },
+      {
+        "filename": "AD_2_LFBE_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBE/AD_2_LFBE_DATA_01.pdf",
+        "sha256": "8a6e8782ed0f21bde5d59897a3f382c82d641c0bf57bcff371d69e07bf92ddc1"
+      },
+      {
+        "filename": "AD_2_LFBF_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBF/AD_2_LFBF_DATA_01.pdf",
+        "sha256": "1bc8566fbaa917d99e691a98170824e2f7bec58802bda9790e789732202540f2"
+      },
+      {
+        "filename": "AD_2_LFBH_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBH/AD_2_LFBH_DATA_01.pdf",
+        "sha256": "a571a56afc07ef456926a3179de396b0302b04b5f3b5b140b9322b77db9039a6"
+      },
+      {
+        "filename": "AD_2_LFBI_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBI/AD_2_LFBI_DATA_01.pdf",
+        "sha256": "89401def372cf44dd8cccf2eb688073d1e477e0fee8d82307dea8addaf2ab078"
+      },
+      {
+        "filename": "AD_2_LFBL_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBL/AD_2_LFBL_DATA_01.pdf",
+        "sha256": "2043978e45c4599618c6bc649038e299310109c2cbcdb0c0f164b3c1a2ea05ed"
+      },
+      {
+        "filename": "AD_2_LFBO_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBO/AD_2_LFBO_DATA_01.pdf",
+        "sha256": "13e876723fc3e578a2fd09a9a8a493f41ab64cb7d15d7c47410a06298a364a82"
+      },
+      {
+        "filename": "AD_2_LFBO_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBO/AD_2_LFBO_DATA_02.pdf",
+        "sha256": "0883a71b8a3137135946d65dc207b5cd02d64a30f099fb81e8019d9c0acee462"
+      },
+      {
+        "filename": "AD_2_LFBO_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBO/AD_2_LFBO_DATA_03.pdf",
+        "sha256": "4078d34697a11ed32912aa47d9aa6e5f522585cf335695e842ea565a38810bda"
+      },
+      {
+        "filename": "AD_2_LFBP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBP/AD_2_LFBP_DATA_01.pdf",
+        "sha256": "2233e611b8cdd11d7031de02ca111450a0434655a23caf76dd8f5b4720dbff40"
+      },
+      {
+        "filename": "AD_2_LFBT_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBT/AD_2_LFBT_DATA_01.pdf",
+        "sha256": "b673505dde4b61b9e6517a4a1fdf25ba7ad3f4f6ac3354b1367271df1036e814"
+      },
+      {
+        "filename": "AD_2_LFBU_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBU/AD_2_LFBU_DATA_01.pdf",
+        "sha256": "6757db4ea7eb961d26b862c530d93296bee51b467db878de32c7d3044d5464a2"
+      },
+      {
+        "filename": "AD_2_LFBZ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFBZ/AD_2_LFBZ_DATA_01.pdf",
+        "sha256": "f92d074494c827205bd2d6128f417ab5f02d500ad558ab59ed04d5af736878fd"
+      },
+      {
+        "filename": "AD_2_LFCK_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFCK/AD_2_LFCK_DATA_01.pdf",
+        "sha256": "ba0a4264fcbd9b3b169d21608ee407e75727659f2d073be8665f3bf854145410"
+      },
+      {
+        "filename": "AD_2_LFCR_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFCR/AD_2_LFCR_DATA_01.pdf",
+        "sha256": "7feda92e67c96dc7168d3ef1034a90e86f65dba5ceffea706df1fd2ff4d18f42"
+      },
+      {
+        "filename": "AD_2_LFDN_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFDN/AD_2_LFDN_DATA_01.pdf",
+        "sha256": "4db7562cbe7d31dc773b19c3ae64608e0cce90654dbbe935f588483aa3e593ea"
+      },
+      {
+        "filename": "AD_2_LFKB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFKB/AD_2_LFKB_DATA_01.pdf",
+        "sha256": "f57cecd8d5153fffae020c267ad57afc13fb862143e9e0567519d55530b436ec"
+      },
+      {
+        "filename": "AD_2_LFKC_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFKC/AD_2_LFKC_DATA_01.pdf",
+        "sha256": "adf94bbd4438d31d11b0de4477a7a7d42c5309e46ae41044245abd07e9e19357"
+      },
+      {
+        "filename": "AD_2_LFKF_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFKF/AD_2_LFKF_DATA_01.pdf",
+        "sha256": "70f11f60ce70a546fb43d45e2f40e22f9280db2e0d318cc028e93da5ef4598b5"
+      },
+      {
+        "filename": "AD_2_LFKJ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFKJ/AD_2_LFKJ_DATA_01.pdf",
+        "sha256": "f0e33b88e8f48bb5f7c5a33f76fde1183dee997be5a93d396f2f88e967dfc7d0"
+      },
+      {
+        "filename": "AD_2_LFLB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLB/AD_2_LFLB_DATA_01.pdf",
+        "sha256": "0e7c445b3d3e3e574eff7c8c7ca955af4c1e33874be9166f66f29badf46e49d7"
+      },
+      {
+        "filename": "AD_2_LFLB_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLB/AD_2_LFLB_DATA_02.pdf",
+        "sha256": "df011b3a7d5caa661a543eb89b41f4df25089456724ba21933627482eca9e998"
+      },
+      {
+        "filename": "AD_2_LFLC_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLC/AD_2_LFLC_DATA_01.pdf",
+        "sha256": "2070e9033fb3dce0afacd9b4ebbbce2dc46ca5f05ab8cecf1abcd9b41280920b"
+      },
+      {
+        "filename": "AD_2_LFLG_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLG/AD_2_LFLG_DATA_01.pdf",
+        "sha256": "3f2f448c9200edeb94778951ca5f470b958149cee2dfca75cde752be06402751"
+      },
+      {
+        "filename": "AD_2_LFLL_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLL/AD_2_LFLL_DATA_01.pdf",
+        "sha256": "d2a303a612cd4b7b48b6411290c97b544efa346b172579297f94850b615f2ce2"
+      },
+      {
+        "filename": "AD_2_LFLL_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLL/AD_2_LFLL_DATA_02.pdf",
+        "sha256": "29966d2367d4747cb56ddc5389ec51043f353f4666c123f3cd79a52db2f0ae83"
+      },
+      {
+        "filename": "AD_2_LFLL_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLL/AD_2_LFLL_DATA_03.pdf",
+        "sha256": "b0c6acfa5b8ca93777742d677d588b86b840c128a2c39682c9d42ab27e5a8bd9"
+      },
+      {
+        "filename": "AD_2_LFLP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLP/AD_2_LFLP_DATA_01.pdf",
+        "sha256": "0af4d62854a128f14342579b485cb67e9f5277fc1b0e9d799c0eeb26687b3588"
+      },
+      {
+        "filename": "AD_2_LFLS_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLS/AD_2_LFLS_DATA_01.pdf",
+        "sha256": "c5c350bc4e402298b380e05e868b03f7ff1a78f294a58095bbfd2017ca69b79b"
+      },
+      {
+        "filename": "AD_2_LFLX_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLX/AD_2_LFLX_DATA_01.pdf",
+        "sha256": "0a3c08c5ec9d1110cb90dd83afadb63a721467c7e7286843496130deb57708f6"
+      },
+      {
+        "filename": "AD_2_LFLY_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFLY/AD_2_LFLY_DATA_01.pdf",
+        "sha256": "6e51dba50d611dc083f0dd95654854a0ff107d13c1ef4470f3407c201f84cc7d"
+      },
+      {
+        "filename": "AD_2_LFMA_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMA/AD_2_LFMA_DATA_01.pdf",
+        "sha256": "b182e35e7752e0cc1d7d84628ccbac6ebb8a7a93e4e41ec16ae0b4b6df782d24"
+      },
+      {
+        "filename": "AD_2_LFMD_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMD/AD_2_LFMD_DATA_01.pdf",
+        "sha256": "b062f68ebb89cd7a55a0d3b050382d722ff16f874432312f5b18ee0ccb81496f"
+      },
+      {
+        "filename": "AD_2_LFMD_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMD/AD_2_LFMD_DATA_02.pdf",
+        "sha256": "139d535b0315e0b4662d1273a385de01a94eff739c39fb8853b39ef0fb6d6c5c"
+      },
+      {
+        "filename": "AD_2_LFMH_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMH/AD_2_LFMH_DATA_01.pdf",
+        "sha256": "a15440c4fa0ed2f27481cf429ab4541bc9f3c8789da6feb34c742e16b200aea4"
+      },
+      {
+        "filename": "AD_2_LFMK_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMK/AD_2_LFMK_DATA_01.pdf",
+        "sha256": "0ef58661b22ae1f3510ade776f6637d901984c4f15464d6467ab7703799c179e"
+      },
+      {
+        "filename": "AD_2_LFML_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFML/AD_2_LFML_DATA_01.pdf",
+        "sha256": "f47152337616be7f9f8ae2a125486be107c21c2bee0d944169e52ff49cfcd1db"
+      },
+      {
+        "filename": "AD_2_LFML_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFML/AD_2_LFML_DATA_02.pdf",
+        "sha256": "0e57e3c22a50d4b9b6bad3f6308a32c61ad256e59004f08d513b8d2a5332e576"
+      },
+      {
+        "filename": "AD_2_LFML_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFML/AD_2_LFML_DATA_03.pdf",
+        "sha256": "982d5c9bc9b82e6131959b9988df0e65c22347d53f89e6209c022208454e53a3"
+      },
+      {
+        "filename": "AD_2_LFMN_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMN/AD_2_LFMN_DATA_01.pdf",
+        "sha256": "9412cbb9426c8f3897bf981070afc8decc7132bfa51c49b41ebd3cbf8f9fdec3"
+      },
+      {
+        "filename": "AD_2_LFMN_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMN/AD_2_LFMN_DATA_02.pdf",
+        "sha256": "a7a8c957d9028cc6bc703c6f732e82e45a662139d86a46504ed9eedb05b5f13b"
+      },
+      {
+        "filename": "AD_2_LFMN_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMN/AD_2_LFMN_DATA_03.pdf",
+        "sha256": "41b394317b8f8f11411fa3c05969fef70fd79cd3f175d8dee9bb81f5db37dcf4"
+      },
+      {
+        "filename": "AD_2_LFMP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMP/AD_2_LFMP_DATA_01.pdf",
+        "sha256": "d84da4bd190b7292b7e575533c810a4e8ebdcf47942db9adec07c5059a430f2f"
+      },
+      {
+        "filename": "AD_2_LFMQ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMQ/AD_2_LFMQ_DATA_01.pdf",
+        "sha256": "b76c437ed8f127561673c23a11e464b5bdc1d3aa9d20bb2070593e11382ed46c"
+      },
+      {
+        "filename": "AD_2_LFMT_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMT/AD_2_LFMT_DATA_01.pdf",
+        "sha256": "ab5f3f662d648c2e969f50d61327024c8595a78a31344fafb592b3d433095c83"
+      },
+      {
+        "filename": "AD_2_LFMT_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMT/AD_2_LFMT_DATA_02.pdf",
+        "sha256": "0d68e7704a7372897471ef85fa8e03cf1d48a426fb729a5d72446778723715f4"
+      },
+      {
+        "filename": "AD_2_LFMU_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMU/AD_2_LFMU_DATA_01.pdf",
+        "sha256": "ff67bde6a6684087e5e48975c08f71d798f93e7493c9a599882db2969a24c8a7"
+      },
+      {
+        "filename": "AD_2_LFMV_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFMV/AD_2_LFMV_DATA_01.pdf",
+        "sha256": "85aa6479db9bb3ee8113a46cbe3a9348c945fce269dc060a49e093690056bf6d"
+      },
+      {
+        "filename": "AD_2_LFOB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFOB/AD_2_LFOB_DATA_01.pdf",
+        "sha256": "dfb8c8cc8ffa9686d03450a04c55213dd665e80ba86ce21f912ce4772a8312c7"
+      },
+      {
+        "filename": "AD_2_LFOB_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFOB/AD_2_LFOB_DATA_02.pdf",
+        "sha256": "573213d755e83c9c85e2c52727bb6ccccd09aa277aebeab131e9114d02df1548"
+      },
+      {
+        "filename": "AD_2_LFOK_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFOK/AD_2_LFOK_DATA_01.pdf",
+        "sha256": "b2e907e197ddb652c7b76205b962aad2ff4ea8baa9e3880d279f8e2e2d2dea7c"
+      },
+      {
+        "filename": "AD_2_LFOP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFOP/AD_2_LFOP_DATA_01.pdf",
+        "sha256": "6a9888b5a2996f3d3d6a8a95cae230bab9b9355618e2d0070fee0cab091186af"
+      },
+      {
+        "filename": "AD_2_LFOT_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFOT/AD_2_LFOT_DATA_01.pdf",
+        "sha256": "f65afa0f0ee1d46d015ffe550a113f52682fa7652e0e6ca9d613efc7a14d17d2"
+      },
+      {
+        "filename": "AD_2_LFPB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPB/AD_2_LFPB_DATA_01.pdf",
+        "sha256": "123165c46a8b98e8fc406ad1fb94032da4e9ab3e8a5c049ec535753a4fb97ffe"
+      },
+      {
+        "filename": "AD_2_LFPB_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPB/AD_2_LFPB_DATA_02.pdf",
+        "sha256": "c01cf80b0286b647ee6b3d1470e0e31396a4ab5612e9dc58535abf11d6e9f88e"
+      },
+      {
+        "filename": "AD_2_LFPB_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPB/AD_2_LFPB_DATA_03.pdf",
+        "sha256": "938e09f3bb919850f52056404e30087d86906deeb6299bec181864d4d84243dc"
+      },
+      {
+        "filename": "AD_2_LFPG_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPG/AD_2_LFPG_DATA_01.pdf",
+        "sha256": "52b5e2c7b9887a1130ca1cf068d1273041ac758a65660a9307c4ad63a3dd4e9f"
+      },
+      {
+        "filename": "AD_2_LFPG_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPG/AD_2_LFPG_DATA_02.pdf",
+        "sha256": "08392bd1e8c7ad91d66c0b389cf55e40d0b3d329c6d1a8e2254467d203af84f2"
+      },
+      {
+        "filename": "AD_2_LFPG_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPG/AD_2_LFPG_DATA_03.pdf",
+        "sha256": "1952fdde6677588952c6852565dd8bab6bded1580b91e2be75c67c9dc45e0672"
+      },
+      {
+        "filename": "AD_2_LFPG_DATA_04.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPG/AD_2_LFPG_DATA_04.pdf",
+        "sha256": "f5556d2d8b0d08a463b8d97c48123dfcb021abaff5fec4811489c8378150da85"
+      },
+      {
+        "filename": "AD_2_LFPG_DATA_05.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPG/AD_2_LFPG_DATA_05.pdf",
+        "sha256": "9a4fd9148275945239c6a1a95764a1cb459c06a4d55f69e6d02efb19b2b4dd0c"
+      },
+      {
+        "filename": "AD_2_LFPM_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPM/AD_2_LFPM_DATA_01.pdf",
+        "sha256": "9419e7aed86bfd3841c6540c3d4dd8256a9ce081848f852c79666835002e7b05"
+      },
+      {
+        "filename": "AD_2_LFPN_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPN/AD_2_LFPN_DATA_01.pdf",
+        "sha256": "a7917ea505675a68ec935f7bd259945562ddb07e05471b06fe1846cdaebb1d90"
+      },
+      {
+        "filename": "AD_2_LFPN_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPN/AD_2_LFPN_DATA_02.pdf",
+        "sha256": "ca863dc3afb0291924669f6f1560bfb14b5949fedd0141d2bb47c5871cae648f"
+      },
+      {
+        "filename": "AD_2_LFPN_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPN/AD_2_LFPN_DATA_03.pdf",
+        "sha256": "5d901177a7641de37ebe8277b4c98dab3866162f4c72bd636ddf68bc1f4d49ba"
+      },
+      {
+        "filename": "AD_2_LFPO_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPO/AD_2_LFPO_DATA_01.pdf",
+        "sha256": "d1095344c5549ea892d50d343207a6b33b1c17362346d1fdac2f801f3804efe0"
+      },
+      {
+        "filename": "AD_2_LFPO_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPO/AD_2_LFPO_DATA_02.pdf",
+        "sha256": "b294722ab05eab95a01718f523c887da29e7ae0f199c4fbdbae4ff784a7bf3a5"
+      },
+      {
+        "filename": "AD_2_LFPO_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPO/AD_2_LFPO_DATA_03.pdf",
+        "sha256": "176031fe9c9384da47abbd94a5eb917f88f8e3f8cf3fb06f1e487f088461c751"
+      },
+      {
+        "filename": "AD_2_LFPO_DATA_04.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPO/AD_2_LFPO_DATA_04.pdf",
+        "sha256": "6e112cb3bed8999cee5c7682d6e01ba05e20aef09cf35417f7a4c593839e32a3"
+      },
+      {
+        "filename": "AD_2_LFPT_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPT/AD_2_LFPT_DATA_01.pdf",
+        "sha256": "95dd462b08c7ebd53d7133507b78f637ac8422d9730eb685fd4b39676059d917"
+      },
+      {
+        "filename": "AD_2_LFPT_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPT/AD_2_LFPT_DATA_02.pdf",
+        "sha256": "57e1292c38e84d634c36ebdf5b3233bbec338ed0f44ba58911507742c8931321"
+      },
+      {
+        "filename": "AD_2_LFPV_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPV/AD_2_LFPV_DATA_01.pdf",
+        "sha256": "d21cbe766d5670561fe5c9fae704e924433840fa48991fc1ec6d5729f0adc024"
+      },
+      {
+        "filename": "AD_2_LFPV_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPV/AD_2_LFPV_DATA_02.pdf",
+        "sha256": "866247a70b2466cf6090a0889289b49cfb07ddfd7b00cf86998ef302785cb89a"
+      },
+      {
+        "filename": "AD_2_LFPV_DATA_03.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPV/AD_2_LFPV_DATA_03.pdf",
+        "sha256": "148b7b8aa84b3aef2de2e80c897cee90c5003019bf39456d5b636a1e50a18342"
+      },
+      {
+        "filename": "AD_2_LFPV_DATA_04.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFPV/AD_2_LFPV_DATA_04.pdf",
+        "sha256": "2af3707f170b002abe3744fae3e70ef3b01fef58efabfb2fb461ca9c071ab059"
+      },
+      {
+        "filename": "AD_2_LFQB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFQB/AD_2_LFQB_DATA_01.pdf",
+        "sha256": "40badac9b9bd22af2c04e4d6e883cdf0235745f6fd1c8e53758f6289e1f30ca2"
+      },
+      {
+        "filename": "AD_2_LFQQ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFQQ/AD_2_LFQQ_DATA_01.pdf",
+        "sha256": "13d7cf4a86e5f5e35ffb0b89a007d9fdaa55d7f068f8b41f0b675e454438071e"
+      },
+      {
+        "filename": "AD_2_LFRB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRB/AD_2_LFRB_DATA_01.pdf",
+        "sha256": "d377784763c5780c3e5396e6512fda03edbc53499311ffb582631c5768c9f88e"
+      },
+      {
+        "filename": "AD_2_LFRD_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRD/AD_2_LFRD_DATA_01.pdf",
+        "sha256": "a0156327188f52032af506feeacea2adc93b6602e50297b327a64485f127f21c"
+      },
+      {
+        "filename": "AD_2_LFRG_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRG/AD_2_LFRG_DATA_01.pdf",
+        "sha256": "8552e30d2317b81105ca03dde42e19354583f25428341b9dd8dd1bdcd9ebf561"
+      },
+      {
+        "filename": "AD_2_LFRH_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRH/AD_2_LFRH_DATA_01.pdf",
+        "sha256": "581ad99de9d4c0b41b387c26514dfc9af81021a27cbdfa63bd1d2d9046a46745"
+      },
+      {
+        "filename": "AD_2_LFRK_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRK/AD_2_LFRK_DATA_01.pdf",
+        "sha256": "d21c4cd1bf3eebb386604d40c6577b28dced29a5fb9f70a7ed0c1fed50f9dafc"
+      },
+      {
+        "filename": "AD_2_LFRN_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRN/AD_2_LFRN_DATA_01.pdf",
+        "sha256": "332a07bd857c6b7b9b70372257ab046c9d06f226dbd4d49a323b45f665a4b601"
+      },
+      {
+        "filename": "AD_2_LFRQ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRQ/AD_2_LFRQ_DATA_01.pdf",
+        "sha256": "c51ebd2a112bc10bd93624f3913404e858d08b9698b20b75c8627f06e7d60e8a"
+      },
+      {
+        "filename": "AD_2_LFRS_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRS/AD_2_LFRS_DATA_01.pdf",
+        "sha256": "2c069ce46b84afec7f3335a1dceb9011cd7ef9d1cd36456d32de2bdba464bb7b"
+      },
+      {
+        "filename": "AD_2_LFRS_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRS/AD_2_LFRS_DATA_02.pdf",
+        "sha256": "1835c336fa560d2d1e710bf1fb2e453de9bc866e7919d8ba1754cb9065f70b05"
+      },
+      {
+        "filename": "AD_2_LFRZ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFRZ/AD_2_LFRZ_DATA_01.pdf",
+        "sha256": "e478d5f87ae0a7b0e74f316981ca2dc31b4592a7984aabc6365627f425885343"
+      },
+      {
+        "filename": "AD_2_LFSB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFSB/AD_2_LFSB_DATA_01.pdf",
+        "sha256": "8eb9eb13091c346869d25ef917294dc4c2c79031831e0f090c67a0c241537d5d"
+      },
+      {
+        "filename": "AD_2_LFSL_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFSL/AD_2_LFSL_DATA_01.pdf",
+        "sha256": "1022efd63faac598ea0748c810daa371acf3be4bcede2409cc664c044d3a2fbe"
+      },
+      {
+        "filename": "AD_2_LFST_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFST/AD_2_LFST_DATA_01.pdf",
+        "sha256": "cd9c6ddaaea1a528d5ce46642e81207e22d6874b10ad5158db453dd05088607a"
+      },
+      {
+        "filename": "AD_2_LFST_DATA_02.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFST/AD_2_LFST_DATA_02.pdf",
+        "sha256": "a6f2568f6e6fec1d45099423e77cbae882803ac3af2ff8e00d1c7fb467abf951"
+      },
+      {
+        "filename": "AD_2_LFTH_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFTH/AD_2_LFTH_DATA_01.pdf",
+        "sha256": "d7a90ee30751e44f40e3a615abdac1fe0b0105b9a165d7070a85a3a01996c775"
+      },
+      {
+        "filename": "AD_2_LFTW_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFTW/AD_2_LFTW_DATA_01.pdf",
+        "sha256": "6e91f7fbcb67336c33f615c11d168bb5894fcf5d9e2a648734ccb51ab13d3a2c"
+      },
+      {
+        "filename": "AD_2_LFTZ_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/html/eAIP/Cartes/LFTZ/AD_2_LFTZ_DATA_01.pdf",
+        "sha256": "071910926a490d2ce968a646d14dc39e3a4518bb8cef6b313c37f5b110cf79ec"
+      },
+      {
+        "filename": "AD_2_LFVM_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVM/AD_2_LFVM_DATA_01.pdf",
+        "sha256": "a4e75e82774996fec688714519bd217e9d5cbdb83c2b4cd50ccfb687a3a24fe8"
+      },
+      {
+        "filename": "AD_2_LFVP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/LFVP/AD_2_LFVP_DATA_01.pdf",
+        "sha256": "147fe9d0178d195830624c70888d431265e65da104f85bd4cf69e152590eec57"
+      },
+      {
+        "filename": "AD_2_NTAA_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTAA/AD_2_NTAA_DATA_01.pdf",
+        "sha256": "badf4089dc04cc8be62d1410ab083e0aa71c7ae5fb8e36a9d3cb12014e730e46"
+      },
+      {
+        "filename": "AD_2_NTMN_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTMN/AD_2_NTMN_DATA_01.pdf",
+        "sha256": "0146fc13b50d14e73682bbb638abc3f805be6bbc2b8083165d3c77166129f18a"
+      },
+      {
+        "filename": "AD_2_NTTB_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTB/AD_2_NTTB_DATA_01.pdf",
+        "sha256": "7efb61aa8732ea89bbd1f61d6d6e4b0213e08107d57f56d83901a3c016ec4e6b"
+      },
+      {
+        "filename": "AD_2_NTTE_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTE/AD_2_NTTE_DATA_01.pdf",
+        "sha256": "064e9cc805a2f1ef0cea00ea7068f8cf1ceaa85c721fa3392b5e0760bde03468"
+      },
+      {
+        "filename": "AD_2_NTTH_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTH/AD_2_NTTH_DATA_01.pdf",
+        "sha256": "69600a1a6e53fecd93cae65b3299e8c2c709ba381cb7431496004a5ca7f6a99c"
+      },
+      {
+        "filename": "AD_2_NTTM_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTM/AD_2_NTTM_DATA_01.pdf",
+        "sha256": "c1f9559376ad580869688aef05855a58ccb0d8097f06d391314c80ce5c9a73e9"
+      },
+      {
+        "filename": "AD_2_NTTP_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTP/AD_2_NTTP_DATA_01.pdf",
+        "sha256": "b12ac378a0abe284b3974ab097681ed282a4d254865412431a7c1a226e106b0d"
+      },
+      {
+        "filename": "AD_2_NTTR_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/PAC-P/AIRAC-2026-10-29/html/eAIP/Cartes/NTTR/AD_2_NTTR_DATA_01.pdf",
+        "sha256": "e334db07b2d4a6d2961ea39883734a926f8d64f5453c8e5cd29d8a0c5b8cda3c"
+      },
+      {
+        "filename": "AD_2_SOCA_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/SOCA/AD_2_SOCA_DATA_01.pdf",
+        "sha256": "b2049239ee39eec4841ce20fea3f419b2f1c603c80fd126b72de58b8aa19137b"
+      },
+      {
+        "filename": "AD_2_TFFF_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFF/AD_2_TFFF_DATA_01.pdf",
+        "sha256": "900fdd39decc91af176aca265e471d46ff304f3b512bae64feea7e653b77987c"
+      },
+      {
+        "filename": "AD_2_TFFR_DATA_01.pdf",
+        "url": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/CAR-SAM-NAM/AIRAC-2026-10-01/html/eAIP/Cartes/TFFR/AD_2_TFFR_DATA_01.pdf",
+        "sha256": "50fc278137615f01dde8da18a641fa8f6587e450cdfba1741aadc15c10be1c26"
+      }
+    ]
+  },
+  "indexedDocumentCount": 427,
+  "parsedDocumentCount": 270,
+  "skippedDocumentCount": 157,
+  "documentCoverageRatio": 0.6323,
   "parsedDocumentCountsByType": {
-    "SID": 138,
-    "STAR": 105
+    "SID": 153,
+    "STAR": 117
   },
   "partialExtraction": true,
   "licenseUrl": "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html",
@@ -3868,9 +5041,32 @@
   "indexUrl": "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_24_DEC_2026/FRANCE/AIRAC-2026-12-24/pdf/FR-GEN-0.4-fr-FR.pdf",
   "airacCycle": "13/26",
   "expiryDate": "2027-01-20",
-  "sourceDocumentCount": 382,
+  "sourceDocumentCount": 427,
   "procedureTypeDocumentCounts": {
-    "SID": 229,
-    "STAR": 153
-  }
+    "SID": 260,
+    "STAR": 167
+  },
+  "overseasDocumentCount": 47,
+  "overseasAirports": [
+    "FMEE",
+    "FMEP",
+    "LFVM",
+    "LFVP",
+    "NTAA",
+    "NTMN",
+    "NTTB",
+    "NTTE",
+    "NTTH",
+    "NTTM",
+    "NTTP",
+    "NTTR",
+    "SOCA",
+    "TFFF",
+    "TFFR"
+  ],
+  "overseasError": null,
+  "linkedButUnpublishedDocuments": [
+    "AD_2_LFVM_DATA_SID_RWY12-30_RNAV_POGO_LFVP_CODE_01.pdf",
+    "AD_2_LFVP_DATA_SID_RWY08-26_RNAV_POGO_LFVM_CODE_01.pdf"
+  ]
 }

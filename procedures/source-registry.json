@@ -190,15 +190,15 @@
           "notes": "The exact free eAIP ZIP product page links its licence to the SIA Open Licence. The SIA free-disposition catalogue says every product in its subcategories is under that licence except UAS-zone data. The licence explicitly permits commercial reuse, extraction, adaptation, derivative products and redistribution worldwide, subject to attribution (SIA and last update date) and not distorting the information. Current GEN 0.4 index lists DATA SID/STAR files; parser output remains reference-only and must retain AIRAC, per-file hashes and source links.",
           "licenseUrl": "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition.html",
           "commercialUseAllowed": true,
-          "recordCount": 8096,
+          "recordCount": 8906,
           "procedureTypeCounts": {
-            "SID": 4684,
-            "STAR": 3412
+            "SID": 5210,
+            "STAR": 3696
           },
-          "sourceDocumentCount": 382,
-          "parsedDocumentCount": 243,
-          "skippedDocumentCount": 139,
-          "documentCoverageRatio": 0.6361
+          "sourceDocumentCount": 427,
+          "parsedDocumentCount": 270,
+          "skippedDocumentCount": 157,
+          "documentCoverageRatio": 0.6323
         },
         {
           "id": "BE_SKEYES_AIP",
