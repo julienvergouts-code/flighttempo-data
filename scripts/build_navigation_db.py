@@ -192,7 +192,8 @@ AIRAC_FIX_FILES = (("navigation/faa_nasr/fixes.csv", "FAA_NASR"), ("navigation/s
                    ("navigation/lfv_sweden/fixes.csv", "LFV_SWEDEN"))
 
 # yearly official snapshots: newer than the 2012 set, but not current AIRAC data
-SNAPSHOT_FIX_FILES = (("navigation/korea_molit/fixes.csv", "KOREA_MOLIT"),)
+SNAPSHOT_FIX_FILES = (("navigation/korea_molit/fixes.csv", "KOREA_MOLIT"),
+                      ("navigation/luxembourg_inspire/fixes.csv", "LUXEMBOURG"))
 
 AIP_WAYPOINTS = "navigation/official_routes/aip_waypoints.csv"
 
@@ -304,7 +305,8 @@ AIRAC_NAVAID_FILES = (("navigation/faa_nasr/navaids.csv", "FAA_NASR"), ("navigat
                       ("navigation/sia_overseas/navaids.csv", "SIA_OVERSEAS"),
                       ("navigation/dfs_germany/navaids.csv", "DFS_GERMANY"),
                       ("navigation/lfv_sweden/navaids.csv", "LFV_SWEDEN"),
-                      ("navigation/korea_molit/navaids.csv", "KOREA_MOLIT"), ("navigation/ofma/navaids.csv", "OFMA"))
+                      ("navigation/korea_molit/navaids.csv", "KOREA_MOLIT"),
+                      ("navigation/luxembourg_inspire/navaids.csv", "LUXEMBOURG"), ("navigation/ofma/navaids.csv", "OFMA"))
 
 
 def navaids(root: Path) -> tuple[list[tuple], dict]:

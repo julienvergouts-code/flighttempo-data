@@ -1,0 +1,3 @@
+ident,type,name,latitude,longitude,elevation_ft,frequency,state_code,country_code,status,source,cycle_effective
+DIK,VOR-DME,DIK,49.861306,6.12975,,,LU,LU,,LU_ANA_2026-12-10,2026-12-10
+LUX,VOR-DME,LUX,49.639528,6.247278,,,LU,LU,,LU_ANA_2026-12-10,2026-12-10

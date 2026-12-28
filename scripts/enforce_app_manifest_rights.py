@@ -83,6 +83,8 @@ CAPABILITY_FLAGS = {
     "sia_overseas_navaids": ("siaOverseasNavaids",),
     "sia_overseas_airway_segments": ("siaOverseasAirwaySegments",),
     "sia_overseas_airspace": ("siaOverseasAirspace",),
+    "luxembourg_inspire_fixes": ("luxembourgFixes",),
+    "luxembourg_inspire_navaids": ("luxembourgNavaids",),
     "korea_molit_fixes": ("koreaFixes",),
     "korea_molit_navaids": ("koreaNavaids",),
     "korea_molit_airway_segments": ("koreaAirwaySegments",),

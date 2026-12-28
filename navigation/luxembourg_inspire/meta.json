@@ -1,0 +1,18 @@
+{
+  "provider": "Administration de la navigation aerienne / Geoportail (Luxembourg)",
+  "sourceUrl": "https://data.public.lu/",
+  "license": "CC0",
+  "licenseStatus": "verified_commercial_open_licence",
+  "attribution": "Source: data.public.lu (Luxembourg), CC0.",
+  "snapshotDate": "2026-12-10",
+  "files": {
+    "fixes.csv": {
+      "recordCount": 77,
+      "sha256": "7623a37fe0b55878a0d8897978d5bfc2682515e1b94781cbab81626a21953509"
+    },
+    "navaids.csv": {
+      "recordCount": 2,
+      "sha256": "5176074abb8795dfa4aeb3df5618eca2afa110b5e0f3304e5e7c637a77bef7d2"
+    }
+  }
+}
