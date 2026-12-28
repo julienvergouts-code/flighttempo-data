@@ -50,6 +50,8 @@ attribution in the app). openAIP (non-commercial) is left out.
 South Korea (`KR_MOLIT_2025-08-25`, `scripts/import_korea_molit.py`) is an official data.go.kr snapshot, not current
 AIRAC data: its waypoints carry `is_verified_airac = 0`. Refreshed by hand. No SID/STAR is published there.
 
+Luxembourg (`LU_ANA_*`, `scripts/import_luxembourg_inspire.py`, CC0) is handled the same way.
+
 ## Licence modes
 The app does not filter by licence. `data/usage_scope.json` decides the build: `personal` includes FlightGear 2012
 fixes; `commercial` leaves them out. A personal build is never registered while the scope is not personal.
