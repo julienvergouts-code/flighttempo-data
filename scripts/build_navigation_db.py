@@ -191,6 +191,9 @@ AIRAC_FIX_FILES = (("navigation/faa_nasr/fixes.csv", "FAA_NASR"), ("navigation/s
                    ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"), ("navigation/dfs_germany/fixes.csv", "DFS_GERMANY"),
                    ("navigation/lfv_sweden/fixes.csv", "LFV_SWEDEN"))
 
+# yearly official snapshots: newer than the 2012 set, but not current AIRAC data
+SNAPSHOT_FIX_FILES = (("navigation/korea_molit/fixes.csv", "KOREA_MOLIT"),)
+
 AIP_WAYPOINTS = "navigation/official_routes/aip_waypoints.csv"
 
 
@@ -227,6 +230,15 @@ def waypoints(root: Path, mode: str) -> tuple[list[tuple], dict]:
             grid.add(ident, lat, lon)
             out.append((ident, ident, lat, lon, text(r.get("icao_region_code")), text(r.get("source")) or label, 1,
                         spatial_cell(lat, lon)))
+            counts[label] += 1
+    for rel, label in SNAPSHOT_FIX_FILES:
+        path = root / rel
+        for r in rows(path) if path.is_file() else ():
+            lat, lon, ident = num(r["latitude"]), num(r["longitude"]), text(r["ident"])
+            if any(True for _ in grid.near(ident, lat, lon, 20.0)):
+                continue
+            grid.add(ident, lat, lon)
+            out.append((ident, ident, lat, lon, text(r["icao_region_code"]), text(r["source"]), 0, spatial_cell(lat, lon)))
             counts[label] += 1
     if mode == "personal":
         path = root / AIP_WAYPOINTS  # hand-made from state AIPs, before the 2012 set so the current position wins
@@ -291,7 +303,8 @@ def frequency_khz(value: str, kind: str) -> int | None:
 AIRAC_NAVAID_FILES = (("navigation/faa_nasr/navaids.csv", "FAA_NASR"), ("navigation/sia_france/navaids.csv", "SIA_FRANCE"),
                       ("navigation/sia_overseas/navaids.csv", "SIA_OVERSEAS"),
                       ("navigation/dfs_germany/navaids.csv", "DFS_GERMANY"),
-                      ("navigation/lfv_sweden/navaids.csv", "LFV_SWEDEN"), ("navigation/ofma/navaids.csv", "OFMA"))
+                      ("navigation/lfv_sweden/navaids.csv", "LFV_SWEDEN"),
+                      ("navigation/korea_molit/navaids.csv", "KOREA_MOLIT"), ("navigation/ofma/navaids.csv", "OFMA"))
 
 
 def navaids(root: Path) -> tuple[list[tuple], dict]:
@@ -326,7 +339,7 @@ def navaids(root: Path) -> tuple[list[tuple], dict]:
             if match:
                 match["replaced"] = True
             added.append({"ident": ident, "name": text(r["name"]) or (match or {}).get("name", "") or ident,
-                          "type": kind, "freq": frequency_khz(r.get("frequency", ""), kind), "lat": lat, "lon": lon,
+                          "type": kind, "freq": frequency_khz(r.get("frequency", ""), kind) or (match or {}).get("freq"), "lat": lat, "lon": lon,
                           "elev": num(r.get("elevation_ft"), int),
                           "country": text(r.get("country_code")) or (match or {}).get("country", ""),
                           "usage": (match or {}).get("usage", ""), "airport": (match or {}).get("airport", "")})
@@ -343,7 +356,8 @@ def navaids(root: Path) -> tuple[list[tuple], dict]:
 AIRWAY_FILES = (("navigation/faa_nasr/airway_segments.csv", "FAA_NASR"), ("navigation/sia_france/airway_segments.csv", "SIA_FRANCE"),
                 ("navigation/sia_overseas/airway_segments.csv", "SIA_OVERSEAS"),
                 ("navigation/dfs_germany/airway_segments.csv", "DFS_GERMANY"),
-                ("navigation/lfv_sweden/airway_segments.csv", "LFV_SWEDEN"))
+                ("navigation/lfv_sweden/airway_segments.csv", "LFV_SWEDEN"),
+                ("navigation/korea_molit/airway_segments.csv", "KOREA_MOLIT"))
 
 
 def airway_limits(r: dict) -> tuple[int, int]:
@@ -409,7 +423,7 @@ def airac_cycle(root: Path) -> str:
 
 def input_files(root: Path, mode: str) -> list[Path]:
     rels = ["airports/airports.csv", "navigation/runways/runways_parsed.csv", "navigation/navaids/navaids.csv"]
-    rels += [r for r, _ in AIRAC_FIX_FILES + AIRAC_NAVAID_FILES + AIRWAY_FILES + PROCEDURE_FILES]
+    rels += [r for r, _ in AIRAC_FIX_FILES + SNAPSHOT_FIX_FILES + AIRAC_NAVAID_FILES + AIRWAY_FILES + PROCEDURE_FILES]
     if mode == "personal":
         rels += [r for r in (AIP_WAYPOINTS,) if (root / r).is_file()] + ["navigation/waypoints/flightgear_fixes.csv"]
     return [root / r for r in rels] + navdb_layers.input_files(root)

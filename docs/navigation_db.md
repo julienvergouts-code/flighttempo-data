@@ -46,6 +46,10 @@ New tables, which an app build must learn to read: `airspace` (rings as zlib-com
 bounding box, limits), `vfr_points`, and `layers` (provider, licence, attribution and row count per layer; show the
 attribution in the app). openAIP (non-commercial) is left out.
 
+## Yearly snapshots
+South Korea (`KR_MOLIT_2025-08-25`, `scripts/import_korea_molit.py`) is an official data.go.kr snapshot, not current
+AIRAC data: its waypoints carry `is_verified_airac = 0`. Refreshed by hand. No SID/STAR is published there.
+
 ## Licence modes
 The app does not filter by licence. `data/usage_scope.json` decides the build: `personal` includes FlightGear 2012
 fixes; `commercial` leaves them out. A personal build is never registered while the scope is not personal.
