@@ -24,7 +24,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-import sia_fix_sheets
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sia_fix_sheets  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_URL = "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition/eaip.html"

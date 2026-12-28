@@ -9,11 +9,13 @@ import csv
 import gzip
 import json
 import re
+import sys
 import zlib
 from collections import defaultdict
 from pathlib import Path
 
-import sia_fix_sheets
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sia_fix_sheets  # noqa: E402
 
 FRANCE_LEGS = "procedures/europe/france/sid_star_legs.csv"
 GERMANY_LEGS = "procedures/europe/germany/sid_star_legs.csv"
