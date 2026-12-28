@@ -1,0 +1,24 @@
+{
+  "provider": "LFV (Luftfartsverket)",
+  "sourceUrl": "https://daim.lfv.se/geoserver/wfs",
+  "license": "Creative Commons Attribution 4.0",
+  "licenseStatus": "verified_commercial_open_licence",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Source: LFV (Luftfartsverket) Digital AIM, CC BY 4.0. Converted by FlightTempo.",
+  "effectiveDate": "2026-12-24",
+  "expiryDate": "2027-01-20",
+  "files": {
+    "fixes.csv": {
+      "recordCount": 1568,
+      "sha256": "baea3d65b5320de0829fd8538aa552572317514d37f7175c16ad3bdb2f42e5d8"
+    },
+    "navaids.csv": {
+      "recordCount": 154,
+      "sha256": "e53828bdd8e548100a3bc142e3b968b8aad09444274f20fde81b5a77a2503c4c"
+    },
+    "airway_segments.csv": {
+      "recordCount": 464,
+      "sha256": "82fd4577bee6eb77b5e17a44d8f3913be385956aadfdef2a588ca72ec5d8ba3b"
+    }
+  }
+}

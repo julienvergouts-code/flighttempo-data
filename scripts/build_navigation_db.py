@@ -184,7 +184,8 @@ def runways(root: Path) -> list[tuple]:
 # --- waypoints ------------------------------------------------------------------------------------------------
 
 AIRAC_FIX_FILES = (("navigation/faa_nasr/fixes.csv", "FAA_NASR"), ("navigation/sia_france/fixes.csv", "SIA_FRANCE"),
-                   ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"), ("navigation/dfs_germany/fixes.csv", "DFS_GERMANY"))
+                   ("navigation/sia_overseas/fixes.csv", "SIA_OVERSEAS"), ("navigation/dfs_germany/fixes.csv", "DFS_GERMANY"),
+                   ("navigation/lfv_sweden/fixes.csv", "LFV_SWEDEN"))
 
 AIP_WAYPOINTS = "navigation/official_routes/aip_waypoints.csv"
 
@@ -264,7 +265,8 @@ def frequency_khz(value: str, kind: str) -> int | None:
 
 AIRAC_NAVAID_FILES = (("navigation/faa_nasr/navaids.csv", "FAA_NASR"), ("navigation/sia_france/navaids.csv", "SIA_FRANCE"),
                       ("navigation/sia_overseas/navaids.csv", "SIA_OVERSEAS"),
-                      ("navigation/dfs_germany/navaids.csv", "DFS_GERMANY"), ("navigation/ofma/navaids.csv", "OFMA"))
+                      ("navigation/dfs_germany/navaids.csv", "DFS_GERMANY"),
+                      ("navigation/lfv_sweden/navaids.csv", "LFV_SWEDEN"), ("navigation/ofma/navaids.csv", "OFMA"))
 
 
 def navaids(root: Path) -> tuple[list[tuple], dict]:
@@ -315,7 +317,8 @@ def navaids(root: Path) -> tuple[list[tuple], dict]:
 
 AIRWAY_FILES = (("navigation/faa_nasr/airway_segments.csv", "FAA_NASR"), ("navigation/sia_france/airway_segments.csv", "SIA_FRANCE"),
                 ("navigation/sia_overseas/airway_segments.csv", "SIA_OVERSEAS"),
-                ("navigation/dfs_germany/airway_segments.csv", "DFS_GERMANY"))
+                ("navigation/dfs_germany/airway_segments.csv", "DFS_GERMANY"),
+                ("navigation/lfv_sweden/airway_segments.csv", "LFV_SWEDEN"))
 
 
 def airway_limits(r: dict) -> tuple[int, int]:
