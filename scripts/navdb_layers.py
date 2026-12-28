@@ -9,9 +9,13 @@ import csv
 import gzip
 import json
 import re
+import sys
 import zlib
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sia_fix_sheets  # noqa: E402
 
 FRANCE_LEGS = "procedures/europe/france/sid_star_legs.csv"
 GERMANY_LEGS = "procedures/europe/germany/sid_star_legs.csv"
@@ -115,6 +119,17 @@ def germany_fixes(root: Path) -> list[tuple]:
     return [(*key, source) for key, source in sorted(out.items())]
 
 
+def france_fixes(root: Path) -> list[tuple]:
+    """(ident, lat, lon, source) for the French leg fixes linked to a position in the SIA sheets."""
+    out = {}
+    path = root / FRANCE_LEGS
+    for r in _rows(path) if path.is_file() else ():
+        if r["fix_latitude"] and r["fix_longitude"]:
+            out[(sia_fix_sheets.normalise(r["waypoint_ident"]), float(r["fix_latitude"]), float(r["fix_longitude"]))] = \
+                f"SIA_EAIP_{r['airac_effective_date']}"
+    return [(*key, source) for key, source in sorted(out.items())]
+
+
 def france_procedures(root: Path) -> list[tuple]:
     groups = defaultdict(list)
     path = root / FRANCE_LEGS
@@ -127,7 +142,7 @@ def france_procedures(root: Path) -> list[tuple]:
         transition = f"RW{found.group(1)}" if found else "ALL"
         alt = _constraint(r["minimum_altitude_raw"], r["maximum_altitude_raw"])
         groups[(r["airport_icao"], r["procedure_type"], proc, "5", transition, r["source_file"])].append(
-            (_value(r["waypoint_ident"]), terminator, *alt, _speed(r["maximum_ias_kt"]),
+            (sia_fix_sheets.normalise(_value(r["waypoint_ident"])), terminator, *alt, _speed(r["maximum_ias_kt"]),
              f"SIA_EAIP_{r['airac_effective_date']}"))
     return _procedure_rows(groups)
 

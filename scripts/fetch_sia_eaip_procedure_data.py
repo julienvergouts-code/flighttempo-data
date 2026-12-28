@@ -24,6 +24,9 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sia_fix_sheets  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_URL = "https://www.sia.aviation-civile.gouv.fr/produits-numeriques-en-libre-disposition/eaip.html"
 PROCEDURE_CSV = ROOT / "procedures/europe/france/sid_star_legs.csv"
@@ -158,6 +161,16 @@ def discover_documents(index_text: str) -> list[dict]:
     return sorted(found.values(), key=lambda item: (item["airport"], item["kind"], item["filename"]))
 
 
+def discover_fix_sheets(index_text: str) -> list[dict]:
+    """The numbered "AD 2 XXXX DATA nn" sheets (waypoint coordinates) in the GEN 0.4 index."""
+    normalized = re.sub(r"\s+", " ", index_text.upper())
+    found = {}
+    for airport, number in re.findall(r"\bAD 2 ([A-Z0-9]{4}) DATA (\d{2}) \d{1,2} [A-Z]{3} 20\d{2}\b", normalized):
+        filename = f"AD_2_{airport}_DATA_{number}.pdf"
+        found[filename] = {"airport": airport, "kind": "FIXES", "filename": filename}
+    return [found[name] for name in sorted(found)]
+
+
 # Overseas eAIPs of the same free SIA product. Each has its own folder date; their GEN 0.4 is not used:
 # the DATA sheets are read from the links on each aerodrome page.
 OVERSEAS_REGIONS = ("CAR-SAM-NAM", "PAC-N", "PAC-P", "RUN")
@@ -179,10 +192,10 @@ def discover_overseas_documents(issue_root: str, getter) -> list[dict]:
             raise ValueError(f"{region}: no aerodrome pages in the menu")
         for airport in airports:
             page = getter(f"{base}/FR-AD-2.{airport}-fr-FR.html")
-            pattern = rf"AD_2_{airport}_DATA_(SID|STAR)_[A-Za-z0-9_-]+\.pdf"
+            pattern = rf"AD_2_{airport}_DATA_(?:(SID|STAR)_[A-Za-z0-9_-]+|\d\d)\.pdf"
             for match in re.finditer(pattern, page):
                 found[match.group(0)] = {
-                    "airport": airport, "kind": match.group(1), "filename": match.group(0),
+                    "airport": airport, "kind": match.group(1) or "FIXES", "filename": match.group(0),
                     "chartsBaseUrl": f"{base}/Cartes",
                 }
     return sorted(found.values(), key=lambda item: (item["airport"], item["kind"], item["filename"]))
@@ -478,6 +491,8 @@ def run(dry_run: bool = False) -> dict:
     except (OSError, ValueError, URLError) as exc:
         overseas_error = str(exc)
         print(f"Overseas SID/STAR discovery failed: {exc}", file=sys.stderr)
+    fix_sheets = discover_fix_sheets(index_text) + [d for d in overseas if d["kind"] == "FIXES"]
+    overseas = [d for d in overseas if d["kind"] != "FIXES"]
     documents = documents + overseas
     counts_by_kind = {kind: sum(doc["kind"] == kind for doc in documents) for kind in ("SID", "STAR")}
 
@@ -503,6 +518,21 @@ def run(dry_run: bool = False) -> dict:
         ]
         subprocess.run(command, check=True, cwd=ROOT, capture_output=not dry_run, text=True)
         meta = json.loads(output_meta.read_text(encoding="utf-8"))
+        # a separate folder: the leg parser reads every PDF in temp_dir
+        sheet_dir = temp_dir / "fix_sheets"
+        sheet_dir.mkdir()
+        airports = {item["airport"] for item in documents}
+        sheet_sources = download_documents(
+            [d for d in fix_sheets if d["airport"] in airports], charts_base_url, sheet_dir)
+        sheets: dict[str, list] = {}
+        for item in sheet_sources:
+            sheets.setdefault(item["airport"], []).append(sia_fix_sheets.read_sheet(sheet_dir / item["filename"]))
+        linking = sia_fix_sheets.link(output_csv, sheets, sia_fix_sheets.enr_points(ROOT))
+        if not linking["legCounts"].get("linked_sia_aerodrome_data_sheet"):
+            raise ValueError("refusing publish: no waypoint position was read from any DATA sheet")
+        print(f"Waypoint linking: {linking['legCounts']}", file=sys.stderr)
+        meta["waypointLinking"] = {**linking, "sheets": [
+            {k: item[k] for k in ("filename", "url", "sha256")} for item in sheet_sources]}
         parser_sources = meta.get("sourceDocuments", [])
         coverage = validate_parse_coverage(documents, parser_sources)
         meta.update(coverage)

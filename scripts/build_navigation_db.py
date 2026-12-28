@@ -264,7 +264,7 @@ def waypoints(root: Path, mode: str) -> tuple[list[tuple], dict]:
     return out, dict(counts)
 
 
-def add_terminal_fixes(points: list[tuple], stations: list[tuple], fixes: list[tuple]) -> int:
+def add_terminal_fixes(points: list[tuple], stations: list[tuple], fixes: list[tuple], region: str = "ED") -> int:
     """Append procedure fixes that no waypoint or navaid of that name already covers."""
     # an unverified (2012) point of that name next to a current fix gives way to the current position
     current = Grid()
@@ -280,7 +280,7 @@ def add_terminal_fixes(points: list[tuple], stations: list[tuple], fixes: list[t
         if any(True for _ in grid.near(ident, lat, lon, 2.0)):
             continue
         grid.add(ident, lat, lon)
-        points.append((ident, ident, lat, lon, "ED", source, 1, spatial_cell(lat, lon)))
+        points.append((ident, ident, lat, lon, region, source, 1, spatial_cell(lat, lon)))
         added += 1
     return added
 
@@ -449,6 +449,8 @@ def build(root: Path, out_dir: Path, mode: str, version: int | None = None, buil
     tables["navaids"], nav_counts = navaids(root)
     terminal = add_terminal_fixes(tables["waypoints"], tables["navaids"], navdb_layers.germany_fixes(root))
     wp_counts["DFS_GERMANY_PROCEDURES"] = terminal
+    wp_counts["SIA_FRANCE_PROCEDURES"] = add_terminal_fixes(
+        tables["waypoints"], tables["navaids"], navdb_layers.france_fixes(root), "LF")
     tables["airways"], awy_counts = airways(root)
     tables["procedures"], proc_cycles = procedures(root)
     faa_procedures = len(tables["procedures"])
