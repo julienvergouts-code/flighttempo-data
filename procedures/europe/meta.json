@@ -20,7 +20,7 @@
   "parsedDocumentCount": 243,
   "skippedDocumentCount": 139,
   "documentCoverageRatio": 0.6361,
-  "coverage": "France reference coverage: parser extracted 243 of 382 indexed current-cycle DATA SID/STAR sheets.",
+  "coverage": "France (metropolitan and overseas) reference coverage: parser extracted 243 of 382 indexed current-cycle DATA SID/STAR sheets.",
   "operationallyAvailable": false,
   "notes": "Current regional reference data. Do not use as approved operational navigation data."
 }
