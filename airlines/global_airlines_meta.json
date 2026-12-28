@@ -4,8 +4,8 @@
   "license": "CC0-1.0",
   "licenceStatus": "CC0_structured_data",
   "recordCount": 3851,
-  "sizeBytes": 1583672,
-  "sha256": "c286def53bdddb5e34d84c2c6062639b74dfc35fc8655d4901aaec9545cbf69c",
-  "generatedAtUtc": "2026-12-14T23:03:12.900335+00:00",
+  "sizeBytes": 1584306,
+  "sha256": "be905250a0b56c3ba5fbd8744601e0428737d54195be67435493938bb32114b6",
+  "generatedAtUtc": "2026-12-28T14:39:57.577353+00:00",
   "notes": "Operating status is marked not_verified unless a dissolution date is explicitly present. No schedules or route frequencies are inferred."
 }

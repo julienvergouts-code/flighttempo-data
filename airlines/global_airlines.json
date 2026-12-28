@@ -426,7 +426,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1994-01-01T00:00:00Z",
       "dissolution": null,
@@ -716,7 +716,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1970-01-01T00:00:00Z",
       "dissolution": "2014-03-19T00:00:00Z",
@@ -734,7 +734,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2002-01-01T00:00:00Z",
       "dissolution": null,
@@ -752,7 +752,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1936-05-28T00:00:00Z",
       "dissolution": null,
@@ -770,7 +770,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2010-01-01T00:00:00Z",
       "dissolution": null,
@@ -804,7 +804,7 @@
       "icaoCodes": [],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1962-01-01T00:00:00Z",
       "dissolution": "2003-01-01T00:00:00Z",
@@ -2372,7 +2372,7 @@
       "countries": [
         "Ecuador"
       ],
-      "inception": null,
+      "inception": "2018-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q107739499"
@@ -4627,7 +4627,7 @@
       "countries": [
         "People's Republic of China"
       ],
-      "inception": null,
+      "inception": "2013-08-23T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q85740209"
@@ -5904,24 +5904,6 @@
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q4698024"
-    },
-    {
-      "wikidataId": "Q11289522",
-      "name": "Air Incheon",
-      "iataCodes": [
-        "KJ"
-      ],
-      "icaoCodes": [
-        "AIH"
-      ],
-      "callsigns": [],
-      "countries": [
-        "South Korea"
-      ],
-      "inception": "2012-01-01T00:00:00Z",
-      "dissolution": null,
-      "operatingStatus": "not_verified",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q11289522"
     },
     {
       "wikidataId": "Q407316",
@@ -9445,7 +9427,7 @@
       "countries": [
         "Malta"
       ],
-      "inception": null,
+      "inception": "2019-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q113352162"
@@ -9757,7 +9739,7 @@
       "countries": [
         "Philippines"
       ],
-      "inception": null,
+      "inception": "2002-10-02T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q23048079"
@@ -10001,6 +9983,24 @@
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q29017964"
+    },
+    {
+      "wikidataId": "Q11289522",
+      "name": "AirZeta",
+      "iataCodes": [
+        "KJ"
+      ],
+      "icaoCodes": [
+        "AIH"
+      ],
+      "callsigns": [],
+      "countries": [
+        "South Korea"
+      ],
+      "inception": "2012-01-01T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q11289522"
     },
     {
       "wikidataId": "Q2354839",
@@ -12769,7 +12769,7 @@
       "callsigns": [],
       "countries": [
         "Belgium",
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1999-01-01T00:00:00Z",
       "dissolution": null,
@@ -12821,7 +12821,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2015-06-04T00:00:00Z",
       "dissolution": null,
@@ -13447,7 +13447,7 @@
       "countries": [
         "Peru"
       ],
-      "inception": null,
+      "inception": "1980-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q33274057"
@@ -13808,7 +13808,7 @@
       "icaoCodes": [],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1978-01-01T00:00:00Z",
       "dissolution": "1984-02-01T00:00:00Z",
@@ -16356,7 +16356,7 @@
       "countries": [
         "Cape Verde"
       ],
-      "inception": null,
+      "inception": "2015-01-01T00:00:00Z",
       "dissolution": "2024-04-19T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q44407175"
@@ -19871,7 +19871,7 @@
       "icaoCodes": [],
       "callsigns": [],
       "countries": [],
-      "inception": null,
+      "inception": "2017-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q108660582"
@@ -20914,7 +20914,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1992-01-01T00:00:00Z",
       "dissolution": null,
@@ -23745,7 +23745,7 @@
       "countries": [
         "United Arab Emirates"
       ],
-      "inception": null,
+      "inception": "2008-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q5310603"
@@ -24740,7 +24740,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2004-01-01T00:00:00Z",
       "dissolution": "2006-10-18T00:00:00Z",
@@ -25432,7 +25432,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2003-01-01T00:00:00Z",
       "dissolution": "2005-07-27T00:00:00Z",
@@ -25616,7 +25616,7 @@
       "icaoCodes": [],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1999-01-01T00:00:00Z",
       "dissolution": "2003-01-21T00:00:00Z",
@@ -27637,9 +27637,9 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
-      "inception": null,
+      "inception": "2023-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q138033609"
@@ -28704,7 +28704,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2007-01-01T00:00:00Z",
       "dissolution": "2008-09-08T00:00:00Z",
@@ -31583,7 +31583,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2017-04-06T00:00:00Z",
       "dissolution": "2024-01-01T00:00:00Z",
@@ -32298,7 +32298,7 @@
       "countries": [
         "Ecuador"
       ],
-      "inception": null,
+      "inception": "1971-09-21T00:00:00Z",
       "dissolution": "2011-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q848845"
@@ -32834,7 +32834,7 @@
       "countries": [
         "Cape Verde"
       ],
-      "inception": null,
+      "inception": "2002-01-01T00:00:00Z",
       "dissolution": "2009-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q4272095"
@@ -34406,7 +34406,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2003-01-01T00:00:00Z",
       "dissolution": "2004-01-01T00:00:00Z",
@@ -34990,7 +34990,7 @@
       "countries": [
         "Pakistan"
       ],
-      "inception": null,
+      "inception": "2018-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q138544652"
@@ -36139,6 +36139,24 @@
       "wikidataUrl": "http://www.wikidata.org/entity/Q493757"
     },
     {
+      "wikidataId": "Q213147",
+      "name": "Korean Air",
+      "iataCodes": [
+        "KE"
+      ],
+      "icaoCodes": [
+        "KAL"
+      ],
+      "callsigns": [],
+      "countries": [
+        "South Korea"
+      ],
+      "inception": "1969-03-01T00:00:00Z",
+      "dissolution": null,
+      "operatingStatus": "not_verified",
+      "wikidataUrl": "http://www.wikidata.org/entity/Q213147"
+    },
+    {
       "wikidataId": "Q6433244",
       "name": "Kosmas Air",
       "iataCodes": [],
@@ -37133,7 +37151,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2004-01-01T00:00:00Z",
       "dissolution": null,
@@ -43576,7 +43594,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2014-02-01T00:00:00Z",
       "dissolution": "2021-04-01T00:00:00Z",
@@ -47773,7 +47791,7 @@
       "countries": [
         "Dominican Republic"
       ],
-      "inception": null,
+      "inception": "2014-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q109170665"
@@ -47895,7 +47913,7 @@
       "countries": [
         "Turkey"
       ],
-      "inception": null,
+      "inception": "2007-03-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q113278691"
@@ -49039,7 +49057,7 @@
       "countries": [
         "Iran"
       ],
-      "inception": null,
+      "inception": "2008-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q20111298"
@@ -49111,24 +49129,6 @@
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q21097908"
-    },
-    {
-      "wikidataId": "Q213147",
-      "name": "Q213147",
-      "iataCodes": [
-        "KE"
-      ],
-      "icaoCodes": [
-        "KAL"
-      ],
-      "callsigns": [],
-      "countries": [
-        "South Korea"
-      ],
-      "inception": "1969-03-01T00:00:00Z",
-      "dissolution": null,
-      "operatingStatus": "not_verified",
-      "wikidataUrl": "http://www.wikidata.org/entity/Q213147"
     },
     {
       "wikidataId": "Q2159342",
@@ -49771,7 +49771,7 @@
       "countries": [
         "Slovakia"
       ],
-      "inception": null,
+      "inception": "2008-01-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q406653"
@@ -50035,7 +50035,7 @@
       "countries": [
         "Dominican Republic"
       ],
-      "inception": null,
+      "inception": "1995-01-01T00:00:00Z",
       "dissolution": "1996-01-01T00:00:00Z",
       "operatingStatus": "dissolved",
       "wikidataUrl": "http://www.wikidata.org/entity/Q4708408"
@@ -52912,7 +52912,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1985-01-01T00:00:00Z",
       "dissolution": null,
@@ -53956,7 +53956,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2017-01-01T00:00:00Z",
       "dissolution": null,
@@ -54252,7 +54252,7 @@
       "countries": [
         "Pakistan"
       ],
-      "inception": null,
+      "inception": "2016-05-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q28173448"
@@ -56045,7 +56045,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2001-01-01T00:00:00Z",
       "dissolution": "2004-01-01T00:00:00Z",
@@ -57329,7 +57329,7 @@
       "countries": [
         "Turkey"
       ],
-      "inception": null,
+      "inception": "2022-04-01T00:00:00Z",
       "dissolution": null,
       "operatingStatus": "not_verified",
       "wikidataUrl": "http://www.wikidata.org/entity/Q113739147"
@@ -57969,7 +57969,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "2014-03-19T00:00:00Z",
       "dissolution": "2021-06-12T00:00:00Z",
@@ -59029,7 +59029,7 @@
     },
     {
       "wikidataId": "Q859245",
-      "name": "Syrian Air",
+      "name": "Syrian Airlines",
       "iataCodes": [
         "RB"
       ],
@@ -61105,7 +61105,7 @@
       ],
       "callsigns": [],
       "countries": [
-        "Ireland"
+        "Republic of Ireland"
       ],
       "inception": "1992-01-01T00:00:00Z",
       "dissolution": "2000-10-20T00:00:00Z",
