@@ -17,7 +17,7 @@
  "effectiveDate": "2026-12-24",
  "expiryDate": "2027-01-20",
  "validityNote": "Overseas AIPs change only when amended; each SIA issue republishes them. The window is the current SIA issue's, so the data fails closed if this import stops running.",
- "generatedAtUtc": "2026-12-28T14:25:05+00:00",
+ "generatedAtUtc": "2026-12-29T13:48:20+00:00",
  "regions": [
   {
    "region": "CAR-SAM-NAM",
