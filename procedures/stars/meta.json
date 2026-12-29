@@ -3,18 +3,18 @@
   "airacCycle": "2613",
   "effectiveDate": "2026-12-24",
   "expiryDate": "2027-01-20",
-  "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
+  "sha256": "7a4758e4f95a2526fc10733e5d6c2662ac2ac4a4767f9e114f7258f28ee66b1e",
   "licenceStatus": "US_government_public_domain_review_FAA_terms_and_error_notification",
   "sourceUrl": "https://aeronav.faa.gov/Upload_313-d/cifp/CIFP_261224.zip",
   "licenseName": "US Government work / public domain",
-  "coverage": "United States NAS only; no European coverage",
-  "recordCount": 44356,
+  "coverage": "United States including Alaska, Hawaii and US territories",
+  "recordCount": 45050,
   "sourceArchiveSha256": "e1cddcee5fdcc0aef1aae0e8767b822afc187c00afe8af304c75f4a69537f763",
   "files": [
     {
       "path": "stars.csv",
-      "sha256": "42d1a2271c92da35d2fdf19695992874b94d18730d9841154f19864aa50f4540",
-      "sizeBytes": 2266453
+      "sha256": "7a4758e4f95a2526fc10733e5d6c2662ac2ac4a4767f9e114f7258f28ee66b1e",
+      "sizeBytes": 2302700
     }
   ],
   "notes": "FAA CIFP cycle 2613, decoded unattended from ARINC 424 (primary leg records). Not a worldwide procedure database; reference data only."
