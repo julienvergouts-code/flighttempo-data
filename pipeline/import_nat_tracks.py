@@ -26,7 +26,7 @@ MAX_BYTES = 2 * 1024 * 1024
 CURRENT_FIXES = ("navigation/faa_nasr/fixes.csv", "navigation/sia_france/fixes.csv")
 OLD_FIXES = ("navigation/waypoints/flightgear_fixes.csv",)
 
-# 2012 positions compared by hand with the Irish AIP ENR 4.4 (edition valid from 11 June 2026) on 29 December 2026.
+# 2012 positions compared by hand with the Irish AIP ENR 4.4 (edition valid from 26 November 2026) on 29 December 2026.
 # Only the names are kept here; the coordinates remain the 2012 set's.
 CHECKED_2012 = frozenset("""
 ADARA AGORI ATSUR BEDRA BEGID BEXET BILTO BIMGO DINIM DOGAL ELSOX EMPER EPUNA ETARI EVBAK GISTI
