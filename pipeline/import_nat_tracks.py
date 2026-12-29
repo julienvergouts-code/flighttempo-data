@@ -26,6 +26,15 @@ MAX_BYTES = 2 * 1024 * 1024
 CURRENT_FIXES = ("navigation/faa_nasr/fixes.csv", "navigation/sia_france/fixes.csv")
 OLD_FIXES = ("navigation/waypoints/flightgear_fixes.csv",)
 
+# 2012 positions compared by hand with the Irish AIP ENR 4.4 (edition valid from 11 June 2026) on 29 December 2026.
+# Only the names are kept here; the coordinates remain the 2012 set's.
+CHECKED_2012 = frozenset("""
+ADARA AGORI ATSUR BEDRA BEGID BEXET BILTO BIMGO DINIM DOGAL ELSOX EMPER EPUNA ETARI EVBAK GISTI
+GOMUP GUNSO KESIX KOGAD KOKIB LASNO LEKVA LIMRI MALOT MOGLO NEBIN NERTU NETKI OLGON OMOKO OSBOX
+PIKIL RESNO RILED RODEL SOMAX SOVED SUNOT TOBOR VENER XETBO
+""".split())
+WRONG_2012 = frozenset({"TAMEL"})  # hundreds of NM from the published position: better left unplaced
+
 _COORD = re.compile(r"^(\d{2}|\d{4})/(\d{2}|\d{4})$")
 _NAME = re.compile(r"^[A-Z]{5}$")
 _TRACK = re.compile(r"^([A-Z]) (.+)$")
@@ -99,7 +108,10 @@ def place(tokens: list[str], current: dict, old: dict) -> list[dict]:
             if point["latitude"] is not None or not _NAME.match(point["ident"]):
                 continue
             near = [(p["latitude"], p["longitude"]) for p in points[max(0, i - 2):i + 3] if p["latitude"] is not None]
-            for source, table in (("current_official_fix", current), ("unverified_2012_fix", old)):
+            older = "2012_fix_checked_irish_aip_2026" if point["ident"] in CHECKED_2012 else "unverified_2012_fix"
+            for source, table in (("current_official_fix", current), (older, old)):
+                if table is old and point["ident"] in WRONG_2012:
+                    continue
                 fits = [c for c in table.get(point["ident"], []) if any(nm(c, n) <= 600 for n in near)]
                 if fits:
                     point.update(latitude=round(fits[0][0], 6), longitude=round(fits[0][1], 6), positionSource=source)
