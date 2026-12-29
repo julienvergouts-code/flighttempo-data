@@ -2338,7 +2338,7 @@
       "sha256": "6302d355da15aedf93e0bab73c797a22d89d50c19298f27b898bf3c84b3cdf42",
       "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
       "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
-      "license": "No reuse licence found",
+      "license": "No reuse licence found for the FAA relay. Originators restrict use: NAV CANADA prohibits commercial redistribution; NATS requires written authorisation for non-commercial-only use. The FAA relay does not override them. Do not fetch or show these tracks in a commercial build.",
       "licenseStatus": "nat_messages_personal_use_only_commercial_unverified",
       "attribution": "North Atlantic track messages (Shanwick/Gander), via the FAA.",
       "personalUseOnly": true,
