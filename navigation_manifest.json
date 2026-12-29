@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-29T08:16:17.322126+00:00",
+  "generatedAtUtc": "2026-12-29T10:42:08.677886+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -62,7 +62,7 @@
     "luxembourgFixes": 77,
     "luxembourgNavaids": 2,
     "lfvSwedenAirspaces": 377,
-    "natTracks": 9
+    "natTracks": 4
   },
   "dataSources": [
     {
@@ -2602,9 +2602,9 @@
       "id": "nat_tracks",
       "path": "navigation/nat_tracks/tracks.json",
       "available": true,
-      "recordCount": 9,
-      "sizeBytes": 11623,
-      "sha256": "1eab6f19851412e8501e129c134c95ca9a701d93f607dc4198bfee03b29b2206",
+      "recordCount": 4,
+      "sizeBytes": 5276,
+      "sha256": "6302d355da15aedf93e0bab73c797a22d89d50c19298f27b898bf3c84b3cdf42",
       "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
       "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
       "license": "No reuse licence found",
