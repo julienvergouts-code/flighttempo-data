@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-29T17:27:57.619610+00:00",
+  "generatedAtUtc": "2026-12-29T20:32:15.315532+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -61,8 +61,7 @@
     "koreaAirwaySegments": 298,
     "luxembourgFixes": 77,
     "luxembourgNavaids": 2,
-    "lfvSwedenAirspaces": 377,
-    "natTracks": 9
+    "lfvSwedenAirspaces": 377
   },
   "dataSources": [
     {
@@ -224,7 +223,6 @@
     "koreaFixes": true,
     "koreaNavaids": true,
     "koreaAirwaySegments": true,
-    "natTracks": true,
     "luxembourgFixes": true,
     "luxembourgNavaids": true,
     "lfvSwedenAirspace": true
@@ -953,34 +951,6 @@
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
       "status": "present_reference_dataset"
-    },
-    {
-      "id": "ofma_ofmx_vfr_reference_points",
-      "path": "data/ofma_ofmx_vfr_points.csv",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
-      "available": true,
-      "recordCount": 4739,
-      "sizeBytes": 453468,
-      "sha256": "2d3281ddeba90a25bab0e940fc5a78e363baaf4ea0b7efc31accdad51c897bb5",
-      "sourceProvider": "OpenFlightMaps Association",
-      "sourceUrl": "https://openflightmaps.org/",
-      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
-      "license": "OFMA General Users License",
-      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
-      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
-      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
-      "commercialUseAllowed": true,
-      "licenseConditions": [
-        "Preserve OFMA attribution in every use or redistribution.",
-        "Communicate any alterations to OFMA within 15 days.",
-        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
-      ],
-      "dataCycle": "2613",
-      "effectiveDate": null,
-      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "reference_dataset"
     },
     {
       "id": "faa_nasr_fixes",
@@ -2609,26 +2579,32 @@
       "operationallyAvailable": false
     },
     {
-      "id": "nat_tracks",
-      "path": "navigation/nat_tracks/tracks.json",
+      "id": "ofma_ofmx_vfr_reference_points",
+      "path": "data/ofma_ofmx_vfr_points.csv",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/data/ofma_ofmx_vfr_points.csv",
       "available": true,
-      "recordCount": 9,
-      "sizeBytes": 11769,
-      "sha256": "d473353be26cc64bcfe21ac20d30e236a4951120bcbe70d1194579656410ac72",
-      "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
-      "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
-      "license": "No reuse licence found",
-      "licenseStatus": "nat_messages_personal_use_only_commercial_unverified",
-      "attribution": "North Atlantic track messages (Shanwick/Gander), via the FAA.",
-      "personalUseOnly": true,
-      "commercialUseAllowed": false,
-      "coverage": "North Atlantic organised tracks with validity times.",
-      "dataCycle": null,
-      "provenanceVerification": "source_snapshot",
+      "recordCount": 4739,
+      "sizeBytes": 453468,
+      "sha256": "8ff82163ae943e9e84a61ac4995c392195f5abf475eee54ccd5373b197339ec7",
+      "sourceProvider": "OpenFlightMaps Association",
+      "sourceUrl": "https://openflightmaps.org/",
+      "coverage": "21 official OFMA regions (EB, ED, EF, EH, EK, EP, ES, FA, FY, LD, LF, LG, LH, LI, LJ, LK, LM, LO, LR, LS, LZ); regional coverage only, not worldwide geographic coverage; VFR-designated points.",
+      "license": "OFMA General Users License",
+      "licenseStatus": "commercial_use_permitted_subject_to_OFMA_GUL",
+      "attribution": "Contains information from the open flightmaps database, see www.openflightmaps.org",
+      "licenseUrl": "https://www.openflightmaps.org/live/downloads/20150306-GUL.pdf",
+      "commercialUseAllowed": true,
+      "licenseConditions": [
+        "Preserve OFMA attribution in every use or redistribution.",
+        "Communicate any alterations to OFMA within 15 days.",
+        "If the consuming app lets users alter OFMA data, provide the direct OFMA contributor interface required by GUL section 4.4."
+      ],
+      "dataCycle": "2613",
+      "effectiveDate": null,
+      "provenanceVerification": "official_OFMA_publication_service_and_snapshot",
       "downloadPurpose": "reference_only",
       "operationallyAvailable": false,
-      "status": "personal_use_only",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/nat_tracks/tracks.json"
+      "status": "reference_dataset"
     }
   ],
   "downloadContract": {
