@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-28T15:43:19.379884+00:00",
+  "generatedAtUtc": "2026-12-29T07:30:35.989221+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -61,7 +61,8 @@
     "koreaAirwaySegments": 298,
     "luxembourgFixes": 77,
     "luxembourgNavaids": 2,
-    "lfvSwedenAirspaces": 377
+    "lfvSwedenAirspaces": 377,
+    "natTracks": 9
   },
   "dataSources": [
     {
@@ -223,7 +224,7 @@
     "koreaFixes": true,
     "koreaNavaids": true,
     "koreaAirwaySegments": true,
-    "natTracks": false,
+    "natTracks": true,
     "luxembourgFixes": true,
     "luxembourgNavaids": true,
     "lfvSwedenAirspace": true
@@ -2596,6 +2597,28 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "nat_tracks",
+      "path": "navigation/nat_tracks/tracks.json",
+      "available": true,
+      "recordCount": 9,
+      "sizeBytes": 11623,
+      "sha256": "1eab6f19851412e8501e129c134c95ca9a701d93f607dc4198bfee03b29b2206",
+      "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
+      "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
+      "license": "No reuse licence found",
+      "licenseStatus": "nat_messages_personal_use_only_commercial_unverified",
+      "attribution": "North Atlantic track messages (Shanwick/Gander), via the FAA.",
+      "personalUseOnly": true,
+      "commercialUseAllowed": false,
+      "coverage": "North Atlantic organised tracks with validity times.",
+      "dataCycle": null,
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "personal_use_only",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/nat_tracks/tracks.json"
     }
   ],
   "downloadContract": {
