@@ -8,6 +8,326 @@
  "notice": "Reference only. Do not show a track outside validFrom..validTo. Check the live message before use.",
  "tracks": [
   {
+   "message": "CZQX1230/26",
+   "issuer": "CZQX",
+   "tmi": "364",
+   "validFrom": "2026-12-30T01:00:00Z",
+   "validTo": "2026-12-30T08:00:00Z",
+   "track": "V",
+   "eastLevels": [
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400
+   ],
+   "westLevels": [],
+   "europeRoutes": "EAST NIL",
+   "northAmericaRoutes": "N521B N507B",
+   "points": [
+    {
+     "ident": "ALLRY",
+     "latitude": 50.5,
+     "longitude": -52.0,
+     "positionSource": "current_official_fix"
+    },
+    {
+     "ident": "51/50",
+     "latitude": 51.0,
+     "longitude": -50.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "53/40",
+     "latitude": 53.0,
+     "longitude": -40.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "54/30",
+     "latitude": 54.0,
+     "longitude": -30.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "55/20",
+     "latitude": 55.0,
+     "longitude": -20.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "RESNO",
+     "latitude": 55.0,
+     "longitude": -15.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    },
+    {
+     "ident": "NETKI",
+     "latitude": 55.0,
+     "longitude": -14.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    }
+   ]
+  },
+  {
+   "message": "CZQX1230/26",
+   "issuer": "CZQX",
+   "tmi": "364",
+   "validFrom": "2026-12-30T01:00:00Z",
+   "validTo": "2026-12-30T08:00:00Z",
+   "track": "W",
+   "eastLevels": [
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400
+   ],
+   "westLevels": [],
+   "europeRoutes": "EAST NIL",
+   "northAmericaRoutes": "N445B N431B",
+   "points": [
+    {
+     "ident": "ELSIR",
+     "latitude": 49.5,
+     "longitude": -52.0,
+     "positionSource": "current_official_fix"
+    },
+    {
+     "ident": "50/50",
+     "latitude": 50.0,
+     "longitude": -50.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "52/40",
+     "latitude": 52.0,
+     "longitude": -40.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "53/30",
+     "latitude": 53.0,
+     "longitude": -30.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "54/20",
+     "latitude": 54.0,
+     "longitude": -20.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "DOGAL",
+     "latitude": 54.0,
+     "longitude": -15.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    },
+    {
+     "ident": "BEXET",
+     "latitude": 54.0,
+     "longitude": -14.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    }
+   ]
+  },
+  {
+   "message": "CZQX1230/26",
+   "issuer": "CZQX",
+   "tmi": "364",
+   "validFrom": "2026-12-30T01:00:00Z",
+   "validTo": "2026-12-30T08:00:00Z",
+   "track": "X",
+   "eastLevels": [
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400
+   ],
+   "westLevels": [],
+   "europeRoutes": "EAST NIL",
+   "northAmericaRoutes": "N405B N391B",
+   "points": [
+    {
+     "ident": "IBERG",
+     "latitude": 49.0,
+     "longitude": -52.0,
+     "positionSource": "current_official_fix"
+    },
+    {
+     "ident": "4930/50",
+     "latitude": 49.5,
+     "longitude": -50.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "5130/40",
+     "latitude": 51.5,
+     "longitude": -40.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "5230/30",
+     "latitude": 52.5,
+     "longitude": -30.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "5330/20",
+     "latitude": 53.5,
+     "longitude": -20.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "NEBIN",
+     "latitude": 53.5,
+     "longitude": -15.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    },
+    {
+     "ident": "OLGON",
+     "latitude": 53.5,
+     "longitude": -14.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    }
+   ]
+  },
+  {
+   "message": "CZQX1230/26",
+   "issuer": "CZQX",
+   "tmi": "364",
+   "validFrom": "2026-12-30T01:00:00Z",
+   "validTo": "2026-12-30T08:00:00Z",
+   "track": "Y",
+   "eastLevels": [
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400
+   ],
+   "westLevels": [],
+   "europeRoutes": "EAST NIL",
+   "northAmericaRoutes": "N371B N349B",
+   "points": [
+    {
+     "ident": "JOOPY",
+     "latitude": 48.5,
+     "longitude": -52.0,
+     "positionSource": "current_official_fix"
+    },
+    {
+     "ident": "49/50",
+     "latitude": 49.0,
+     "longitude": -50.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "51/40",
+     "latitude": 51.0,
+     "longitude": -40.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "52/30",
+     "latitude": 52.0,
+     "longitude": -30.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "53/20",
+     "latitude": 53.0,
+     "longitude": -20.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "MALOT",
+     "latitude": 53.0,
+     "longitude": -15.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    },
+    {
+     "ident": "GISTI",
+     "latitude": 53.0,
+     "longitude": -14.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    }
+   ]
+  },
+  {
+   "message": "CZQX1230/26",
+   "issuer": "CZQX",
+   "tmi": "364",
+   "validFrom": "2026-12-30T01:00:00Z",
+   "validTo": "2026-12-30T08:00:00Z",
+   "track": "Z",
+   "eastLevels": [
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400
+   ],
+   "westLevels": [],
+   "europeRoutes": "EAST NIL",
+   "northAmericaRoutes": "N285B N257B",
+   "points": [
+    {
+     "ident": "NICSO",
+     "latitude": 47.5,
+     "longitude": -52.0,
+     "positionSource": "current_official_fix"
+    },
+    {
+     "ident": "48/50",
+     "latitude": 48.0,
+     "longitude": -50.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "50/40",
+     "latitude": 50.0,
+     "longitude": -40.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "51/30",
+     "latitude": 51.0,
+     "longitude": -30.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "52/20",
+     "latitude": 52.0,
+     "longitude": -20.0,
+     "positionSource": "message_coordinates"
+    },
+    {
+     "ident": "LIMRI",
+     "latitude": 52.0,
+     "longitude": -15.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    },
+    {
+     "ident": "XETBO",
+     "latitude": 52.0,
+     "longitude": -14.0,
+     "positionSource": "2012_fix_checked_irish_aip_2026"
+    }
+   ]
+  },
+  {
    "message": "EGGX1229/26",
    "issuer": "EGGX",
    "tmi": "363",

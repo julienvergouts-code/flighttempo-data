@@ -1,6 +1,6 @@
 {
   "schemaVersion": 13,
-  "generatedAtUtc": "2026-12-29T14:00:52.657003+00:00",
+  "generatedAtUtc": "2026-12-29T17:27:57.619610+00:00",
   "procedureAiracCycle": "2613",
   "navaidTypeCounts": {
     "DME": 167,
@@ -62,7 +62,7 @@
     "luxembourgFixes": 77,
     "luxembourgNavaids": 2,
     "lfvSwedenAirspaces": 377,
-    "natTracks": 4
+    "natTracks": 9
   },
   "dataSources": [
     {
@@ -2306,28 +2306,6 @@
       "status": "personal_use_only"
     },
     {
-      "id": "nat_tracks",
-      "path": "navigation/nat_tracks/tracks.json",
-      "available": true,
-      "recordCount": 4,
-      "sizeBytes": 5276,
-      "sha256": "6302d355da15aedf93e0bab73c797a22d89d50c19298f27b898bf3c84b3cdf42",
-      "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
-      "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
-      "license": "No reuse licence found",
-      "licenseStatus": "nat_messages_personal_use_only_commercial_unverified",
-      "attribution": "North Atlantic track messages (Shanwick/Gander), via the FAA.",
-      "personalUseOnly": true,
-      "commercialUseAllowed": false,
-      "coverage": "North Atlantic organised tracks with validity times.",
-      "dataCycle": null,
-      "provenanceVerification": "source_snapshot",
-      "downloadPurpose": "reference_only",
-      "operationallyAvailable": false,
-      "status": "personal_use_only",
-      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/nat_tracks/tracks.json"
-    },
-    {
       "id": "easa_czibs",
       "path": "airspace/advisories/easa_czibs.json",
       "available": false,
@@ -2629,6 +2607,28 @@
       "license": "FlightTempo original configuration",
       "status": "route_preview_policy",
       "operationallyAvailable": false
+    },
+    {
+      "id": "nat_tracks",
+      "path": "navigation/nat_tracks/tracks.json",
+      "available": true,
+      "recordCount": 9,
+      "sizeBytes": 11769,
+      "sha256": "d473353be26cc64bcfe21ac20d30e236a4951120bcbe70d1194579656410ac72",
+      "sourceProvider": "FAA NMS (Shanwick/Gander track messages)",
+      "sourceUrl": "https://nms.aim.faa.gov/datanat/nat.json",
+      "license": "No reuse licence found",
+      "licenseStatus": "nat_messages_personal_use_only_commercial_unverified",
+      "attribution": "North Atlantic track messages (Shanwick/Gander), via the FAA.",
+      "personalUseOnly": true,
+      "commercialUseAllowed": false,
+      "coverage": "North Atlantic organised tracks with validity times.",
+      "dataCycle": null,
+      "provenanceVerification": "source_snapshot",
+      "downloadPurpose": "reference_only",
+      "operationallyAvailable": false,
+      "status": "personal_use_only",
+      "downloadUrl": "https://raw.githubusercontent.com/julienvergouts-code/flighttempo-data/main/navigation/nat_tracks/tracks.json"
     }
   ],
   "downloadContract": {
