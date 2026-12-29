@@ -376,8 +376,6 @@ jobs:
         run: python3 scripts/register_ofma_navaids_manifest.py
       - name: Register SIA overseas datasets in navigation manifest
         run: python3 scripts/register_sia_overseas_manifest.py
-      - name: Register NAT tracks reference layer
-        run: python3 scripts/register_nat_tracks_manifest.py
       - name: Register Luxembourg snapshot datasets
         run: python3 scripts/register_luxembourg_inspire_manifest.py
       - name: Register South Korea snapshot datasets in navigation manifest
