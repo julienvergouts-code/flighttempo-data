@@ -33,6 +33,12 @@ class NatTrackTests(unittest.TestCase):
         self.assertEqual(points[5]["positionSource"], "unresolved")
         self.assertFalse(document["commercialUseAllowed"])
 
+    def test_2012_positions_are_labelled_or_withheld(self):
+        old = {"RESNO": [(55.0, -15.0)], "TAMEL": [(52.0, -15.0)], "ABCDE": [(54.0, -15.0)]}
+        tokens = ["55/20", "RESNO", "ABCDE", "TAMEL"]
+        sources = [p["positionSource"] for p in mod.place(tokens, {}, old)]
+        self.assertEqual(sources[1:], ["2012_fix_checked_irish_aip_2026", "unverified_2012_fix", "unresolved"])
+
     def test_expired_messages_are_dropped(self):
         document = mod.build([message(1, PART1, end="2026-12-28T10:00:00Z")], {}, {}, self.now)
         self.assertEqual(document["tracks"], [])

@@ -202,7 +202,7 @@ The Korean aeronautical map WMS/WFS on the same portal is non-commercial, no der
 | United Kingdom | NATS AIXM data sets: "Commercial restrictions: Not for resale" | E |
 | Poland | AIXM data set for subscribers; no redistribution or commercial use without written permission | E |
 | Portugal | No reproduction without written permission | E |
-| Ireland | Only obstacle data listed in GEN 3.1.6 | E |
+| Ireland, AirNav (eAIP on `airnav.ie`) | Read 29 December 2026 (edition 26 November 2026): public HTML with ENR 4.4 points, ENR 3 routes and more, no login seen. GEN 3.1 digital data sets are obstacles only. No reuse licence found in GEN 3.1 or the site disclaimer; the IAA VFR chart (AIC 015/2026) forbids commercial reuse. Used only to check 2012 point positions; nothing copied | `ASK`, not for import without written permission | R (ENR 4.4, GEN 3.1, disclaimer), E (chart) |
 | Norway | Written permission from Avinor needed (checked 2026-12-23); drone-zone data under NLOD is not navdata. AIXM download only planned or on request | E |
 | Switzerland | FOCA open data found covers charts, obstacles and drone zones; skyguide gives AIXM on request. No open fixes or procedures found | E |
 | Belgium | No open data set found | E |
