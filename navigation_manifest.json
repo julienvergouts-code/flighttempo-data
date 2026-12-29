@@ -3406,16 +3406,16 @@
   },
   "sqliteDatabase": {
     "schemaVersion": 1,
-    "version": 20261224,
+    "version": 20261229,
     "airacCycle": "2613",
-    "builtAtUtc": "2026-12-24T17:05:34Z",
+    "builtAtUtc": "2026-12-29T10:54:33Z",
     "rtreeEnabled": true,
     "file": "navigation/navigation.db",
-    "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261224-personal.db.gz",
-    "sha256": "b3d70c3c754c4555096b4db110fce33c6e685b438f54d0e3faf3a4ae0b3681ea",
-    "sizeBytes": 60633088,
-    "compressedSha256": "f19aac55fedff76f6d4d632a7aaf58b1f5432f633ba532cde861d6c220da5ee0",
-    "compressedSizeBytes": 23197646,
+    "compressedFile": "https://github.com/julienvergouts-code/flighttempo-data/releases/download/navdb/navigation-20261229-personal.db.gz",
+    "sha256": "2d08a554c3b9a5f3017c50a7e8bd33eb8060f9b6fea375727234ea73295de593",
+    "sizeBytes": 82382848,
+    "compressedSha256": "6b5b0a9ce05d25733d2671a62e83ae9e6712dc0e4702493c17d8fbe3d911d489",
+    "compressedSizeBytes": 37856444,
     "licenseMode": "personal",
     "effectiveDate": "2026-12-24",
     "expiryDate": "2027-01-20",
@@ -3425,12 +3425,15 @@
       "APPROACH": "2613"
     },
     "rows": {
-      "airports": 33754,
-      "runways": 48635,
-      "waypoints": 145282,
-      "navaids": 11457,
-      "airways": 20396,
-      "procedures": 193113
+      "airports": 33763,
+      "runways": 48638,
+      "waypoints": 147676,
+      "navaids": 11518,
+      "airways": 21158,
+      "procedures": 213926,
+      "layers": 10,
+      "airspace": 40388,
+      "vfr_points": 5421
     },
     "sources": {
       "waypoints": {
@@ -3438,25 +3441,35 @@
         "SIA_FRANCE": 1840,
         "SIA_OVERSEAS": 508,
         "DFS_GERMANY": 2515,
+        "LFV_SWEDEN": 1562,
+        "KOREA_MOLIT": 668,
+        "LUXEMBOURG": 59,
         "STATE_AIP": 17,
-        "FLIGHTGEAR_2012": 70914
+        "FLIGHTGEAR_2012": 70591,
+        "DFS_GERMANY_PROCEDURES": 222,
+        "SIA_FRANCE_PROCEDURES": 412
       },
       "navaids": {
         "FAA_NASR": 1508,
         "SIA_FRANCE": 92,
         "SIA_OVERSEAS": 46,
         "DFS_GERMANY": 103,
-        "OFMA": 805,
-        "OURAIRPORTS": 8903
+        "LFV_SWEDEN": 154,
+        "KOREA_MOLIT": 22,
+        "LUXEMBOURG": 2,
+        "OFMA": 710,
+        "OURAIRPORTS": 8881
       },
       "airways": {
         "FAA_NASR": 17105,
         "SIA_FRANCE": 1258,
         "SIA_OVERSEAS": 231,
-        "DFS_GERMANY": 1802
+        "DFS_GERMANY": 1802,
+        "LFV_SWEDEN": 464,
+        "KOREA_MOLIT": 298
       }
     },
-    "inputsSha256": "25b81c9b9222217b4ca554c3070ceaf5dd8aaab2b609c0d3a3fbfb47f78e9666",
+    "inputsSha256": "713339a1b7b18a786e271bd529a70b69cd7b550ff9fe912be20b3b1b048a27ce",
     "note": "Personal-use build: includes FlightGear 2012 fixes (unverified, is_verified_airac = 0).",
     "operationalUse": false
   }
