@@ -225,7 +225,13 @@
       "title": "KICZ NOTAM A0050/20 — Security — Iran Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "OIIX",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -237,7 +243,11 @@
       "restrictionType": "advisory",
       "pointerOnly": false,
       "affectedFirs": [],
-      "appliesTo": [],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
       "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/media/KICZ_A0008-22_USA_ADVISORY_FOR_KENYA_(20220228_1430Z).pdf"
@@ -247,7 +257,13 @@
       "title": "KICZ NOTAM A0045/20 — Security — North Korea Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "ZKKP",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -258,7 +274,13 @@
       "title": "KICZ NOTAM A0042/20 — Security — Libya Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "HLLL",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -270,7 +292,11 @@
       "restrictionType": "advisory",
       "pointerOnly": false,
       "affectedFirs": [],
-      "appliesTo": [],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
       "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/media/KICZ_A0009-22_USA_ADVISORY_FOR_MALI_(20220228_1430Z).pdf"
@@ -338,7 +364,11 @@
           "geometryAvailable": false
         }
       ],
-      "appliesTo": [],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
       "sourceUrl": "https://www.faa.gov/air_traffic/publications/us_restrictions/media/KICZ_A0005-22_Prohibitory_NOTAM-Russia_MOSCOW_SAMARA_and_ROSTOV_FIRs_(20220224_1930Z).pdf"
@@ -359,7 +389,13 @@
       "title": "KICZ NOTAM A0053/20 — Security — Damascus Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "OSTT",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -391,7 +427,13 @@
       "title": "KICZ NOTAM A0030/21 — Security — Ukraine Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "UKDV",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -463,7 +505,13 @@
       "title": "KICZ NOTAM A0038/21 — Security — Yemen Pointer NOTAM",
       "restrictionType": "pointer_only",
       "pointerOnly": true,
-      "affectedFirs": [],
+      "affectedFirs": [
+        {
+          "firCode": "OYSC",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
       "appliesTo": [],
       "currentnessVerified": false,
       "currentnessStatus": "listed_on_FAA_PRN_page; live NOTAM amendments/cancellations not independently checked",
@@ -512,6 +560,34 @@
       "userOverrideAllowed": false
     },
     {
+      "notamId": "A0008/22",
+      "affectedFirs": [],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
+      "restrictionType": "advisory",
+      "pointerOnly": false,
+      "currentnessVerified": false,
+      "action": "advisory_avoid_preference",
+      "userOverrideAllowed": true
+    },
+    {
+      "notamId": "A0009/22",
+      "affectedFirs": [],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
+      "restrictionType": "advisory",
+      "pointerOnly": false,
+      "currentnessVerified": false,
+      "action": "advisory_avoid_preference",
+      "userOverrideAllowed": true
+    },
+    {
       "notamId": "A0016/20",
       "affectedFirs": [
         {
@@ -550,6 +626,36 @@
       "currentnessVerified": false,
       "action": "advisory_avoid_preference",
       "userOverrideAllowed": true
+    },
+    {
+      "notamId": "A0005/22",
+      "affectedFirs": [
+        {
+          "firCode": "URRV",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        },
+        {
+          "firCode": "UUWV",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        },
+        {
+          "firCode": "UWWW",
+          "geometryFeatureIds": [],
+          "geometryAvailable": false
+        }
+      ],
+      "appliesTo": [
+        "US_AIR_CARRIERS",
+        "FAA_AIRMAN_CERTIFICATE_HOLDERS",
+        "US_REGISTERED_AIRCRAFT"
+      ],
+      "restrictionType": "prohibition",
+      "pointerOnly": false,
+      "currentnessVerified": false,
+      "action": "warn_and_suggest_avoid_pending_live_NOTAM_check",
+      "userOverrideAllowed": false
     },
     {
       "notamId": "A0009/18",
