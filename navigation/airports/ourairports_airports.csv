@@ -7537,7 +7537,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 7FA3,US,26.79789,-81.52545,40,Flying L Airport,338727,7FA3,small_airport,Flying L Airport,26.797887,-81.525448,40,NA,US,US-FL,LaBelle,no,,,7FA3,7FA3,,,
 7FA5,US,28.38917,-81.4885,128,Premium Heliport,322215,7FA5,heliport,Premium Heliport,28.389166,-81.488496,128,NA,US,US-FL,Orlando,no,,,7FA5,7FA5,,,
 7FA7,US,28.82346,-81.6965,107,Orlando Health Heliport,611222,7FA7,heliport,Orlando Health Heliport,28.823464,-81.6965,107,NA,US,US-FL,Eustis,no,,,7FA7,7FA7,,,
-7FA8,US,26.6956,-81.4906,28,Berry Grove Airport,14096,7FA8,small_airport,Berry Grove Airport,26.695600509643555,-81.4906005859375,28,NA,US,US-FL,La Belle,no,,,7FA8,7FA8,,,
+7FA8,US,26.6956,-81.4906,28,Berry Grove Airport,14096,7FA8,closed,Berry Grove Airport,26.695601,-81.490601,28,NA,US,US-FL,La Belle,no,,,,,,,7FA8
 7FD0,US,30.07851,-81.71039,12,Baptist Emergency Center Clay Heliport,355666,7FD0,heliport,Baptist Emergency Center Clay Heliport,30.078508,-81.710386,12,NA,US,US-FL,Orange Park,no,,,7FD0,7FD0,,,
 7FD2,US,28.9903,-82.3304,50,Drake Ranch Airport,14098,7FD2,small_airport,Drake Ranch Airport,28.990299224853516,-82.33039855957031,50,NA,US,US-FL,Hernando,no,,,7FD2,7FD2,,,
 7FD4,US,30.31622,-81.66456,65,Baptist Jacksonville Medical Center Heliport,14100,7FD4,heliport,Baptist Jacksonville Medical Center Heliport,30.316221,-81.664562,65,NA,US,US-FL,Jacksonville,no,,,7FD4,7FD4,,,
@@ -15256,7 +15256,7 @@ BR-2171,BR,-21.46823,-42.72708,919,Leopoldina Airport,297,BR-2171,small_airport,
 BR-2172,BR,-8.76959,-38.9496,1034,Belém de São Francisco Airport,308,BR-2172,small_airport,Belém de São Francisco Airport,-8.76959,-38.9496,1034,SA,BR,BR-PE,Belém de São Francisco,no,,,,,,,SNFR
 BR-2173,BR,-20.0403,-47.4215,1909,Jaraguá Airport,338,BR-2173,small_airport,Jaraguá Airport,-20.0403,-47.421501,1909,SA,BR,BR-MG,Sacramento,no,,,,,,,SNJW
 BR-2174,BR,-18.93531,-49.47335,1815,Bertin Ltda Airport,356,BR-2174,small_airport,Bertin Ltda Airport,-18.935313,-49.473345,1815,SA,BR,BR-MG,Ituiutaba,no,,,,,,,SNND
-BR-2175,BR,-14.29943,-43.79769,1483,Carinhanha Airport,357,BR-2175,closed,Carinhanha Airport,-14.299432,-43.797694,1483,SA,BR,BR-BA,Carinhanha,no,,,,,,,"SNNH, BA0024"
+BR-2175,BR,-14.29918,-43.79827,1483,Carinhanha Airport,357,BR-2175,small_airport,Carinhanha Airport,-14.299183,-43.798275,1483,SA,BR,BR-BA,Carinhanha,no,,,SID0,BA0024,,,SNNH
 BR-2176,BR,-19.1984,-47.7287,3261,Nova Ponte Airport,358,BR-2176,small_airport,Nova Ponte Airport,-19.1984,-47.728699,3261,SA,BR,BR-MG,Nova Ponte,no,,,SSYD,MG0193,,,SNNT
 BR-2177,BR,-13.39509,-55.64254,1457,Fazenda Quatrilho Airport,362,BR-2177,small_airport,Fazenda Quatrilho Airport,-13.395093,-55.642545,1457,SA,BR,BR-MT,Sorriso,no,,,,,,,SNOO
 BR-2178,BR,-7.87652,-40.0918,1529,Ouricuri Airport,365,BR-2178,small_airport,Ouricuri Airport,-7.87652,-40.091801,1529,SA,BR,BR-PE,Ouricuri,no,,,,,,https://pt.wikipedia.org/wiki/Aeroporto_de_Ouricuri,SNOY
@@ -16398,6 +16398,8 @@ BR-3315,BR,-19.64341,-54.03179,1831,Fazenda Três Muchachas Airport,611798,BR-33
 BR-3316,BR,-23.48515,-52.57023,1447,Chácara São Matheus Airport,611802,BR-3316,small_airport,Chácara São Matheus Airport,-23.485153,-52.570233,1447,SA,BR,BR-PR,Japurá,no,,,SWMT,PR0097,,,
 BR-3317,BR,-19.44002,-44.31381,2493,Fazenda da Máquina Heliport,611991,BR-3317,heliport,Fazenda da Máquina Heliport,-19.440018,-44.313811,2493,SA,BR,BR-MG,Sete Lagoas,no,,,SWMD,MG0283,,,
 BR-3318,BR,-15.82786,-47.82631,3294,Ponte Nova Heliport,613431,BR-3318,heliport,Ponte Nova Heliport,-15.82786,-47.826313,3294,SA,BR,BR-DF,Brasília,no,,,SN61,DF0061,,,
+BR-3319,BR,-23.69288,-54.37864,1234,Fazenda Tujuri Airstrip,613781,BR-3319,small_airport,Fazenda Tujuri Airstrip,-23.692884,-54.378635,1234,SA,BR,BR-U-A,Eldorado,no,,,SSTU,MS0334,,,Tujuri Ranch Aerodrome
+BR-3320,BR,-13.09726,-55.38372,1421,Fazenda Toledo I Airstrip,613782,BR-3320,small_airport,Fazenda Toledo I Airstrip,-13.097259,-55.383721,1421,SA,BR,BR-MT,Sorriso,no,,,,,,,SSTU
 BR-ALT,BR,-1.917,-54.7231,55,Alenquer Municipal Airport,30637,BR-ALT,small_airport,Alenquer Municipal Airport,-1.917,-54.7231,55,SA,BR,BR-PA,Alenquer,no,,ALT,SDWQ,PA0027,,https://en.wikipedia.org/wiki/Alenquer_Airport,
 BS-0001,BS,24.27074,-76.54099,,Fowl Cay Airstrip,46168,BS-0001,closed,Fowl Cay Airstrip,24.2707432941,-76.5409862995,,NA,BS,BS-EX,Fowl Cay,no,,,,,,,
 BS-0002,BS,23.65141,-74.84505,,Port Nelson Airstrip,46379,BS-0002,closed,Port Nelson Airstrip,23.651411,-74.845051,,NA,BS,BS-RC,Port Nelson,no,,,,,,,
@@ -23148,6 +23150,7 @@ DO-0015,DO,18.83333,-71.23333,1496,San Juan Airport,42312,DO-0015,closed,San Jua
 DO-0016,DO,18.49245,-71.87166,,Jimaní Airport,301622,DO-0016,closed,Jimaní Airport,18.492451,-71.871663,,NA,DO,DO-10,Jimaní,no,,,,,,https://en.wikipedia.org/wiki/Jimani_Field,MDJI
 DO-0017,DO,18.60227,-68.72528,,Hyugiviton Field,602117,DO-0017,closed,Hyugiviton Field,18.602272,-68.725276,,NA,DO,DO-08,El Seibo,no,,,,,,,
 DO-0018,DO,18.73661,-68.47416,,Punta Cana Parasailing,602232,DO-0018,seaplane_base,Punta Cana Parasailing,18.736613,-68.474157,,NA,DO,DO-14,Punta Cana,no,,,,,,,
+DO-0019,DO,18.5989,-68.73703,,Lychobaga Field,613803,DO-0019,small_airport,Lychobaga Field,18.598901,-68.737029,,NA,DO,DO-22,Higüey,no,,,,,,,
 DPT,RU,69.3925,139.89001,950,Deputatskiy Airport,315624,DPT,small_airport,Deputatskiy Airport,69.392503,139.890012,950,AS,RU,RU-SA,Deputatskiy,yes,,DPT,UEBD,,,https://en.wikipedia.org/wiki/Deputatsky_Airport,"УЕБД, Deputatsky Airport, Аэропорт Депутатский, Deputy Airport"
 DRRA,NE,13.7566,8.02048,1358,Tessaoua Airport,30938,DRRA,small_airport,Tessaoua Airport,13.756598,8.020477,1358,AF,NE,NE-4,Tessaoua,no,DRRA,,DRRA,,,https://en.wikipedia.org/wiki/Tessaoua_Airport,
 DRRC,NE,13.663,4.09967,961,Dogondoutchi Airport,30939,DRRC,small_airport,Dogondoutchi Airport,13.663003,4.099674,961,AF,NE,NE-3,Dogondoutchi,no,DRRC,,DRRC,,,https://en.wikipedia.org/wiki/Dogondoutchi_Airport,
@@ -24577,7 +24580,7 @@ EIAB,IE,53.59137,-7.64295,195,Abbeyshrule Aerodrome,29213,EIAB,small_airport,Abb
 EIAC,IE,53.42408,-7.94759,135,Custume Barracks Heliport,594589,EIAC,heliport,Custume Barracks Heliport,53.42408,-7.947587,135,EU,IE,IE-WH,Athlone,no,,,EIAC,,,https://en.wikipedia.org/wiki/Custume_Barracks,
 EIAH,IE,53.44275,-6.26176,220,Adona Heliport,594583,EIAH,heliport,Adona Heliport,53.442752,-6.26176,220,EU,IE,IE-D,Dublin,no,EIAH,,EIAH,,,,
 EIBB,IE,53.50556,-6.23778,180,Ballyboughal Aerodrome,30992,EIBA,small_airport,Ballyboughal Aerodrome,53.505556,-6.237778,180,EU,IE,IE-D,Fingal,no,EIBB,,EIBB,,http://www.eibb.ie,,
-EIBF,IE,53.16147,-7.26737,260,Benfield Aerodrome,517755,EIBF,small_airport,Benfield Aerodrome,53.16147,-7.26737,260,EU,IE,IE-OY,Benfield,no,,,EIBF,,,,
+EIBF,IE,53.16147,-7.26737,260,Benfield Aerodrome,517755,EIBF,small_airport,Benfield Aerodrome,53.16147,-7.26737,260,EU,IE,IE-OY,Benfield,no,EIBF,,EIBF,,,,
 EIBN,IE,51.6772,-9.48712,7,Bantry Aerodrome,29214,EIBN,small_airport,Bantry Aerodrome,51.6772,-9.487123,7,EU,IE,IE-CO,Bantry,no,EIBN,BYT,EIBN,,,https://en.wikipedia.org/wiki/Bantry_Aerodrome,Beanntraí
 EIBR,IE,53.0706,-7.89747,250,Birr Aerodrome,29215,EIBR,small_airport,Birr Aerodrome,53.070599,-7.897468,250,EU,IE,IE-OY,Birr,no,EIBR,,EIBR,,http://www.ormandflyingclub.com/,https://en.wikipedia.org/wiki/Birr_Aerodrome,Biorra
 EIBT,IE,54.2228,-10.0308,150,Belmullet Aerodrome,29216,EIBT,small_airport,Belmullet Aerodrome,54.2228012085,-10.0307998657,150,EU,IE,IE-MO,Belmullet,no,EIBT,BLY,EIBT,,,https://en.wikipedia.org/wiki/Belmullet_Aerodrome,Béal an Mhuirthead
@@ -24596,16 +24599,17 @@ EIGM,IE,53.64532,-6.23001,59,Gormanston Camp Airfield,599987,EIGM,closed,Gormans
 EIGN,IE,53.1786,-6.63528,489,Gowran Grange Aerodrome,29906,EIGN,small_airport,Gowran Grange Aerodrome,53.1786,-6.63528,489,EU,IE,IE-KE,Swordlestown,no,,,EIGN,,,https://en.wikipedia.org/wiki/Gowran_Grange_Airfield,
 EIHH,IE,53.69588,-6.65409,250,Navan Airfield,315675,EIHH,small_airport,Navan Airfield,53.695885,-6.654085,250,EU,IE,IE-MH,Navan,no,EIHH,,EIHH,,http://www.navanairfield.com/,,
 EIHN,IE,52.855,-6.54722,610,Hacketstown Aerodrome,29220,EIHN,small_airport,Hacketstown Aerodrome,52.85499954223633,-6.547220230102539,610,EU,IE,IE-CW,Hacketstown,no,,,EIHN,,,,Baile Haicéid
+EIIF,IE,52.2981,-6.68194,125,ILAS Wexford Airfield,320368,IE-0010,small_airport,ILAS Wexford Airfield,52.2981,-6.68194,125,EU,IE,IE-WX,Taghmon,no,EIIF,,EIIF,,,,"Irish Light Aviation Society, Taghmon"
 EIIH,IE,52.89222,-7.26278,614,Midland Heliport,43996,EIIH,heliport,Midland Heliport,52.892223,-7.262778,614,EU,IE,IE-LS,Abbeyleix,no,,,EIIH,,,,"Midland Microlight Centre, Aughnacross"
 EIIM,IE,53.1067,-9.65361,24,Inishmore Aerodrome,29221,EIIM,small_airport,Inishmore Aerodrome,53.1067008972168,-9.653610229492188,24,EU,IE,IE-G,Inis Mór,yes,EIIM,IOR,EIIM,,,https://en.wikipedia.org/wiki/Inishmore_Aerodrome,Aran Islands
 EIIR,IE,53.0647,-9.5109,40,Inisheer Aerodrome,29222,EIIR,small_airport,Inisheer Aerodrome,53.064701,-9.5109,40,EU,IE,IE-G,Inis Oírr,yes,EIIR,INQ,EIIR,,,https://en.wikipedia.org/wiki/Inisheer_Aerodrome,Aran Islands
-EIKH,IE,53.0636,-6.85528,260,Kildare Aerodrome,29223,EIKH,small_airport,Kildare Aerodrome,53.0635986328125,-6.855279922485352,260,EU,IE,IE-KE,Kilrush,no,,,EIKH,,,,
+EIKH,IE,53.0636,-6.85528,260,Kildare Aerodrome,29223,EIKH,small_airport,Kildare Aerodrome,53.063599,-6.85528,260,EU,IE,IE-KE,Kilrush,no,EIKH,,EIKH,,https://www.kilrushairfield.com/,,kilrush
 EIKK,IE,52.6508,-7.29611,319,Kilkenny Airport,29224,EIKK,small_airport,Kilkenny Airport,52.65079879760742,-7.296110153198242,319,EU,IE,IE-KK,Kilkenny,no,EIKK,KKY,EIKK,,http://www.kilkennyflying-glidingclub.com/,https://en.wikipedia.org/wiki/Kilkenny_Airport,EIKL
 EIKN,IE,53.91044,-8.817,665,Ireland West Airport Knock,2534,EIKN,large_airport,Ireland West Airport Knock,53.910439,-8.817002,665,EU,IE,IE-MO,Charlestown,yes,EIKN,NOC,EIKN,,http://www.irelandwestairport.com/,https://en.wikipedia.org/wiki/Ireland_West_Airport_Knock,"Connaught, Horan International Airport"
 EIKY,IE,52.1809,-9.52378,112,Kerry Airport,2535,EIKY,medium_airport,Kerry Airport,52.180901,-9.52378,112,EU,IE,IE-KY,Farranfore,yes,EIKY,KIR,EIKY,,http://www.kerryairport.ie/,https://en.wikipedia.org/wiki/Kerry_Airport,
 EILT,IE,54.9513,-7.67283,20,Letterkenny Airfield,29225,EILT,small_airport,Letterkenny Airfield,54.951302,-7.67283,20,EU,IE,IE-DL,Letterkenny,no,EILT,,EILT,,,,
 EIME,IE,53.3017,-6.45133,319,Casement Air Base,2536,EIME,medium_airport,Casement Air Base,53.301700592,-6.451330184940001,319,EU,IE,IE-D,Baldonnel,no,,,EIME,,,https://en.wikipedia.org/wiki/Casement_Aerodrome,RAF Baldonnel
-EIMH,IE,53.63778,-6.87861,230,Athboy Airfield,43997,EIMH,small_airport,Athboy Airfield,53.637779,-6.878611,230,EU,IE,IE-MH,Athboy,no,,,EIMH,,https://www.ballyboyairfield.com/,https://en.wikipedia.org/wiki/Athboy_Aerodrome,
+EIMH,IE,53.63778,-6.87861,230,Athboy Airfield,43997,EIMH,small_airport,Athboy Airfield,53.637779,-6.878611,230,EU,IE,IE-MH,Athboy,no,EIMH,,EIMH,,https://www.ballyboyairfield.com/,https://en.wikipedia.org/wiki/Athboy_Aerodrome,Ballyboy
 EIMN,IE,53.093,-9.56806,15,Inishmaan Aerodrome,29226,EIMN,small_airport,Inishmaan Aerodrome,53.092999,-9.56806,15,EU,IE,IE-G,Inis Meáin,yes,EIMN,IIA,EIMN,,,https://en.wikipedia.org/wiki/Inishmaan_Aerodrome,Aran Islands
 EIMS,IE,52.9305,-8.4245,103,Mountshannon Seaplane Base,321626,EIMS,closed,Mountshannon Seaplane Base,52.9305,-8.4245,103,EU,IE,IE-CE,Mountshannon,no,,,,,http://www.harbourflights.com,,EIMS
 EINC,IE,53.0711,-6.04528,1,Newcastle Aerodrome,29228,EINC,small_airport,Newcastle Aerodrome,53.071098,-6.04528,1,EU,IE,IE-WW,Newcastle,no,,,EINC,,,https://en.wikipedia.org/wiki/Newcastle_Aerodrome,
@@ -26541,7 +26545,7 @@ FL84,US,30.6011,-81.5704,25,Flying-A-Ranch Airport,17451,FL84,small_airport,Flyi
 FL85,US,30.42961,-87.23069,115,Baptist Hospital Heliport,17452,FL85,heliport,Baptist Hospital Heliport,30.429609,-87.230689,115,NA,US,US-FL,Pensacola,no,,,FL85,FL85,,,
 FL86,US,26.5826,-82.0984,5,Woodstock Airport,17453,FL86,small_airport,Woodstock Airport,26.582599639892578,-82.09839630126953,5,NA,US,US-FL,Fort Myers,no,,,FL86,FL86,,,
 FL87,US,25.917,-80.1498,6,Intra Coastal Police Sub-Station Heliport,17454,FL87,heliport,Intra Coastal Police Sub-Station Heliport,25.91699981689453,-80.1498031616211,6,NA,US,US-FL,North Miami Beach,no,,,FL87,FL87,,,
-FL88,US,26.6837,-81.4498,28,Bob Paul Airport,17455,FL88,small_airport,Bob Paul Airport,26.683700561523438,-81.44979858398438,28,NA,US,US-FL,La Belle,no,,,FL88,FL88,,,
+FL88,US,26.68942,-81.44694,28,Bob Paul Airport,17455,FL88,small_airport,Bob Paul Airport,26.689418,-81.446945,28,NA,US,US-FL,La Belle,no,,,FL88,FL88,,,
 FL90,US,26.60358,-82.22006,6,Salty Approach Airport,17457,FL90,small_airport,Salty Approach Airport,26.603585,-82.220055,6,NA,US,US-FL,North Captiva,no,,,FL90,FL90,https://visitnorthcaptivaisland.com/north-captiva-island/salty-approach/,,
 FL91,US,26.3098,-81.2273,22,Big Cypress Ranch Airfield,17458,FL91,small_airport,Big Cypress Ranch Airfield,26.309799,-81.227303,22,NA,US,US-FL,Sunniland,no,,,FA02,FA02,,,"FL91, Hendry Correctional Institution, Counter Terrorism Advanced Training Center"
 FL92,US,27.9414,-82.5354,27,L M Hughey Heliport,17459,FL92,heliport,L M Hughey Heliport,27.9414005279541,-82.535400390625,27,NA,US,US-FL,Tampa,no,,,FL92,FL92,,,
@@ -29244,7 +29248,7 @@ GB-0366,GB,51.4456,0.63347,,Stoke Airfield,320049,GB-0366,small_airport,Stoke Ai
 GB-0367,GB,52.4873,0.08911,5,Chatteris Airfield,320071,GB-0367,small_airport,Chatteris Airfield,52.4873,0.089111,5,EU,GB,GB-ENG,Chatteris,no,,,,,,,EG17
 GB-0368,GB,52.12979,-0.31085,80,Long Acres Farm,320072,GB-0368,small_airport,Long Acres Farm,52.129787,-0.310853,80,EU,GB,GB-ENG,"Sandy, Central Bedfordshire",no,,,,,,,"Longacre Farm, Bedford Microlight"
 GB-0369,GB,52.9693,-1.74868,580,Darley Moor Airfield,320075,GB-0369,small_airport,Darley Moor Airfield,52.9693,-1.74868,580,EU,GB,GB-ENG,"Ashbourne, Derbyshire",no,,,,,http://www.airways-airsports.com,,
-GB-0370,GB,54.0517,-6.02963,68,Derryogue,320078,GB-0370,small_airport,Derryogue,54.0517,-6.029625,68,EU,GB,GB-NIR,Derryogue,no,,,,,,,
+GB-0370,GB,54.0517,-6.02963,68,Derryogue,320078,GB-0370,small_airport,Derryogue,54.0517,-6.029625,68,EU,GB,GB-NIR,Derryogue,no,,,,,https://kilkeelairfield.com/,,kilkeel
 GB-0371,GB,52.86551,-0.30328,9,Decoy Farm Airstrip,320079,GB-0371,small_airport,Decoy Farm Airstrip,52.865514,-0.303276,9,EU,GB,GB-ENG,"Sleaford, Lincolnshire",no,,,,,,,Pointon
 GB-0372,GB,52.66812,-2.40197,420,Shifnal Airfield,320089,GB-0372,small_airport,Shifnal Airfield,52.668116,-2.401969,420,EU,GB,GB-ENG,"Shifnal, Shropshire",no,,,,,http://www.wrekinmfc.co.uk,,"Wrekin Microlight Flying Club, Shaw Lane"
 GB-0373,GB,52.66921,-3.02993,,Forest Farm Airstrip,320144,GB-0373,small_airport,Forest Farm Airstrip,52.669214,-3.0299325,,EU,GB,GB-ENG,,no,,,,,,,
@@ -32087,7 +32091,6 @@ IE-0006,IE,53.54106,-10.08394,,Clifden Alcock & Brown Airport,317525,IE-0006,clo
 IE-0007,IE,53.6196,-10.21085,,Inishbofin Airfield,317526,IE-0007,closed,Inishbofin Airfield,53.6196,-10.21085,,EU,IE,IE-G,Middlequarter,no,,,,,,,EIIB
 IE-0008,IE,54.04406,-9.21611,,Lough Conn Airstrip,319345,IE-0008,small_airport,Lough Conn Airstrip,54.044059,-9.216109,,EU,IE,IE-MO,Cloghans,no,,,,,,,
 IE-0009,IE,53.70905,-6.43803,,Dowth Hall Airfield,320225,IE-0009,closed,Dowth Hall Airfield,53.709054,-6.438029,,EU,IE,IE-MH,Dowth,no,,,,,,,
-IE-0010,IE,52.2981,-6.68194,125,ILAS Wexford Airfield,320368,IE-0010,small_airport,ILAS Wexford Airfield,52.2981,-6.68194,125,EU,IE,IE-WX,Taghmon,no,,,EIIF,,,,"Irish Light Aviation Society, Taghmon"
 IE-0011,IE,53.1155,-7.2443,210,Limetree Airfield,320593,IE-0011,small_airport,Limetree Airfield,53.1155,-7.2443,210,EU,IE,IE-LS,Limetree,no,,,,,,,
 IE-0012,IE,52.57046,-6.31845,200,Ballinvally Farm Airstrip,320772,IE-0012,closed,Ballinvally Farm Airstrip,52.570456,-6.318448,200,EU,IE,IE-WX,Court,no,,,,,,,
 IE-0013,IE,54.98962,-7.73811,,Ashfield - Russell's field UL,321136,IE-0013,small_airport,Ashfield - Russell's field UL,54.989617,-7.738113,,EU,IE,IE-DL,Coolboy Little,no,,,,,,,
@@ -32123,7 +32126,7 @@ IE-0042,IE,53.69073,-6.27218,,Laytown Airstrip,321723,IE-0042,small_airport,Layt
 IE-0043,IE,53.66317,-8.63488,,Whites Airstrip,321724,IE-0043,small_airport,Whites Airstrip,53.66317,-8.63488,,EU,IE,IE-G,Ballymaglancy,no,,,,,,,
 IE-0044,IE,53.89271,-9.12248,,Ballyvarry Airstrip,321832,IE-0044,small_airport,Ballyvarry Airstrip,53.892707,-9.122479,,EU,IE,IE-MO,Loughkeeran,no,,,,,,,
 IE-0045,IE,52.89817,-6.92867,,Maganey Airstrip,321836,IE-0045,small_airport,Maganey Airstrip,52.898174,-6.928672,,EU,IE,IE-KE,Maganey Lower,no,,,,,,,
-IE-0046,IE,51.62589,-8.9162,,Clonakilty Airstrip,321990,IE-0046,small_airport,Clonakilty Airstrip,51.6258872,-8.916197,,EU,IE,IE-CO,,no,,,,,,,
+IE-0046,IE,51.62589,-8.9162,,Clonakilty Airstrip,321990,IE-0046,small_airport,Clonakilty Airstrip,51.625887,-8.916197,,EU,IE,IE-CO,,no,,,,,,,crannmore
 IE-0047,IE,52.47174,-7.73441,,Fethard Airstrip,322003,IE-0047,small_airport,Fethard Airstrip,52.471738,-7.734409,,EU,IE,IE-TA,Fethard,no,,,,,,,
 IE-0048,IE,53.17147,-8.11363,108,Camus Airstrip,322072,IE-0048,small_airport,Camus Airstrip,53.17147,-8.11363,108,EU,IE,IE-G,Friarsland,no,,,,,,,
 IE-0049,IE,53.27178,-6.68574,,Millicent Airfield,322163,IE-0049,small_airport,Millicent Airfield,53.271783,-6.68574,,EU,IE,IE-KE,Millicent,no,,,,,,,
@@ -59333,6 +59336,7 @@ SE-0118,SE,66.27435,16.68746,,Fjällflygarna AB,608336,SE-0118,heliport,Fjällfl
 SE-0119,SE,59.64915,18.17146,,Finnberga Gård Private Airstrip,610308,SE-0119,small_airport,Finnberga Gård Private Airstrip,59.64915,18.17146,,EU,SE,SE-AB,,no,,,,,,,
 SE-0120,SE,60.59444,16.95111,,Gävle–Sandviken Airport,610546,SE-0120,medium_airport,Gävle–Sandviken Airport,60.594444,16.951111,,EU,SE,SE-U-A,Sandviken,no,,GVX,,GVX,,https://en.wikipedia.org/wiki/G%C3%A4vle%E2%80%93Sandviken_Airport,
 SE-0121,SE,55.60282,13.06323,,Malmö Bulltofta Airport,611072,SE-0121,closed,Malmö Bulltofta Airport,55.602824,13.063227,,EU,SE,SE-M,Malmö,no,,,,,,https://en.wikipedia.org/wiki/Malm%C3%B6_Bulltofta_Airport,"ESMM, MMA"
+SE-0122,SE,64.7276,20.95314,,Skellefteå Droneport,613776,SE-0122,small_airport,Skellefteå Droneport,64.7276,20.95314,,EU,SE,SE-AC,,no,,,,,,,
 SE01,EC,-2.17358,-79.28076,150,Alba Elena Airport,2170,SE01,small_airport,Alba Elena Airport,-2.173581,-79.280763,150,SA,EC,EC-G,Bucay,no,,,SEAE,,,,"SE01, Coronel Marcelino Mariduena"
 SE02,EC,-2.7734,-79.70241,45,Guabital Airport,2171,SE02,small_airport,Guabital Airport,-2.773399,-79.702411,45,SA,EC,EC-G,Soledad,no,,,SEGB,,,,SE02
 SE03,EC,-2.94716,-80.1007,3,Las Peñas Airport,2172,SE03,small_airport,Las Peñas Airport,-2.94716,-80.1007,3,SA,EC,EC-G,Puerto Grande,no,,,SEEN,,,,SE03
@@ -60135,6 +60139,7 @@ SI9W,BR,-12.66008,-54.80999,1214,Fazenda Rio Ferro Airstrip,518357,SI9W,small_ai
 SI9X,BR,-11.93359,-56.15431,1249,Fazenda Rio Branco Airport,518359,SI9X,small_airport,Fazenda Rio Branco Airport,-11.93359,-56.154309,1249,SA,BR,BR-MT,Ipiranga do Norte,no,,,SI9X,MT0973,,,
 SI9Y,BR,-18.06652,-56.5566,384,Fazenda Santana Airport,518360,SI9Y,small_airport,Fazenda Santana Airport,-18.066521,-56.556598,384,SA,BR,BR-MS,Corumbá,no,,,SI9Y,MS0721,,,
 SI9Z,BR,-24.20388,-52.98291,1673,Fazenda Bandeirantes Airport,518361,SI9Z,small_airport,Fazenda Bandeirantes Airport,-24.203882,-52.982906,1673,SA,BR,BR-PR,Goioerê,no,,,SI9Z,PR0242,,,
+SIA0,BR,-9.53528,-54.84056,1473,Fazenda Cristo Rei Airstrip,613804,SIA0,small_airport,Fazenda Cristo Rei Airstrip,-9.535278,-54.840556,1473,SA,BR,BR-MT,Guarantã do Norte,no,,,SIA0,MT1207,,,Cristo Rei Ranch Aerodrome
 SIA1,BR,-22.84493,-47.06606,2070,Shopping Parque Dom Pedro Heliport,610941,SIA1,heliport,Shopping Parque Dom Pedro Heliport,-22.844932,-47.066061,2070,SA,BR,BR-SP,Campinas,no,,,SIA1,SP1523,,,
 SIA2,BR,-12.38889,-38.74083,699,July Quartzo Heliport,518363,SIA2,heliport,July Quartzo Heliport,-12.388889,-38.740833,699,SA,BR,BR-BA,Amélia Rodrigues,no,,,SIA2,BA0454,,,
 SIA4,BR,-2.50968,-43.24754,16,Santo Amaro Grand House Helipad,518429,SIA4,heliport,Santo Amaro Grand House Helipad,-2.50968,-43.247541,16,SA,BR,BR-MA,Santo Amaro do Maranhão,no,,,SIA4,MA0181,,,
@@ -60228,6 +60233,7 @@ SIDV,BR,-20.25331,-44.77042,2510,Rancho Cajuru Heliport,35922,SIDV,heliport,Ranc
 SIDW,BR,-13.00464,-56.08761,1355,Fazenda Cortezia Airport,335321,SIDW,small_airport,Fazenda Cortezia Airport,-13.004636,-56.087606,1355,SA,BR,BR-MT,Lucas do Rio Verde,no,,,SIDW,MT0089,,,
 SIDX,BR,-27.57294,-48.53164,98,Polícia Federal - Florianópolis Heliport,35923,SIDX,heliport,Polícia Federal - Florianópolis Heliport,-27.572937,-48.531638,98,SA,BR,BR-SC,Florianópolis,no,,,SDSF,SC0044,,,SIDX
 SIDY,BR,-24.07771,-51.81945,1483,Fazenda Yanduy Airport,35924,SIDY,small_airport,Fazenda Yanduy Airport,-24.07771,-51.819447,1483,SA,BR,BR-PR,Lunardelli,no,,,SIDY,PR0043,,,
+SIE0,BR,-17.51736,-48.68475,2444,Fazenda Serra Caldas Novas,613801,SIE0,small_airport,Fazenda Serra Caldas Novas,-17.51736,-48.68475,2444,SA,BR,BR-GO,Caldas Novas,no,,,SIE0,GO0458,,,
 SIE1,BR,-5.21906,-44.28991,459,Rancho Cardoso,610931,SIE1,small_airport,Rancho Cardoso,-5.219056,-44.289914,459,SA,BR,BR-MA,Gonçalves Dias,no,,,SIE1,MA0149,,,
 SIE2,BR,-13.16497,-56.17683,1355,Fazenda Marape Airport,518720,SIE2,small_airport,Fazenda Marape Airport,-13.164972,-56.176833,1355,SA,BR,BR-MT,Lucas do Rio Verde,no,,,SIE2,MT0990,,,
 SIE3,BR,-9.06056,-59.12005,525,Taiga Agropecuária Airport,518723,SIE3,small_airport,Taiga Agropecuária Airport,-9.060556,-59.120047,525,SA,BR,BR-MT,Colniza,no,,,SIE3,MT0989,,,
@@ -60273,6 +60279,7 @@ SIFV,BR,-19.82583,-40.10217,85,Primo Bitti Airport,228,SIFV,small_airport,Primo 
 SIFW,BR,-17.71911,-56.99671,400,Fazenda São Lourenço Airport,35965,SIFW,small_airport,Fazenda São Lourenço Airport,-17.719113,-56.996706,400,SA,BR,BR-MS,Corumbá,no,,,SIFW,MS0084,,,
 SIFY,BR,-21.77778,-57.49639,530,Fazenda Yndiana Airport,35967,SIFY,small_airport,Fazenda Yndiana Airport,-21.777778,-57.496389,530,SA,BR,BR-MS,Porto Murtinho,no,,,SIE4,MS0661,,,SIFY
 SIFZ,BR,-23.57781,-46.69435,2514,Hungria 1100 Heliport,35968,SIFZ,heliport,Hungria 1100 Heliport,-23.577813,-46.69435,2514,SA,BR,BR-SP,São Paulo,no,,,SIFZ,SP0491,,,
+SIG0,BR,-23.4997,-46.85663,2520,UX Group Helistop,613799,SIG0,heliport,UX Group Helistop,-23.4997,-46.856628,2520,SA,BR,BR-SP,Barueri,no,,,SIG0,SP1503,,,
 SIG2,BR,-23.01326,-45.6793,1804,Pandorga Airport,520603,SIG2,small_airport,Pandorga Airport,-23.013259,-45.679296,1804,SA,BR,BR-SP,Taubaté,no,,,SIG2,SP1463,,,
 SIG3,BR,-14.8357,-40.7611,3002,Rancho Veneza Airport,523955,SIG3,small_airport,Rancho Veneza Airport,-14.8357,-40.7611,3002,SA,BR,BR-BA,Vitória da Conquista,no,,,SIG3,BA0455,,,
 SIG4,BR,-6.48706,-54.89736,764,Fazenda Rainha do Curuá Airport,530814,SIG4,small_airport,Fazenda Rainha do Curuá Airport,-6.487057,-54.897358,764,SA,BR,BR-PA,Altamira,no,,,SIG4,PA0372,,,
@@ -60321,9 +60328,11 @@ SIHT,BR,-23.00213,-44.35315,222,Tanguá Heliport,36010,SIHT,heliport,Tanguá Hel
 SIHW,BR,-21.21124,-47.86578,1952,Agrishow Airport,36013,SIHW,small_airport,Agrishow Airport,-21.211237,-47.865781,1952,SA,BR,BR-SP,Ribeirão Preto,no,,,SIHW,SP0180,,,
 SIHX,BR,-12.98773,-38.45087,105,Hospital da Bahia Heliport,36014,SIHX,heliport,Hospital da Bahia Heliport,-12.987727,-38.450872,105,SA,BR,BR-BA,Salvador,no,,,SJOB,BA0209,,,SIHX
 SIHZ,BR,-8.43188,-34.98137,9,Nannai Resort e Spa Heliport,36016,SIHZ,heliport,Nannai Resort e Spa Heliport,-8.431876,-34.98137,9,SA,BR,BR-PE,Ipojuca,no,,,SIHZ,PE0028,,,Nannai Beach Resort
+SII1,BR,-14.39399,-56.75156,1385,Fazenda Dourado - Agricultural Runway,613797,SII1,small_airport,Fazenda Dourado - Agricultural Runway,-14.393993,-56.751555,1385,SA,BR,BR-MT,Nortelândia,no,,,SII1,MT1200,,,
 SII2,BR,-0.98015,-48.2894,56,Fazenda Dona Augusta Airport,529408,SII2,small_airport,Fazenda Dona Augusta Airport,-0.980147,-48.2894,56,SA,BR,BR-PA,Colares,no,,,SII2,PA0344,,,
 SII3,BR,-14.07421,-50.28345,1106,Fazenda São Sebastião Airstrip,529406,SII3,small_airport,Fazenda São Sebastião Airstrip,-14.074208,-50.28345,1106,SA,BR,BR-GO,Nova Crixás,no,,,SII3,GO0373,,,
 SII4,BR,-17.24087,-46.28204,1726,Fazenda Boqueirão Airport,529407,SII4,small_airport,Fazenda Boqueirão Airport,-17.240872,-46.282036,1726,SA,BR,BR-MG,João Pinheiro,no,,,SII4,MG0598,,,
+SII5,BR,-14.17417,-48.72722,1608,Agropecuária Santa Sônia Airstrip,613795,SII5,small_airport,Agropecuária Santa Sônia Airstrip,-14.174167,-48.727222,1608,SA,BR,BR-GO,Niquelândia,no,,,SII5,GO0452,,,
 SII6,BR,-15.11039,-50.62986,1033,Fazenda Nossa Senhora de Nazaré Airstrip,539303,SII6,small_airport,Fazenda Nossa Senhora de Nazaré Airstrip,-15.110392,-50.629858,1033,SA,BR,BR-GO,Araguapaz,no,,,SII6,GO0375,,,
 SII7,BR,-2.92974,-41.33428,20,Socó Beach Residence Helipad,534493,SII7,heliport,Socó Beach Residence Helipad,-2.929736,-41.334283,20,SA,BR,BR-PI,Cajueiro da Praia,no,,,SII7,PI0112,,,
 SII8,BR,-7.87432,-45.75161,1545,Fazenda Horizontina Leste Airport,549389,SII8,small_airport,Fazenda Horizontina Leste Airport,-7.874319,-45.751614,1545,SA,BR,BR-MA,Tasso Fragoso,no,,,SII8,MA0186,,,
@@ -60378,6 +60387,8 @@ SIJW,BR,-23.65741,-46.65329,2710,Hospital e Maternidade Santa Marina Heliport,36
 SIJX,BR,-23.59126,-46.6816,2615,Internacional Plaza Heliport,36057,SIJX,heliport,Internacional Plaza Heliport,-23.591255,-46.6816,2615,SA,BR,BR-SP,São Paulo,no,,,SIJX,SP0513,,,
 SIJY,BR,-26.98306,-48.81639,33,Campo Comandantes Airport,329420,SIJY,small_airport,Campo Comandantes Airport,-26.983055,-48.816387,33,SA,BR,BR-SC,Itajaí,no,,ITJ,SIJY,SC0027,,,"ITJ, Itajaí/Campo Comandantes"
 SIJZ,BR,-7.39472,-56.76472,801,Fazenda Vera Paz Airport,36058,SIJZ,small_airport,Fazenda Vera Paz Airport,-7.394722,-56.764721,801,SA,BR,BR-PA,Itaituba,no,,,SIJZ,PA0049,,,
+SIK0,BR,-7.34655,-58.15266,558,Barra de São Manoel Airport,613794,SIK0,small_airport,Barra de São Manoel Airport,-7.34655,-58.152664,558,SA,BR,BR-AM,Apuí,no,,,SIK0,AM0123,,,
+SIK1,BR,-8.85328,-50.34484,821,Fazenda Iturama Airport,613792,SIK1,small_airport,Fazenda Iturama Airport,-8.853278,-50.344842,821,SA,BR,BR-PA,Santa Maria das Barreiras,no,,,SIK1,PA0467,,,
 SIK2,BR,-0.79127,-52.46977,295,Fazenda Santa Maria Airstrip,524653,SIK2,small_airport,Fazenda Santa Maria Airstrip,-0.791275,-52.469769,295,SA,BR,BR-AP,Laranjal do Jari,no,,,SIK2,AP0026,,,
 SIK3,BR,-24.00714,-46.43109,220,IGESP Praia Grande Helipad,532170,SIK3,heliport,IGESP Praia Grande Helipad,-24.007144,-46.431087,220,SA,BR,BR-SP,Praia Grande,no,,,SIK3,SP1272,,,
 SIK4,BR,-3.36639,-43.17889,338,Fazenda Bomfim Airport,532174,SIK4,small_airport,Fazenda Bomfim Airport,-3.366389,-43.178889,338,SA,BR,BR-MA,Urbano Santos,no,,,SIK4,MA0185,,,
@@ -60407,6 +60418,7 @@ SIKV,BR,-16.60819,-49.1919,2490,Aldeia do Vale Heliport,36074,SIKV,heliport,Alde
 SIKW,BR,-15.93062,-48.92549,2093,Luciano Peixoto Heliport,36075,SIKW,heliport,Luciano Peixoto Heliport,-15.930618,-48.925488,2093,SA,BR,BR-GO,Pirenópolis,no,,,SNLS,GO0166,,,SIKW
 SIKX,BR,-20.23601,-48.65111,1476,Fazenda Continental Airport,36076,SIKX,small_airport,Fazenda Continental Airport,-20.236006,-48.651109,1476,SA,BR,BR-SP,Colômbia,no,,,SWBP,SP0271,,,SIKX
 SIKZ,BR,-5.66382,-43.53607,390,Fazenda Olho D`Água Airport,36078,SIKZ,small_airport,Fazenda Olho D`Água Airport,-5.663818,-43.536072,390,SA,BR,BR-MA,Parnarama,no,,,SIKZ,MA0022,,,
+SIL0,BR,-21.97166,-52.79877,1057,Pouso Bom Airport,613789,SIL0,small_airport,Pouso Bom Airport,-21.97166,-52.798773,1057,SA,BR,BR-MS,Anaurilândia,no,,,SIL0,MS0832,,,
 SIL1,BR,-19.1503,-48.67349,2407,Fazenda Lageado Airstrip,601247,SIL1,small_airport,Fazenda Lageado Airstrip,-19.150296,-48.673488,2407,SA,BR,BR-MG,Uberlândia,no,,,SIL1,MG0642,,,
 SIL2,BR,-10.75673,-55.13336,1119,Fazenda Cruzero I Airport,516762,SIL2,small_airport,Fazenda Cruzero I Airport,-10.756728,-55.133358,1119,SA,BR,BR-MT,Nova Santa Helena,no,,,SIL2,MT0981,,,
 SIL3,BR,-15.66271,-51.87007,1184,Fazenda Jacarandá Airport,548434,SIL3,small_airport,Fazenda Jacarandá Airport,-15.66271,-51.870067,1184,SA,BR,BR-MT,Araguaiana,no,,,SIL3,MT0968,,,
@@ -60432,8 +60444,10 @@ SILT,BR,-20.22847,-50.96894,1276,Santa Fé do Sul Airport,36097,SILT,small_airpo
 SILU,BR,-19.86531,-56.98792,427,BRPEC Agro-Pecuária Airport,36098,SILU,small_airport,BRPEC Agro-Pecuária Airport,-19.865306,-56.987917,427,SA,BR,BR-MS,Miranda,no,,,SILU,MS0098,,,Fazenda Cristo Redentor
 SILV,BR,-23.47149,-46.48349,2720,Locar Heliport,36099,SILV,heliport,Locar Heliport,-23.471493,-46.483487,2720,SA,BR,BR-SP,Guarulhos,no,,,SILX,SP0525,,,SILV
 SIM0,BR,-23.93382,-52.27597,1488,Fazenda Monte Alto Airport,601089,SIM0,small_airport,Fazenda Monte Alto Airport,-23.93382,-52.275971,1488,SA,BR,BR-PR,Peabiru,no,,,SIM0,PR0255,,,
+SIM1,BR,-9.99335,-63.02158,476,Miranda Airport,613784,SIM1,small_airport,Miranda Airport,-9.993346,-63.021576,476,SA,BR,BR-RO,Ariquemes,no,,,SIM1,RO0127,,,
 SIM3,BR,-7.41445,-45.02927,1342,Fazenda Metropolitana Airport,534218,SIM3,small_airport,Fazenda Metropolitana Airport,-7.414449,-45.029271,1342,SA,BR,BR-PI,São Félix de Balsas,no,,,SIM3,PI0097,,,
 SIM4,BR,-13.07436,-59.00224,1440,PCH Parecis Airstrip,534515,SIM4,small_airport,PCH Parecis Airstrip,-13.074358,-59.002242,1440,SA,BR,BR-MT,Campos de Júlio,no,,,SIM4,MT1001,,,
+SIM5,BR,-15.84506,-47.85852,3296,WT-02 Heliport,613786,SIM5,heliport,WT-02 Heliport,-15.845055,-47.858517,3296,SA,BR,BR-DF,Brasília,no,,,SIM5,DF0058,,,
 SIM7,BR,-6.42005,-39.27852,751,Vila Gadelha Airport,541620,SIM7,small_airport,Vila Gadelha Airport,-6.42005,-39.278517,751,SA,BR,BR-CE,Vila Gadelha,no,,,SIM7,CE0165,,,
 SIM8,BR,-8.76917,-50.93306,1063,Fazenda Bonanza Airport,534911,SIM8,small_airport,Fazenda Bonanza Airport,-8.769167,-50.933056,1063,SA,BR,BR-PA,Santana do Araguaia,no,,,SIM8,PA0382,,,
 SIM9,BR,-16.41623,-52.83393,1867,Fazenda Piqui Airport,548435,SIM9,small_airport,Fazenda Piqui Airport,-16.416233,-52.833931,1867,SA,BR,BR-MT,Torixoréu,no,,,SIM9,MT0974,,,
@@ -64375,9 +64389,10 @@ SSTQ,BR,0.84932,-51.90772,482,Silvestre Airport,45565,SSTQ,small_airport,Silvest
 SSTR,BR,-17.93653,-49.24176,2805,Usina CEM Airport,335052,SSTR,small_airport,Usina CEM Airport,-17.93653,-49.24176,2805,SA,BR,BR-GO,Morrinhos,no,,,SSTR,GO0193,,,
 SSTS,BR,-22.61068,-53.44405,813,Fazenda Bandeirantes Airport,37668,SSTS,small_airport,Fazenda Bandeirantes Airport,-22.610683,-53.444055,813,SA,BR,BR-MS,Taquarussu,no,,,SWDR,MS0369,,,SSTS
 SSTT,BR,-8.07472,-34.90528,13,Lemon Hotel Heliport,45604,SSTT,heliport,Lemon Hotel Heliport,-8.074722,-34.905278,13,SA,BR,BR-PE,Recife,no,,,SSTT,,,,
-SSTU,BR,-18.73,-54.105,1250,Fazenda Jauru Airport,37669,SSTU,small_airport,Fazenda Jauru Airport,-18.729999542236328,-54.10499954223633,1250,SA,BR,BR-MS,Camapuã,no,,,SSTU,,,,
+SSTU,BR,-18.72982,-54.10626,1250,Fazenda Jauru Airport,37669,SSTU,small_airport,Fazenda Jauru Airport,-18.729816,-54.106264,1250,SA,BR,BR-MS,Camapuã,no,,,,,,,SSTU
 SSTV,BR,-12.1207,-55.40103,1227,Fazenda Diamantino Airport,337259,SSTV,small_airport,Fazenda Diamantino Airport,-12.120698,-55.40103,1227,SA,BR,BR-MT,Sinop,no,,,SSTV,MT0584,,,
 SSTW,BR,-22.05944,-41.48111,52,Quissamã Airstrip,343535,SSTW,small_airport,Quissamã Airstrip,-22.059444,-41.481111,52,SA,BR,BR-RJ,Quissamã,no,,,SSTW,RJ0191,,,
+SSTX,BR,-16.19402,-43.07287,2920,Fazenda Lagoa dos Patos Airport,613779,SSTX,small_airport,Fazenda Lagoa dos Patos Airport,-16.194021,-43.072865,2920,SA,BR,BR-MG,Riacho dos Machados,no,,,SSTX,MG0189,,,Lagoa dos Patos Ranch Aerodrome
 SSTY,BR,-25.55681,-53.16655,1640,Usina Foz do Chopim Airport,37670,SSTY,small_airport,Usina Foz do Chopim Airport,-25.556813,-53.166547,1640,SA,BR,BR-PR,Cruzeiro do Iguaçu,no,,,,,,,SSTY
 SSUA,BR,-17.63111,-54.77,1575,Fazenda Sonora Estância Airport,37672,SSUA,small_airport,Fazenda Sonora Estância Airport,-17.63111114501953,-54.77000045776367,1575,SA,BR,BR-MS,Sonora,no,,,SSUA,,,,
 SSUC,BR,-21.49111,-53.20389,1194,Fazenda Aurora II Airport,37673,SSUC,small_airport,Fazenda Aurora II Airport,-21.491111755371094,-53.203887939453125,1194,SA,BR,BR-MS,Ribas Do Rio Pardo,no,,,SSUC,,,,
@@ -83646,7 +83661,6 @@ XK-0021,XK,42.63094,20.28684,2021,Camp Villaggio Italia Heliport,594458,XK-0021,
 XMA,PH,7.7538,125.0333,919,Maramag Airport,313435,XMA,small_airport,Maramag Airport,7.7538,125.0333,919,AS,PH,PH-BUK,Maramag,no,,XMA,,,http://www.pbase.com/philippineaviation/maramagoadi_airport_bukidnon,,Oadi
 XP-0001,XP,15.78298,111.19889,,Zhongjian Dao (Triton Island) Heliport,354410,XP-0001,heliport,Zhongjian Dao (Triton Island) Heliport,15.782977,111.198893,,AS,XP,XP-U-A,Triton Island,no,,,,,,https://en.wikipedia.org/wiki/Triton_Island,
 XP-0002,XP,15.78347,111.20274,,Zhongjian Dao (Triton Island) Air Base,511181,XP-0002,small_airport,Zhongjian Dao (Triton Island) Air Base,15.783471,111.20274,,AS,XP,XP-U-A,Triton Island,no,,,,,,,
-XP-0003,XP,16.8328,112.344,,Yongxing Dao (Woody Island) Air Base,32745,XP-0003,small_airport,Yongxing Dao (Woody Island) Air Base,16.8328,112.344002,,AS,XP,XP-U-A,Woody Island,yes,,,,,,https://en.wikipedia.org/wiki/Woody_Island%2C_South_China_Sea,"VH84, ZJYX,"
 XP-0004,XP,16.45421,111.70695,,Chenhang Dao (Duncan Island) Heliport,354409,XP-0004,heliport,Chenhang Dao (Duncan Island) Heliport,16.454206,111.706946,,AS,XP,XP-U-A,Duncan Island,no,,,,,,https://sv.wikipedia.org/wiki/Duncan_Islands_(%C3%B6),
 XP-0005,XP,16.44635,111.60653,,Lingyang Jiao (Antelope Reef) Heliport,354408,XP-0005,heliport,Lingyang Jiao (Antelope Reef) Heliport,16.44635,111.606529,,AS,XP,XP-U-A,Antelope Reef,no,,,,,,https://sv.wikipedia.org/wiki/Antelope_Reef,
 XP-0006,XP,16.44748,111.50711,23,Jinyin Dao (Money Island) Heliport,342167,XP-0006,heliport,Jinyin Dao (Money Island) Heliport,16.447476,111.507111,23,AS,XP,XP-U-A,Money Island,no,,,,,,,
@@ -86238,6 +86252,7 @@ ZHYC,CN,30.55413,111.48256,673,Yichang Sanxia Airport,32723,ZHYC,medium_airport,
 ZJHK,CN,19.9349,110.459,75,Haikou Meilan International Airport,27201,ZJHK,large_airport,Haikou Meilan International Airport,19.9349,110.459,75,AS,CN,CN-46,Haikou (Meilan),yes,ZJHK,HAK,ZJHK,,,https://en.wikipedia.org/wiki/Haikou_Meilan_International_Airport,ZGHK
 ZJQH,CN,19.14095,110.45277,30,Qionghai Bo'ao Airport,323220,ZJQH,medium_airport,Qionghai Bo'ao Airport,19.140951,110.452766,30,AS,CN,CN-46,Qionghai (Basuo),yes,ZJQH,BAR,ZJQH,,,https://en.wikipedia.org/wiki/Qionghai_Bo%27ao_Airport,
 ZJSY,CN,18.3029,109.412,92,Sanya Phoenix International Airport,27202,ZJSY,large_airport,Sanya Phoenix International Airport,18.3029,109.412003,92,AS,CN,CN-46,Sanya (Tianya),yes,ZJSY,SYX,ZJSY,,,https://en.wikipedia.org/wiki/Sanya_Phoenix_International_Airport,
+ZJYX,XP,16.8328,112.344,,Sansha Yongxing Airport,32745,XP-0003,medium_airport,Sansha Yongxing Airport,16.8328,112.344002,,AS,XP,XP-U-A,Woody Island,yes,ZJYX,XYI,,,,https://en.wikipedia.org/wiki/Sansha_Yongxing_Airport,"VH84, ZJYX, Yongxing"
 ZKHM,KP,41.42854,129.64756,12,Orang (Chongjin) Airport,35242,ZKHM,medium_airport,Orang (Chongjin) Airport,41.428538,129.647555,12,AS,KP,KP-09,Hoemun-ri,yes,ZKHM,RGO,ZKHM,,,https://en.wikipedia.org/wiki/Chongjin_Airport,"K-33, Hoemun Airfield"
 ZKPY,KP,39.2241,125.67,117,Pyongyang Sunan International Airport,27203,ZKPY,large_airport,Pyongyang Sunan International Airport,39.224098,125.669998,117,AS,KP,KP-01,Pyongyang,yes,ZKPY,FNJ,ZKPY,,,https://en.wikipedia.org/wiki/Pyongyang_Sunan_International_Airport,"North Korea, no commercial flights."
 ZKSC,KP,39.41246,125.89027,141,Sunchon Air Base,35231,ZKSC,medium_airport,Sunchon Air Base,39.412463,125.890273,141,AS,KP,KP-02,Sunchon,no,,,ZKSC,,,https://en.wikipedia.org/wiki/Sunchon_Airport,
