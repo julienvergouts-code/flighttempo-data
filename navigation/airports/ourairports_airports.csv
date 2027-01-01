@@ -191,7 +191,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 03IL,US,41.4023,-87.8167,750,Wix Airport,6709,03IL,small_airport,Wix Airport,41.40230178833008,-87.81670379638672,750,NA,US,US-IL,Monee,no,,,03IL,03IL,,,
 03IN,US,40.18,-86.0125,850,Heinzman Airport,6710,03IN,closed,Heinzman Airport,40.18,-86.012497,850,NA,US,US-IN,Arcadia,no,,,,,,,03IN
 03IS,US,38.905,-90.1734,580,OSF St Anthony's Health Center Heliport,6711,03IS,heliport,OSF St Anthony's Health Center Heliport,38.904999,-90.173401,580,NA,US,US-IL,Alton,no,,,03IS,03IS,,,St Anthony's Hospital
-03KS,US,39.8647,-95.2641,1160,Valley Grain Heliport,6712,03KS,heliport,Valley Grain Heliport,39.86470031738281,-95.26409912109375,1160,NA,US,US-KS,Highland,no,,,03KS,03KS,,,
+03KS,US,39.8647,-95.2641,1160,Valley Grain Heliport,6712,03KS,closed,Valley Grain Heliport,39.8647,-95.264099,1160,NA,US,US-KS,Highland,no,,,,,,,03KS
 03KY,US,37.79608,-87.53859,385,Flying H Farms Airport,6713,03KY,small_airport,Flying H Farms Airport,37.796085,-87.53859,385,NA,US,US-KY,Henderson,no,,,03KY,03KY,,,
 03LA,US,30.1996,-91.1279,25,Damien Heliport,6714,03LA,heliport,Damien Heliport,30.199600219726562,-91.12789916992188,25,NA,US,US-LA,Carville,no,,,03LA,03LA,,,
 03LS,US,32.159,-91.708,79,Fmc Nr 1 Heliport,6715,03LS,heliport,Fmc Nr 1 Heliport,32.159000396728516,-91.70800018310547,79,NA,US,US-LA,Winnsboro,no,,,03LS,03LS,,,
@@ -4440,7 +4440,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 42PA,US,40.0226,-75.586,575,Ransome Heliport,22658,42PA,heliport,Ransome Heliport,40.022598,-75.585999,575,NA,US,US-PA,Exton,no,,,42PA,42PA,,,"N02, Keystone Heliport"
 42PN,US,40.4509,-80.0006,811,Allegheny General Hospital Emergency Heliport,11014,42PN,heliport,Allegheny General Hospital Emergency Heliport,40.45090103149414,-80.00060272216797,811,NA,US,US-PA,Pittsburgh,no,,,42PN,42PN,,,
 42SC,US,34.16287,-79.66607,74,Chicken Coop Airport,345435,42SC,small_airport,Chicken Coop Airport,34.162866,-79.666066,74,NA,US,US-SC,Florence,no,,,42SC,42SC,,,
-42TA,US,29.7013,-95.0783,28,Rental Tools Heliport,11015,42TA,heliport,Rental Tools Heliport,29.7012996673584,-95.07830047607422,28,NA,US,US-TX,La Porte,no,,,42TA,42TA,,,
+42TA,US,29.7013,-95.0783,28,Rental Tools Heliport,11015,42TA,closed,Rental Tools Heliport,29.7013,-95.0783,28,NA,US,US-TX,La Porte,no,,,,,,,42TA
 42TN,US,36.41194,-88.26556,475,Oliver Landing Airport,45790,42TN,small_airport,Oliver Landing Airport,36.411944,-88.265556,475,NA,US,US-TN,Paris,no,,,42TN,42TN,,,
 42TT,US,30.45562,-95.23078,250,Duke International Airport,348554,42TT,small_airport,Duke International Airport,30.45562,-95.230785,250,NA,US,US-TX,Cleveland,no,,,42TT,42TT,,,
 42TX,US,33.32161,-96.06599,620,Magee Airport,11018,42TX,small_airport,Magee Airport,33.321608,-96.065986,620,NA,US,US-TX,Wolfe City,no,,,42TX,42TX,,,
@@ -4570,7 +4570,7 @@ icao,country,latitude,longitude,elevation_ft,name,source_id,source_ident,source_
 45KY,US,36.6979,-85.14576,955,Medical Center Albany Heliport,11123,45KY,heliport,Medical Center Albany Heliport,36.697903,-85.145764,955,NA,US,US-KY,Albany,no,,,45KY,45KY,,,Clinton County Hospital
 45LA,US,29.3019,-89.3745,-1,Air Logistics (Venice) N Heliport,11125,45LA,heliport,Air Logistics (Venice) N Heliport,29.301901,-89.374496,-1,NA,US,US-LA,Venice,no,,,,,,,45LA
 45ME,US,44.02665,-69.53011,8,Miles Hospital Heliport,356192,45ME,heliport,Miles Hospital Heliport,44.026651,-69.53011,8,NA,US,US-ME,Damariscotta,no,,,45ME,45ME,,,
-45MN,US,47.9261,-96.6142,898,Kaml Airstrip,11127,45MN,small_airport,Kaml Airstrip,47.92610168457031,-96.61419677734375,898,NA,US,US-MN,Euclid,no,,,45MN,45MN,,,
+45MN,US,47.92351,-96.60679,898,Kaml Airstrip,11127,45MN,closed,Kaml Airstrip,47.923508,-96.606789,898,NA,US,US-MN,Euclid,no,,,,,,,45MN
 45MO,US,38.84897,-90.6391,424,Waldmeister Farm Airport,11128,45MO,small_airport,Waldmeister Farm Airport,38.848967,-90.639098,424,NA,US,US-MO,St Peters,no,,,45MO,45MO,,,
 45MS,US,33.54716,-90.56709,123,Box Field,341570,45MS,small_airport,Box Field,33.547164,-90.567094,123,NA,US,US-MS,Sunflower,no,,,45MS,45MS,,,Sunflower Flying Services
 45MT,US,48.62833,-110.46967,3055,Pester Airport,45511,45MT,small_airport,Pester Airport,48.628333,-110.469667,3055,NA,US,US-MT,Hingham,no,,,45MT,45MT,,,
@@ -12421,7 +12421,7 @@ AYYD,PG,-5.0949,142.3846,2060,Yatoam Airstrip,312478,AYYD,small_airport,Yatoam A
 AYYE,PG,-6.09,147.0117,2600,Yalumet Airport,313341,AYYE,small_airport,Yalumet Airport,-6.09,147.0117,2600,OC,PG,PG-MPL,Yalumet,no,AYYE,KYX,AYYE,YLT,,,
 AYYF,PG,-4.06839,143.19885,55,Yamuk Airstrip,613744,AYYF,small_airport,Yamuk Airstrip,-4.068393,143.198853,55,OC,PG,PG-ESW,Yamuk,no,AYYF,,AYYF,,,,
 AYYG,PG,-3.967,142.2912,230,Yemin Airstrip,312500,AYYG,small_airport,Yemin Airstrip,-3.967,142.2912,230,OC,PG,PG-SAN,Yemin,no,,,AYYG,YMN,,,
-AYYH,PG,-3.52234,141.46248,384,Yanebi Airstrip,613743,AYYH,small_airport,Yanebi Airstrip,-3.522341,141.46248,384,OC,PG,PG-SAN,,no,AYYH,,AYYH,YNB,,,
+AYYH,PG,-3.52234,141.46248,384,Yanebi Airstrip,613743,AYYH,small_airport,Yanebi Airstrip,-3.522341,141.46248,384,OC,PG,PG-SAN,Yenabi,no,AYYH,,AYYH,YNB,,,
 AYYI,PG,-3.5322,142.1645,1500,Yili Airstrip,312497,AYYI,small_airport,Yili Airstrip,-3.5322,142.1645,1500,OC,PG,PG-SAN,Yili,no,,,AYYI,YILI,,,
 AYYJ,PG,-3.4574,142.54,1880,Yanungen Airstrip,316539,AYYJ,small_airport,Yanungen Airstrip,-3.4574,142.54,1880,OC,PG,PG-SAN,Yanungen,no,,,AYYJ,YGN,,,
 AYYK,PG,-5.10972,143.91767,3692,Yenkis(Yankisa) Airport,307585,AYYK,small_airport,Yenkis(Yankisa) Airport,-5.10972222222,143.917666667,3692,OC,PG,PG-EPW,,no,AYYK,YEQ,AYYK,YIS,,,
@@ -23151,6 +23151,7 @@ DO-0016,DO,18.49245,-71.87166,,Jimaní Airport,301622,DO-0016,closed,Jimaní Air
 DO-0017,DO,18.60227,-68.72528,,Hyugiviton Field,602117,DO-0017,closed,Hyugiviton Field,18.602272,-68.725276,,NA,DO,DO-08,El Seibo,no,,,,,,,
 DO-0018,DO,18.73661,-68.47416,,Punta Cana Parasailing,602232,DO-0018,seaplane_base,Punta Cana Parasailing,18.736613,-68.474157,,NA,DO,DO-14,Punta Cana,no,,,,,,,
 DO-0019,DO,18.5989,-68.73703,,Lychobaga Field,613803,DO-0019,small_airport,Lychobaga Field,18.598901,-68.737029,,NA,DO,DO-22,Higüey,no,,,,,,,
+DO-0020,DO,18.44425,-69.54055,,Marquesas Landing Strip,613806,DO-0020,small_airport,Marquesas Landing Strip,18.444247,-69.540552,,NA,DO,DO-18,Santo Domingo,no,,,,,,,
 DPT,RU,69.3925,139.89001,950,Deputatskiy Airport,315624,DPT,small_airport,Deputatskiy Airport,69.392503,139.890012,950,AS,RU,RU-SA,Deputatskiy,yes,,DPT,UEBD,,,https://en.wikipedia.org/wiki/Deputatsky_Airport,"УЕБД, Deputatsky Airport, Аэропорт Депутатский, Deputy Airport"
 DRRA,NE,13.7566,8.02048,1358,Tessaoua Airport,30938,DRRA,small_airport,Tessaoua Airport,13.756598,8.020477,1358,AF,NE,NE-4,Tessaoua,no,DRRA,,DRRA,,,https://en.wikipedia.org/wiki/Tessaoua_Airport,
 DRRC,NE,13.663,4.09967,961,Dogondoutchi Airport,30939,DRRC,small_airport,Dogondoutchi Airport,13.663003,4.099674,961,AF,NE,NE-3,Dogondoutchi,no,DRRC,,DRRC,,,https://en.wikipedia.org/wiki/Dogondoutchi_Airport,
@@ -24456,7 +24457,7 @@ EHBD,NL,51.2553,5.60139,114,Kempen Airport Budel,2514,EHBD,medium_airport,Kempen
 EHBK,NL,50.91109,5.7694,375,Maastricht Aachen Airport,2515,EHBK,large_airport,Maastricht Aachen Airport,50.911087,5.769401,375,EU,NL,NL-LI,Maastricht,yes,EHBK,MST,EHBK,,,https://en.wikipedia.org/wiki/Maastricht_Aachen_Airport,
 EHBL,NL,55.28472,4.09667,,B13-A Platform Helipad,515266,EHBL,heliport,B13-A Platform Helipad,55.284722,4.096667,,EU,NL,NL-XX,North Sea,no,,,EHBL,,,,
 EHDL,NL,52.0606,5.87306,158,Deelen Air Base,2516,EHDL,medium_airport,Deelen Air Base,52.0606,5.87306,158,EU,NL,NL-GE,Arnhem,no,EHDL,,,,,https://en.wikipedia.org/wiki/Deelen_Air_Base,QAR
-EHDR,NL,53.11793,6.12732,14,Drachten Airfield,2517,EHDR,small_airport,Drachten Airfield,53.117933,6.127324,14,EU,NL,NL-FR,Drachten,no,EHDR,,,,,https://en.wikipedia.org/wiki/Drachten_Airfield,
+EHDR,NL,53.11793,6.12732,14,Drachten Airport,2517,EHDR,small_airport,Drachten Airport,53.117933,6.127324,14,EU,NL,NL-FR,Smallingerland,no,EHDR,,,,https://www.ehdr.aero/,https://en.wikipedia.org/wiki/Drachten_Airfield,
 EHDT,NL,54.34222,2.86444,,D12-A Heliport,515199,EHDT,heliport,D12-A Heliport,54.34222,2.86444,,EU,NL,NL-XX,,no,,,EHDT,,,,
 EHDV,NL,54.32472,2.93417,,D15-FA-1 Heliport,515200,EHDV,heliport,D15-FA-1 Heliport,54.32472,2.93417,,EU,NL,NL-XX,,no,EHDV,,,,,,
 EHDY,NL,54.14917,2.82194,,D18-A Heliport,515201,EHDY,heliport,D18-A Heliport,54.14917,2.82194,,EU,NL,NL-XX,,no,,,EHDY,,,,
@@ -24579,47 +24580,52 @@ EHYP,NL,52.46989,4.59344,1,IJmuiden Heliport,43208,EHYP,heliport,IJmuiden Helipo
 EIAB,IE,53.59137,-7.64295,195,Abbeyshrule Aerodrome,29213,EIAB,small_airport,Abbeyshrule Aerodrome,53.591373,-7.642947,195,EU,IE,IE-LD,Abbeyshrule,no,EIAB,,EIAB,,,https://en.wikipedia.org/wiki/Abbeyshrule_Aerodrome,
 EIAC,IE,53.42408,-7.94759,135,Custume Barracks Heliport,594589,EIAC,heliport,Custume Barracks Heliport,53.42408,-7.947587,135,EU,IE,IE-WH,Athlone,no,,,EIAC,,,https://en.wikipedia.org/wiki/Custume_Barracks,
 EIAH,IE,53.44275,-6.26176,220,Adona Heliport,594583,EIAH,heliport,Adona Heliport,53.442752,-6.26176,220,EU,IE,IE-D,Dublin,no,EIAH,,EIAH,,,,
+EIAL,IE,52.89444,-7.36917,380,Abbeyleix Airfield,533242,IE-0073,small_airport,Abbeyleix Airfield,52.894444,-7.369167,380,EU,IE,IE-LS,Abbeyleix,no,EIAL,,,,,,
 EIBB,IE,53.50556,-6.23778,180,Ballyboughal Aerodrome,30992,EIBA,small_airport,Ballyboughal Aerodrome,53.505556,-6.237778,180,EU,IE,IE-D,Fingal,no,EIBB,,EIBB,,http://www.eibb.ie,,
 EIBF,IE,53.16147,-7.26737,260,Benfield Aerodrome,517755,EIBF,small_airport,Benfield Aerodrome,53.16147,-7.26737,260,EU,IE,IE-OY,Benfield,no,EIBF,,EIBF,,,,
 EIBN,IE,51.6772,-9.48712,7,Bantry Aerodrome,29214,EIBN,small_airport,Bantry Aerodrome,51.6772,-9.487123,7,EU,IE,IE-CO,Bantry,no,EIBN,BYT,EIBN,,,https://en.wikipedia.org/wiki/Bantry_Aerodrome,Beanntraí
 EIBR,IE,53.0706,-7.89747,250,Birr Aerodrome,29215,EIBR,small_airport,Birr Aerodrome,53.070599,-7.897468,250,EU,IE,IE-OY,Birr,no,EIBR,,EIBR,,http://www.ormandflyingclub.com/,https://en.wikipedia.org/wiki/Birr_Aerodrome,Biorra
 EIBT,IE,54.2228,-10.0308,150,Belmullet Aerodrome,29216,EIBT,small_airport,Belmullet Aerodrome,54.2228012085,-10.0307998657,150,EU,IE,IE-MO,Belmullet,no,EIBT,BLY,EIBT,,,https://en.wikipedia.org/wiki/Belmullet_Aerodrome,Béal an Mhuirthead
 EICA,IE,53.2303,-9.46778,70,Connemara Regional Airport,27309,EICA,small_airport,Connemara Regional Airport,53.23030090332031,-9.467780113220215,70,EU,IE,IE-G,Inverin,yes,EICA,NNR,EICA,,http://www.aerarannislands.ie/,https://en.wikipedia.org/wiki/Aerfort_na_Minna,"Aerfort na Minna, Indreabhán"
-EICD,IE,53.54275,-7.06115,256,Craddenstown Airfield,594591,EICD,small_airport,Craddenstown Airfield,53.542749,-7.061153,256,EU,IE,IE-WH,Craddanstown,no,,,EICD,,,,Raharney
+EICD,IE,53.54275,-7.06115,256,Craddenstown Airfield,594591,EICD,small_airport,Craddenstown Airfield,53.542749,-7.061153,256,EU,IE,IE-WH,Craddanstown,no,EICD,,EICD,,,,Raharney
 EICK,IE,51.8413,-8.49111,502,Cork International Airport,2530,EICK,large_airport,Cork International Airport,51.841301,-8.49111,502,EU,IE,IE-CO,Cork,yes,EICK,ORK,EICK,,http://www.corkairport.com/,https://en.wikipedia.org/wiki/Cork_Airport,Aerfort Chorcaí
 EICL,IE,53.24966,-7.12275,240,Clonbullogue Aerodrome,29218,EICL,small_airport,Clonbullogue Aerodrome,53.249657,-7.122746,240,EU,IE,IE-OY,Clonbullogue,no,EICL,,EICL,,http://www.skydive.ie/about/location.html,https://en.wikipedia.org/wiki/Clonbullogue_Aerodrome,
-EICM,IE,53.3002,-8.94159,81,Galway Airport,2531,EICM,closed,Galway Airport,53.300201,-8.94159,81,EU,IE,IE-G,Galway,no,,,,,http://www.galwayairport.com/,https://en.wikipedia.org/wiki/Galway_Airport,"GWY, EICM"
+EICM,IE,53.3002,-8.94159,81,Galway Airport,2531,EICM,small_airport,Galway Airport,53.300201,-8.94159,81,EU,IE,IE-G,Galway,no,EICM,,,,http://www.galwayairport.com/,https://en.wikipedia.org/wiki/Galway_Airport,"GWY, EICM"
 EICN,IE,52.6665,-8.68183,6,Coonagh Aerodrome,29219,EICN,small_airport,Coonagh Aerodrome,52.6665,-8.68183,6,EU,IE,IE-LK,Limerick,no,EICN,,EICN,,,https://en.wikipedia.org/wiki/Coonagh_Aerodrome,
 EIDG,IE,53.42247,-6.54623,256,Dolly's Grove Airfield,316745,IE-0004,small_airport,Dolly's Grove Airfield,53.422468,-6.546232,256,EU,IE,IE-MH,Staffordstown,no,EIDG,,EIDG,,,,
 EIDL,IE,55.0442,-8.341,30,Donegal Airport,2532,EIDL,medium_airport,Donegal Airport,55.0442008972168,-8.340999603271484,30,EU,IE,IE-DL,Donegal,yes,EIDL,CFN,EIDL,,http://www.donegalairport.ie/,https://en.wikipedia.org/wiki/Donegal_Airport,Gweedore
 EIDW,IE,53.42871,-6.26212,242,Dublin Airport,2533,EIDW,large_airport,Dublin Airport,53.428713,-6.262121,242,EU,IE,IE-D,Dublin,yes,EIDW,DUB,EIDW,,http://www.dublinairport.com/,https://en.wikipedia.org/wiki/Dublin_Airport,Aerfort Bhaile Átha Cliath
-EIER,IE,52.8125,-8.28222,155,Erinagh Airfield,43999,EIER,small_airport,Erinagh Airfield,52.8125,-8.282222,155,EU,IE,IE-TA,Nenagh,no,,,EIER,,,,
+EIER,IE,52.8125,-8.28222,155,Erinagh Airfield,43999,EIER,small_airport,Erinagh Airfield,52.8125,-8.282222,155,EU,IE,IE-TA,Nenagh,no,EIER,,EIER,,,,
 EIFR,IE,54.49273,-8.24091,107,Finner Camp Heliport,312096,EIFR,heliport,Finner Camp Heliport,54.49273,-8.24091,107,EU,IE,IE-DL,Ballyshannon,no,EIFR,,EIFR,,,https://en.wikipedia.org/wiki/Finner_Camp,
 EIGM,IE,53.64532,-6.23001,59,Gormanston Camp Airfield,599987,EIGM,closed,Gormanston Camp Airfield,53.645325,-6.23001,59,EU,IE,IE-MH,Gormanston,no,,,,,,https://en.wikipedia.org/wiki/Gormanston_Camp,"RAF Gormanston, EIGM"
-EIGN,IE,53.1786,-6.63528,489,Gowran Grange Aerodrome,29906,EIGN,small_airport,Gowran Grange Aerodrome,53.1786,-6.63528,489,EU,IE,IE-KE,Swordlestown,no,,,EIGN,,,https://en.wikipedia.org/wiki/Gowran_Grange_Airfield,
+EIGN,IE,53.1786,-6.63528,489,Gowran Grange Aerodrome,29906,EIGN,small_airport,Gowran Grange Aerodrome,53.1786,-6.63528,489,EU,IE,IE-KE,Swordlestown,no,EIGN,,EIGN,,,https://en.wikipedia.org/wiki/Gowran_Grange_Airfield,
 EIHH,IE,53.69588,-6.65409,250,Navan Airfield,315675,EIHH,small_airport,Navan Airfield,53.695885,-6.654085,250,EU,IE,IE-MH,Navan,no,EIHH,,EIHH,,http://www.navanairfield.com/,,
-EIHN,IE,52.855,-6.54722,610,Hacketstown Aerodrome,29220,EIHN,small_airport,Hacketstown Aerodrome,52.85499954223633,-6.547220230102539,610,EU,IE,IE-CW,Hacketstown,no,,,EIHN,,,,Baile Haicéid
+EIHN,IE,52.855,-6.54722,610,Hacketstown Aerodrome,29220,EIHN,small_airport,Hacketstown Aerodrome,52.855,-6.54722,610,EU,IE,IE-CW,Hacketstown,no,EIHN,,EIHN,,,,Baile Haicéid
 EIIF,IE,52.2981,-6.68194,125,ILAS Wexford Airfield,320368,IE-0010,small_airport,ILAS Wexford Airfield,52.2981,-6.68194,125,EU,IE,IE-WX,Taghmon,no,EIIF,,EIIF,,,,"Irish Light Aviation Society, Taghmon"
 EIIH,IE,52.89222,-7.26278,614,Midland Heliport,43996,EIIH,heliport,Midland Heliport,52.892223,-7.262778,614,EU,IE,IE-LS,Abbeyleix,no,,,EIIH,,,,"Midland Microlight Centre, Aughnacross"
 EIIM,IE,53.1067,-9.65361,24,Inishmore Aerodrome,29221,EIIM,small_airport,Inishmore Aerodrome,53.1067008972168,-9.653610229492188,24,EU,IE,IE-G,Inis Mór,yes,EIIM,IOR,EIIM,,,https://en.wikipedia.org/wiki/Inishmore_Aerodrome,Aran Islands
 EIIR,IE,53.0647,-9.5109,40,Inisheer Aerodrome,29222,EIIR,small_airport,Inisheer Aerodrome,53.064701,-9.5109,40,EU,IE,IE-G,Inis Oírr,yes,EIIR,INQ,EIIR,,,https://en.wikipedia.org/wiki/Inisheer_Aerodrome,Aran Islands
+EIKD,IE,53.44808,-7.04839,243,Taggarts Airstrip,321540,IE-0035,small_airport,Taggarts Airstrip,53.44808,-7.04839,243,EU,IE,IE-MH,Clonard,no,EIKD,,,,,,
 EIKH,IE,53.0636,-6.85528,260,Kildare Aerodrome,29223,EIKH,small_airport,Kildare Aerodrome,53.063599,-6.85528,260,EU,IE,IE-KE,Kilrush,no,EIKH,,EIKH,,https://www.kilrushairfield.com/,,kilrush
 EIKK,IE,52.6508,-7.29611,319,Kilkenny Airport,29224,EIKK,small_airport,Kilkenny Airport,52.65079879760742,-7.296110153198242,319,EU,IE,IE-KK,Kilkenny,no,EIKK,KKY,EIKK,,http://www.kilkennyflying-glidingclub.com/,https://en.wikipedia.org/wiki/Kilkenny_Airport,EIKL
 EIKN,IE,53.91044,-8.817,665,Ireland West Airport Knock,2534,EIKN,large_airport,Ireland West Airport Knock,53.910439,-8.817002,665,EU,IE,IE-MO,Charlestown,yes,EIKN,NOC,EIKN,,http://www.irelandwestairport.com/,https://en.wikipedia.org/wiki/Ireland_West_Airport_Knock,"Connaught, Horan International Airport"
 EIKY,IE,52.1809,-9.52378,112,Kerry Airport,2535,EIKY,medium_airport,Kerry Airport,52.180901,-9.52378,112,EU,IE,IE-KY,Farranfore,yes,EIKY,KIR,EIKY,,http://www.kerryairport.ie/,https://en.wikipedia.org/wiki/Kerry_Airport,
 EILT,IE,54.9513,-7.67283,20,Letterkenny Airfield,29225,EILT,small_airport,Letterkenny Airfield,54.951302,-7.67283,20,EU,IE,IE-DL,Letterkenny,no,EILT,,EILT,,,,
-EIME,IE,53.3017,-6.45133,319,Casement Air Base,2536,EIME,medium_airport,Casement Air Base,53.301700592,-6.451330184940001,319,EU,IE,IE-D,Baldonnel,no,,,EIME,,,https://en.wikipedia.org/wiki/Casement_Aerodrome,RAF Baldonnel
+EIME,IE,53.3017,-6.45133,319,Casement Air Base,2536,EIME,medium_airport,Casement Air Base,53.301701,-6.45133,319,EU,IE,IE-D,Baldonnel,no,EIME,,EIME,,,https://en.wikipedia.org/wiki/Casement_Aerodrome,RAF Baldonnel
 EIMH,IE,53.63778,-6.87861,230,Athboy Airfield,43997,EIMH,small_airport,Athboy Airfield,53.637779,-6.878611,230,EU,IE,IE-MH,Athboy,no,EIMH,,EIMH,,https://www.ballyboyairfield.com/,https://en.wikipedia.org/wiki/Athboy_Aerodrome,Ballyboy
 EIMN,IE,53.093,-9.56806,15,Inishmaan Aerodrome,29226,EIMN,small_airport,Inishmaan Aerodrome,53.092999,-9.56806,15,EU,IE,IE-G,Inis Meáin,yes,EIMN,IIA,EIMN,,,https://en.wikipedia.org/wiki/Inishmaan_Aerodrome,Aran Islands
+EIMP,IE,53.45208,-7.23754,281,Mullingar-Milltownpass Airfield,322164,IE-0050,small_airport,Mullingar-Milltownpass Airfield,53.452082,-7.237543,281,EU,IE,IE-WH,Milltownpass,no,EIMP,,EIMP,,,,
 EIMS,IE,52.9305,-8.4245,103,Mountshannon Seaplane Base,321626,EIMS,closed,Mountshannon Seaplane Base,52.9305,-8.4245,103,EU,IE,IE-CE,Mountshannon,no,,,,,http://www.harbourflights.com,,EIMS
-EINC,IE,53.0711,-6.04528,1,Newcastle Aerodrome,29228,EINC,small_airport,Newcastle Aerodrome,53.071098,-6.04528,1,EU,IE,IE-WW,Newcastle,no,,,EINC,,,https://en.wikipedia.org/wiki/Newcastle_Aerodrome,
+EINC,IE,53.07408,-6.03653,1,Newcastle Aerodrome,29228,EINC,small_airport,Newcastle Aerodrome,53.074078,-6.036527,1,EU,IE,IE-WW,Newcastle,no,EINC,,EINC,,,https://en.wikipedia.org/wiki/Newcastle_Aerodrome,
 EINN,IE,52.702,-8.92482,46,Shannon Airport,2537,EINN,large_airport,Shannon Airport,52.702,-8.92482,46,EU,IE,IE-CE,Shannon,yes,EINN,SNN,EINN,,http://www.shannonairport.com/,https://en.wikipedia.org/wiki/Shannon_Airport,
-EIRT,IE,52.1056,-8.98333,281,Rathcoole Aerodrome,29229,EIRT,small_airport,Rathcoole Aerodrome,52.105598,-8.98333,281,EU,IE,IE-CO,Rathcoole,no,,,EIRT,,,https://en.wikipedia.org/wiki/Rathcoole_Aerodrome,
+EIRE,IE,52.3958,-9.34006,300,Abbeyfeale Airfield,321161,IE-0018,small_airport,Abbeyfeale Airfield,52.395797,-9.34006,300,EU,IE,IE-KY,Abbeyfeale,no,EIRE,,EIRE,,,https://en.wikipedia.org/wiki/Abbeyfeale_Aerodrome,
+EIRT,IE,52.1056,-8.98333,281,Rathcoole Aerodrome,29229,EIRT,small_airport,Rathcoole Aerodrome,52.105598,-8.98333,281,EU,IE,IE-CO,Rathcoole,no,EIRT,,EIRT,,,https://en.wikipedia.org/wiki/Rathcoole_Aerodrome,
 EISB,IE,53.62842,-7.01076,,Snug Beag Airfield,610327,IE-0093,small_airport,Snug Beag Airfield,53.628417,-7.010758,,EU,IE,IE-WH,Crowenstown,no,EISB,,,,,,
 EISG,IE,54.2802,-8.59921,11,Sligo Airport,2538,EISG,medium_airport,Sligo Airport,54.280200958252,-8.5992097854614,11,EU,IE,IE-SO,Sligo,no,EISG,SXL,EISG,,http://www.sligoairport.com/,https://en.wikipedia.org/wiki/Sligo_Airport,
-EISP,IE,52.84584,-9.41488,75,Spanish Point Airfield,29230,EISP,small_airport,Spanish Point Airfield,52.845839,-9.414876,75,EU,IE,IE-CE,Spanish Point,no,,,EISP,,,,
-EISS,IE,53.56139,-6.09278,39,Ballyhavil Farm Airfield,525746,EISS,small_airport,Ballyhavil Farm Airfield,53.56139,-6.092778,39,EU,IE,IE-D,,no,,,EISS,,,,
-EITM,IE,53.5747,-6.73861,200,Trim Aerodrome,29231,EITM,small_airport,Trim Aerodrome,53.5746994019,-6.7386097908,200,EU,IE,IE-MH,Trim,no,,,EITM,,,https://en.wikipedia.org/wiki/Trim_Aerodrome,
+EISP,IE,52.84584,-9.41488,75,Spanish Point Airfield,29230,EISP,small_airport,Spanish Point Airfield,52.845839,-9.414876,75,EU,IE,IE-CE,Spanish Point,no,EISP,,EISP,,,,
+EISS,IE,53.56139,-6.09278,39,Ballyhavil Farm Airfield,525746,EISS,small_airport,Ballyhavil Farm Airfield,53.56139,-6.092778,39,EU,IE,IE-D,,no,EISS,,EISS,,,,
+EITB,IE,53.88476,-8.48818,,Tibohine Airfield,321181,IE-0020,small_airport,Tibohine Airfield,53.884757,-8.488176,,EU,IE,IE-RN,Tibohine,no,EITB,,EITB,,,,
+EITM,IE,53.57422,-6.73799,200,Trim Aerodrome,29231,EITM,small_airport,Trim Aerodrome,53.574221,-6.737993,200,EU,IE,IE-MH,Trim,no,EITM,,EITM,,,https://en.wikipedia.org/wiki/Trim_Aerodrome,
 EIWF,IE,52.1872,-7.08696,119,Waterford Airport,2539,EIWF,medium_airport,Waterford Airport,52.187199,-7.08696,119,EU,IE,IE-WD,Waterford,no,EIWF,WAT,EIWF,,http://flywaterford.com/,https://en.wikipedia.org/wiki/Waterford_Airport,
 EIWT,IE,53.35162,-6.49036,150,Weston Airport,27310,EIWT,medium_airport,Weston Airport,53.351622,-6.490357,150,EU,IE,IE-D,Leixlip,no,EIWT,,,,http://www.westonairport.com/,https://en.wikipedia.org/wiki/Weston_Airport,Dublin
 EJT,MH,6.0404,171.9846,30,Enejit Airport,317874,EJT,small_airport,Enejit Airport,6.0404,171.9846,30,OC,MH,MH-MIL,Enejit Island,yes,,EJT,,,,https://en.wikipedia.org/wiki/Enejit_Airport,Enajet
@@ -32098,9 +32104,7 @@ IE-0014,IE,54.84653,-7.65855,,Finn Valley Airfield UL,321137,IE-0014,small_airpo
 IE-0015,IE,54.84053,-7.65471,,Ruskey Airstrip,321138,IE-0015,small_airport,Ruskey Airstrip,54.8405299,-7.6547115,,EU,IE,IE-DL,,no,,,,,http://www.RuskeyAirfield.com,,
 IE-0016,IE,54.78812,-7.72436,,Drumavish Airstrip,321139,IE-0016,small_airport,Drumavish Airstrip,54.78812,-7.724356,,EU,IE,IE-DL,,no,,,,,,,
 IE-0017,IE,54.82439,-7.62959,,Coulters Airstrip,321140,IE-0017,small_airport,Coulters Airstrip,54.82439,-7.62959,,EU,IE,IE-DL,Carnowen,no,,,,,,,
-IE-0018,IE,52.3958,-9.34006,300,Abbeyfeale Airfield,321161,IE-0018,small_airport,Abbeyfeale Airfield,52.395797,-9.34006,300,EU,IE,IE-KY,Abbeyfeale,no,,,EIRE,,,https://en.wikipedia.org/wiki/Abbeyfeale_Aerodrome,
 IE-0019,IE,53.86444,-7.21496,,Ballyjamesduff Airstrip,321162,IE-0019,small_airport,Ballyjamesduff Airstrip,53.864439,-7.214957,,EU,IE,IE-CN,Ballyjamesduff,no,,,,,,,
-IE-0020,IE,53.88476,-8.48818,,Tibohine Airfield,321181,IE-0020,small_airport,Tibohine Airfield,53.884757,-8.488176,,EU,IE,IE-RN,Tibohine,no,,,EITB,,,,
 IE-0021,IE,51.73753,-8.86384,98,Eniskeane Airfield,321197,IE-0021,small_airport,Eniskeane Airfield,51.737526,-8.863843,98,EU,IE,IE-CO,Eniskeane,no,,,,,,,
 IE-0022,IE,52.51662,-6.26371,,Morriscastle Airstrip,321226,IE-0022,closed,Morriscastle Airstrip,52.516621,-6.26371,,EU,IE,IE-WX,Morriscastle,no,,,,,,,
 IE-0023,IE,52.34653,-9.76285,,Ardfert Airstrip,321275,IE-0023,small_airport,Ardfert Airstrip,52.34653,-9.76285,,EU,IE,IE-KY,Ardfert,no,,,,,,,
@@ -32115,7 +32119,6 @@ IE-0031,IE,53.74978,-7.53327,,Granard Airfield,321414,IE-0031,small_airport,Gran
 IE-0032,IE,52.64263,-7.12033,,Gowran Airstrip,321415,IE-0032,small_airport,Gowran Airstrip,52.64263,-7.12033,,EU,IE,IE-KK,Gowran,no,,,,,,,Rathcast
 IE-0033,IE,53.04556,-7.16394,,Stradbally Airstrip,321482,IE-0033,small_airport,Stradbally Airstrip,53.04556,-7.163937,,EU,IE,IE-LS,Stradbally,no,,,,,,,
 IE-0034,IE,52.41444,-6.36306,,Ballyvalloo Airstrip,321483,IE-0034,small_airport,Ballyvalloo Airstrip,52.414439,-6.363058,,EU,IE,IE-WX,Enniscorthy,no,,,,,,,
-IE-0035,IE,53.44808,-7.04839,243,Taggarts Airstrip,321540,IE-0035,small_airport,Taggarts Airstrip,53.44808,-7.04839,243,EU,IE,IE-MH,Clonard,no,,,,,,,
 IE-0036,IE,53.2934,-7.53033,,Spollens Airstrip,321541,IE-0036,small_airport,Spollens Airstrip,53.2934,-7.530334,,EU,IE,IE-OY,Tullamore,no,,,,,,,Silverbrook Airfield
 IE-0037,IE,52.99161,-7.89273,230,Gay Tracy Airstrip,321594,IE-0037,small_airport,Gay Tracy Airstrip,52.991607,-7.892731,230,EU,IE,IE-OY,Brosna,no,,,,,,,
 IE-0038,IE,53.17023,-7.01905,260,O'Loughlin Airstrip,321596,IE-0038,small_airport,O'Loughlin Airstrip,53.17023,-7.019048,260,EU,IE,IE-KE,Monasterevin,no,,,,,,,
@@ -32130,7 +32133,6 @@ IE-0046,IE,51.62589,-8.9162,,Clonakilty Airstrip,321990,IE-0046,small_airport,Cl
 IE-0047,IE,52.47174,-7.73441,,Fethard Airstrip,322003,IE-0047,small_airport,Fethard Airstrip,52.471738,-7.734409,,EU,IE,IE-TA,Fethard,no,,,,,,,
 IE-0048,IE,53.17147,-8.11363,108,Camus Airstrip,322072,IE-0048,small_airport,Camus Airstrip,53.17147,-8.11363,108,EU,IE,IE-G,Friarsland,no,,,,,,,
 IE-0049,IE,53.27178,-6.68574,,Millicent Airfield,322163,IE-0049,small_airport,Millicent Airfield,53.271783,-6.68574,,EU,IE,IE-KE,Millicent,no,,,,,,,
-IE-0050,IE,53.45208,-7.23754,281,Mullingar-Milltownpass Airfield,322164,IE-0050,small_airport,Mullingar-Milltownpass Airfield,53.452082,-7.237543,281,EU,IE,IE-WH,Milltownpass,no,,,EIMP,,,,
 IE-0051,IE,55.16156,-7.71026,,Carrigart Airstrip,322258,IE-0051,small_airport,Carrigart Airstrip,55.161563,-7.710258,,EU,IE,IE-DL,Devlinmore,no,,,,,,,John Parke
 IE-0052,IE,53.7964,-7.28455,,Lough Sheelin Airstrip,324511,IE-0052,small_airport,Lough Sheelin Airstrip,53.7964,-7.28455,,EU,IE,IE-CN,Aghnaskeagh,no,,,,,,,
 IE-0053,IE,53.7668,-6.3257,,Carstown Ultralight Airstrip,333195,IE-0053,small_airport,Carstown Ultralight Airstrip,53.7668,-6.3257,,EU,IE,IE-MH,Ballymakenny,no,,,,,,,
@@ -32153,7 +32155,6 @@ IE-0069,IE,53.80343,-7.18509,,Clonkeiffy Farm Airstrip,511393,IE-0069,small_airp
 IE-0070,IE,53.99292,-6.79906,,Drumgurra Airstrip,514608,IE-0070,small_airport,Drumgurra Airstrip,53.992919,-6.799064,,EU,IE,IE-MN,Drumgurra,no,,,,,,,
 IE-0071,IE,54.54779,-7.8412,,Pettigo Airstrip,519343,IE-0071,small_airport,Pettigo Airstrip,54.54779,-7.8412,,EU,IE,IE-DL,Pettigo,no,,,,,,,
 IE-0072,IE,53.53655,-6.73498,200,Adamstown Airfield,525749,IE-0072,small_airport,Adamstown Airfield,53.536548,-6.734977,200,EU,IE,IE-MH,Trim,no,,,,,,,EI01
-IE-0073,IE,52.89444,-7.36917,380,Abbeyleix Airfield,533242,IE-0073,small_airport,Abbeyleix Airfield,52.894444,-7.369167,380,EU,IE,IE-LS,Abbeyleix,no,,,,,,,
 IE-0074,IE,53.2895,-6.37678,330,Tallaght University Hospital Heliport,533258,IE-0074,heliport,Tallaght University Hospital Heliport,53.289498,-6.376781,330,EU,IE,IE-D,Dublin,no,,,,TUH,https://tuh.ie/,,
 IE-0075,IE,53.3252,-6.31907,150,Crumlin Children's Hospital Heliport,533267,IE-0075,heliport,Crumlin Children's Hospital Heliport,53.325197,-6.319065,150,EU,IE,IE-D,Dublin,no,,,,CHIC,,,
 IE-0076,IE,53.8484,-9.28037,,Castlebar Airport,29217,IE-0076,closed,Castlebar Airport,53.8484,-9.28037,,EU,IE,IE-MO,Castlebar,no,,,,,,,"CLB, EICB, EICB, CLB"
@@ -32164,7 +32165,7 @@ IE-0080,IE,53.7783,-7.83528,150,Castleforbes Airport,30994,IE-0080,closed,Castle
 IE-0081,IE,52.63426,-7.63526,680,Killenaule Airfield,30997,IE-0081,closed,Killenaule Airfield,52.634261,-7.635262,680,EU,IE,IE-TA,Killenaule,no,,,,,,,EIKI
 IE-0082,IE,52.85,-7.983,450,Moneygall Aerodrome,30998,IE-0082,closed,Moneygall Aerodrome,52.849998,-7.983,450,EU,IE,IE-OY,Moneygall,no,,,,,,,"Muine Gall, EIMG"
 IE-0083,IE,53.1783,-6.19649,470,Powerscourt Airfield,30999,IE-0083,closed,Powerscourt Airfield,53.178301,-6.196495,470,EU,IE,IE-WW,Powerscourt,no,,,,,,,"EIPT, EIPT"
-IE-0084,IE,53.54361,-6.53194,385,Trevet Airfield,43998,IE-0084,closed,Trevet Airfield,53.543611,-6.531944,385,EU,IE,IE-MH,Dunshaughlin,no,,,,,http://www.trevetairfield.com/,,"EITT, EITT"
+IE-0084,IE,53.5436,-6.53369,385,Trevet Airfield,43998,IE-0084,closed,Trevet Airfield,53.543595,-6.533692,385,EU,IE,IE-MH,Dunshaughlin,no,,,,,https://web.archive.org/web/20130416055450/http://trevetairfield.com/,,EITT
 IE-0085,IE,52.3978,-6.4628,79,Castlebridge Airport,44000,IE-0085,closed,Castlebridge Airport,52.3978,-6.4628,79,EU,IE,IE-WX,Wexford,no,,,,,,,"WEX, EICD"
 IE-0086,IE,52.93241,-6.08221,,Ballymoney Airfield,599470,IE-0086,small_airport,Ballymoney Airfield,52.93241,-6.08221,,EU,IE,IE-WW,,no,,,,,,,
 IE-0087,IE,53.28306,-8.91889,43,Oranmore Aerodrome,603230,IE-0087,closed,Oranmore Aerodrome,53.283056,-8.918889,43,EU,IE,IE-G,Galway,no,,,,,,,RAF Oranmore
@@ -39185,6 +39186,7 @@ KCII,US,47.8283,-112.168,3947,Choteau Airport,19499,KCII,small_airport,Choteau A
 KCIN,US,42.0462,-94.789,1204,Arthur N Neu Airport,19500,KCIN,small_airport,Arthur N Neu Airport,42.0461997986,-94.78900146480001,1204,NA,US,US-IA,Carroll,no,KCIN,CIN,KCIN,CIN,http://www.cityofcarroll.com/index.php/departments/airport,https://en.wikipedia.org/wiki/Arthur_N._Neu_Airport,
 KCIR,US,37.0645,-89.2196,321,Cairo Regional Airport,19501,KCIR,small_airport,Cairo Regional Airport,37.064499,-89.219597,321,NA,US,US-IL,Cairo,no,KCIR,CIR,KCIR,CIR,,https://en.wikipedia.org/wiki/Cairo_Regional_Airport,
 KCIU,US,46.24204,-84.46208,800,Chippewa County International Airport,3452,KCIU,medium_airport,Chippewa County International Airport,46.242038,-84.462082,800,NA,US,US-MI,Kincheloe,yes,KCIU,CIU,KCIU,CIU,,https://en.wikipedia.org/wiki/Chippewa_County_International_Airport,"Sault Sainte Marie, Sault Ste Marie"
+KCJJ,US,38.97831,-95.80025,1179,Hatcher Farm Airport,613845,US-13106,small_airport,Hatcher Farm Airport,38.978314,-95.800246,1179,NA,US,US-KS,Topeka,no,KCJJ,,03KS,03KS,,,
 KCJR,US,38.5267,-77.8589,316,Culpeper Regional Airport,19502,KCJR,small_airport,Culpeper Regional Airport,38.526699,-77.858902,316,NA,US,US-VA,Culpeper,no,,,KCJR,CJR,,https://en.wikipedia.org/wiki/Culpeper_Regional_Airport,
 KCKA,US,36.73435,-98.12353,1202,Kegelman AF Aux Field,19503,KCKA,small_airport,Kegelman AF Aux Field,36.734348,-98.123531,1202,NA,US,US-OK,Cherokee,no,KCKA,CKA,KCKA,CKA,,https://en.wikipedia.org/wiki/Kegelman_Air_Force_Auxiliary_Field,
 KCKB,US,39.2966,-80.2281,1217,North Central West Virginia Airport,3453,KCKB,medium_airport,North Central West Virginia Airport,39.2966,-80.228104,1217,NA,US,US-WV,Bridgeport,yes,KCKB,CKB,KCKB,CKB,,https://en.wikipedia.org/wiki/Harrison/Marion_Regional_Airport,
@@ -51162,6 +51164,7 @@ NR41,US,34.99345,-76.98031,25,Croatan Helibase,613351,NR41,heliport,Croatan Heli
 NR43,US,36.26711,-76.55347,28,Belvidere/Chappell Hill Fire Dept Heliport,611770,NR43,heliport,Belvidere/Chappell Hill Fire Dept Heliport,36.267112,-76.553468,28,NA,US,US-NC,Belvidere,no,,,NR43,NR43,,,
 NR44,US,34.72586,-76.75314,24,Carteret Hospital Heliport,518209,NR44,heliport,Carteret Hospital Heliport,34.725858,-76.753142,24,NA,US,US-NC,Morehead City,no,,,NR44,NR44,,,
 NR49,US,35.05967,-83.38847,2096,Otto Fire and Rescue Heliport,610160,NR49,heliport,Otto Fire and Rescue Heliport,35.059669,-83.388469,2096,NA,US,US-NC,Otto,no,,,NR49,NR49,,,
+NR50,US,35.62802,-76.74228,13,Dreamstreet Airport,613837,NR50,small_airport,Dreamstreet Airport,35.62802,-76.742283,13,NA,US,US-NC,Pantego,no,,,NR50,NR50,,,
 NR51,US,35.79928,-77.60348,48,Firing Range Heliport,341621,NR51,heliport,Firing Range Heliport,35.799285,-77.603479,48,NA,US,US-NC,Pinetops,no,,,NR51,NR51,,,
 NR57,US,35.70223,-78.16583,233,Hawks Nest Airport,606116,NR57,small_airport,Hawks Nest Airport,35.702226,-78.165826,233,NA,US,US-NC,Kenly,no,,,NR57,NR57,,,
 NR66,US,35.96472,-77.86083,158,JLW Home Heliport,341622,NR66,heliport,JLW Home Heliport,35.964722,-77.860833,158,NA,US,US-NC,Rocky Mount,no,,,NR66,NR66,,,
@@ -52391,6 +52394,7 @@ OL54,US,34.19274,-97.16335,882,Exceptional Community Hospital Heliport,524180,OL
 OL55,US,36.00975,-97.04226,997,Blackberry Hill Airport,569391,OL55,small_airport,Blackberry Hill Airport,36.009752,-97.042263,997,NA,US,US-OK,Perkins,no,,,OL55,OL55,,,
 OL56,US,35.88625,-97.32236,1108,GK Edwards Airport,430457,OL56,small_airport,GK Edwards Airport,35.88625,-97.322361,1108,NA,US,US-OK,Guthrie,no,,,OL56,OL56,,,
 OL60,US,36.13638,-95.67632,628,STOL in Airport,601659,OL60,small_airport,STOL in Airport,36.136379,-95.676318,628,NA,US,US-OK,Catoosa,no,,,OL60,OL60,,,
+OL63,US,35.28513,-96.93851,1056,"Logic Aviation Services, LLC Heliport",613839,OL63,heliport,"Logic Aviation Services, LLC Heliport",35.285126,-96.938507,1056,NA,US,US-OK,Tecumseh,no,,,OL63,OL63,,,
 OL68,US,35.86628,-96.36696,930,B&S Ranch Airport,601599,OL68,small_airport,B&S Ranch Airport,35.866281,-96.366958,930,NA,US,US-OK,Bristow,no,,,OL68,OL68,,,
 OL73,US,35.80601,-97.35659,1193,AK Ranch Airport,611548,OL73,small_airport,AK Ranch Airport,35.80601,-97.356592,1193,NA,US,US-OK,Guthrie,no,,,OL73,OL73,,,
 OL97,US,35.18588,-94.78614,515,Bokoshe Fire Dept Heliport,613353,OL97,heliport,Bokoshe Fire Dept Heliport,35.185878,-94.786138,515,NA,US,US-OK,Bokoshe,no,,,OL97,OL97,,,
@@ -54076,6 +54080,28 @@ PH-0747,PH,14.51124,120.97646,,Royale Pacific Residences Helipad,606189,PH-0747,
 PH-0748,PH,14.49565,120.60474,75,NPC Alliance Mariveles Helipad,606190,PH-0748,heliport,NPC Alliance Mariveles Helipad,14.495651,120.604744,75,AS,PH,PH-BAN,Mariveles,no,,,,,,,
 PH-0749,PH,14.43898,120.49845,72,FAB Helipad,606191,PH-0749,heliport,FAB Helipad,14.43898,120.49845,72,AS,PH,PH-BAN,Mariveles,no,,,,,,,
 PH-0750,PH,14.43581,120.49659,3,Mariveles Ferry Terminal Heliport,606192,PH-0750,heliport,Mariveles Ferry Terminal Heliport,14.43581,120.49659,3,AS,PH,PH-BAN,Mariveles,no,,,,,,,
+PH-0751,PH,10.69331,122.95805,,TCD Helipad,613808,PH-0751,heliport,TCD Helipad,10.693307,122.958054,,AS,PH,PH-NEC,Bacolod city,no,,,,,,,
+PH-0752,PH,10.69331,122.95805,,TCD Helipad,613809,PH-0752,heliport,TCD Helipad,10.693307,122.958054,,AS,PH,PH-NEC,Bacolod city,no,,,,,,,
+PH-0753,PH,10.69331,122.95805,,TCD Helipad,613810,PH-0753,heliport,TCD Helipad,10.693307,122.958054,,AS,PH,PH-NEC,Bacolod city,no,,,,,,,
+PH-0754,PH,10.42073,122.93695,,islaSol II La Carlota Solar Power Plant Helipad,613812,PH-0754,heliport,islaSol II La Carlota Solar Power Plant Helipad,10.420728,122.936955,,AS,PH,PH-NEC,La carlota city,no,,,,,,,
+PH-0755,PH,10.51493,123.43606,,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",613813,PH-0755,heliport,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",10.514933,123.436064,,AS,PH,PH-NEC,San Carlos city,no,,,,,,,
+PH-0756,PH,10.51493,123.43606,,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",613814,PH-0756,heliport,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",10.514933,123.436064,,AS,PH,PH-NEC,San Carlos city,no,,,,,,,
+PH-0757,PH,10.51493,123.43606,,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",613815,PH-0757,heliport,"San Carlos Sun Power, Inc (SACASUN) 2nd Helipad",10.514933,123.436064,,AS,PH,PH-NEC,San Carlos city,no,,,,,,,
+PH-0758,PH,10.94635,123.16498,,Ilsasol manapla helipad,613816,PH-0758,heliport,Ilsasol manapla helipad,10.946348,123.164981,,AS,PH,PH-NER,Manapla,no,,,,,,,
+PH-0759,PH,9.96352,122.80137,,URC KABANKALAN HELIPAD,613817,PH-0759,heliport,URC KABANKALAN HELIPAD,9.963522,122.80137,,AS,PH,PH-NEC,Kabankalan city,no,,,,,,,
+PH-0760,PH,10.91363,123.05196,,Victorias city helipad,613818,PH-0760,heliport,Victorias city helipad,10.913631,123.051963,,AS,PH,PH-NEC,Victorias city,no,,,,,,,
+PH-0761,PH,9.18825,123.26912,,Dauin helipad,613819,PH-0761,heliport,Dauin helipad,9.188251,123.269123,,AS,PH,PH-NER,Dauin,no,,,,,,,
+PH-0762,PH,9.18825,123.26912,,Dauin helipad,613820,PH-0762,heliport,Dauin helipad,9.188251,123.269123,,AS,PH,PH-NER,Dauin,no,,,,,,,
+PH-0763,PH,9.67049,122.40444,,Manami resort helipad,613821,PH-0763,heliport,Manami resort helipad,9.670488,122.404443,,AS,PH,PH-NEC,,no,,,,,,,
+PH-0764,PH,9.45806,123.22394,,NGCP Amlan Helipad,613822,PH-0764,heliport,NGCP Amlan Helipad,9.458057,123.223938,,AS,PH,PH-NER,Amlan,no,,,,,,,
+PH-0765,PH,9.6382,123.09707,,URC Bais Heliport&hanger,613823,PH-0765,heliport,URC Bais Heliport&hanger,9.638201,123.097067,,AS,PH,PH-NER,Bais,no,,,,,,,
+PH-0766,PH,9.6382,123.09707,,URC Bais Heliport&hanger,613824,PH-0766,heliport,URC Bais Heliport&hanger,9.638201,123.097067,,AS,PH,PH-NER,Bais,no,,,,,,,
+PH-0767,PH,9.6358,123.09749,,Monte sol Bais helipad,613825,PH-0767,heliport,Monte sol Bais helipad,9.635805,123.097488,,AS,PH,PH-NER,Bais,no,,,,,,,
+PH-0768,PH,9.6358,123.09749,,Monte sol Bais helipad,613826,PH-0768,heliport,Monte sol Bais helipad,9.635805,123.097488,,AS,PH,PH-NER,Bais,no,,,,,,,
+PH-0769,PH,9.3173,123.29578,,Allied Care Experts (ACE) Dumaguete  Doctors inc,613827,PH-0769,heliport,Allied Care Experts (ACE) Dumaguete  Doctors inc,9.317296,123.295779,,AS,PH,PH-NER,Dumaguete city,no,,,,,,,
+PH-0770,PH,9.99209,122.80851,,Kabankalan city helipad,613828,PH-0770,heliport,Kabankalan city helipad,9.992089,122.808515,,AS,PH,PH-NEC,Kabankalan city,no,,,,,,,
+PH-0771,PH,9.20349,123.47226,,Siquijor helipad,613829,PH-0771,heliport,Siquijor helipad,9.203488,123.472265,,AS,PH,PH-SIG,Siquiijor,no,,,,,,,
+PH-0772,PH,10.61801,123.01868,,Tanduay Murcia helipad,613830,PH-0772,heliport,Tanduay Murcia helipad,10.618006,123.01868,,AS,PH,PH-NEC,Murcia,no,,,,,,,
 PHBK,US,22.0228,-159.785,23,Barking Sands Airport,5441,PHBK,medium_airport,Barking Sands Airport,22.0228,-159.785004,23,OC,US,US-HI,Kekaha,no,PHBK,BKH,PHBK,BKH,,https://en.wikipedia.org/wiki/Pacific_Missile_Range_Facility,"Pacific Missle Range Facility Barking Sands, Kauai"
 PHDH,US,21.5795,-158.19701,14,Kawaihapai Airfield,5442,PHDH,small_airport,Kawaihapai Airfield,21.5795,-158.197006,14,OC,US,US-HI,Mokuleia,no,PHDH,HDH,PHDH,HDH,,https://en.wikipedia.org/wiki/Dillingham_Airfield,Dillingham
 PHHF,US,23.86947,-166.28498,6,French Frigate Shoals Airport,17621,PHHF,small_airport,French Frigate Shoals Airport,23.869467,-166.284977,6,OC,US,US-HI,Tern Island,no,,,PHHF,HFS,,https://en.wikipedia.org/wiki/French_Frigate_Shoals_Airport,
@@ -66331,6 +66357,8 @@ TR-0364,TR,40.26221,29.06087,,Tofaş Helipad,613510,TR-0364,heliport,Tofaş Heli
 TR-0365,TR,40.25752,29.06467,,Smnmez Airlines Inc. Helipad,613511,TR-0365,heliport,Smnmez Airlines Inc. Helipad,40.257522,29.064673,,AS,TR,TR-U-A,,no,,,,,,,
 TR-0366,TR,40.18918,29.16026,,Yıldırım Municipality Directorate of Technical Affairs Helipad,613512,TR-0366,heliport,Yıldırım Municipality Directorate of Technical Affairs Helipad,40.189178,29.160258,,AS,TR,TR-16,,no,,,,,,,
 TR-0367,TR,40.21267,28.97628,,Bursa Acibadem Hospital Helipad,613514,TR-0367,heliport,Bursa Acibadem Hospital Helipad,40.212666,28.976279,,AS,TR,TR-U-A,,no,,,,,,,
+TR-0368,TR,37.84423,30.6085,,Private Helipad,613834,TR-0368,heliport,Private Helipad,37.844225,30.6085,,AS,TR,TR-32,,no,,,,,,,
+TR-0369,TR,37.92681,30.66005,,Islamkoy Helipad,613835,TR-0369,heliport,Islamkoy Helipad,37.926811,30.660054,,AS,TR,TR-32,,no,,,,,,,
 TRPG,MS,16.79183,-62.1932,550,John A. Osborne Airport,43074,TRPG,large_airport,John A. Osborne Airport,16.791835,-62.193204,550,NA,MS,MS-SP,Gerald's Park,yes,TRPG,MNI,TRPG,,,https://en.wikipedia.org/wiki/John_A._Osborne_Airport,"Gerald's Airport, Brades"
 TS00,US,32.78731,-97.1805,490,Fuller Airport,25017,TS00,small_airport,Fuller Airport,32.787314,-97.180499,490,NA,US,US-TX,Fort Worth,no,,,TS00,TS00,,,
 TS02,US,33.1196,-98.2306,1200,One Sixty Four Place Airport,25019,TS02,small_airport,One Sixty Four Place Airport,33.119598388671875,-98.23059844970703,1200,NA,US,US-TX,Jacksboro,no,,,TS02,TS02,,,
@@ -72004,6 +72032,9 @@ US-1310,US,33.63726,-113.34238,,75E Airport,334446,US-1310,small_airport,75E Air
 US-13100,US,25.54444,-80.47006,,Krome Airstrip,613658,US-13100,closed,Krome Airstrip,25.544436,-80.470058,,NA,US,US-FL,Miami,no,,,,,,,
 US-13102,US,25.35352,-80.52774,,Aztec Landing Field,613694,US-13102,closed,Aztec Landing Field,25.353518,-80.527736,,NA,US,US-FL,Miami,no,,,,,,,
 US-13103,US,25.35352,-80.52774,,Aztec Landing Field,613695,US-13103,closed,Aztec Landing Field,25.353518,-80.527736,,NA,US,US-FL,Miami,no,,,,,,,
+US-13104,US,39.62935,-106.51054,,Avon STOLport,613831,US-13104,closed,Avon STOLport,39.629351,-106.510541,,NA,US,US-CO,Avon,no,,,,,,,
+US-13105,US,31.11636,-96.48174,429,Duncan Legacy Ranch Airport,613842,US-13105,small_airport,Duncan Legacy Ranch Airport,31.116365,-96.481737,429,NA,US,US-TX,Franklin,no,,,42TA,42TA,,,
+US-13107,US,41.50789,-88.19394,599,Lande Heliport,613847,US-13107,heliport,Lande Heliport,41.507892,-88.193938,599,NA,US,US-IL,Joliet,no,,,0IL8,0IL8,,,
 US-1311,US,31.88181,-112.812,,Gringo Pass Airfield,334450,US-1311,closed,Gringo Pass Airfield,31.88181,-112.812,,NA,US,US-AZ,Lukeville,no,,,,,,,"lukeville, gringo pass"
 US-1312,US,32.27764,-112.73965,,US Border Patrol Ajo Station Helipad,334453,US-1312,heliport,US Border Patrol Ajo Station Helipad,32.27764,-112.73965,,NA,US,US-AZ,Why,no,,,,,,,
 US-1313,US,34.14623,-118.25672,,Glendale Galleria Emergency Helipad,334454,US-1313,heliport,Glendale Galleria Emergency Helipad,34.146228,-118.256723,,NA,US,US-CA,Glendale,no,,,,,,,
@@ -79054,7 +79085,7 @@ US-8353,US,45.29728,-120.29719,2790,Mountain Views Airport,517677,US-8353,small_
 US-8354,US,44.18811,-119.56093,4841,Sunflower Creek Airport,517678,US-8354,small_airport,Sunflower Creek Airport,44.18811,-119.56093,4841,NA,US,US-OR,Canyon City,no,,,,,,,
 US-8355,US,43.87964,-119.19231,4695,Hay Creek Airport,517679,US-8355,small_airport,Hay Creek Airport,43.87964,-119.19231,4695,NA,US,US-OR,Burns,no,,,,,,,
 US-8356,US,44.67056,-100.77779,2021,Dick Deal Airport,517773,US-8356,closed,Dick Deal Airport,44.67056,-100.77779,2021,NA,US,US-SD,Fort Pierre,no,,,,,,,
-US-8357,US,44.92968,-93.36311,,Park Nicollet Hospital Heliport,517775,US-8357,heliport,Park Nicollet Hospital Heliport,44.929685,-93.363113,,NA,US,US-MN,Saint Louis Park,no,,,,,,,Methodist Hospital
+US-8357,US,44.92968,-93.36311,118,Park Nicollet Hospital Helistop,517775,US-8357,heliport,Park Nicollet Hospital Helistop,44.929685,-93.363113,118,NA,US,US-MN,Saint Louis Park,no,,,45MN,45MN,,,Methodist Hospital
 US-8358,US,37.266,-114.3845,,Cherokee Mine Strip,517814,US-8358,closed,Cherokee Mine Strip,37.266,-114.3845,,NA,US,US-NV,Kyle,no,,,,,,,
 US-8359,US,36.92526,-116.21997,,Soshone Mountain Helipad,517878,US-8359,heliport,Soshone Mountain Helipad,36.925262,-116.219974,,NA,US,US-NV,Nye,no,,,,,,,
 US-8360,US,36.92526,-116.21997,,[Duplicate] Soshone Mountain Helipad,517879,US-8360,heliport,[Duplicate] Soshone Mountain Helipad,36.925262,-116.219974,,NA,US,US-NV,Nye,no,,,,,,,
