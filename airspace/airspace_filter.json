@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2027-01-01T12:57:05.012113+00:00",
+  "generatedAtUtc": "2027-01-02T11:37:11.254443+00:00",
   "source": "EASA CZIB JSON export",
   "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs/export-json?_format=json&page=",
   "policy": {
@@ -12,66 +12,18 @@
   },
   "activeAdvisories": [
     {
-      "sourceId": "144756",
-      "name": "Airspace of Cuba",
-      "country": "Cuba",
+      "sourceId": "144757",
+      "name": "Airspace of the Middle East",
+      "country": "Bahrain, Iran, Iraq, Israel, Jordan, Kuwait, Lebanon, Oman, Qatar, United Arab Emirates, Saudi Arabia, Syria",
       "validUntil": "2027-01-04",
       "explicitFirCodes": [],
       "status": "active"
     },
     {
-      "sourceId": "20599",
-      "name": "Airspace of Syria",
-      "country": "Syria",
-      "validUntil": "2027-04-30",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "143861",
-      "name": "Airspace of Iran",
-      "country": "Iran",
-      "validUntil": "2027-01-31",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "143862",
-      "name": "Airspace of Iraq",
-      "country": "Iraq",
-      "validUntil": "2027-01-31",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "143863",
-      "name": "Airspace of Lebanon",
-      "country": "Lebanon",
-      "validUntil": "2027-01-31",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "143899",
-      "name": "Airspace of the Persian Gulf and Gulf of Oman",
-      "country": "Bahrain, Kuwait, Qatar, Oman, United Arab Emirates",
-      "validUntil": "2027-01-31",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "143944",
-      "name": "Airspace of Jordan",
-      "country": "Jordan",
-      "validUntil": "2027-01-31",
-      "explicitFirCodes": [],
-      "status": "active"
-    },
-    {
-      "sourceId": "144230",
-      "name": "Airspace of Saudi Arabia",
-      "country": "Saudi Arabia",
-      "validUntil": "2027-01-31",
+      "sourceId": "144756",
+      "name": "Airspace of Cuba",
+      "country": "Cuba",
+      "validUntil": "2027-01-04",
       "explicitFirCodes": [],
       "status": "active"
     },
@@ -157,14 +109,8 @@
     }
   ],
   "unmappedAdvisories": [
+    "144757",
     "144756",
-    "20599",
-    "143861",
-    "143862",
-    "143863",
-    "143899",
-    "143944",
-    "144230",
     "20589",
     "20585",
     "20582",
